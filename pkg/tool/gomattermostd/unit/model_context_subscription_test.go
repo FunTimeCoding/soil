@@ -24,6 +24,7 @@ func TestSubscribeThreadStoresAndIndexes(t *testing.T) {
 	assert.Any(t, "alfa", result[constant.ParameterRoot])
 	assert.Any(t, "bravo", result["channel"])
 	stored := s.Store.MustSubscriptions(
+		t.Context(),
 		subscription_query.New().Callsign("kilo"),
 	)
 	assert.Integer(t, 1, len(stored))
@@ -60,6 +61,7 @@ func TestSubscribeThreadResolvesReplyToRoot(t *testing.T) {
 	)
 	assert.Any(t, "alfa", result[constant.ParameterRoot])
 	stored := s.Store.MustSubscriptions(
+		t.Context(),
 		subscription_query.New().Callsign("kilo"),
 	)
 	assert.String(t, "alfa", stored[0].RootIdentifier)
@@ -78,7 +80,10 @@ func TestSubscribeThreadIsIdempotent(t *testing.T) {
 		t,
 		1,
 		len(
-			s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+			s.Store.MustSubscriptions(
+				t.Context(),
+				subscription_query.New().Callsign("kilo"),
+			),
 		),
 	)
 }
@@ -97,7 +102,10 @@ func TestSubscribeThreadStoresQueuedDelivery(t *testing.T) {
 	assert.String(
 		t,
 		"queued",
-		s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo"))[0].Delivery,
+		s.Store.MustSubscriptions(
+			t.Context(),
+			subscription_query.New().Callsign("kilo"),
+		)[0].Delivery,
 	)
 }
 
@@ -115,7 +123,10 @@ func TestSubscribeThreadRejectsUnknownDelivery(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+		s.Store.MustSubscriptions(
+			t.Context(),
+			subscription_query.New().Callsign("kilo"),
+		),
 	)
 }
 
@@ -176,14 +187,20 @@ func TestUnsubscribeThreadRemovesEachSubscription(t *testing.T) {
 		t,
 		0,
 		len(
-			s.Store.MustSubscriptions(subscription_query.New().Callsign("kilo")),
+			s.Store.MustSubscriptions(
+				t.Context(),
+				subscription_query.New().Callsign("kilo"),
+			),
 		),
 	)
 	assert.Integer(
 		t,
 		1,
 		len(
-			s.Store.MustSubscriptions(subscription_query.New().Callsign("lima")),
+			s.Store.MustSubscriptions(
+				t.Context(),
+				subscription_query.New().Callsign("lima"),
+			),
 		),
 	)
 	c.MustCallTool(
@@ -197,7 +214,10 @@ func TestUnsubscribeThreadRemovesEachSubscription(t *testing.T) {
 		t,
 		0,
 		len(
-			s.Store.MustSubscriptions(subscription_query.New().Callsign("lima")),
+			s.Store.MustSubscriptions(
+				t.Context(),
+				subscription_query.New().Callsign("lima"),
+			),
 		),
 	)
 }

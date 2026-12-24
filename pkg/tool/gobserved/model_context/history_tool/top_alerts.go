@@ -26,7 +26,7 @@ func (s *Server) topAlerts(
 		n = prometheusConstant.HistoryTopDefault
 	}
 
-	v, e := s.reader.Top(n, w)
+	v, e := s.reader.Top(x, n, w)
 
 	if e != nil {
 		return s.answer(x, e)

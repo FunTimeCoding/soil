@@ -12,11 +12,12 @@ import (
 func TestDaemonClientCallingKeepsItsName(t *testing.T) {
 	b := base.New(t)
 	r, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
 	assert.NoError(t, e)
 	assert.String(t, "alfa", r.ClientIdentifier)
-	row, f := b.Store().ClientRow("alfa")
+	row, f := b.Store().ClientRow(t.Context(), "alfa")
 	assert.NoError(t, f)
 	assert.String(t, "client_credentials", row.GrantTypes)
 	assert.String(t, "bravo", row.Audiences)
@@ -26,6 +27,7 @@ func TestDaemonClientCallingKeepsItsName(t *testing.T) {
 func TestDaemonClientSignsInAndCalls(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest(
 			"alfa",
 			[]string{"https://alfa.example/callback"},
@@ -34,7 +36,7 @@ func TestDaemonClientSignsInAndCalls(t *testing.T) {
 		),
 	)
 	assert.NoError(t, e)
-	row, f := b.Store().ClientRow("alfa")
+	row, f := b.Store().ClientRow(t.Context(), "alfa")
 	assert.NoError(t, f)
 	assert.String(
 		t,
@@ -49,10 +51,12 @@ func TestDaemonClientSignsInAndCalls(t *testing.T) {
 func TestDaemonClientNameTakenRefused(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
 	assert.NoError(t, e)
 	_, f := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("alfa", nil, []string{"charlie"}, nil),
 	)
 	assert.True(t, conflict.Is(f))
@@ -61,6 +65,7 @@ func TestDaemonClientNameTakenRefused(t *testing.T) {
 func TestDaemonClientCallingNeedsName(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("", nil, []string{"bravo"}, nil),
 	)
 	assert.True(t, validation.Is(e))
@@ -69,6 +74,7 @@ func TestDaemonClientCallingNeedsName(t *testing.T) {
 func TestDaemonClientNeedsRedirectOrDaemon(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("alfa", nil, nil, nil),
 	)
 	assert.True(t, validation.Is(e))
@@ -77,6 +83,7 @@ func TestDaemonClientNeedsRedirectOrDaemon(t *testing.T) {
 func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest(
 			"alfa",
 			[]string{"https://alfa.example/callback"},
@@ -86,6 +93,7 @@ func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
+		t.Context(),
 		"alfa",
 		nil,
 		nil,
@@ -106,10 +114,12 @@ func TestUpdateAudienceGivesSignInClientCredentials(t *testing.T) {
 func TestUpdateAudienceReplacesList(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest("alfa", nil, []string{"bravo"}, nil),
 	)
 	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
+		t.Context(),
 		"alfa",
 		nil,
 		nil,
@@ -126,6 +136,7 @@ func TestUpdateAudienceReplacesList(t *testing.T) {
 func TestUpdateAudienceKeepsPublicClientWithoutClientCredentials(t *testing.T) {
 	b := base.New(t)
 	_, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest(
 			"alfa",
 			[]string{"http://127.0.0.1/callback"},
@@ -135,6 +146,7 @@ func TestUpdateAudienceKeepsPublicClientWithoutClientCredentials(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	row, f := b.Service().UpdateClient(
+		t.Context(),
 		"alfa",
 		nil,
 		nil,

@@ -131,7 +131,7 @@ func TestDetailOfGoneAlertSaysNoLongerFiring(t *testing.T) {
 }
 
 func TestDetailServedLiveForItsFingerprint(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Add(
 		alert_tester.FiringAlert(
 			"tango",

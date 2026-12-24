@@ -41,6 +41,7 @@ const (
 	IntegrationPath             = "integration"
 	VendorPath                  = "vendor"
 	IdeaPath                    = ".idea"
+	InspectionPath              = "inspection"
 	KubernetesConfigurationPath = ".kube/config"
 	LicensePath                 = "license"
 	LimitPath                   = "limit"

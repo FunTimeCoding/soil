@@ -39,7 +39,7 @@ func Function(
 
 			if functionBraceDepth == 0 {
 				if emptyFunctionBody(functionLines) {
-					fixedFunction := toSingleLine(functionLines)
+					fixedFunction := singleLine(functionLines)
 					s.ChangedLine(fixedFunction)
 					s.AddConcern(
 						constant.EmptyFunctionBodyKey,

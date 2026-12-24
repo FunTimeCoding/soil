@@ -10,7 +10,7 @@ import (
 )
 
 func TestModelContextDirectorySummaryWithoutJob(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	s.Metric.SeedDirectory()
 	said := s.Tools().MustCallTool(constant.MetricDirectory, map[string]any{})
 	assert.StringContains(t, `"job": "foxtrot"`, said)
@@ -90,7 +90,7 @@ func TestModelContextDirectorySummaryListsUnresolved(t *testing.T) {
 func TestModelContextDirectorySummaryMarksOwnAndFavourite(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithMetric(
 			metric_tester.WithOwn("bravo"),
 			metric_tester.WithFavourites("foxtrot"),
@@ -103,7 +103,7 @@ func TestModelContextDirectorySummaryMarksOwnAndFavourite(t *testing.T) {
 }
 
 func TestModelContextDirectoryMetricsOfJob(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	s.Metric.SeedDirectory()
 	said := s.Tools().MustCallTool(
 		constant.MetricDirectory,
@@ -116,7 +116,7 @@ func TestModelContextDirectoryMetricsOfJob(t *testing.T) {
 }
 
 func TestModelContextDirectoryNamespaceNarrowsJob(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	s.Metric.SeedDirectory()
 	said := s.Tools().MustCallTool(
 		constant.MetricDirectory,

@@ -1,9 +1,11 @@
 package roster
 
-func (s *Service) ReserveCallsign(resumed string) (string, error) {
+import "context"
+
+func (s *Service) ReserveCallsign(x context.Context, resumed string) (string, error) {
 	if resumed != "" {
-		return s.store.RestoreCallsign(resumed)
+		return s.store.RestoreCallsign(x, resumed)
 	}
 
-	return s.store.ReserveCallsign()
+	return s.store.ReserveCallsign(x)
 }

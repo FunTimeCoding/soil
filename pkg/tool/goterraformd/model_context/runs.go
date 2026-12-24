@@ -13,7 +13,7 @@ func (s *Server) runs(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	limit := r.GetInt(constant.Limit, 20)
-	result, e := s.service.Recent(limit)
+	result, e := s.service.Recent(x, limit)
 
 	if e != nil {
 		return s.answer(x, e)

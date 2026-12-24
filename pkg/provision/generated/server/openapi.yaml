@@ -229,7 +229,7 @@ components:
       properties:
         reason:
           type: string
-        until:
+        end:
           description: When the pause lifts itself, at most a day away; absent holds until resumed.
           type: string
           format: date-time
@@ -237,28 +237,28 @@ components:
       type: object
       required:
       - reason
-      - since
+      - start
       properties:
         reason:
           type: string
-        since:
+        start:
           type: string
           format: date-time
-        until:
+        end:
           type: string
           format: date-time
     LastRun:
       type: object
       required:
       - identifier
-      - created_at
+      - create_time
       - scope
       - trigger_source
       - status
       properties:
         identifier:
           type: integer
-        created_at:
+        create_time:
           type: string
           format: date-time
         scope:

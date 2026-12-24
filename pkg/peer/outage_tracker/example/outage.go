@@ -14,7 +14,7 @@ func Outage() {
 		step.New("alfa.example", errorsConstant.Refused),
 		step.New("alfa.example", errorsConstant.Refused),
 		step.New("bravo.example", errorsConstant.NoRoute),
-		step.New("alfa.example", errorsConstant.TimedOut),
+		step.New("alfa.example", errorsConstant.DeadlineExceeded),
 		step.New("bravo.example", errorsConstant.NoRoute),
 		step.New("alfa.example", ""),
 		step.New("alfa.example", ""),

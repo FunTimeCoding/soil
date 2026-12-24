@@ -14,7 +14,7 @@ func TestPutSystemLeavesArgumentsUntouched(t *testing.T) {
 	packages := []installed_package.Package{
 		*installed_package.New("bash", "5.2", "bash", "5.2", ""),
 	}
-	assert.NoError(t, s.PutSystem(v, packages))
+	assert.NoError(t, s.PutSystem(t.Context(), v, packages))
 	assert.Integer(t, 0, int(v.Identifier))
 	assert.True(t, v.CreateTime.IsZero())
 	assert.Integer(t, 0, int(packages[0].Identifier))

@@ -1,14 +1,16 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"strconv"
 	"strings"
 )
 
-func (s *Store) TagMembership() (map[string][]int64, error) {
-	rows, e := s.database.Query(
+func (s *Store) TagMembership(x context.Context) (map[string][]int64, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT t.tag, GROUP_CONCAT(t.memory_identifier)
 		FROM memory_tag t
 		JOIN memory m ON m.identifier = t.memory_identifier AND m.is_active = 1

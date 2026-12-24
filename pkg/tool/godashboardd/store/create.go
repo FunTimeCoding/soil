@@ -1,10 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/model/click"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/model/click"
+)
 
-func (s *Store) Create(label string) error {
+func (s *Store) Create(x context.Context, label string) error {
 	c := click.Stub()
 	c.Label = label
 
-	return s.mapper.Create(c).Error
+	return s.mapper.WithContext(x).Create(c).Error
 }

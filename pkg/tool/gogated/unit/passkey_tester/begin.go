@@ -8,9 +8,10 @@ import (
 
 func (t *Tester) Begin(b *base.Server) (string, string) {
 	t.t.Helper()
-	session, e := b.Service().CreateLoginSession("query")
+	session, e := b.Service().CreateLoginSession(t.t.Context(), "query")
 	assert.NoError(t.t, e)
 	assertion, f := b.Service().BeginPasskeyAuthentication(
+		t.t.Context(),
 		session,
 		protocol.MediationDefault,
 	)

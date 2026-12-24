@@ -12,12 +12,12 @@ func VariableGrouping(
 	s := file_report.New(path, r)
 	var pending []string
 	var pendingStart int
-	var pastDirective bool
+	var previousDirective bool
 
 	for s.Scan() {
 		line, number := s.Text()
 
-		if isSingleLineVariable(line) && !pastDirective {
+		if isSingleLineVariable(line) && !previousDirective {
 			if len(pending) == 0 {
 				pendingStart = number
 			}
@@ -35,7 +35,7 @@ func VariableGrouping(
 
 		pending = pending[:0]
 		s.PassLine(line)
-		pastDirective = isDirective(line)
+		previousDirective = isDirective(line)
 	}
 
 	if len(pending) > 1 {

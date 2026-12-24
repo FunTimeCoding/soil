@@ -12,7 +12,14 @@ func (s *Server) players(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	rows := s.service.PlayerAttendance()
+	rows, e := s.service.PlayerAttendance(r.Context())
+
+	if e != nil {
+		s.view.Answer(w, r, s.reporter, e)
+
+		return
+	}
+
 	s.view.RenderPage(
 		w,
 		constant.PlayersTitle,

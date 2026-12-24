@@ -10,7 +10,7 @@ func (s *Server) heatmap(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	summaries, e := s.service.Summaries()
+	summaries, e := s.service.Summaries(r.Context())
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

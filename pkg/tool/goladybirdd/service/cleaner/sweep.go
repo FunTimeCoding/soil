@@ -13,13 +13,13 @@ func (s *Service) Sweep(x context.Context) []error {
 		return nil
 	}
 
-	profile, e := s.whitelist.ProfileCookies()
+	profile, e := s.whitelist.ProfileCookies(x)
 
 	if e != nil {
 		return []error{e}
 	}
 
-	targets, f := s.targets(due, profile)
+	targets, f := s.targets(x, due, profile)
 
 	if f != nil {
 		return []error{f}

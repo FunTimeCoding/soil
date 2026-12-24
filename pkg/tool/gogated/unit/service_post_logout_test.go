@@ -11,6 +11,7 @@ import (
 func TestPostLogoutLocatorOnlyAtRegisteredOrigin(t *testing.T) {
 	b := base.New(t)
 	r, e := b.Service().RegisterClient(
+		t.Context(),
 		register_client.NewFleetRequest(
 			"",
 			[]string{"https://alfa.example/callback"},
@@ -23,7 +24,7 @@ func TestPostLogoutLocatorOnlyAtRegisteredOrigin(t *testing.T) {
 		client string,
 		locator string,
 	) string {
-		result, f := b.Service().PostLogoutLocator(client, locator)
+		result, f := b.Service().PostLogoutLocator(t.Context(), client, locator)
 		assert.NoError(t, f)
 
 		return result

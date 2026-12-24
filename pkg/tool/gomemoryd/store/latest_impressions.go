@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) LatestImpressions(limit int) ([]memory_record.Impression, error) {
-	rows, e := s.database.Query(
+func (s *Store) LatestImpressions(x context.Context, limit int) ([]memory_record.Impression, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT identifier, content, source, create_time
 		FROM impression ORDER BY identifier DESC LIMIT ?`,
 		limit,

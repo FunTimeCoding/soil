@@ -6,5 +6,5 @@ import (
 )
 
 func PrintBody(b response.Body) {
-	console.Format("    Markdown: %s\n", bodyToMarkdown(b))
+	console.Format("    Markdown: %s\n", bodyMarkdown(b))
 }

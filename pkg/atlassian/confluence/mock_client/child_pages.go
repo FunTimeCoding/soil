@@ -25,7 +25,7 @@ func (c *Client) ChildPages(
 		}
 
 		if e.Page.ParentIdentifier == parent {
-			result = append(result, toPage(e.Page))
+			result = append(result, importPage(e.Page))
 		}
 	}
 

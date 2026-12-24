@@ -21,11 +21,11 @@ func (s *Server) hostDetail(
 		return
 	}
 
-	placements, e := s.service.HostWorkloads(kind, name)
+	placements, e := s.service.HostWorkloads(r.Context(), kind, name)
 	errors.Panic(e)
-	sightings, f := s.service.HostLeases(kind, name)
+	sightings, f := s.service.HostLeases(r.Context(), kind, name)
 	errors.Panic(f)
-	dialed, g := s.service.HostDependencies(kind, name)
+	dialed, g := s.service.HostDependencies(r.Context(), kind, name)
 	errors.Panic(g)
 	s.view.RenderSummaryPage(
 		w,

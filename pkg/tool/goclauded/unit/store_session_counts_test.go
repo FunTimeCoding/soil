@@ -14,6 +14,7 @@ func TestCountSessionEvents(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-1",
 			constant.Announce,
 			"Ash",
@@ -23,6 +24,7 @@ func TestCountSessionEvents(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-1",
 			constant.Complete,
 			"Ash",
@@ -32,22 +34,23 @@ func TestCountSessionEvents(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-2",
 			constant.Announce,
 			"Blair",
 			map[string]string{constant.Topic: "other"},
 		),
 	)
-	count, e := s.Store.CountSessionEvents("session-1")
+	count, e := s.Store.CountSessionEvents(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Integer(t, 2, count)
-	metadata, f := s.Store.CountSessionEventMetadata("session-1")
+	metadata, f := s.Store.CountSessionEventMetadata(t.Context(), "session-1")
 	assert.NoError(t, f)
 	assert.Integer(t, 1, metadata)
-	other, g := s.Store.CountSessionEvents("session-2")
+	other, g := s.Store.CountSessionEvents(t.Context(), "session-2")
 	assert.NoError(t, g)
 	assert.Integer(t, 1, other)
-	absent, h := s.Store.CountSessionEvents("session-3")
+	absent, h := s.Store.CountSessionEvents(t.Context(), "session-3")
 	assert.NoError(t, h)
 	assert.Integer(t, 0, absent)
 }

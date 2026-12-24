@@ -15,7 +15,7 @@ func (s *Server) editSubmit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	e, f := s.queryEntry(r)
+	e, f := s.queryEntry(r.Context(), r)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)
@@ -50,7 +50,7 @@ func (s *Server) editSubmit(
 		c.Timestamp = &t
 	}
 
-	result, g := s.service.Update(e.Identifier, c)
+	result, g := s.service.Update(r.Context(), e.Identifier, c)
 
 	if validation.Is(g) {
 		c.Apply(e)

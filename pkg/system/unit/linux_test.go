@@ -46,7 +46,7 @@ func TestOutputToMap(t *testing.T) {
 	assert.Any(
 		t,
 		map[string]string{"hello": "world"},
-		show.OutputToMap("hello=world"),
+		show.Properties("hello=world"),
 	)
 }
 

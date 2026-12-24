@@ -18,5 +18,5 @@ func (o *Tester) seed(
 	v.Actor = *actor.NewSession(name)
 	v.System = system
 	v.Service = service
-	assert.NoError(o.t, o.Service.Add(v))
+	assert.NoError(o.t, o.Service.Add(o.t.Context(), v))
 }

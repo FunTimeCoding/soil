@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -13,9 +14,10 @@ import (
 )
 
 func (s *Service) CreateAuthority(
+	x context.Context,
 	b *server.AuthorityBody,
 ) (*record.Record, error) {
-	_, e := s.store.Authority(b.Name)
+	_, e := s.store.Authority(x, b.Name)
 
 	if e == nil {
 		return nil, conflict.Format("authority already live: %s", b.Name)
@@ -49,10 +51,10 @@ func (s *Service) CreateAuthority(
 			return nil, j
 		}
 
-		return s.save(root.Material(), kind, b.Name, "", "")
+		return s.save(x, root.Material(), kind, b.Name, "", "")
 	}
 
-	parent, f := s.signingAuthority(constant.RootAuthority)
+	parent, f := s.signingAuthority(x, constant.RootAuthority)
 
 	if f != nil {
 		return nil, f
@@ -77,5 +79,5 @@ func (s *Service) CreateAuthority(
 		return nil, k
 	}
 
-	return s.save(m, kind, b.Name, constant.RootAuthority, "")
+	return s.save(x, m, kind, b.Name, constant.RootAuthority, "")
 }

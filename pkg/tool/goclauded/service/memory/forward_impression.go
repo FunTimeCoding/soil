@@ -24,7 +24,7 @@ func (s *Service) ForwardImpression(
 		return
 	}
 
-	if f := s.store.QueueImpression(source, content, captureTime); f != nil {
+	if f := s.store.QueueImpression(x, source, content, captureTime); f != nil {
 		s.reporter.CaptureException(f)
 	}
 }

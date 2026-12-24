@@ -22,7 +22,7 @@ func Root(
 		return root, root, nil
 	}
 
-	repository := system.FindDirectoryUp(workDirectory, gitConstant.Directory)
+	repository := system.MarkerDirectory(workDirectory, gitConstant.Directory)
 
 	if repository == "" {
 		return "", "", validation.New(

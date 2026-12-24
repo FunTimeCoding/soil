@@ -10,6 +10,7 @@ func (d *Daemon) Close() {
 			<-d.runner.Finished()
 			d.guard.Close()
 			d.salt.Close()
+			d.success.Close()
 			d.reaper.Close()
 			relational.CloseMapper(d.database)
 		},

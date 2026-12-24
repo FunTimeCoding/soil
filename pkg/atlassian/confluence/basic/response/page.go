@@ -13,7 +13,7 @@ type Page struct {
 	Position                       int       `json:"position"`
 	Status                         string    `json:"status"`
 	Body                           Body      `json:"body"`
-	CreatedAt                      time.Time `json:"createdAt"`
+	CreateTime                     time.Time `json:"createdAt"`
 	Title                          string    `json:"title"`
 	Identifier                     string    `json:"id"`
 	Links                          Links     `json:"_links"`

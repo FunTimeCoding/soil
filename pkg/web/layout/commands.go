@@ -1,11 +1,12 @@
 package layout
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/palette"
 )
 
-func (p *Page) Commands() []*palette.Command {
+func (p *Page) Commands(x context.Context) []*palette.Command {
 	if !p.HasCommandPalette() {
 		return nil
 	}
@@ -34,5 +35,5 @@ func (p *Page) Commands() []*palette.Command {
 		return result
 	}
 
-	return append(result, p.commands()...)
+	return append(result, p.commands(x)...)
 }

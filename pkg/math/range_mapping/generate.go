@@ -23,13 +23,13 @@ func Generate(
 	}
 
 	maximum := f[len(f)-1]
-	perRange := maximum / float64(rangeCount)
+	rangeWidth := maximum / float64(rangeCount)
 
 	for i := range rangeCount {
 		m := New()
 		m.Range = ranges.Range{
-			L: float64(i) * perRange,
-			R: float64(i+1) * perRange,
+			L: float64(i) * rangeWidth,
+			R: float64(i+1) * rangeWidth,
 		}
 		m.Value = values[i]
 		result = append(result, m)

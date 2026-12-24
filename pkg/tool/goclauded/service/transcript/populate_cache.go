@@ -1,6 +1,7 @@
 package transcript
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -9,17 +10,21 @@ import (
 	"strings"
 )
 
-func (s *Service) PopulateCache() {
-	for identifier, state := range s.store.TrackerStates() {
+func (s *Service) PopulateCache(x context.Context) error {
+	states, e := s.store.TrackerStates(x)
+
+	if e != nil {
+		return e
+	}
+
+	for identifier, state := range states {
 		s.cache.Set(identifier, state)
 	}
 
-	entries, e := os.ReadDir(s.harbor)
+	entries, f := os.ReadDir(s.harbor)
 
-	if e != nil {
-		s.reporter.CaptureException(e)
-
-		return
+	if f != nil {
+		return f
 	}
 
 	for _, entry := range entries {
@@ -34,9 +39,9 @@ func (s *Service) PopulateCache() {
 			entry.Name(),
 			soil.NotationLogExtension,
 		)
-		i, f := entry.Info()
+		i, g := entry.Info()
 
-		if f != nil {
+		if g != nil {
 			continue
 		}
 
@@ -47,13 +52,20 @@ func (s *Service) PopulateCache() {
 		}
 
 		path := filepath.Join(s.harbor, entry.Name())
-		calls, g := tracker.Read(path, state, constant.FollowedTools)
+		calls, h := tracker.Read(path, state, constant.TrackedTools)
 
-		if g != nil && state.Offset == 0 {
+		if h != nil && state.Offset == 0 {
 			continue
 		}
 
-		s.store.SaveTrackerState(identifier, state)
-		s.recordContextLoads(identifier, calls)
+		if j := s.store.SaveTrackerState(x, identifier, state); j != nil {
+			s.reporter.CaptureException(j)
+
+			continue
+		}
+
+		s.recordCalls(x, identifier, calls)
 	}
+
+	return nil
 }

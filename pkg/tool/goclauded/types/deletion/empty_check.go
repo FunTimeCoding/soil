@@ -1,6 +1,8 @@
 package deletion
 
+import "context"
+
 type EmptyCheck struct {
-	Count   func(string) (int64, error)
+	Count   func(context.Context, string) (int64, error)
 	Message string
 }

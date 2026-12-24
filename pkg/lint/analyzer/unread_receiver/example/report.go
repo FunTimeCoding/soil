@@ -24,16 +24,18 @@ func Report() {
 	all, _, e := resolve.Load(o, goModConstant.AllPackages)
 	errors.Panic(e)
 	loaded := resolve.PreferTestVariants(all)
-	faces := face.NewWithIndex(
-		index.New(
-			index.DefaultDirectory(system.Home()),
-			warm_forest.New(),
-			root,
-			face.Kind(),
-		),
+	faces := face.New(
 		loaded,
+		face.WithIndex(
+			index.New(
+				index.DefaultDirectory(system.Home()),
+				warm_forest.New(),
+				root,
+				index.WithKinds(face.Kind()),
+			),
+		),
 	)
-	results := output.NewResultsWithDirectory(root)
+	results := output.NewResults(root)
 
 	for _, p := range loaded {
 		unread_receiver.Check(p, results, faces)

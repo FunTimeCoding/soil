@@ -11,7 +11,7 @@ func (s *Spacing) decideHeldBlank(h *spacing_shape.Shape) bool {
 		s.report.ChangedLine("")
 		s.report.ChangedLine(h.Line)
 		s.pendingBlank = false
-		s.needBlankAfterClosingBrace = false
+		s.pendingBraceBlank = false
 
 		return true
 	}
@@ -24,16 +24,16 @@ func (s *Spacing) decideHeldBlank(h *spacing_shape.Shape) bool {
 		return false
 	}
 
-	if h.PastOpensBlock {
+	if h.PreviousOpensBlock {
 		s.concern(
 			constant.PaddedBlockKey,
 			constant.PaddedBlockText,
 			s.pendingBlankLine,
 			"",
 		)
-	} else if s.needBlankAfterClosingBrace {
+	} else if s.pendingBraceBlank {
 		s.report.ChangedLine("")
-		s.needBlankAfterClosingBrace = false
+		s.pendingBraceBlank = false
 	} else if h.ControlStart || h.Exit || h.Deferral {
 		s.report.ChangedLine("")
 	} else {

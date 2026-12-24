@@ -1,13 +1,13 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/raid/model/fight"
 )
 
-func (s *Store) Fights() []fight.Fight {
+func (s *Store) Fights(x context.Context) ([]fight.Fight, error) {
 	var fights []fight.Fight
-	errors.Panic(s.mapper.Order("timestamp desc").Find(&fights).Error)
+	e := s.mapper.WithContext(x).Order("timestamp desc").Find(&fights).Error
 
-	return fights
+	return fights, e
 }

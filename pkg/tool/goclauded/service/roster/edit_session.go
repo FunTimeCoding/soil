@@ -1,16 +1,18 @@
 package roster
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument/edit_session"
 )
 
 func (s *Service) EditSession(
+	x context.Context,
 	identifier string,
 	a *edit_session.Session,
 ) error {
 	if a.Alias != nil && *a.Alias != "" {
-		owner, e := s.store.AliasOwner(*a.Alias)
+		owner, e := s.store.AliasOwner(x, *a.Alias)
 
 		if e != nil {
 			return e
@@ -25,7 +27,7 @@ func (s *Service) EditSession(
 		}
 	}
 
-	if e := s.store.EditSession(identifier, a); e != nil {
+	if e := s.store.EditSession(x, identifier, a); e != nil {
 		return e
 	}
 

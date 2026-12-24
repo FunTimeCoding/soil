@@ -1,8 +1,11 @@
 package service
 
+import "context"
+
 func (s *Service) GetSourceType(
+	x context.Context,
 	collection string,
 	pathPrefix string,
-) string {
-	return s.store.GetSourceType(collection, pathPrefix)
+) (string, error) {
+	return s.store.GetSourceType(x, collection, pathPrefix)
 }

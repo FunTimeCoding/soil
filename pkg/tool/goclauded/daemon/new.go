@@ -1,6 +1,8 @@
 package daemon
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/face"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -17,6 +19,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
@@ -56,8 +59,14 @@ func New(
 		)
 	}
 
-	result.build(o, l, r, t, y)
-	result.startup.Prepare()
+	result.build(x, o, l, r, t, y)
+
+	for _, e := range result.startup.Prepare(x) {
+		if classify.Reportable(e) {
+			r.CaptureException(e)
+		}
+	}
+
 	l.Structured(constant.DaemonStarted, "elapsed", time.Since(start).Seconds())
 	result.server = server.New(
 		result.roster,

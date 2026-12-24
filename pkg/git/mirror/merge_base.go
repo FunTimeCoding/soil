@@ -19,13 +19,13 @@ func (m *Mirror) MergeBase(commit string) (string, error) {
 		return "", f
 	}
 
-	checkedOut, g := resolve(r, constant.HeadReference)
+	head, g := resolve(r, constant.HeadReference)
 
 	if g != nil {
 		return "", g
 	}
 
-	bases, h := c.MergeBase(checkedOut)
+	bases, h := c.MergeBase(head)
 
 	if h != nil {
 		return "", h

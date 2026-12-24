@@ -16,6 +16,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := option.New()
 	o.LitePath = filepath.Join(t.TempDir(), "maintenance.db")
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),

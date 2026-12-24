@@ -21,7 +21,7 @@ func TestIndexSeesInterfaceBehindItsImporter(t *testing.T) {
 	o := face_tester.New(t)
 	assert.True(
 		t,
-		face.NewWithIndex(o.Workspace, o.Loaded).Implements(
+		face.New(o.Loaded, face.WithIndex(o.Workspace)).Implements(
 			o.Method("MarshalText"),
 		),
 	)
@@ -41,6 +41,8 @@ func TestNameWithAnotherSignatureImplementsNothing(t *testing.T) {
 	o := face_tester.New(t)
 	assert.False(
 		t,
-		face.NewWithIndex(o.Workspace, o.Loaded).Implements(o.Method("Write")),
+		face.New(o.Loaded, face.WithIndex(o.Workspace)).Implements(
+			o.Method("Write"),
+		),
 	)
 }

@@ -102,7 +102,7 @@ func TestResolveByAlias(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
 	s.EditAlias("session-1", "my-project")
-	resolved, e := s.Store.ResolveSessionIdentifier("my-project")
+	resolved, e := s.Store.ResolveSessionIdentifier(t.Context(), "my-project")
 	assert.NoError(t, e)
 	assert.True(t, resolved.Found())
 	assert.String(t, "session-1", resolved.Identifier())
@@ -111,7 +111,7 @@ func TestResolveByAlias(t *testing.T) {
 func TestResolveByIdentifier(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	resolved, e := s.Store.ResolveSessionIdentifier("session-1")
+	resolved, e := s.Store.ResolveSessionIdentifier(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.True(t, resolved.Found())
 	assert.String(t, "session-1", resolved.Identifier())
@@ -124,6 +124,7 @@ func TestAliasedSessions(t *testing.T) {
 	s.EnsureSession("session-3")
 	s.EditAlias("session-1", "first")
 	s.EditAlias("session-2", "second")
-	aliased := s.Store.AliasedSessions()
+	aliased, e := s.Store.AliasedSessions(t.Context())
+	assert.NoError(t, e)
 	assert.Count(t, 2, aliased)
 }

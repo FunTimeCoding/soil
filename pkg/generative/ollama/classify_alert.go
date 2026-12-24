@@ -7,7 +7,7 @@ func ClassifyAlert() *classify_prompt.Prompt {
 	p.Instructions(
 		"Decide if this Prometheus alert is already-broken or not-yet-broken",
 	)
-	p.ToClassify("ProbeFail")
+	p.Subject("ProbeFail")
 	p.AnswerFormat("JSON, 2 string keys: Reason, Answer")
 	p.AnswerChoice("Reason", "One concise reasoning sentence.")
 	p.AnswerChoice("Answer", "Choice between already-broken, not-yet-broken")

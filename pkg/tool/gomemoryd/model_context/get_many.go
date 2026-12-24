@@ -26,13 +26,13 @@ func (s *Server) getMany(
 			return response.Fail("invalid memory id %q", part)
 		}
 
-		m, f := s.service.GetMemory(identifier)
+		m, f := s.service.GetMemory(x, identifier)
 
 		if f != nil {
 			return s.answer(x, f)
 		}
 
-		related, g := s.service.ListRelated(identifier)
+		related, g := s.service.ListRelated(x, identifier)
 
 		if g != nil {
 			return s.answerMessage(x, g, "load relations")

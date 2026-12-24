@@ -32,7 +32,7 @@ func TestModelContextServesReadTools(t *testing.T) {
 func TestModelContextListsDependenciesAtHost(t *testing.T) {
 	s := base.New(t)
 	s.SeedDependencyInventory()
-	s.WithDependencies(
+	s.DependencySource(
 		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),

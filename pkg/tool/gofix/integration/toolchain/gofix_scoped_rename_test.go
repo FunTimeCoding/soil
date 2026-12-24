@@ -13,7 +13,7 @@ import (
 func TestScopedExportedRenameReachesCallerTyped(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.ExportedCaller()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./alfa/..."), r)
 	fix_tester.New(t).Result(
 		fix_tester.Applied(r.Entries),
@@ -32,7 +32,7 @@ func TestScopedUnexportedRenameReachesOwnTest(t *testing.T) {
 	directory := m.TestedUnexported()
 	m.RunDefault(
 		m.Options(directory, false, false, "./alfa/..."),
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

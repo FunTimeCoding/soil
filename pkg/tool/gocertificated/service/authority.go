@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
+)
 
-func (s *Service) Authority(name string) (*record.Record, error) {
-	return s.store.Authority(name)
+func (s *Service) Authority(x context.Context, name string) (*record.Record, error) {
+	return s.store.Authority(x, name)
 }

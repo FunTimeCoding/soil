@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/convert/history_convert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/model_context/history_tool/argument"
 	"github.com/mark3labs/mcp-go/mcp"
+	"slices"
 )
 
 func (s *Server) alertHistory(
@@ -25,10 +26,13 @@ func (s *Server) alertHistory(
 	var v []record.Record
 
 	if a.Name == "" {
-		v, e = s.reader.Recent(w)
+		v, e = s.reader.Recent(x, w)
 	} else {
-		v, e = s.reader.Records(record_query.New().Name(a.Name))
-		v = within(v, w)
+		v, e = s.reader.Records(x, record_query.New().Name(a.Name))
+		v = slices.DeleteFunc(
+			v,
+			func(r record.Record) bool { return !w.Contains(r.Start) },
+		)
 	}
 
 	if e != nil {

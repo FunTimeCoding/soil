@@ -1,11 +1,13 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/migrate"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/constant"
@@ -18,6 +20,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Log,
 	l *logger.Logger,
 	r face.Reporter,
@@ -25,6 +28,7 @@ func New(
 	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
+	migrate.AutoMigrate(d.WithContext(x))
 	a := o.Alertmanager()
 	n := notifier.New()
 	result := &Daemon{

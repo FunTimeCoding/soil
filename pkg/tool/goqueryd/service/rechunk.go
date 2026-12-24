@@ -1,19 +1,20 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/chunk"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
-func (s *Service) Rechunk() ([]string, error) {
-	documents, e := s.store.DocumentBodies("")
+func (s *Service) Rechunk(x context.Context) ([]string, error) {
+	documents, e := s.store.DocumentBodies(x, "")
 
 	if e != nil {
 		return nil, e
 	}
 
-	stored, f := s.store.EmbeddingPositions()
+	stored, f := s.store.EmbeddingPositions(x)
 
 	if f != nil {
 		return nil, f
@@ -22,7 +23,7 @@ func (s *Service) Rechunk() ([]string, error) {
 	first := map[string]*record.DocumentBody{}
 
 	for _, d := range documents {
-		if x, okay := first[d.Hash]; !okay || d.Path < x.Path {
+		if b, okay := first[d.Hash]; !okay || d.Path < b.Path {
 			first[d.Hash] = d
 		}
 	}
@@ -40,7 +41,7 @@ func (s *Service) Rechunk() ([]string, error) {
 			continue
 		}
 
-		if g := s.store.DeleteEmbeddings(hash); g != nil {
+		if g := s.store.DeleteEmbeddings(x, hash); g != nil {
 			return result, g
 		}
 

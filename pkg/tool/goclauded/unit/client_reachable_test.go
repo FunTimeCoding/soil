@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/client"
@@ -13,7 +12,7 @@ import (
 
 func TestClientReachesServer(t *testing.T) {
 	s := base.New(t)
-	assert.NoError(t, s.Client().Reachable(context.Background()))
+	assert.NoError(t, s.Client().Reachable(t.Context()))
 }
 
 func TestClientReachableRefusesWrongToken(t *testing.T) {
@@ -25,7 +24,7 @@ func TestClientReachableRefusesWrongToken(t *testing.T) {
 		bearer.New("wrong"),
 	)
 	defer c.Close()
-	assert.Error(t, c.Reachable(context.Background()))
+	assert.Error(t, c.Reachable(t.Context()))
 }
 
 func TestClientAddressNamesHostAndPort(t *testing.T) {

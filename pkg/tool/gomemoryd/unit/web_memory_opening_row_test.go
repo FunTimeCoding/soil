@@ -20,7 +20,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	o.Description = "first"
 	o.Content = "alfa content"
 	o.Type = "feedback"
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	page := s.ContextServer.Body(t, constant.MemoriesPath)
 	markup_tester.New(t).AssertCount(1, page, "tbody tr.opening-row")
@@ -68,7 +68,7 @@ func TestMemoryRowOpensEditsAndSavesInPlace(t *testing.T) {
 	assert.StringContains(t, "Saved", saved)
 	markup_tester.New(t).AssertText("alfa edited", saved, "pre")
 	markup_tester.New(t).AssertText("rewritten", saved, "td.clamp-cell span")
-	history, f := s.Store().GetMemoryHistory(identifier)
+	history, f := s.Store().GetMemoryHistory(t.Context(), identifier)
 	assert.NoError(t, f)
 	assert.String(t, "web", history[len(history)-1].Source)
 	closed := s.ContextServer.ExtendedBody(t, "/memories/1/close")
@@ -88,7 +88,7 @@ func TestDocumentSourcedMemoryOpensReadOnly(t *testing.T) {
 	o.Content = "lore content"
 	o.Type = "reference"
 	o.ProvenanceFile = "doc/lore.md"
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	opened := s.ContextServer.ExtendedBody(t, "/memories/1/open")
 	assert.StringContains(t, "loaded from doc/lore.md", opened)
@@ -102,7 +102,7 @@ func TestDocumentSourcedMemoryOpensReadOnly(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "document-sourced and read-only", refused)
-	m, f := s.Store().GetMemory(identifier)
+	m, f := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, f)
 	assert.String(t, "lore content", m.Content)
 }
@@ -114,7 +114,7 @@ func TestHiddenMemoryRefusesWebEdit(t *testing.T) {
 	o.Content = "zulu content"
 	o.Type = "feedback"
 	o.Tags = []string{"private"}
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	answer := s.ContextServer.PostBody(
 		t,
@@ -125,7 +125,7 @@ func TestHiddenMemoryRefusesWebEdit(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "memory not found: 1", answer)
-	m, f := s.Store().GetMemory(identifier)
+	m, f := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, f)
 	assert.String(t, "zulu content", m.Content)
 }

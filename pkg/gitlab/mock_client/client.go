@@ -24,6 +24,7 @@ type Client struct {
 	projects          []*project.Project
 	pipelines         []*pipeline.Pipeline
 	deletedPipelines  []int64
+	pipelineVariables []map[string]string
 	jobs              []*job.Job
 	traces            map[int64]string
 	requests          []*merge_request.Request

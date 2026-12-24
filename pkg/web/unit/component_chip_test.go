@@ -39,7 +39,7 @@ func TestToggleChipIsPressableButtonCarryingItsHooks(t *testing.T) {
 				Toggle(true).
 				Title("charlie help").
 				Dataset(constant.FixtureTag, "charlie").
-				OnClick("toggleTag(this)").
+				ClickScript("toggleTag(this)").
 				Node(),
 		),
 	)

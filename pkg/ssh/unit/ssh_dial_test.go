@@ -12,7 +12,7 @@ import (
 
 func TestCancelledDialEndsHandshake(t *testing.T) {
 	s := silent_server.New(t)
-	c := ssh.NewWithPassword("alfa", "127.0.0.1", "secret", false).
+	c := ssh.New("alfa", "127.0.0.1", false, ssh.WithPassword("secret")).
 		WithPort(s.Port)
 	defer c.Close()
 	x, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)

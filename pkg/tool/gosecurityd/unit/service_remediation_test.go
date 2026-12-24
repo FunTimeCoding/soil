@@ -15,7 +15,10 @@ import (
 
 func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
-	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
+	r, e := o.Remediation().List(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+	)
 	assert.NoError(t, e)
 	assert.Strings(
 		t,
@@ -69,7 +72,10 @@ func TestRemediationSortsEachCriticalFindingIntoOneItem(t *testing.T) {
 
 func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
-	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
+	r, e := o.Remediation().List(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+	)
 	assert.NoError(t, e)
 	items := map[string]*remediation_item.Item{}
 
@@ -104,7 +110,7 @@ func TestRemediationKernelItemsCarryReason(t *testing.T) {
 	assert.String(t, "vulnerability", unfixed.Kind)
 	assert.Strings(t, []string{"echo", "foxtrot", "hotel"}, unfixed.Hosts)
 	assert.Integer(t, 3, unfixed.Count.Open)
-	d, f := o.System().Detail("hotel")
+	d, f := o.System().Detail(t.Context(), "hotel")
 	assert.NoError(t, f)
 	assert.String(t, "upgrade and reboot", d.Summary.KernelState)
 	assert.String(t, "sources offer up to 9.12.2-1", d.Summary.KernelReason)
@@ -126,6 +132,7 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Put(
+				t.Context(),
 				v,
 				[]installed_package.Package{
 					*installed_package.New(
@@ -140,21 +147,24 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 		)
 	}
 
-	india, e := s.Detail("india")
+	india, e := s.Detail(t.Context(), "india")
 	assert.NoError(t, e)
 	assert.String(
 		t,
 		"kernel metapackage not installed (sources offer up to 9.12.9-1)",
 		india.Summary.KernelReason,
 	)
-	juliett, f := s.Detail("juliett")
+	juliett, f := s.Detail(t.Context(), "juliett")
 	assert.NoError(t, f)
 	assert.String(
 		t,
 		"kernel metapackage not installed",
 		juliett.Summary.KernelReason,
 	)
-	r, g := o.Remediation().List(system_selection.New().WithMinimum(9))
+	r, g := o.Remediation().List(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+	)
 	assert.NoError(t, g)
 
 	for _, i := range r.Items {
@@ -170,7 +180,10 @@ func TestMissingMetapackageNamesKernelReason(t *testing.T) {
 
 func TestRemediationRanksByHostsTimesVulnerabilities(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
-	r, e := o.Remediation().List(system_selection.New().WithMinimum(7))
+	r, e := o.Remediation().List(
+		t.Context(),
+		system_selection.New().WithMinimum(7),
+	)
 	assert.NoError(t, e)
 	assert.Strings(
 		t,
@@ -206,9 +219,13 @@ func TestRemediationJoinsDecisions(t *testing.T) {
 	assert.NoError(t, e)
 	_, f := o.Flag().Flag(x, "reboot:foxtrot", "")
 	assert.NoError(t, f)
-	_, g := o.Flag().Mitigate("reboot:foxtrot", "accepted: replaced next week")
+	_, g := o.Flag().Mitigate(
+		x,
+		"reboot:foxtrot",
+		"accepted: replaced next week",
+	)
 	assert.NoError(t, g)
-	r, h := o.Remediation().List(system_selection.New().WithMinimum(9))
+	r, h := o.Remediation().List(x, system_selection.New().WithMinimum(9))
 	assert.NoError(t, h)
 	assert.Integer(t, 8, r.Open)
 	assert.Integer(t, 1, r.Addressed)
@@ -230,7 +247,10 @@ func TestRemediationItemLeavesWhenNoHostNeedsIt(t *testing.T) {
 	o := security_tester.New(t).RemediationFleet()
 	o.PutFixturePackage("delta", "trixie", "8.6.1-1", "")
 	o.PutFixturePackage("echo", "trixie", "8.6.1-1", "")
-	r, e := o.Remediation().List(system_selection.New().WithMinimum(9))
+	r, e := o.Remediation().List(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+	)
 	assert.NoError(t, e)
 
 	for _, i := range r.Items {
@@ -241,12 +261,15 @@ func TestRemediationItemLeavesWhenNoHostNeedsIt(t *testing.T) {
 func TestRemediationScoreOutsideRangeIsValidation(t *testing.T) {
 	_, e := security_tester.New(t).
 		Remediation().
-		List(system_selection.New().WithMinimum(11))
+		List(t.Context(), system_selection.New().WithMinimum(11))
 	assert.True(t, validation.Is(e))
 }
 
 func TestGroupsMarkUnimportant(t *testing.T) {
-	groups, e := security_tester.New(t).RemediationFleet().System().Groups(9)
+	groups, e := security_tester.New(t).RemediationFleet().System().Groups(
+		t.Context(),
+		9,
+	)
 	assert.NoError(t, e)
 
 	for _, g := range groups {

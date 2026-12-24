@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Store) SearchMemories(
+	x context.Context,
 	query string,
 	limit int,
 	memoryType string,
@@ -56,7 +58,7 @@ func (s *Store) SearchMemories(
 	}
 
 	parts = append(parts, fmt.Sprintf(`ORDER BY rank LIMIT %d`, limit))
-	rows, e := s.database.Query(join.Space(parts...), arguments...)
+	rows, e := s.database.QueryContext(x, join.Space(parts...), arguments...)
 
 	if e != nil {
 		return nil, e
@@ -84,8 +86,8 @@ func (s *Store) SearchMemories(
 			return nil, e
 		}
 
-		r.Tags = s.memoryTags(r.Identifier)
-		r.Metadata = s.memoryMetadata(r.Identifier)
+		r.Tags = s.memoryTags(x, r.Identifier)
+		r.Metadata = s.memoryMetadata(x, r.Identifier)
 		result = append(result, r)
 	}
 

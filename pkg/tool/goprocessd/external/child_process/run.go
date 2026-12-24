@@ -27,14 +27,14 @@ func (p *Process) run(
 
 	p.handle = handle
 	p.started = time.Now()
-	p.stoppedBySupervisor = false
+	p.supervisorStopped = false
 	p.mutex.Unlock()
 	e = handle.Wait()
 	p.mutex.Lock()
 	p.condition.Broadcast()
 	p.waitError = e
 	p.handle = nil
-	supervisorStopped := p.stoppedBySupervisor
+	supervisorStopped := p.supervisorStopped
 	writer.Print(p.logger, "Terminating %s\n", p.Name)
 
 	return supervisorStopped

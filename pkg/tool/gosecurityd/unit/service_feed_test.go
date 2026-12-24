@@ -27,12 +27,12 @@ func TestFeedStoresEachProbedHost(t *testing.T) {
 	errors := o.Feed(a).Run(t.Context())
 	assert.Count(t, 1, errors)
 	assert.StringContains(t, "probe charlie", errors[0].Error())
-	alfa, e := o.Store().System("alfa")
+	alfa, e := o.Store().System(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.String(t, "trixie", alfa.Release)
-	_, f := o.Store().System("bravo")
+	_, f := o.Store().System(t.Context(), "bravo")
 	assert.True(t, not_found.Is(f))
-	_, g := o.Store().System("charlie")
+	_, g := o.Store().System(t.Context(), "charlie")
 	assert.True(t, not_found.Is(g))
 	assert.Any(
 		t,

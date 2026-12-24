@@ -48,7 +48,7 @@ func (s *Server) update(
 		c.Timestamp = &t
 	}
 
-	result, f := s.service.Update(uint(identifier), c)
+	result, f := s.service.Update(x, uint(identifier), c)
 
 	if f != nil {
 		return s.answer(x, f)

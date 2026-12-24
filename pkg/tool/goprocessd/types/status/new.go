@@ -4,12 +4,12 @@ func New(
 	name string,
 	command string,
 	running bool,
-	startedAt string,
+	startTime string,
 ) *Status {
 	return &Status{
 		Name:      name,
 		Command:   command,
 		Running:   running,
-		StartedAt: startedAt,
+		StartTime: startTime,
 	}
 }

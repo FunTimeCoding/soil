@@ -6,7 +6,7 @@ import (
 )
 
 func (s *Store) SetClientAssertionJWT(
-	_ context.Context,
+	x context.Context,
 	_ string,
 	_ string,
 	_ time.Time,

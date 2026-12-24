@@ -62,7 +62,7 @@ func TestPlaybookRunUsesEventCallback(t *testing.T) {
 func TestEventWriterJoinsLineSplitAcrossWrites(t *testing.T) {
 	o := store_tester.New(t)
 	run := o.Run()
-	w := event_writer.New(o.Events, memory.New(), run)
+	w := event_writer.New(t.Context(), o.Events, memory.New(), run)
 
 	for _, chunk := range []string{
 		"{\"_event\": \"v2_playbook_on_play_st",
@@ -93,6 +93,7 @@ func TestEventCleanupDropsLinesOfDeletedRun(t *testing.T) {
 		assert.NoError(
 			t,
 			o.Events.Append(
+				t.Context(),
 				event_line.New(r, 1, "alfa"),
 				[]*task_result.Result{task_result.Stub()},
 			),
@@ -100,8 +101,8 @@ func TestEventCleanupDropsLinesOfDeletedRun(t *testing.T) {
 	}
 
 	o.DeleteRun(gone)
-	o.Events.Cleanup()
-	goneTasks, e := o.Events.Tasks(gone)
+	assert.NoError(t, o.Events.Cleanup(t.Context()))
+	goneTasks, e := o.Events.Tasks(t.Context(), gone)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"alfa"}, o.Contents(kept))
 	assert.Strings(t, nil, o.Contents(gone))

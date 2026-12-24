@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestRoleRestoreBesideLeavesLiveDatabase(t *testing.T) {
+func TestRoleRestoreCopyLeavesLiveDatabase(t *testing.T) {
 	s := service_tester.New(t)
 	b, e := s.Backup().Create(t.Context(), "alfa")
 	assert.NoError(t, e)
@@ -18,7 +18,7 @@ func TestRoleRestoreBesideLeavesLiveDatabase(t *testing.T) {
 		t.Context(),
 		"alfa",
 		b.Name,
-		relationalConstant.RestoreBeside,
+		relationalConstant.RestoreCopy,
 	)
 	assert.NoError(t, f)
 	assert.String(t, "alfa_restore_2030-01-02T03-04-05", into)

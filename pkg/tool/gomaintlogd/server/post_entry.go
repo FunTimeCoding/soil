@@ -33,7 +33,7 @@ func (s *Server) PostEntry(
 		e.Timestamp = *r.Body.Timestamp
 	}
 
-	f := s.service.Add(e)
+	f := s.service.Add(x, e)
 
 	if validation.Is(f) {
 		return server.PostEntry400JSONResponse(*error_response.New(f)), nil
@@ -43,5 +43,5 @@ func (s *Server) PostEntry(
 		return server.PostEntry500JSONResponse(*s.answer(x, f)), nil
 	}
 
-	return server.PostEntry200JSONResponse(toResponse([]entry.Entry{*e})[0]), nil
+	return server.PostEntry200JSONResponse(entryResponses([]entry.Entry{*e})[0]), nil
 }

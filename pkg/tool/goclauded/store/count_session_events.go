@@ -1,11 +1,17 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+)
 
-func (s *Store) CountSessionEvents(sessionIdentifier string) (int64, error) {
+func (s *Store) CountSessionEvents(
+	x context.Context,
+	sessionIdentifier string,
+) (int64, error) {
 	var result int64
 
-	return result, s.database.Model(event.Stub()).Where(
+	return result, s.database.WithContext(x).Model(event.Stub()).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Count(&result).Error

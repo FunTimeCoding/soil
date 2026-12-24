@@ -23,9 +23,15 @@ func (s *Server) GetLogs(
 		w.WithEnd(*r.Params.End)
 	}
 
+	all, e := s.service.Fights(x)
+
+	if e != nil {
+		return server.GetLogs500JSONResponse(*s.answer(x, e)), nil
+	}
+
 	var fights []fight.Fight
 
-	for _, f := range s.service.Fights() {
+	for _, f := range all {
 		if w.Contains(f.Timestamp) {
 			fights = append(fights, f)
 		}

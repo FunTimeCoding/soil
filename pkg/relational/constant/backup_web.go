@@ -32,7 +32,7 @@ const (
 )
 
 const (
-	RestoreBeside  = "beside"
+	RestoreCopy    = "copy"
 	RestoreReplace = "in_place"
 	TargetRefused  = "restore target %q is not offered"
 )

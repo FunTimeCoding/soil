@@ -42,7 +42,7 @@ func (s *Server) searchPage(
 		return
 	}
 
-	status, f := s.service.Status()
+	status, f := s.service.Status(q.Context())
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

@@ -42,13 +42,14 @@ const (
 	RenamePackage        = "rename_package"
 	RenamePackageClause  = "rename_package_clause"
 	RenameModule         = "rename_module"
-	ExtractToFile        = "extract_to_file"
+	SplitFile            = "split_file"
 	AddImport            = "add_import"
 	RemoveImport         = "remove_import"
 	RetargetReferences   = "retarget_references"
 	RemoveParameters     = "remove_parameters"
 	AddParameters        = "add_parameters"
 	NameParameters       = "name_parameters"
+	ChainFieldReads      = "chain_field_reads"
 )
 
 const (
@@ -56,6 +57,7 @@ const (
 	ConcernRemoved             = "removed"
 	ConcernAdded               = "added"
 	ConcernNamed               = "named"
+	ConcernChained             = "chained"
 	ConcernValueUse            = "value_use"
 	ConcernStillUsed           = "still_used"
 	ConcernSideEffect          = "side_effect"
@@ -205,3 +207,9 @@ var GormWriteVerbs = []string{
 
 const OperationRename = "rename"
 const FixtureModule = "test"
+const (
+	FieldRead      = "read"
+	FieldWritten   = "written"
+	FieldChained   = "chained"
+	FieldAddressed = "addressed"
+)

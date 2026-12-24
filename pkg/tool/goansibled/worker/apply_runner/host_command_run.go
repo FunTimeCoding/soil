@@ -46,9 +46,18 @@ func (r *Runner) hostCommandRun(
 	record.TriggerSource = source
 	record.Status = provisionConstant.StoreStatusRunning
 	record.GitHead = r.provision.CurrentHead(x)
-	r.store.Create(record)
+
+	if h := r.store.Create(x, record); h != nil {
+		return nil, h
+	}
+
 	start := time.Now()
-	w := event_writer.New(r.events, r.reporter, record.Identifier)
+	w := event_writer.New(
+		context.WithoutCancel(x),
+		r.events,
+		r.reporter,
+		record.Identifier,
+	)
 	c := r.newRun().NoPanic()
 	c.Directory = directory
 	c.Environment(constant.CallbackEnvironment, constant.EventCallback)
@@ -75,11 +84,14 @@ func (r *Runner) hostCommandRun(
 		record.Status = provisionConstant.StoreStatusError
 	}
 
-	r.store.Update(record)
-	events, h := r.events.Events(record.Identifier)
+	if i := r.store.Update(context.WithoutCancel(x), record); i != nil {
+		return nil, i
+	}
 
-	if h != nil {
-		return nil, h
+	events, j := r.events.Events(x, record.Identifier)
+
+	if j != nil {
+		return nil, j
 	}
 
 	return command_run.New(record, host_report.Results(events)), nil

@@ -10,7 +10,7 @@ import (
 
 func TestAffectedListsSystemsByFixKind(t *testing.T) {
 	s := security_tester.New(t).UpgradeFleet().System()
-	a, e := s.Affected(vulnerabilityConstant.FixtureIdentifier)
+	a, e := s.Affected(t.Context(), vulnerabilityConstant.FixtureIdentifier)
 	assert.NoError(t, e)
 	assert.Integer(t, 4, a.Count.Systems)
 	assert.Integer(t, 2, a.Count.Upgrade)
@@ -28,16 +28,17 @@ func TestAffectedListsSystemsByFixKind(t *testing.T) {
 	assert.String(t, "8.6.1-1", a.Rows[2].Fixed)
 	assert.String(t, "no fix yet", a.Rows[3].Kind)
 	assert.String(t, "romeo", a.Rows[3].Source)
-	none, f := s.Affected("CVE-2099-99999")
+	none, f := s.Affected(t.Context(), "CVE-2099-99999")
 	assert.NoError(t, f)
 	assert.Count(t, 0, none.Rows)
-	_, g := s.Affected("bogus")
+	_, g := s.Affected(t.Context(), "bogus")
 	assert.True(t, validation.Is(g))
 }
 
 func TestHitsCountSystemsOncePerVulnerability(t *testing.T) {
 	s := security_tester.New(t).UpgradeFleet().System()
 	hits, e := s.Hits(
+		t.Context(),
 		[]string{
 			vulnerabilityConstant.FixtureIdentifier,
 			"CVE-2099-20003",

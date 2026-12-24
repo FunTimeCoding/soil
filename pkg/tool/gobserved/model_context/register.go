@@ -11,7 +11,7 @@ func (s *Server) register() {
 		mcp.NewTool(
 			constant.ListDashboards,
 			mcp.WithDescription(
-				"List dashboards from git and Grafana side by side: whether each is in git, in Grafana, its version, who edited it last, and whether it was edited outside gobserved.",
+				"List dashboards from git and Grafana side by side: whether each is in git, in Grafana, its version, who edited it last, and whether it drifted - saved last by someone other than gobserved.",
 			),
 		),
 		mcp.NewTypedToolHandler(s.listDashboards),

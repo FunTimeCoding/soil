@@ -27,7 +27,7 @@ func (s *Server) conversationEditForm(
 
 	alias := session.Slug
 	var description string
-	e, found, f := s.roster.FindSession(session.Identifier)
+	e, found, f := s.roster.FindSession(q.Context(), session.Identifier)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

@@ -14,6 +14,7 @@ func (s *Server) passkeyRename(
 	errors.Panic(r.ParseForm())
 
 	if e := s.service.RenamePasskey(
+		r.Context(),
 		guard.Subject(r),
 		r.PathValue(constant.IdentifierParameter),
 		r.FormValue(constant.PasskeyNameField),

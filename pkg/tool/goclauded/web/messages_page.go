@@ -19,10 +19,18 @@ func (s *Server) messagesPage(
 		page = 1
 	}
 
-	messages := s.message.AllMessages(
+	messages, f := s.message.AllMessages(
+		q.Context(),
 		constant.PageSize+1,
 		(page-1)*constant.PageSize,
 	)
+
+	if f != nil {
+		s.view.Answer(w, q, s.reporter, f)
+
+		return
+	}
+
 	more := len(messages) > constant.PageSize
 
 	if more {

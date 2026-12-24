@@ -1,10 +1,19 @@
 package telegram
 
-import "github.com/go-telegram-bot-api/telegram-bot-api/v5"
+import (
+	"context"
+	"github.com/go-telegram/bot"
+)
 
 func (c *Client) SendMessage(
+	x context.Context,
 	chat int64,
-	s string,
-) {
-	c.Send(tgbotapi.NewMessage(chat, s))
+	text string,
+) error {
+	_, e := c.bot.SendMessage(
+		x,
+		&bot.SendMessageParams{ChatID: chat, Text: text},
+	)
+
+	return e
 }

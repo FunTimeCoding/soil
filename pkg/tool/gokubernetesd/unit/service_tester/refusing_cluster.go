@@ -14,5 +14,11 @@ func RefusingCluster(name string) *cluster_client.Client {
 	d, f := dynamic.NewForConfig(c)
 	errors.Panic(f)
 
-	return cluster_client.NewWithResources(name, set, d, c, apiResources())
+	return cluster_client.New(
+		name,
+		set,
+		d,
+		c,
+		cluster_client.WithResources(apiResources()),
+	)
 }

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -16,7 +15,7 @@ func TestRestSearchConversations(t *testing.T) {
 	s.Restart()
 	s.Tick()
 	r, e := s.RESTClient().GetSessionsSearchWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetSessionsSearchParams{Query: "login bug"},
 	)
 	assert.NoError(t, e)
@@ -46,7 +45,7 @@ func TestRestSessionWindow(t *testing.T) {
 	s.Tick()
 	c := s.RESTClient()
 	r, e := c.GetSessionWindowWithResponse(
-		context.Background(),
+		t.Context(),
 		"charlie",
 		&client.GetSessionWindowParams{Around: "c2"},
 	)
@@ -56,7 +55,7 @@ func TestRestSessionWindow(t *testing.T) {
 	assert.String(t, "user", r.JSON200.Blocks[0].Role)
 	assert.String(t, "first answer", r.JSON200.Blocks[1].Text)
 	missing, e := c.GetSessionWindowWithResponse(
-		context.Background(),
+		t.Context(),
 		"charlie",
 		&client.GetSessionWindowParams{Around: "nope"},
 	)
@@ -72,7 +71,7 @@ func TestRestSessionWindow(t *testing.T) {
 func TestRestSearchEmptyIsArray(t *testing.T) {
 	s := base.New(t)
 	r, e := s.RESTClient().GetSessionsSearchWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetSessionsSearchParams{Query: "nothing indexed"},
 	)
 	assert.NoError(t, e)

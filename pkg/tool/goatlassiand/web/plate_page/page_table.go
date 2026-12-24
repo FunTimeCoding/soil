@@ -23,7 +23,7 @@ func pageTable(pages []*page.Page) gomponents.Node {
 						gomponents.Text(p.Name),
 					),
 				),
-				layout.TimeCell(p.Raw.Version.CreatedAt),
+				layout.TimeCell(p.Raw.Version.CreateTime),
 			),
 		)
 	}

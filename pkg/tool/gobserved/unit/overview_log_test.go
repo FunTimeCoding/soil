@@ -233,7 +233,7 @@ func TestAlertLogsNewestFirstAcrossStreams(t *testing.T) {
 	assert.Count(t, 2, l.Lines)
 	assert.String(t, "papa", l.Events[0].Text)
 	assert.Integer(t, 2, l.Events[0].Count)
-	assert.True(t, l.Events[0].At.Equal(alert_tester.ChartNow()))
+	assert.True(t, l.Events[0].Time.Equal(alert_tester.ChartNow()))
 	assert.String(t, "sierra", l.Lines[0].Text)
 }
 

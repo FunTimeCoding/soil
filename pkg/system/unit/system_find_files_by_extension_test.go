@@ -11,7 +11,7 @@ import (
 
 func TestFindFilesByExtension(t *testing.T) {
 	fixture := join.Absolute(
-		system.FindDirectoryUp(system.WorkDirectory(), gitConstant.Directory),
+		system.MarkerDirectory(system.WorkDirectory(), gitConstant.Directory),
 		constant.FixturePath,
 	)
 	assert.Count(t, 34, system.FindExtensionFiles(fixture, ".json"))

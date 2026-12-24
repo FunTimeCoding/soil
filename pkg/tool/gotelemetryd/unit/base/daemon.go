@@ -16,7 +16,12 @@ func (s *Server) Daemon() *daemon.Daemon {
 	o := option.New()
 	o.LitePath = s.litePath
 	o.Clock = s.clock
-	s.daemon = daemon.New(o, logger.New(s.t.Context()), s.Reporter)
+	s.daemon = daemon.New(
+		s.t.Context(),
+		o,
+		logger.New(s.t.Context()),
+		s.Reporter,
+	)
 	s.t.Cleanup(s.daemon.Close)
 
 	return s.daemon

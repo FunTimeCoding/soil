@@ -18,7 +18,7 @@ func (s *Service) Flag(
 		return nil, e
 	}
 
-	result, f := s.store.Flag(string(name))
+	result, f := s.store.Flag(x, string(name))
 
 	if f != nil && !not_found.Is(f) {
 		return nil, f
@@ -49,14 +49,17 @@ func (s *Service) Flag(
 	result.Note = note
 	result.Mitigated = false
 	result.Mitigation = ""
-	write := s.store.Save
 
 	if f != nil {
-		write = s.store.Create
+		if h := s.store.Create(x, result); h != nil {
+			return nil, h
+		}
+
+		return result, nil
 	}
 
-	if h := write(result); h != nil {
-		return nil, h
+	if i := s.store.Save(x, result); i != nil {
+		return nil, i
 	}
 
 	return result, nil

@@ -16,7 +16,7 @@ func TestScopedRunKeepsMethodOfForeignInterface(t *testing.T) {
 		directory := m.ForeignInterface()
 		m.RunDefault(
 			m.Options(directory, false, full, "./alfa/..."),
-			output.NewResultsWithDirectory(directory),
+			output.NewResults(directory),
 		)
 		assert.String(
 			t,

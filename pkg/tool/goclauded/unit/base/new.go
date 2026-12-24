@@ -24,5 +24,5 @@ func New(
 		d.WriteSessionFile(f[0], f[1])
 	}
 
-	return serve(t, p.hold, d)
+	return serve(t, p.hold, p.seedDirectory, d)
 }

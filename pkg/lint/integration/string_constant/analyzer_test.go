@@ -48,7 +48,7 @@ func TestFlaggedFromConstantOnlyOverlayHolds(t *testing.T) {
 	loaded, _, e := resolve.Load(o, "./...")
 	assert.NoError(t, e)
 	s := load_source.New(o.Overlay, loaded...)
-	results := output.NewResultsWithDirectory(directory)
+	results := output.NewResults(directory)
 
 	for _, p := range loaded {
 		string_constant.Check(p, results, s)

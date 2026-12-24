@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) ListScopes() ([]string, error) {
-	return s.store.ListScopes()
+import "context"
+
+func (s *Service) ListScopes(x context.Context) ([]string, error) {
+	return s.store.ListScopes(x)
 }

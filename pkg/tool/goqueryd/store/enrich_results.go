@@ -1,14 +1,16 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
 )
 
 func (s *Store) EnrichResults(
+	x context.Context,
 	results []result.Search,
 	metadata map[string]string,
-) []result.Search {
+) ([]result.Search, error) {
 	var keys []record.DocumentKey
 
 	for _, r := range results {
@@ -18,14 +20,22 @@ func (s *Store) EnrichResults(
 		)
 	}
 
-	identifierMap := s.documentIdentifiers(keys)
+	identifierMap, e := s.documentIdentifiers(x, keys)
+
+	if e != nil {
+		return nil, e
+	}
+
 	var identifiers []int
 
 	for _, k := range keys {
 		identifiers = append(identifiers, identifierMap[k])
 	}
 
-	s.enrichMetadata(results, identifiers)
+	if f := s.enrichMetadata(x, results, identifiers); f != nil {
+		return nil, f
+	}
+
 	var enriched []result.Search
 
 	for _, r := range results {
@@ -36,5 +46,5 @@ func (s *Store) EnrichResults(
 		enriched = append(enriched, r)
 	}
 
-	return enriched
+	return enriched, nil
 }

@@ -24,12 +24,16 @@ func (s *Server) event() http.HandlerFunc {
 				layout.PushEvent(
 					w,
 					webConstant.LayoutSummaryStrip,
-					layout.SummaryStripContent(s.summaryItems()),
+					layout.SummaryStripContent(s.summaryItems(r.Context())),
 				)
 			}
 
 			if subs.Has(constant.EventRecent) {
-				layout.PushEvent(w, constant.EventRecent, s.recentTable())
+				layout.PushEvent(
+					w,
+					constant.EventRecent,
+					s.recentTable(r.Context()),
+				)
 			}
 
 			f.Flush()

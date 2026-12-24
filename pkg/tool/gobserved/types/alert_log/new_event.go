@@ -9,7 +9,7 @@ func NewEvent(
 	text string,
 ) *Event {
 	return &Event{
-		At:       at,
+		Time:     at,
 		Reason:   reason,
 		Severity: severity,
 		Text:     text,

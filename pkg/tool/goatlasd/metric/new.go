@@ -38,13 +38,6 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			label,
 		),
-		powerState: prometheus.NewGaugeVec(
-			prometheus.GaugeOpts{
-				Name: "atlas_power_state",
-				Help: "The power state a host last announced, 1 for the state it holds",
-			},
-			held,
-		),
 		announcements: prometheus.NewCounterVec(
 			prometheus.CounterOpts{
 				Name: "atlas_power_state_announcements_total",
@@ -52,26 +45,13 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			held,
 		),
-		resting: prometheus.NewGaugeVec(
-			prometheus.GaugeOpts{
-				Name: constant.RestingMetric,
-				Help: constant.RestingHelp,
-			},
-			[]string{
-				constant.JobLabel,
-				constant.PeerLabel,
-				constant.MetricHostLabel,
-			},
-		),
 	}
 	r.MustRegister(
 		m.sweptWorkloads,
 		m.sweptLeases,
 		m.failures,
 		m.seconds,
-		m.powerState,
 		m.announcements,
-		m.resting,
 	)
 
 	return m

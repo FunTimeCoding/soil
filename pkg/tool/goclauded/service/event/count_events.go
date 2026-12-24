@@ -1,5 +1,7 @@
 package event
 
-func (s *Service) CountEvents() (int64, error) {
-	return s.store.CountEvents()
+import "context"
+
+func (s *Service) CountEvents(x context.Context) (int64, error) {
+	return s.store.CountEvents(x)
 }

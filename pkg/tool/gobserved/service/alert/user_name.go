@@ -15,7 +15,7 @@ func (s *Service) userName(
 
 		if e == nil && u.Subject == subject && u.Name != "" {
 			if s.known != nil {
-				errors.Log(s.known.Record(u))
+				errors.Log(s.known.Record(x, u))
 			}
 
 			return u.Name
@@ -23,7 +23,7 @@ func (s *Service) userName(
 	}
 
 	if s.known != nil {
-		if n, e := s.known.Names(subject); e == nil && n[subject] != "" {
+		if n, e := s.known.Names(x, subject); e == nil && n[subject] != "" {
 			return n[subject]
 		}
 	}

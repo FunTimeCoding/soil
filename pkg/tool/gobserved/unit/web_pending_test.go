@@ -41,7 +41,7 @@ func TestPendingEmptyRendersNothing(t *testing.T) {
 func TestUnreachablePrometheusNotNothingPending(t *testing.T) {
 	o := overview.New()
 	o.Read = true
-	o.RulesDown = []string{"whiskey"}
+	o.UnreachableRuleInstances = []string{"whiskey"}
 	body := web_tester.New(t).Render(alert_page.Pending(o))
 	assert.StringContains(t, "Prometheus of whiskey is unreachable.", body)
 }
@@ -50,7 +50,7 @@ func TestSummaryCountsPendingAndUnreachablePrometheus(t *testing.T) {
 	o := overview.New()
 	o.Read = true
 	o.Pending = []*pending.Pending{{Rule: "Xray"}, {Rule: "Yankee"}}
-	o.RulesDown = []string{"zulu"}
+	o.UnreachableRuleInstances = []string{"zulu"}
 	assert.Strings(
 		t,
 		[]string{"nothing firing", "2 pending", "zulu Prometheus unreachable"},

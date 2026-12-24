@@ -36,7 +36,7 @@ func Pause(
 			end = &t
 		}
 
-		p, e := c.Pause(q.GetString(constant.PauseReason, ""), end)
+		p, e := c.Pause(x, q.GetString(constant.PauseReason, ""), end)
 
 		if e != nil {
 			return response.Answer(x, r, e)

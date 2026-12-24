@@ -17,7 +17,7 @@ func (c *Client) Guilds(x context.Context) ([]discord.OAuth2Guild, error) {
 			"",
 			0,
 			after,
-			constant.DiscordGuildMaxPerPage,
+			constant.DiscordGuildPageLimit,
 			0,
 			false,
 			rest.WithCtx(x),
@@ -29,7 +29,7 @@ func (c *Client) Guilds(x context.Context) ([]discord.OAuth2Guild, error) {
 
 		result = append(result, page...)
 
-		if len(page) < constant.DiscordGuildMaxPerPage {
+		if len(page) < constant.DiscordGuildPageLimit {
 			return result, nil
 		}
 

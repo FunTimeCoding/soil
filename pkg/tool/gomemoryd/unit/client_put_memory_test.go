@@ -21,7 +21,7 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 	o.Name = "pace"
 	o.Content = "Original body."
 	o.Description = "a test"
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	c, f := client.NewClientWithResponses(
 		s.ContextServer.Address(webConstant.RootPath),
@@ -38,7 +38,7 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 	)
 	assert.NoError(t, g)
 	assert.Integer(t, http.StatusOK, r.StatusCode())
-	m, h := s.Store().GetMemory(identifier)
+	m, h := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, h)
 	assert.String(t, "pace", m.Name)
 	assert.String(t, "Original body.", m.Content)
@@ -51,7 +51,7 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 	o.Name = "pace"
 	o.Content = "Original body."
 	o.Description = "a test"
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	c, f := client.NewClientWithResponses(
 		s.ContextServer.Address(webConstant.RootPath),
@@ -68,7 +68,7 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 	)
 	assert.NoError(t, g)
 	assert.Integer(t, http.StatusOK, r.StatusCode())
-	m, h := s.Store().GetMemory(identifier)
+	m, h := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, h)
 	assert.String(t, "pace", m.Name)
 	assert.String(t, "", m.Content)

@@ -1,10 +1,12 @@
 package event
 
-func (s *Service) resolveAliases(sessionIDs map[string]bool) map[string]string {
+import "context"
+
+func (s *Service) resolveAliases(x context.Context, sessionIDs map[string]bool) map[string]string {
 	result := map[string]string{}
 
 	for identifier := range sessionIDs {
-		session, found, e := s.store.FindSession(identifier)
+		session, found, e := s.store.FindSession(x, identifier)
 
 		if e != nil || !found {
 			continue

@@ -6,9 +6,9 @@ import (
 )
 
 func (s *Store) DeletePKCERequestSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 ) error {
-	return s.mapper.Where("signature = ?", signature).
+	return s.database(x).Where("signature = ?", signature).
 		Delete(proof_key.Stub()).Error
 }

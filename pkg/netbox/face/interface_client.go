@@ -54,7 +54,7 @@ type InterfaceClient interface {
 		x context.Context,
 		device int64,
 	) (interface_list.List, error)
-	AssignPhysicalToInterface(
+	AssignInterfacePhysical(
 		x context.Context,
 		p *physical_address.Address,
 		i *network.Interface,

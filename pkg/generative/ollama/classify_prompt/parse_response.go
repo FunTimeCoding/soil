@@ -9,7 +9,7 @@ import (
 func (p *Prompt) ParseResponse(s string) string {
 	var result *classify_response.Response
 	notation.MustDecode(s, &result, true)
-	result.Classified = p.toClassify
+	result.Classified = p.subject
 
 	return fmt.Sprintf("%s\n", notation.Encode(result, true))
 }

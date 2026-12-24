@@ -11,7 +11,10 @@ func (s *Server) passkeyBegin(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	creation, enrolment, e := s.service.BeginPasskeyEnrolment(guard.Subject(r))
+	creation, enrolment, e := s.service.BeginPasskeyEnrolment(
+		r.Context(),
+		guard.Subject(r),
+	)
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)
@@ -25,7 +28,7 @@ func (s *Server) passkeyBegin(
 			Name:     constant.PasskeyEnrolmentCookie,
 			Value:    enrolment,
 			Path:     constant.PasskeysPath,
-			MaxAge:   int(constant.PasskeyEnrolmentTimeToLive.Seconds()),
+			MaxAge:   int(constant.PasskeyEnrolmentLifetime.Seconds()),
 			HttpOnly: true,
 			Secure:   true,
 			SameSite: http.SameSiteLaxMode,

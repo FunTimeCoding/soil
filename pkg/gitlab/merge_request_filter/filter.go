@@ -8,7 +8,7 @@ type Filter struct {
 	Offset       int
 	State        string
 	Order        string
-	UpdatedAfter *time.Time
+	UpdateStart  *time.Time
 	Author       string
 	Reviewer     string
 	Assignee     string

@@ -1,13 +1,15 @@
 package whitelist
 
-func (s *Service) Release(raw string) error {
+import "context"
+
+func (s *Service) Release(x context.Context, raw string) error {
 	d, e := domain(raw)
 
 	if e != nil {
 		return e
 	}
 
-	if f := s.store.Remove(d); f != nil {
+	if f := s.store.Remove(x, d); f != nil {
 		return f
 	}
 

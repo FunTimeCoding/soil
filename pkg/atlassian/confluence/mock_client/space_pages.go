@@ -38,7 +38,7 @@ func (c *Client) SpacePages(
 			continue
 		}
 
-		result = append(result, toPage(e.Page))
+		result = append(result, importPage(e.Page))
 	}
 
 	return result, nil

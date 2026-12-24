@@ -28,7 +28,7 @@ func (s *Server) ListWorkloads(
 		f.Package(a.Package)
 	}
 
-	v, e := s.service.Workloads(f)
+	v, e := s.service.Workloads(x, f)
 
 	if e != nil {
 		return s.answerMessage(x, e, "workloads not listed")

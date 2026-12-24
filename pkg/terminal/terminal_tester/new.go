@@ -12,11 +12,13 @@ func New() *Tester {
 		Failure: &bytes.Buffer{},
 		Ends:    command_end_recorder.New(),
 	}
-	result.Terminal = terminal.NewWith(
+	result.Terminal = terminal.New(
 		result.Ends,
-		result.Output,
-		result.Failure,
-		func(code int) { result.Exits = append(result.Exits, code) },
+		terminal.WithStreams(
+			result.Output,
+			result.Failure,
+			func(code int) { result.Exits = append(result.Exits, code) },
+		),
 	)
 
 	return result

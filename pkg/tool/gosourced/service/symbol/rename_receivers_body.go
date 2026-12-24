@@ -23,7 +23,7 @@ func renameReceiversBody(
 	renames []*receiver_rename.Rename,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	all, set, e := load.Packages(directory, v.Tags(directory), nil, packagePath)
 
 	if e != nil {

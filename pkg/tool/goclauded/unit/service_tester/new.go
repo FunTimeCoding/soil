@@ -6,7 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric/document_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
@@ -38,6 +40,7 @@ func New(t *testing.T) *Tester {
 	)
 	d := peer_tester.New(t)
 	x := connection.New(l, filepath.Join(directory, constant.SearchIndexFile))
+	migrate.AutoMigrate(t.Context(), x)
 	result := &Tester{
 		Peers:          d,
 		Store:          s,
@@ -85,6 +88,9 @@ func New(t *testing.T) *Tester {
 	result.Usage = usage.New(s.Store, d.Notifier, nil, s.Clock(), l, d.Reporter)
 	result.Search = search.New(s.Store, result.Index, d.Harbor)
 	result.Document = document.New(s.Store, d.Query, result.queryGuard, m)
+	result.Registry.MustRegister(
+		document_collector.New(result.Document.DocumentCounts),
+	)
 	result.Event = event.New(
 		s.Store,
 		result.Message,

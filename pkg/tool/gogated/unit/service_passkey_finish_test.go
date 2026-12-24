@@ -14,6 +14,7 @@ func TestPasskeySignInFinishSignsInOwner(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -27,7 +28,11 @@ func TestPasskeySignInFinishSignsInOwner(t *testing.T) {
 	assert.NoError(t, f)
 	assert.FatalNotNil(t, u)
 	assert.String(t, administrator.Identifier, u.Identifier)
-	rows, g := b.Store().UserPasskeys(administrator.Identifier, "localhost")
+	rows, g := b.Store().UserPasskeys(
+		t.Context(),
+		administrator.Identifier,
+		"localhost",
+	)
 	assert.NoError(t, g)
 	assert.Integer(t, 4, int(rows[0].SignCount))
 }
@@ -36,6 +41,7 @@ func TestPasskeySignInResponseUsedOnce(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -60,6 +66,7 @@ func TestPasskeySignInResponseUsedOnce(t *testing.T) {
 func TestPasskeySignInOtherKeyRejected(t *testing.T) {
 	b := base.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -79,6 +86,7 @@ func TestPasskeySignInSignCountReplayRejected(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -91,7 +99,11 @@ func TestPasskeySignInSignCountReplayRejected(t *testing.T) {
 	)
 	assert.NoError(t, f)
 	assert.Nil(t, u)
-	rows, g := b.Store().UserPasskeys(administrator.Identifier, "localhost")
+	rows, g := b.Store().UserPasskeys(
+		t.Context(),
+		administrator.Identifier,
+		"localhost",
+	)
 	assert.NoError(t, g)
 	assert.True(t, rows[0].CloneWarning)
 }
@@ -100,6 +112,7 @@ func TestPasskeySignInCopiedKeyStaysRefused(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -125,14 +138,17 @@ func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
 	creation, enrolment, f := b.Service().BeginPasskeyEnrolment(
+		t.Context(),
 		administrator.Identifier,
 	)
 	assert.NoError(t, f)
 	_, g := b.Service().FinishPasskeyEnrolment(
+		t.Context(),
 		administrator.Identifier,
 		enrolment,
 		"phone",
@@ -144,6 +160,7 @@ func TestPasskeySignInCountStayingZeroAccepted(t *testing.T) {
 	)
 	assert.NoError(t, g)
 	handle, h := b.Store().EnsurePasskeyHandle(
+		t.Context(),
 		administrator.Identifier,
 		"localhost",
 	)
@@ -165,6 +182,7 @@ func TestPasskeySignInUnknownHandleRejected(t *testing.T) {
 	b := base.New(t)
 	key := passkey_tester.New(t)
 	administrator, e := b.Store().User(
+		t.Context(),
 		user_query.New().Mail(constant.FixtureMail),
 	)
 	assert.NoError(t, e)
@@ -197,6 +215,7 @@ func TestPasskeySignInRemovedDirectoryMemberRefused(t *testing.T) {
 	b := base.New(t, base.WithDirectory(d))
 	key := passkey_tester.New(t)
 	member, e := b.Store().CreateDirectoryUser(
+		t.Context(),
 		"unique-1",
 		"member",
 		"member@example.test",

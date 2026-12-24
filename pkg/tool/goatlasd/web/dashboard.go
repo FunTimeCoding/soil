@@ -14,11 +14,14 @@ import (
 
 func (s *Server) dashboard(
 	w http.ResponseWriter,
-	_ *http.Request,
+	q *http.Request,
 ) {
-	places, e := s.service.Hosts()
+	places, e := s.service.Hosts(q.Context())
 	errors.Panic(e)
-	unclaimed, f := s.service.Leases(lease_filter.New().Unclaimed())
+	unclaimed, f := s.service.Leases(
+		q.Context(),
+		lease_filter.New().Unclaimed(),
+	)
 	errors.Panic(f)
 	s.view.RenderSummaryPage(
 		w,

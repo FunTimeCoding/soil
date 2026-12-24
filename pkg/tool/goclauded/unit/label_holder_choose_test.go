@@ -103,7 +103,7 @@ func TestIdleHolderReleasesOnlyItsOwnValue(t *testing.T) {
 }
 
 func TestAdoptionTakesSessionHoldingOnlyCompatibleValue(t *testing.T) {
-	plan := label_holder_tester.ChooseBeside(
+	plan := label_holder_tester.ChooseCompatible(
 		constant.FixtureCompatible,
 		label_holder_tester.Active("a", "Lead"),
 		label_holder_tester.Active("b", ""),
@@ -114,7 +114,7 @@ func TestAdoptionTakesSessionHoldingOnlyCompatibleValue(t *testing.T) {
 func TestAdoptionSkipsSessionHoldingAnyOtherValueBesideCompatibleOne(
 	t *testing.T,
 ) {
-	plan := label_holder_tester.ChooseBeside(
+	plan := label_holder_tester.ChooseCompatible(
 		constant.FixtureCompatible,
 		label_holder_tester.Active("a", "lead,none"),
 		label_holder_tester.Active("b", ""),

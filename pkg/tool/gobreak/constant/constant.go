@@ -19,7 +19,7 @@ const (
 const (
 	StatusKilled       = "killed"
 	StatusPanic        = "panic"
-	StatusTimedOut     = "timed out"
+	StatusTimeout      = "timed out"
 	StatusNoCoverage   = "no coverage"
 	StatusSurvived     = "survived"
 	StatusUnmatched    = "unmatched"
@@ -69,7 +69,7 @@ const (
 	LineFormat       = "%s  %s  %s%s"
 	LinePrint        = "%s\n"
 	Summary          = "%d breaks, %d as expected\n"
-	TimedOutSummary  = "%d caught only by a timeout\n"
+	TimeoutSummary   = "%d caught only by a timeout\n"
 	UnchangedEdit    = "block %d: replace equals find, the edit changes nothing"
 	MissedFormat     = "%d breaks missed their expectation\n"
 )

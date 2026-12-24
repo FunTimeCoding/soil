@@ -19,7 +19,7 @@ func (s *Server) ListSystems(
 		return s.answer(x, e)
 	}
 
-	b, f := s.system.Board(selected)
+	b, f := s.system.Board(x, selected)
 
 	if f != nil {
 		return s.answer(x, f)

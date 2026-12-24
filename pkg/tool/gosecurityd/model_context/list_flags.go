@@ -13,7 +13,7 @@ func (s *Server) ListFlags(
 	_ mcp.CallToolRequest,
 	a argument.ListFlags,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.flag.Flags(a.IncludeMitigated)
+	result, e := s.flag.Flags(x, a.IncludeMitigated)
 
 	if e != nil {
 		return s.answer(x, e)

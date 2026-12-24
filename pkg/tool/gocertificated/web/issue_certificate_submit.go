@@ -29,7 +29,7 @@ func (s *Server) issueCertificateSubmit(
 	)
 
 	if e == nil {
-		result, key, e = s.service.IssueCertificate(b)
+		result, key, e = s.service.IssueCertificate(r.Context(), b)
 	}
 
 	if e != nil {

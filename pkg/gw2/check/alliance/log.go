@@ -24,11 +24,11 @@ func Log(
 	endangeredCutoff := o.EndangeredCutoff
 	currentTeam := o.Team
 	start := soilTime.Parse(timeConstant.DateYear, o.LinkStartDate)
-	matchUpStart := time.Date(
+	matchupStart := time.Date(
 		start.Year(),
 		start.Month(),
 		start.Day(),
-		constant.MatchUpStartHour,
+		constant.MatchupStartHour,
 		0,
 		0,
 		0,
@@ -36,7 +36,7 @@ func Log(
 	)
 	console.Format(
 		"Match-up start: %s\n",
-		matchUpStart.Format(timeConstant.DateMinute),
+		matchupStart.Format(timeConstant.DateMinute),
 	)
 	console.Format("Alliance tag: %s\n", tag)
 	console.Format("Team: %s\n", currentTeam)
@@ -79,7 +79,7 @@ func Log(
 		path:           path,
 		temporary:      o.Temporary,
 		currentTeam:    currentTeam,
-		matchUpStart:   matchUpStart,
+		matchupStart:   matchupStart,
 		members:        members,
 		endangered:     endangered,
 		aleevaFile:     aleevaFile,

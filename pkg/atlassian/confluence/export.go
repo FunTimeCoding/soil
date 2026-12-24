@@ -12,10 +12,10 @@ func (c *Client) Export(
 	p *page.Page,
 	path string,
 ) {
-	markdown := page.ToMarkdown(p.Raw.Body.Storage.Value)
+	markdown := page.Markdown(p.Raw.Body.Storage.Value)
 	o := option.New()
 	o.AllowedBlankLines = 0
-	o.NewlineAtEnd = false
+	o.TrailingNewline = false
 	markdown = text.OptimizeWhitespace(markdown, o)
 	system.SaveFile(path, page_file.New(p.Name, markdown).Encode())
 }

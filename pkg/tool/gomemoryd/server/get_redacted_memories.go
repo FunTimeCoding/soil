@@ -10,7 +10,7 @@ func (s *Server) GetRedactedMemories(
 	x context.Context,
 	_ server.GetRedactedMemoriesRequestObject,
 ) (server.GetRedactedMemoriesResponseObject, error) {
-	identifiers, e := s.service.HiddenIdentifiers()
+	identifiers, e := s.service.HiddenIdentifiers(x)
 
 	if e != nil {
 		return server.GetRedactedMemories500JSONResponse(*s.answer(x, e)), nil

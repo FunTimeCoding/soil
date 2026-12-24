@@ -73,6 +73,32 @@ lint-inert edits need no run at all. `gocheck unchecked [path...]` reports the
 markdown references the pointer check left unchecked, sorted by reason with a
 count per reason.
 
+`gocheck unreached [path...]` lists the functions no main and no test reaches,
+per file: a file whose every function is unreached and that declares nothing
+else is `whole`, one to delete; others are `partly`, with the functions named.
+It reads reachability as x/tools' `deadcode` does - SSA over the whole program,
+rapid type analysis from every `main` and test, every build tag the repository
+uses - and skips generated and test files. A downstream repository's mains and
+tests count as callers with `--caller <directory>`, joined through a throwaway
+`go.work` so its working copy is read, not a released version. A name listed
+under `keep:` in `strata/tool/unreached.yaml`, with its reason, is reported as
+kept rather than unreached: a function a seed plans for, or one reached only
+through reflection. Any package that fails to load fails the run, since
+reachability over part of a program would call live code dead. The whole
+program in memory is the cost: soil alone takes about 40 seconds and 14 GB.
+
+`gocheck inspection <export directory> [path...]` reads a GoLand Inspect Code
+export - one XML file per inspection - and tallies it per inspection. Each
+finding lands in one category, in this order: `gone`, its file no longer
+exists, since an export is a snapshot; `generated`, its file carries the
+generated header; `declined`, its inspection is listed under `declined:` in
+`strata/tool/inspection.yaml` with the reason it is not adopted; otherwise
+`open`. The four add up to the export's total. `--list <inspection>` prints one
+inspection's findings as `category path:line description`, and `--notation`
+prints them as JSON. GoLand's unused-export inspections count references
+inside one project only, so in soil they name functions mint calls; delete from
+`gocheck unreached --caller`, never from them.
+
 Markdown front matter anchors the pointer check: `base:` names the
 package a document's short paths and `route:` spans resolve
 against, and `hosts:` lists the hosts its `http` and `https`

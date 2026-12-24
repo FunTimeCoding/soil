@@ -2,7 +2,7 @@ package model_context
 
 type RunSummary struct {
 	Identifier          uint   `json:"id"`
-	CreatedAt           string `json:"created_at"`
+	CreateTime          string `json:"create_time"`
 	Scope               string `json:"scope,omitempty"`
 	TriggerSource       string `json:"trigger_source"`
 	DurationMillisecond int64  `json:"duration_ms"`

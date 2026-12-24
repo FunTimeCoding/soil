@@ -17,7 +17,7 @@ func (c *Cache) Store(
 ) {
 	k := entryKey(root, document)
 
-	if dependencies.Outside {
+	if dependencies.Escaped {
 		delete(c.entries, k)
 
 		return

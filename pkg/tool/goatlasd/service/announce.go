@@ -14,7 +14,7 @@ func (s *Service) Announce(
 	x context.Context,
 	name string,
 	state string,
-	since time.Time,
+	startTime time.Time,
 ) error {
 	if !slices.Contains(constant.PowerStates, state) {
 		return validation.New(constant.PowerStateUnknownFormat, state)
@@ -33,12 +33,12 @@ func (s *Service) Announce(
 	}
 
 	if f := s.store.SavePowerState(
-		power_state.New(p, state, since, time.Now()),
+		x,
+		power_state.New(p, state, startTime, time.Now()),
 	); f != nil {
 		return f
 	}
 
-	s.metric.SetPowerState(p.Name, state)
 	s.metric.CountAnnouncement(p.Name, state)
 
 	return nil

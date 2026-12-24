@@ -13,7 +13,7 @@ func TestStoredKernelVersionsReadThroughTheirColumn(t *testing.T) {
 	d := lite.NewMemory()
 	assert.NoError(t, d.Exec(constant.FixtureKernelSystemTable).Error)
 	assert.NoError(t, d.Exec(constant.FixtureKernelSystemRow).Error)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(t.Context()))
 	var v []*system.System
 	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)

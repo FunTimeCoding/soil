@@ -128,7 +128,7 @@ func TestJob(t *testing.T) {
 		},
 	)
 	r.Raw = nil
-	assert.Any(t, &job.Job{Name: "Alfa", CreatedAt: time.Time{}}, r)
+	assert.Any(t, &job.Job{Name: "Alfa", CreateTime: time.Time{}}, r)
 }
 
 func TestRelease(t *testing.T) {
@@ -152,7 +152,7 @@ func TestRepository(t *testing.T) {
 	r.Raw = nil
 	assert.Any(
 		t,
-		&repository.Repository{Name: "Alfa", CreatedAt: time.Time{}},
+		&repository.Repository{Name: "Alfa", CreateTime: time.Time{}},
 		r,
 	)
 }
@@ -225,5 +225,5 @@ func TestWorkflow(t *testing.T) {
 		},
 	)
 	r.Raw = nil
-	assert.Any(t, &workflow.Workflow{Name: "Alfa", CreatedAt: time.Time{}}, r)
+	assert.Any(t, &workflow.Workflow{Name: "Alfa", CreateTime: time.Time{}}, r)
 }

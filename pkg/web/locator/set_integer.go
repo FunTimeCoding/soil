@@ -6,7 +6,7 @@ func (l *Locator) SetInteger(
 	k string,
 	v int,
 ) *Locator {
-	l.value.Set(k, integers.ToString(v))
+	l.value.Set(k, integers.Format(v))
 
 	return l
 }

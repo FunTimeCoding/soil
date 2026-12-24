@@ -11,9 +11,9 @@ import (
 
 func (s *Server) authorities(
 	w http.ResponseWriter,
-	_ *http.Request,
+	r *http.Request,
 ) {
-	result, e := s.service.Authorities()
+	result, e := s.service.Authorities(r.Context())
 	errors.Panic(e)
 	s.view.RenderPage(
 		w,

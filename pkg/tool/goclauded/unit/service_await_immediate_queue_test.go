@@ -1,8 +1,8 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
@@ -14,11 +14,7 @@ func TestAwaitImmediateQueueReturnsEntriesAlreadyWaiting(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	s.SendImmediate(r2.Callsign, r1.Callsign, "immediate message")
-	drained := s.AwaitImmediateQueue(
-		service_tester.Cancelled(),
-		"session-1",
-		r1.Callsign,
-	)
+	drained := s.AwaitImmediateQueue(t.Context(), "session-1", r1.Callsign, 0)
 	assert.Count(t, 1, drained)
 	assert.String(t, "message", drained[0].Kind)
 }
@@ -29,11 +25,7 @@ func TestAwaitImmediateQueueReturnsNothingWhenQueueIsEmpty(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		s.AwaitImmediateQueue(
-			service_tester.Cancelled(),
-			"session-1",
-			r1.Callsign,
-		),
+		s.AwaitImmediateQueue(t.Context(), "session-1", r1.Callsign, 0),
 	)
 }
 
@@ -44,9 +36,10 @@ func TestAwaitImmediateQueueWakesWhenEntryArrivesDuringWait(t *testing.T) {
 	result := make(chan []queue.Entry, 1)
 	go func() {
 		result <- s.AwaitImmediateQueue(
-			context.Background(),
+			t.Context(),
 			"session-1",
 			r1.Callsign,
+			constant.ChannelHold,
 		)
 	}()
 	s.AwaitSubscribers(1)
@@ -67,9 +60,10 @@ func TestAwaitImmediateQueueReleasesWhenServiceStops(t *testing.T) {
 	result := make(chan []queue.Entry, 1)
 	go func() {
 		result <- s.AwaitImmediateQueue(
-			context.Background(),
+			t.Context(),
 			"session-1",
 			r1.Callsign,
+			constant.ChannelHold,
 		)
 	}()
 	s.AwaitSubscribers(1)

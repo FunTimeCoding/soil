@@ -38,12 +38,12 @@ func (e *Entry) Node() gomponents.Node {
 		gomponents.Text(e.submit),
 	)
 
-	if len(e.alternatives) > 0 || len(e.beside) > 0 {
+	if len(e.alternatives) > 0 || len(e.controls) > 0 {
 		button = html.Div(
 			html.Class(constant.EntryButtonsClass),
 			button,
 			gomponents.Group(e.alternatives),
-			gomponents.Group(e.beside),
+			gomponents.Group(e.controls),
 		)
 	}
 

@@ -16,7 +16,7 @@ func TestDashboardCountsSitInSummaryStrip(t *testing.T) {
 	o.Content = "alfa content"
 	o.Type = "feedback"
 	o.Tags = []string{"shared"}
-	_, e := s.Store().CreateMemory(o, time.Now())
+	_, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	page := s.ContextServer.Body(t, constant.DashboardPath)
 	assert.StringContains(t, "1 active · 0 relations", page)

@@ -50,7 +50,7 @@ func TestQueryTimeoutNeitherInvalidNorUnavailable(t *testing.T) {
 			`{"status":"error","errorType":"timeout","error":"query timed out in expression evaluation"}`,
 		).URL,
 	)
-	_, e := c.Query(t.Context(), constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.Error(t, e)
 	assert.False(t, validation.Is(e))
 	assert.False(t, unavailable.Is(e))
@@ -66,7 +66,7 @@ func TestBadGatewayInFrontOfPrometheusIsUnavailable(t *testing.T) {
 			"<html><body><h1>502 Bad Gateway</h1></body></html>",
 		).URL,
 	)
-	_, e := c.Query(t.Context(), constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.True(t, unavailable.Is(e))
 }
 
@@ -75,7 +75,7 @@ func TestPathPrometheusLacksIsUnexpected(t *testing.T) {
 		t,
 		prometheus_server.New(t, http.StatusNotFound, "404 page not found").URL,
 	)
-	_, e := c.Query(t.Context(), constant.Up, time.Now())
+	_, e := c.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.True(t, unexpected.Is(e))
 }
 
@@ -84,7 +84,7 @@ func TestRefusedPostFallsBackToGet(t *testing.T) {
 		t,
 		prometheus_server.New(t, http.StatusForbidden, "").URL,
 	)
-	result, e := c.Query(t.Context(), constant.Up, time.Now())
+	result, e := c.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.NoError(t, e)
 	assert.NotNil(t, result)
 }

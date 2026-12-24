@@ -7,22 +7,22 @@ import (
 	"testing"
 )
 
-func TestTo32(t *testing.T) {
-	assert.Integer(t, 0, integers64.To32(0))
+func TestMustInteger32(t *testing.T) {
+	assert.Integer(t, 0, integers64.MustInteger32(0))
 }
 
-func TestToString(t *testing.T) {
-	assert.String(t, "1", integers64.ToString(1))
+func TestFormat(t *testing.T) {
+	assert.String(t, "1", integers64.Format(1))
 }
 
-func TestToTime(t *testing.T) {
+func TestMillisecondTime(t *testing.T) {
 	assert.String(
 		t,
 		"1970-01-01 00:00",
-		integers64.ToTime(0).Format(timeConstant.DateMinute),
+		integers64.MillisecondTime(0).Format(timeConstant.DateMinute),
 	)
 }
 
-func TestToUnsigned32(t *testing.T) {
-	assert.Integer(t, 0, integers64.ToUnsigned32(0))
+func TestMustUnsignedInteger32(t *testing.T) {
+	assert.Integer(t, 0, integers64.MustUnsignedInteger32(0))
 }

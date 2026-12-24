@@ -11,7 +11,8 @@ import (
 )
 
 func TestDeletingAbsentDocumentIsNoError(t *testing.T) {
-	deleted, e := store_tester.New(t).OpenTestStore().DeleteDocument(
+	deleted, e := store_tester.New(t).Store.DeleteDocument(
+		t.Context(),
 		"notes",
 		"alfa.md",
 	)
@@ -23,6 +24,6 @@ func TestDeleteOnBrokenDatabaseFails(t *testing.T) {
 	d := connection.NewMemory()
 	s := store.New(d, constant.FixtureEmbedModel)
 	errors.PanicClose(d)
-	_, e := s.DeleteDocument("notes", "alfa.md")
+	_, e := s.DeleteDocument(t.Context(), "notes", "alfa.md")
 	assert.Error(t, e)
 }

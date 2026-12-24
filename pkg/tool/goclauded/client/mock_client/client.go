@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/notify_call"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/pulse_call"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/target"
 	"sync"
 )
@@ -11,6 +12,8 @@ import (
 type Client struct {
 	mutex          sync.Mutex
 	sessions       []*target.Target
+	events         chan *stream_event.Event
+	readHook       func()
 	notes          []*notify_call.Call
 	Pulses         []*pulse_call.Call
 	Resolved       map[string]string

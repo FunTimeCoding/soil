@@ -1,6 +1,7 @@
 package system
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) Put(
+	x context.Context,
 	v *system.System,
 	packages []installed_package.Package,
 ) error {
@@ -43,5 +45,5 @@ func (s *Service) Put(
 		}
 	}
 
-	return s.store.PutSystem(v, packages)
+	return s.store.PutSystem(x, v, packages)
 }

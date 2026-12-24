@@ -1,10 +1,14 @@
 package store
 
+import "context"
+
 func (s *Store) DeleteRelation(
+	x context.Context,
 	sourceIdentifier int64,
 	targetIdentifier int64,
 ) (bool, error) {
-	result, e := s.database.Exec(
+	result, e := s.database.ExecContext(
+		x,
 		`DELETE FROM memory_relation
 		WHERE source_identifier = ? AND target_identifier = ?`,
 		sourceIdentifier,

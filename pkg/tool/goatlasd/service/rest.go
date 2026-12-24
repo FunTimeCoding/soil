@@ -15,7 +15,7 @@ func (s *Service) Rest(x context.Context) []error {
 	}
 
 	now := time.Now()
-	merged, f := s.mergeDependencies(fresh, now)
+	merged, f := s.mergeDependencies(x, fresh, now)
 
 	if f != nil {
 		return append(result, f)
@@ -28,22 +28,14 @@ func (s *Service) Rest(x context.Context) []error {
 	for _, d := range merged {
 		d.Identifier = 0
 
-		if h := s.store.SaveDependency(d); h != nil {
+		if h := s.store.SaveDependency(x, d); h != nil {
 			return append(result, h)
 		}
 	}
 
-	if _, h := s.store.SweepDependencies(now.Add(-s.retention)); h != nil {
+	if _, h := s.store.SweepDependencies(x, now.Add(-s.retention)); h != nil {
 		return append(result, h)
 	}
-
-	kept, h := s.store.Dependencies()
-
-	if h != nil {
-		return append(result, h)
-	}
-
-	s.metric.SetResting(kept)
 
 	return result
 }

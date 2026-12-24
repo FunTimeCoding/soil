@@ -1,12 +1,13 @@
 package memory
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"strconv"
 )
 
-func (s *Service) loadedIdentifiers(sessionIdentifier string) map[int64]bool {
-	loads, e := s.store.SessionContextLoads(sessionIdentifier)
+func (s *Service) loadedIdentifiers(x context.Context, sessionIdentifier string) map[int64]bool {
+	loads, e := s.store.SessionContextLoads(x, sessionIdentifier)
 
 	if e != nil {
 		return nil

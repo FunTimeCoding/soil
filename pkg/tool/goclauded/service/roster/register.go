@@ -1,7 +1,10 @@
 package roster
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/ensure_result"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/ensure_result"
+)
 
-func (s *Service) Register(sessionIdentifier string) (*ensure_result.Result, error) {
-	return s.RegisterReserved(sessionIdentifier, "")
+func (s *Service) Register(x context.Context, sessionIdentifier string) (*ensure_result.Result, error) {
+	return s.RegisterReserved(x, sessionIdentifier, "")
 }

@@ -2,14 +2,14 @@ package strings
 
 func Difference(
 	v []string,
-	toRemove []string,
+	excluded []string,
 ) []string {
 	var result []string
 
 	for i, value := range v {
 		keep := true
 
-		for _, remove := range toRemove {
+		for _, remove := range excluded {
 			if value == remove {
 				keep = false
 			}

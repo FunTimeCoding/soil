@@ -1,23 +1,33 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) activeDocumentPaths(collection string) []string {
-	rows, e := s.database.Query(
+func (s *Store) activeDocumentPaths(x context.Context, collection string) ([]string, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		"SELECT path FROM document WHERE collection = ?",
 		collection,
 	)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+
+	if e != nil {
+		return nil, e
+	}
+
+	defer errors.LogClose(rows)
 	var result []string
 
 	for rows.Next() {
 		var path string
-		errors.Panic(rows.Scan(&path))
+
+		if f := rows.Scan(&path); f != nil {
+			return nil, f
+		}
+
 		result = append(result, path)
 	}
 
-	errors.Panic(rows.Err())
-
-	return result
+	return result, rows.Err()
 }

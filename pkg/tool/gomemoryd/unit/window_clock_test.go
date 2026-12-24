@@ -13,6 +13,7 @@ import (
 func TestImpressionWindowRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(window_tester.Now))
 	_, e := s.Store().CreateImpression(
+		t.Context(),
 		"clocked impression",
 		"tester",
 		window_tester.Now().Add(-time.Hour),
@@ -28,6 +29,7 @@ func TestImpressionWindowRunsOnServiceClock(t *testing.T) {
 func TestDashboardImpressionsRunOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(window_tester.Now))
 	_, e := s.Store().CreateImpression(
+		t.Context(),
 		"clocked impression",
 		"tester",
 		window_tester.Now().Add(-time.Hour),

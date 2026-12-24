@@ -13,7 +13,7 @@ import (
 
 func TestCallFormatFix(t *testing.T) {
 	directory := module_tester.New(t).CallFormat()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunCallFormatFix([]string{"./..."}, directory, r)
 	t.Run(
 		"LongSingleLine",

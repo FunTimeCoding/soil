@@ -18,12 +18,12 @@ func TestDashboardsListBothSides(t *testing.T) {
 	assert.String(t, "alfa", l[0].Identifier)
 	assert.True(t, l[0].InGit)
 	assert.True(t, l[0].InGrafana)
-	assert.False(t, l[0].EditedOutside)
+	assert.False(t, l[0].Drifted)
 	assert.String(t, "bravo", l[0].Editor)
 	assert.String(t, "delta", l[3].Identifier)
 	assert.False(t, l[3].InGit)
 	assert.True(t, l[3].InGrafana)
-	assert.True(t, l[3].EditedOutside)
+	assert.True(t, l[3].Drifted)
 }
 
 func TestDashboardsBeforeApplyOnlyInGit(t *testing.T) {
@@ -35,13 +35,13 @@ func TestDashboardsBeforeApplyOnlyInGit(t *testing.T) {
 	assert.String(t, "Alfa", l[0].Title)
 }
 
-func TestDashboardEditedInBrowserOutside(t *testing.T) {
+func TestDashboardDriftedInBrowser(t *testing.T) {
 	s := service_tester.New(t)
 	assert.Count(t, 0, s.Apply())
 	s.Client.Add("alfa", "Alfa")
 	l, e := s.Service().Dashboards(t.Context())
 	assert.NoError(t, e)
-	assert.True(t, l[0].EditedOutside)
+	assert.True(t, l[0].Drifted)
 	assert.String(t, "charlie", l[0].Editor)
 }
 

@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) ListSessions() []session.Session {
-	result, e := o.Store.ListSessions()
+	result, e := o.Store.ListSessions(o.t.Context())
 	assert.NoError(o.t, e)
 
 	return result

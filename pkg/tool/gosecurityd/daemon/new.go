@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
@@ -26,13 +27,14 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Security,
 	l *logger.Logger,
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
 	m := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(m)
+	migrate.AutoMigrate(m.WithContext(x))
 	n := o.NationalDatabase()
 	ng := peer.New(
 		constant.NationalDatabasePeer,
@@ -49,11 +51,11 @@ func New(
 		l,
 		r,
 	)
-	x := o.ExtendedTracker()
-	xg := peer.New(
+	e := o.ExtendedTracker()
+	eg := peer.New(
 		constant.ExtendedTrackerPeer,
 		vulnerabilityConstant.FreexianHost,
-		x,
+		e,
 		l,
 		r,
 	)
@@ -68,8 +70,8 @@ func New(
 			constant.SupportedReleases...,
 		),
 		tracker_source.New(
-			x,
-			xg,
+			e,
+			eg,
 			o.Clock,
 			filepath.Join(o.CacheDirectory, constant.ExtendedCache),
 			false,
@@ -94,8 +96,8 @@ func New(
 		nationalGuard:    ng,
 		securityTracker:  s,
 		trackerGuard:     sg,
-		extendedTracker:  x,
-		extendedGuard:    xg,
+		extendedTracker:  e,
+		extendedGuard:    eg,
 		vulnerability:    v,
 		debian:           d,
 		flag:             f,
@@ -119,7 +121,7 @@ func New(
 	}
 
 	if o.Ansible != nil {
-		result.withFeed(o.Ansible(), l, r)
+		result.connectFeed(o.Ansible(), l, r)
 		result.modelContext.WithFeed(result.feed)
 	}
 

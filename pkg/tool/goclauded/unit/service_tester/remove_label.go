@@ -7,7 +7,14 @@ func (o *Tester) RemoveLabel(
 	key string,
 	value string,
 ) string {
-	result, e := o.Label.RemoveLabel(sessionIdentifier, "", "", key, value)
+	result, e := o.Label.RemoveLabel(
+		o.t.Context(),
+		sessionIdentifier,
+		"",
+		"",
+		key,
+		value,
+	)
 	assert.NoError(o.t, e)
 
 	return result

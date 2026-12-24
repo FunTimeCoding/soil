@@ -18,7 +18,7 @@ func (s *Server) PostEditSession(
 	a.Topic = r.Body.Topic
 	a.Files = r.Body.Files
 
-	if e := s.roster.EditSession(r.Body.Session, a); e != nil {
+	if e := s.roster.EditSession(x, r.Body.Session, a); e != nil {
 		if conflict.Is(e) {
 			return server.PostEditSession409JSONResponse(
 				*error_response.New(e),

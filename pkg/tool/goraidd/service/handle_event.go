@@ -25,6 +25,7 @@ func (s *Service) HandleEvent(
 
 	if strings.HasSuffix(v.Name, gw2Constant.DetailedWvWKillSuffix) {
 		if e := s.EnrichFile(
+			x,
 			filepath.Dir(v.Name),
 			filepath.Base(v.Name),
 		); e != nil {

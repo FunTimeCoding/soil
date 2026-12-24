@@ -1,12 +1,11 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import "context"
 
-func (s *Store) ContentCount() int {
+func (s *Store) ContentCount(x context.Context) (int, error) {
 	var count int
-	errors.Panic(
-		s.database.QueryRow("SELECT COUNT(*) FROM content").Scan(&count),
-	)
 
-	return count
+	return count, s.database.QueryRowContext(x, "SELECT COUNT(*) FROM content").Scan(
+		&count,
+	)
 }

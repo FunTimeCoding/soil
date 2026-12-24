@@ -1,9 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/store/subscription"
+)
 
-func (s *Store) All() ([]subscription.Subscription, error) {
+func (s *Store) All(x context.Context) ([]subscription.Subscription, error) {
 	var result []subscription.Subscription
 
-	return result, s.database.Find(&result).Error
+	return result, s.database.WithContext(x).Find(&result).Error
 }

@@ -12,7 +12,13 @@ func (o *Tester) ListMemories(
 	activeOnly bool,
 ) []memory_record.MemorySummary {
 	o.t.Helper()
-	result, e := o.Store.ListMemories(memoryType, tag, scope, activeOnly)
+	result, e := o.Store.ListMemories(
+		o.t.Context(),
+		memoryType,
+		tag,
+		scope,
+		activeOnly,
+	)
 	assert.NoError(o.t, e)
 
 	return result

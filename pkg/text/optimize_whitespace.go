@@ -34,7 +34,7 @@ func OptimizeWhitespace(
 		result = append(result, line)
 	}
 
-	if s.NewlineAtEnd {
+	if s.TrailingNewline {
 		if len(result) > 0 && result[len(result)-1] != "" {
 			result = append(result, "")
 		}

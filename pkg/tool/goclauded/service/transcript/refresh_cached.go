@@ -1,11 +1,13 @@
 package transcript
 
-func (s *Service) RefreshCached(identifier string) {
+import "context"
+
+func (s *Service) RefreshCached(x context.Context, identifier string) error {
 	state, exists := s.cache.Get(identifier)
 
 	if !exists {
-		return
+		return nil
 	}
 
-	s.RefreshSession(identifier, state)
+	return s.RefreshSession(x, identifier, state)
 }

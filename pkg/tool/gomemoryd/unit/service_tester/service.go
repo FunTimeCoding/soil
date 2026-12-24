@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
 	goquerydConstant "github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
@@ -20,6 +21,7 @@ func (o *Tester) Service() *service.Service {
 
 	l := logger.New(o.t.Context())
 	d := connection.New(l, o.Path)
+	migrate.AutoMigrate(o.t.Context(), d)
 	o.t.Cleanup(func() { errors.PanicClose(d) })
 	g := peer.New(
 		goquerydConstant.Identity.Name(),

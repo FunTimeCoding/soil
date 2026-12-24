@@ -1,7 +1,10 @@
 package telegram
 
-import "github.com/go-telegram-bot-api/telegram-bot-api/v5"
+import (
+	"context"
+	"github.com/go-telegram/bot/models"
+)
 
-func (c *Client) Self() tgbotapi.User {
-	return c.client.Self
+func (c *Client) Self(x context.Context) (*models.BotFullInfo, error) {
+	return c.bot.GetMe(x)
 }

@@ -10,7 +10,7 @@ func (s *Server) GetPublication(
 	x context.Context,
 	_ server.GetPublicationRequestObject,
 ) (server.GetPublicationResponseObject, error) {
-	result, e := s.service.Pending()
+	result, e := s.service.Pending(x)
 
 	if e != nil {
 		return server.GetPublication500JSONResponse(*s.answer(x, e)), nil

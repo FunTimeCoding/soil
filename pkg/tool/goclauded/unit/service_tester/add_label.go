@@ -7,7 +7,14 @@ func (o *Tester) AddLabel(
 	key string,
 	value string,
 ) string {
-	result, e := o.Label.AddLabel(sessionIdentifier, "", "", key, value)
+	result, e := o.Label.AddLabel(
+		o.t.Context(),
+		sessionIdentifier,
+		"",
+		"",
+		key,
+		value,
+	)
 	assert.NoError(o.t, e)
 
 	return result

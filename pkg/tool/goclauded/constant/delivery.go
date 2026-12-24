@@ -43,7 +43,7 @@ const (
 )
 
 const (
-	DeliveryOverLimit  = "hook delivery over its character limit"
+	DeliveryOversize   = "hook delivery over its character limit"
 	DeliveryCharacters = "characters"
 	DeliveryLimitKey   = "limit"
 	DeliveryRefused    = "%s is %d characters; summarize it to %d or fewer"

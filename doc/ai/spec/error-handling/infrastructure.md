@@ -30,7 +30,14 @@ Rendering a page and pushing an event write the response last, through
 left to read the failure. Render
 and push functions return nothing. A guarded call whose own context ended
 comes back as `caller_left` the same way (`go:pkg/peer/Guard.Attempt`): the
-caller stopped waiting, so the failure is nobody's to answer or report.
+caller stopped waiting, so the failure is nobody's to answer or report. An
+unguarded call - a store query on the caller's context - returns a bare
+`context.Canceled`, which the classifier reads as the same class, ahead of
+whatever the cancelled call failed with; it answers nginx's 499, client closed
+request (`TestCallerLeavingAnswersClientClosedUncaptured`). Postgres's own
+"query cancelled" code arriving with it stays the caller's
+(`TestCancelledCallerQueryIsCallerLeftNotTimeout`); without a cancelled
+context it is the server's statement timeout.
 
 ## Peers
 
@@ -83,7 +90,9 @@ callers. A 429 is the daemon
 throttling itself and stays unrelayed. An upstream's 503 speaks of the upstream
 - OpenBao sealed - and its own library classifies it through
 `refusal.NewTable`, so it still opens the guard
-(`TestUpstreamTableLeavesGatewayUnrelayed`).
+(`TestUpstreamTableLeavesGatewayUnrelayed`). Cloudflare's 520 to 524 say the
+site behind it is down, so the table reads them as the upstream unavailable,
+unrelayed like its 503 (`TestTableAnswersCloudflareOriginStatusesUnavailable`).
 
 A refusal or an outage is a condition rather than a fault, so its home is a
 series an alert reads. The guard counts what each caller got back - `ok`, or

@@ -1,7 +1,10 @@
 package roster
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+)
 
-func (s *Service) CallsignSession(c string) (*session.Session, error) {
-	return s.store.CallsignSession(c)
+func (s *Service) CallsignSession(x context.Context, c string) (*session.Session, error) {
+	return s.store.CallsignSession(x, c)
 }

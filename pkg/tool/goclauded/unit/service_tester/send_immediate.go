@@ -11,6 +11,7 @@ func (o *Tester) SendImmediate(
 	body string,
 ) {
 	_, e := o.Message.Send(
+		o.t.Context(),
 		name,
 		addressed(to),
 		body,

@@ -13,8 +13,8 @@ func TestRestSendRefusesUnknownDelivery(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	r, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{

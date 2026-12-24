@@ -10,7 +10,7 @@ func (o *Tester) PendingQueue(
 	var result int64
 	assert.NoError(
 		o.t,
-		o.Store.Database().Raw(
+		o.Store.Database(o.t.Context()).Raw(
 			`SELECT COUNT(*) FROM queue
 			WHERE consume_time IS NULL
 			AND COALESCE(session_identifier, '') = ?

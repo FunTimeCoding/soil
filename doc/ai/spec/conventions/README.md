@@ -4,7 +4,7 @@ How Go code reads here, beyond what the linters settle. Read the leaves before
 writing Go. `task lint` enforces and fixes what can be checked mechanically -
 one identity per file, call layout, line length - and its findings name the
 rule they apply; a file holding several identities splits with gosourced's
-`extract_to_file`.
+`split_file`.
 
 - `style.md` - nesting, function size, chaining, pointers, defer, strings
 - `constants.md` - where constants live, the vocabulary leaf, splitting

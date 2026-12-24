@@ -1,11 +1,12 @@
 package session
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
-func (s *Service) EmptyRefusal(r *session.Session) (*refusal.Refusal, error) {
+func (s *Service) EmptyRefusal(x context.Context, r *session.Session) (*refusal.Refusal, error) {
 	if _, found := s.cache.Get(r.Identifier); found {
 		return refusal.New("session has a transcript"), nil
 	}
@@ -27,7 +28,7 @@ func (s *Service) EmptyRefusal(r *session.Session) (*refusal.Refusal, error) {
 	}
 
 	for _, c := range s.emptyChecks() {
-		count, e := c.Count(r.Identifier)
+		count, e := c.Count(x, r.Identifier)
 
 		if e != nil {
 			return nil, e

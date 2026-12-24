@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
 	"github.com/funtimecoding/soil/pkg/generative/unit/session_tester"
 	"github.com/mark3labs/mcp-go/server"
@@ -15,8 +16,8 @@ func TestSelectionRemembersPerSession(t *testing.T) {
 	one := m.WithContext(t.Context(), session_tester.New("one"))
 	two := m.WithContext(t.Context(), session_tester.New("two"))
 	s := selection.New()
-	assert.NoError(t, s.Select(one, "delta"))
-	assert.NoError(t, s.Select(two, "bravo"))
+	assert.NoError(t, s.Select(one, constant.FixtureSelectedInstance))
+	assert.NoError(t, s.Select(two, constant.FixtureOtherInstance))
 	active, e := s.Active(one)
 	assert.NoError(t, e)
 	assert.String(t, "delta", active)
@@ -39,7 +40,7 @@ func TestSelectionClearForgetsSession(t *testing.T) {
 	defer errors.PanicClose(m)
 	x := m.WithContext(t.Context(), session_tester.New("one"))
 	s := selection.New()
-	assert.NoError(t, s.Select(x, "delta"))
+	assert.NoError(t, s.Select(x, constant.FixtureSelectedInstance))
 	s.Clear("one")
 	active, e := s.Active(x)
 	assert.NoError(t, e)
@@ -48,7 +49,7 @@ func TestSelectionClearForgetsSession(t *testing.T) {
 
 func TestSelectionRefusesContextWithoutSession(t *testing.T) {
 	s := selection.New()
-	assert.Error(t, s.Select(t.Context(), "delta"))
+	assert.Error(t, s.Select(t.Context(), constant.FixtureSelectedInstance))
 	_, e := s.Active(t.Context())
 	assert.StringContains(t, "no model context session", e.Error())
 }

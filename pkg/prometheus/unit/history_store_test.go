@@ -13,6 +13,7 @@ func TestTopAggregates(t *testing.T) {
 	s := h.Store
 
 	if e := s.Create(
+		t.Context(),
 		record.Record{
 			Fingerprint: "resolved1",
 			Name:        "HighMemory",
@@ -23,11 +24,12 @@ func TestTopAggregates(t *testing.T) {
 		t.Fatalf("create: %v", e)
 	}
 
-	if e := s.Resolve("", "resolved1", time.Now()); e != nil {
+	if e := s.Resolve(t.Context(), "", "resolved1", time.Now()); e != nil {
 		t.Fatalf("resolve: %v", e)
 	}
 
 	if e := s.Create(
+		t.Context(),
 		record.Record{
 			Fingerprint: "open1",
 			Name:        "DiskFull",
@@ -38,6 +40,7 @@ func TestTopAggregates(t *testing.T) {
 		t.Fatalf("create: %v", e)
 	}
 	result, e := s.Top(
+		t.Context(),
 		0,
 		window.New(time.Now().Add(-time.Hour), time.Now().Add(time.Hour)),
 	)

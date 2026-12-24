@@ -1,12 +1,25 @@
 package telegram
 
-import "github.com/go-telegram-bot-api/telegram-bot-api/v5"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/telegram/message"
+	"github.com/go-telegram/bot"
+	"github.com/go-telegram/bot/models"
+)
 
 func (c *Client) Reply(
-	p *tgbotapi.Update,
-	s string,
-) {
-	m := tgbotapi.NewMessage(p.Message.Chat.ID, s)
-	m.ReplyToMessageID = p.Message.MessageID
-	c.Send(m)
+	x context.Context,
+	m *message.Message,
+	text string,
+) error {
+	_, e := c.bot.SendMessage(
+		x,
+		&bot.SendMessageParams{
+			ChatID:          m.Raw.Chat.ID,
+			Text:            text,
+			ReplyParameters: &models.ReplyParameters{MessageID: m.Raw.ID},
+		},
+	)
+
+	return e
 }

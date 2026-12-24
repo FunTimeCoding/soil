@@ -37,7 +37,7 @@ func Readable(seconds int) string {
 	if rounded == float64(int(value)) {
 		result = fmt.Sprintf("%d %s", int(value), unit)
 	} else {
-		result = key_value.Space(floats.ToStringRounded(value), unit)
+		result = key_value.Space(floats.FormatRounded(value), unit)
 	}
 
 	if rounded > 1 {

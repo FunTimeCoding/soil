@@ -12,6 +12,11 @@ func (o *Tester) Compact(
 ) {
 	assert.NoError(
 		o.t,
-		o.Roster.RecordCompaction(sessionIdentifier, phase, trigger),
+		o.Roster.RecordCompaction(
+			o.t.Context(),
+			sessionIdentifier,
+			phase,
+			trigger,
+		),
 	)
 }

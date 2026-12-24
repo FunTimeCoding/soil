@@ -30,14 +30,16 @@ func load(root string) ([]*packages.Package, *face.Set, []string, error) {
 		}
 	}
 
-	faces := face.NewWithIndex(
-		index.New(
-			index.DefaultDirectory(system.Home()),
-			warm_forest.New(),
-			root,
-			face.Kind(),
-		),
+	faces := face.New(
 		result,
+		face.WithIndex(
+			index.New(
+				index.DefaultDirectory(system.Home()),
+				warm_forest.New(),
+				root,
+				index.WithKinds(face.Kind()),
+			),
+		),
 	)
 
 	return result, faces, failed, nil

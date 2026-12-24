@@ -12,22 +12,18 @@ func TestServiceAtPathReadsWhatEarlierOneStored(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		service_tester.New(t, service_tester.WithPath(p)).
-			Service().
-			MustPushDocument(
-				t.Context(),
-				"notes",
-				"alfa.md",
-				"# Alfa\n\nzulu.\n",
-				nil,
-			),
+		service_tester.New(t, service_tester.WithPath(p)).PushDocument(
+			t.Context(),
+			"notes",
+			"alfa.md",
+			"# Alfa\n\nzulu.\n",
+			nil,
+		),
 	)
 	assert.Integer(
 		t,
 		1,
-		service_tester.New(t, service_tester.WithPath(p)).
-			Service().
-			MustStatus().
+		service_tester.New(t, service_tester.WithPath(p)).Status().
 			TotalDocuments,
 	)
 }

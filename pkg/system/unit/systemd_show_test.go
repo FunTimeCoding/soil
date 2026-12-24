@@ -22,7 +22,7 @@ func TestParseEmptyTimestamp(t *testing.T) {
 
 func TestShowReadsFailedRun(t *testing.T) {
 	r := show.Parse(
-		show.OutputToMap(
+		show.Properties(
 			"Id=alfa.service\nLoadState=loaded\nActiveState=failed\nResult=exit-code\nExecMainExitTimestamp=@1797362305",
 		),
 	)
@@ -34,7 +34,7 @@ func TestShowReadsFailedRun(t *testing.T) {
 
 func TestShowReadsUnknownUnit(t *testing.T) {
 	r := show.Parse(
-		show.OutputToMap(
+		show.Properties(
 			"Id=bravo.service\nLoadState=not-found\nActiveState=inactive\nResult=success\nExecMainExitTimestamp=",
 		),
 	)

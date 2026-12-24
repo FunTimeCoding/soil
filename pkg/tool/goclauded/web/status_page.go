@@ -12,7 +12,7 @@ func (s *Server) statusPage(
 	w http.ResponseWriter,
 	q *http.Request,
 ) {
-	findings, e := s.roster.Findings()
+	findings, e := s.roster.Findings(q.Context())
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

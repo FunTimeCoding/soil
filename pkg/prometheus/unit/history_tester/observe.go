@@ -13,7 +13,7 @@ func (o *Tester) Observe(
 	alerts ...*alert.Alert,
 ) *outcome.Outcome {
 	o.t.Helper()
-	result, e := o.Recorder.Observe(instance, alerts, at)
+	result, e := o.Recorder.Observe(o.t.Context(), instance, alerts, at)
 	assert.NoError(o.t, e)
 
 	return result

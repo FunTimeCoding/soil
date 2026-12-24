@@ -21,6 +21,7 @@ func TestSessionPastItsWindowIsNotSweptWhenDaemonStarts(t *testing.T) {
 	later := time.Now().UTC().Add(2 * time.Hour)
 	o.Clock = func() time.Time { return later }
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),
@@ -38,5 +39,5 @@ func TestSessionPastItsWindowIsNotSweptWhenDaemonStarts(t *testing.T) {
 		w.Close()
 	}
 
-	assert.String(t, "", s.GetSession("session-1").TimedOut)
+	assert.String(t, "", s.GetSession("session-1").TimeoutKind)
 }

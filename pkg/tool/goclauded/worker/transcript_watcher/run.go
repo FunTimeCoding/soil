@@ -38,7 +38,7 @@ func (w *Watcher) run(y context.Context) {
 			debounce.Reset(1 * time.Second)
 		case <-debounce.C:
 			if len(w.changed) > 0 {
-				w.recovery.RunContext(y, w.scanChanged)
+				w.recovery.RunContext(y, func() { w.scanChanged(y) })
 			}
 		case f, okay := <-w.notifier.Errors:
 			if !okay {

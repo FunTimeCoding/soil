@@ -17,7 +17,7 @@ func (s *Service) AwaitCallsign(
 	defer t.Stop()
 
 	for {
-		callsign, e := s.store.LiveCallsign(sessionIdentifier, since)
+		callsign, e := s.store.LiveCallsign(x, sessionIdentifier, since)
 
 		if e != nil {
 			return "", e

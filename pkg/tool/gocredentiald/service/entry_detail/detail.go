@@ -7,5 +7,5 @@ type Detail struct {
 	Path       string
 	Title      string
 	Fields     map[string]string
-	ModifiedAt time.Time
+	ModifyTime time.Time
 }

@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/chat/telegram/database/user"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/telegram/database/user"
+)
 
 func (s *Store) SaveUser(
+	x context.Context,
 	identifier int64,
 	name string,
 ) error {
@@ -10,7 +14,7 @@ func (s *Store) SaveUser(
 	u.Name = name
 	u.Identifier = identifier
 
-	return s.database.
+	return s.database.WithContext(x).
 		Where("identifier = ?", identifier).
 		FirstOrCreate(u).Error
 }

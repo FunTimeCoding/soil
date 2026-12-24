@@ -9,11 +9,14 @@ func (s *Server) PostContext(
 	x context.Context,
 	r server.PostContextRequestObject,
 ) (server.PostContextResponseObject, error) {
-	s.service.AddContext(
+	if e := s.service.AddContext(
+		x,
 		r.Body.Collection,
 		r.Body.PathPrefix,
 		r.Body.Description,
-	)
+	); e != nil {
+		return server.PostContext500JSONResponse(*s.answer(x, e)), nil
+	}
 
 	return server.PostContext200Response{}, nil
 }

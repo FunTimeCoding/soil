@@ -27,7 +27,7 @@ func (s *Service) update(
 				return e
 			}
 
-			if f := s.apply(p.Scores, m); f != nil {
+			if f := s.apply(x, p.Scores, m); f != nil {
 				return f
 			}
 
@@ -43,5 +43,5 @@ func (s *Service) update(
 
 	m.Synced = now
 
-	return s.apply(nil, m)
+	return s.apply(x, nil, m)
 }

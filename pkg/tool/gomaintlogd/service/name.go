@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+)
 
-func (s *Service) name(entries ...*entry.Entry) error {
-	names, e := s.store.KnownNames(entries...)
+func (s *Service) name(x context.Context, entries ...*entry.Entry) error {
+	names, e := s.store.KnownNames(x, entries...)
 
 	if e != nil {
 		return e

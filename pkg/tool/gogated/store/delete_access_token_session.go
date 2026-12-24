@@ -6,9 +6,9 @@ import (
 )
 
 func (s *Store) DeleteAccessTokenSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 ) error {
-	return s.mapper.Where("signature = ?", signature).
+	return s.database(x).Where("signature = ?", signature).
 		Delete(access_token.Stub()).Error
 }

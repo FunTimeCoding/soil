@@ -11,6 +11,11 @@ const (
 )
 
 const (
+	WorkspaceEnvironment = "GOWORK"
+	WorkspaceFile        = "go.work"
+)
+
+const (
 	KeeperStandard = "stdlib"
 	KeeperOwn      = "own"
 	KeeperDeeper   = "deeper"

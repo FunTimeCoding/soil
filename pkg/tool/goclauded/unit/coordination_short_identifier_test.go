@@ -11,9 +11,13 @@ import (
 func TestShortIdentifierSurvivesDisplayPaths(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("tiny")
-	s.Store.Store.UpdateFields(
-		"tiny",
-		map[string]any{"turn_count": 4, "lines": 20},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"tiny",
+			map[string]any{"turn_count": 4, "lines": 20},
+		),
 	)
 	a := s.NewSession()
 	a.Announce("short identifier")

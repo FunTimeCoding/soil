@@ -21,7 +21,7 @@ import (
 type Entry struct {
 	Identifier string    `json:"identifier"`
 	Locator    string    `json:"locator"`
-	ModifiedAt time.Time `json:"modified_at"`
+	ModifyTime time.Time `json:"modify_time"`
 	Path       string    `json:"path"`
 	Title      string    `json:"title"`
 	User       string    `json:"user"`

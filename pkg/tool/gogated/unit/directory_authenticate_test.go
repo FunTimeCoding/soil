@@ -14,7 +14,7 @@ import (
 func TestLocalUserNeverReachesDirectory(t *testing.T) {
 	d := mock_client.New("")
 	b := base.New(t, base.WithDirectory(d))
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	row, e := b.Service().AuthenticateUser(
 		t.Context(),
 		constant.FixtureMail,
@@ -186,7 +186,7 @@ func TestDirectoryUnreachableRefuses(t *testing.T) {
 	d := mock_client.New("")
 	b := base.New(t, base.WithDirectory(d))
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	_, e := b.Service().AuthenticateUser(
 		t.Context(),
 		"member@example.test",

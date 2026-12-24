@@ -12,6 +12,7 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	renameHostSchema(d)
+	renameMomentColumns(d)
 	errors.Panic(d.AutoMigrate(workload.Stub()))
 	errors.Panic(d.AutoMigrate(lease.Stub()))
 	errors.Panic(d.AutoMigrate(power_state.Stub()))

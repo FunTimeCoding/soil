@@ -21,7 +21,7 @@ func (s *Service) renamePackageClauseBody(
 	newName string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 
 	if !token.IsIdentifier(newName) {
 		return commit.FailValidation(

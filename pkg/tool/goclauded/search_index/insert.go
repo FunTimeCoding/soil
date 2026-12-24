@@ -1,16 +1,18 @@
 package search_index
 
 import (
+	"context"
 	"database/sql"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/entry"
 )
 
 func insert(
+	x context.Context,
 	t *sql.Tx,
 	n *entry.Entry,
-) {
-	r, e := t.Exec(
+) error {
+	r, e := t.ExecContext(
+		x,
 		"INSERT INTO block (identifier, session, turn, role, kind, turn_time) VALUES (?, ?, ?, ?, ?, ?)",
 		n.Identifier,
 		n.Session,
@@ -19,13 +21,23 @@ func insert(
 		n.Kind,
 		n.TurnTime,
 	)
-	errors.Panic(e)
-	row, e := r.LastInsertId()
-	errors.Panic(e)
-	_, e = t.Exec(
+
+	if e != nil {
+		return e
+	}
+
+	row, f := r.LastInsertId()
+
+	if f != nil {
+		return f
+	}
+
+	_, g := t.ExecContext(
+		x,
 		"INSERT INTO block_text (rowid, body) VALUES (?, ?)",
 		row,
 		n.Body,
 	)
-	errors.Panic(e)
+
+	return g
 }

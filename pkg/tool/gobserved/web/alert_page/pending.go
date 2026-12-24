@@ -12,7 +12,7 @@ import (
 func Pending(o *overview.Overview) gomponents.Node {
 	var nodes []gomponents.Node
 
-	for _, i := range o.RulesDown {
+	for _, i := range o.UnreachableRuleInstances {
 		nodes = append(
 			nodes,
 			component.Alert(fmt.Sprintf("Prometheus of %s is unreachable.", i)),

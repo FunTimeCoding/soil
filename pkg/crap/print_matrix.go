@@ -44,11 +44,7 @@ func printMatrix(
 		).Right(0, 1)
 
 		for _, l := range m.Loads() {
-			t.Add(
-				integers.ToString(l.Alone),
-				integers.ToString(l.Total),
-				l.Test,
-			)
+			t.Add(integers.Format(l.Alone), integers.Format(l.Total), l.Test)
 		}
 
 		t.Print()

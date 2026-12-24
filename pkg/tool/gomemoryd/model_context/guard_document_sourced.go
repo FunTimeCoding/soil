@@ -1,14 +1,16 @@
 package model_context
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
 func (s *Server) guardDocumentSourced(
+	x context.Context,
 	identifier int64,
 ) (*mcp.CallToolResult, error) {
-	m, e := s.service.GetMemory(identifier)
+	m, e := s.service.GetMemory(x, identifier)
 
 	if e != nil {
 		return nil, nil

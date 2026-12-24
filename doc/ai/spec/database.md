@@ -23,7 +23,6 @@ goes through an opener, and the `restricted_call` analyzer holds that line.
 | `lite.New` | sqlite for gorm |
 | `connection.New` | sqlite for raw `go:database/sql` |
 | `relational.NewMapper` | postgres for gorm |
-| `relational.New` | postgres with the pgx pool, for querying outside gorm |
 | `lite.NewMemory`, `connection.NewMemory` | in-memory sqlite for tests |
 | `connection.NewForeign` | another program's sqlite file, left as found |
 
@@ -47,9 +46,7 @@ d := relational.Open(l, o.PostgresLocator, o.LitePath)
 migrate.AutoMigrate(d)
 ```
 
-The openers log which backend they opened, so call sites don't. The one
-exception is `relational.New`, which is silent: a daemon using it as its
-store logs `go:pkg/relational/constant.PostgresMessage` itself.
+The openers log which backend they opened, so call sites don't.
 
 `POSTGRES_LOCATOR` names one daemon's own database and is set per daemon from
 its secret. It stays out of shell profiles and `.envrc`, because any

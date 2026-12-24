@@ -28,7 +28,7 @@ func (c *Client) Post(
 		return nil, f
 	}
 
-	result := toMessages([]response.Message{sent})
+	result := importMessages([]response.Message{sent})
 
 	if len(result) == 0 {
 		return nil, fmt.Errorf(

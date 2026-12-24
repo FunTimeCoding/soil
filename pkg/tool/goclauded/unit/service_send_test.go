@@ -36,7 +36,7 @@ func TestSendBroadcast(t *testing.T) {
 	assert.Count(t, 1, entries)
 	messages := s.ReadMessages(*entries[0].MessageIdentifier)
 	assert.String(t, "deploying now", messages[0].Body)
-	assert.String(t, "", messages[0].ToName)
+	assert.String(t, "", messages[0].Recipient)
 }
 
 func TestSendReachesEveryNamedRecipient(t *testing.T) {
@@ -45,6 +45,7 @@ func TestSendReachesEveryNamedRecipient(t *testing.T) {
 	r2 := s.Check("session-2")
 	r3 := s.Check("session-3")
 	_, e := s.Message.Send(
+		t.Context(),
 		r1.Callsign,
 		[]string{r2.Callsign, r3.Callsign},
 		"alfa",
@@ -69,6 +70,7 @@ func TestUnknownRecipientRefusesWholeSend(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Check("session-2")
 	_, e := s.Message.Send(
+		t.Context(),
 		r1.Callsign,
 		[]string{r2.Callsign, "Nobody"},
 		"bravo",
@@ -91,11 +93,12 @@ func TestBroadcastSkipsItsSenderAndQuietSessions(t *testing.T) {
 	s.Check("session-2")
 	r3 := s.Check("session-3")
 	_, e := s.Label.SetLabel(
+		t.Context(),
 		"session-3",
 		r3.Callsign,
 		r3.Callsign,
 		constant.BroadcastLabel,
-		constant.BroadcastOff,
+		constant.BroadcastDisabled,
 	)
 	assert.NoError(t, e)
 	s.Send(r1.Callsign, "", "charlie")
@@ -117,11 +120,12 @@ func TestNamedQuietSessionIsStillReached(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Check("session-2")
 	_, e := s.Label.SetLabel(
+		t.Context(),
 		"session-2",
 		r2.Callsign,
 		r2.Callsign,
 		constant.BroadcastLabel,
-		constant.BroadcastOff,
+		constant.BroadcastDisabled,
 	)
 	assert.NoError(t, e)
 	s.Send(r1.Callsign, r2.Callsign, "delta")
@@ -141,6 +145,7 @@ func TestImmediateWakesEveryNamedRecipient(t *testing.T) {
 	r2 := s.Check("session-2")
 	r3 := s.Check("session-3")
 	result, e := s.Message.Send(
+		t.Context(),
 		r1.Callsign,
 		[]string{r2.Callsign, r3.Callsign},
 		"echo",
@@ -148,10 +153,18 @@ func TestImmediateWakesEveryNamedRecipient(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, result.Held)
-	two, f := s.Message.DrainImmediateQueue("session-2", r2.Callsign)
+	two, f := s.Message.DrainImmediateQueue(
+		t.Context(),
+		"session-2",
+		r2.Callsign,
+	)
 	assert.NoError(t, f)
 	assert.Count(t, 1, two)
-	three, g := s.Message.DrainImmediateQueue("session-3", r3.Callsign)
+	three, g := s.Message.DrainImmediateQueue(
+		t.Context(),
+		"session-3",
+		r3.Callsign,
+	)
 	assert.NoError(t, g)
 	assert.Count(t, 1, three)
 }

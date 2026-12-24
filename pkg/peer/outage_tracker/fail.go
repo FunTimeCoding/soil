@@ -18,13 +18,13 @@ func (r *Tracker) Fail(
 		r.states[name] = h
 	}
 
-	if h.Down {
+	if h.Unreachable {
 		return nil
 	}
 
-	h.Down = true
-	h.Since = r.clock()
+	h.Unreachable = true
+	h.StartTime = r.clock()
 	h.Reason = reason
 
-	return outage_edge.Down(name, reason)
+	return outage_edge.Start(name, reason)
 }

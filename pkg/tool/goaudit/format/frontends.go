@@ -25,7 +25,7 @@ func Frontends(frontends []*matrix.Frontend) string {
 			f.Theme,
 			mark(f.Style),
 			pairMark(f.Palette, f.PaletteRoute),
-			integers.ToString(f.Items),
+			integers.Format(f.Items),
 			mark(f.Live),
 			pairMark(f.Favicon, f.FaviconRoute),
 		)

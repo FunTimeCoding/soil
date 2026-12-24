@@ -8,14 +8,17 @@ import (
 )
 
 func (c *Context) WebhookAttribute() []slog.Attr {
-	b := c.Body()
 	result := append(
 		c.Attribute(),
-		slog.Int(constant.TelemetryBodySize, len(b)),
-		slog.String(constant.TelemetryBody, b),
+		slog.Int(constant.TelemetryBodySize, len(c.Body())),
+		slog.String(constant.TelemetryBody, c.loggedBody()),
 	)
 
 	for k, v := range c.request.Header {
+		if c.credentialHeader(k) {
+			v = []string{constant.TelemetryRedacted}
+		}
+
 		result = append(
 			result,
 			slog.Any(

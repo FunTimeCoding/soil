@@ -139,10 +139,6 @@ func TestOfDay(t *testing.T) {
 	assert.Integer(t, 3600, second.DayOffset(one))
 }
 
-func TestToClock(t *testing.T) {
-	assert.String(t, "00:00", second.ToClock(0))
-}
-
 func TestMonthsBetweenAcrossYears(t *testing.T) {
 	assert.Integer(
 		t,

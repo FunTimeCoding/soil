@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) ListRelated(identifier int64) ([]memory_record.Related, error) {
-	rows, e := s.database.Query(
+func (s *Store) ListRelated(x context.Context, identifier int64) ([]memory_record.Related, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT m.identifier, m.name, m.description, m.scope, r.type
 		FROM memory_relation r
 		JOIN memory m ON m.identifier = CASE
@@ -46,7 +48,7 @@ func (s *Store) ListRelated(identifier int64) ([]memory_record.Related, error) {
 	}
 
 	for i := range result {
-		result[i].Tags = s.memoryTags(result[i].Identifier)
+		result[i].Tags = s.memoryTags(x, result[i].Identifier)
 	}
 
 	return result, nil

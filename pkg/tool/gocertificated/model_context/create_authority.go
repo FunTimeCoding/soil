@@ -30,7 +30,7 @@ func (s *Server) createAuthority(
 	}
 
 	optionalNumber(&b.ValidYear, a.ValidYear)
-	result, e := s.service.CreateAuthority(b)
+	result, e := s.service.CreateAuthority(x, b)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -32,7 +32,7 @@ func TestBreakResultEmptyExpectMeansKilled(t *testing.T) {
 	)
 	assert.False(
 		t,
-		break_result.New("endless_ratio", "", constant.StatusTimedOut).Missed(),
+		break_result.New("endless_ratio", "", constant.StatusTimeout).Missed(),
 	)
 }
 

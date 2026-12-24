@@ -25,7 +25,7 @@ func (s *Server) ListWorkloads(
 		f.Package(*r.Params.Package)
 	}
 
-	v, e := s.service.Workloads(f)
+	v, e := s.service.Workloads(x, f)
 
 	if e != nil {
 		return server.ListWorkloads500JSONResponse(*s.answer(x, e)), nil

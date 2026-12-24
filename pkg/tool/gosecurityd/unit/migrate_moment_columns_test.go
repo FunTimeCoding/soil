@@ -13,8 +13,8 @@ import (
 
 func TestMigrationKeepsFlagTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
-	migrate.AutoMigrate(d)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(t.Context()))
+	migrate.AutoMigrate(d.WithContext(t.Context()))
 	var v []*flag.Flag
 	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)
@@ -36,7 +36,7 @@ func TestMigrationKeepsFlagTimesUnderNewColumns(t *testing.T) {
 
 func TestMigrationKeepsSystemTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(t.Context()))
 	var v []*system.System
 	assert.NoError(t, d.Find(&v).Error)
 	assert.Count(t, 1, v)

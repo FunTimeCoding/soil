@@ -11,7 +11,7 @@ func fromSection(
 	root string,
 	s client.CheckSection,
 ) *output.Results {
-	result := output.NewResultsWithDirectory(root)
+	result := output.NewResults(root)
 	result.Header = s.Header
 
 	for _, c := range s.Entries {

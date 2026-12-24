@@ -10,7 +10,7 @@ func (s *Server) relationsPage(
 	w http.ResponseWriter,
 	q *http.Request,
 ) {
-	relations, e := s.service.VisibleRelations()
+	relations, e := s.service.VisibleRelations(q.Context())
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

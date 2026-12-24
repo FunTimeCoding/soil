@@ -6,5 +6,5 @@ type Entry struct {
 	Callsign   string
 	Identifier string
 	LastSeen   time.Time
-	OnRoster   bool
+	Listed     bool
 }

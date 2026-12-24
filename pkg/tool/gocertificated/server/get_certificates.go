@@ -35,7 +35,7 @@ func (s *Server) GetCertificates(
 		f.Limit(*r.Params.Limit)
 	}
 
-	result, e := s.service.Certificates(f)
+	result, e := s.service.Certificates(x, f)
 
 	if validation.Is(e) {
 		return server.GetCertificates400JSONResponse(*error_response.New(e)), nil

@@ -1,15 +1,17 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
 func (s *Store) allEmbeddings(
+	x context.Context,
 	collection string,
 	metadata map[string]string,
-) []record.EmbeddingCandidate {
+) ([]record.EmbeddingCandidate, error) {
 	sql := `
 		SELECT
 			d.collection || '/' || d.path AS filepath,
@@ -36,31 +38,39 @@ func (s *Store) allEmbeddings(
 		arguments = append(arguments, collection)
 	}
 
-	rows, e := s.database.Query(sql, arguments...)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+	rows, e := s.database.QueryContext(x, sql, arguments...)
+
+	if e != nil {
+		return nil, e
+	}
+
+	defer errors.LogClose(rows)
 	var result []record.EmbeddingCandidate
 
 	for rows.Next() {
 		var c record.EmbeddingCandidate
 		var blob []byte
-		errors.Panic(
-			rows.Scan(
-				&c.FilePath,
-				&c.Collection,
-				&c.Path,
-				&c.Title,
-				&c.Hash,
-				&c.Body,
-				&c.Position,
-				&blob,
-			),
-		)
-		c.Vector = bytesToFloat32(blob)
+
+		if f := rows.Scan(
+			&c.FilePath,
+			&c.Collection,
+			&c.Path,
+			&c.Title,
+			&c.Hash,
+			&c.Body,
+			&c.Position,
+			&blob,
+		); f != nil {
+			return nil, f
+		}
+
+		c.Vector = decodeVector(blob)
 		result = append(result, c)
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return nil, g
+	}
 
-	return result
+	return result, nil
 }

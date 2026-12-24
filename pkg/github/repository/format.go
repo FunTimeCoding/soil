@@ -10,6 +10,6 @@ func (r *Repository) Format(f *option.Format) string {
 	return status.New(f).String(
 		r.Owner,
 		r.Name,
-		r.CreatedAt.Format(timeConstant.DateMinute),
+		r.CreateTime.Format(timeConstant.DateMinute),
 	).RawList(r).Format()
 }

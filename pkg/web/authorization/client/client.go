@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"crypto/cipher"
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/funtimecoding/soil/pkg/face"
@@ -18,7 +19,7 @@ type Client struct {
 	callbackLocator string
 	scope           string
 	secure          bool
-	authenticated   func(*signed_user.User) error
+	authenticated   func(context.Context, *signed_user.User) error
 	seal            cipher.AEAD
 	requester       *requester.Requester
 	reporter        face.Reporter

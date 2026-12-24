@@ -44,7 +44,7 @@ type MergeRequestForge interface {
 		project int64,
 		identifier int64,
 	) ([]*discussion.Discussion, error)
-	ReplyToDiscussion(
+	Reply(
 		x context.Context,
 		project int64,
 		identifier int64,

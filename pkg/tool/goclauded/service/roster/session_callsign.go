@@ -1,5 +1,7 @@
 package roster
 
-func (s *Service) SessionCallsign(identifier string) (string, error) {
-	return s.store.SessionCallsign(identifier)
+import "context"
+
+func (s *Service) SessionCallsign(x context.Context, identifier string) (string, error) {
+	return s.store.SessionCallsign(x, identifier)
 }

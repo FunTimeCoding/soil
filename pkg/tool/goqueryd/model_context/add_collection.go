@@ -25,7 +25,10 @@ func (s *Server) addCollection(
 	}
 
 	pattern := q.GetString(constant.Pattern, "")
-	s.service.AddCollection(name, path, pattern)
+
+	if g := s.service.AddCollection(x, name, path, pattern); g != nil {
+		return s.answer(x, g)
+	}
 
 	return response.Success("collection %s added", name)
 }

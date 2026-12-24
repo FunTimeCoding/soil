@@ -7,9 +7,9 @@ func (s *Service) RemoveTags(
 	identifier int64,
 	tags []string,
 ) error {
-	if e := s.store.RemoveTags(identifier, tags); e != nil {
+	if e := s.store.RemoveTags(x, identifier, tags); e != nil {
 		return e
 	}
 
-	return s.reindex(x, identifier)
+	return s.reindex(context.WithoutCancel(x), identifier)
 }

@@ -14,6 +14,7 @@ func (s *Server) Moment(
 	assert.NoError(
 		s.t,
 		s.Store.Store.LogEvent(
+			s.t.Context(),
 			sessionIdentifier,
 			constant.Moment,
 			name,

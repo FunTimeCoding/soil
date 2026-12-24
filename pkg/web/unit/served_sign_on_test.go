@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
@@ -55,7 +56,7 @@ func TestServedSignInReachesMountedHook(t *testing.T) {
 	s.Serve(
 		func(g *guard.Mux) {
 			g.Authenticated(
-				func(u *signed_user.User) error {
+				func(_ context.Context, u *signed_user.User) error {
 					signed = append(signed, u)
 
 					return nil

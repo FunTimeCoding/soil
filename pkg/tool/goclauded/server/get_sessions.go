@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/enriched_session"
 	"time"
 )
 
@@ -23,13 +24,14 @@ func (s *Server) GetSessions(
 	}
 
 	peek := r.Params.Peek != nil && *r.Params.Peek
-	list := s.roster.EnrichedSessions
+	var sessions []*enriched_session.Session
+	var e error
 
 	if r.Params.Unnamed != nil && *r.Params.Unnamed {
-		list = s.roster.UnnamedSessions
+		sessions, e = s.roster.UnnamedSessions(x, limit, offset)
+	} else {
+		sessions, e = s.roster.EnrichedSessions(x, limit, offset)
 	}
-
-	sessions, e := list(limit, offset)
 
 	if e != nil {
 		return server.GetSessions500JSONResponse(*s.answer(x, e)), nil
@@ -41,7 +43,7 @@ func (s *Server) GetSessions(
 		identifiers = append(identifiers, i.Identifier)
 	}
 
-	labels, f := s.label.SessionLabels(identifiers)
+	labels, f := s.label.SessionLabels(x, identifiers)
 
 	if f != nil {
 		return server.GetSessions500JSONResponse(*s.answer(x, f)), nil

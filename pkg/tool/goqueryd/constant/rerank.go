@@ -15,7 +15,7 @@ const (
 	EmbedTokenizerUnset        = "%s not set - fetch nomic's tokenizer: curl -L --create-dirs -o %s %s"
 	EmbedTokenizerUnreadable   = "%s: %w - fetch nomic's tokenizer: curl -L --create-dirs -o %s %s"
 	EmbedWindow                = 2048
-	EmbedOverWindow            = "over the embedder's window: %d tokens against %d"
+	EmbedOversize              = "over the embedder's window: %d tokens against %d"
 	NoChunkPosition            = -1
 	MockRerankerName           = "mock"
 )

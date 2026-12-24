@@ -1,7 +1,9 @@
 package session
 
-func (s *Service) DeleteHash(identifier string) string {
-	r, found, e := s.store.FindSession(identifier)
+import "context"
+
+func (s *Service) DeleteHash(x context.Context, identifier string) string {
+	r, found, e := s.store.FindSession(x, identifier)
 
 	if e != nil || !found {
 		return ""

@@ -3,6 +3,7 @@ package unit
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
 	"time"
@@ -14,11 +15,7 @@ func TestAwaitCallsignHoldsUntilSessionTakesPrompt(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.AwaitCallsign(
-			service_tester.Cancelled(),
-			"session-1",
-			s.Store.Clock()(),
-		),
+		s.AwaitCallsign(t.Context(), "session-1", s.Store.Clock()(), 0),
 	)
 }
 
@@ -29,7 +26,7 @@ func TestAwaitCallsignReturnsOnPromptAfterChannelStarted(t *testing.T) {
 	assert.String(
 		t,
 		r.Callsign,
-		s.AwaitCallsign(service_tester.Cancelled(), "session-1", since),
+		s.AwaitCallsign(t.Context(), "session-1", since, 0),
 	)
 }
 
@@ -40,11 +37,7 @@ func TestAwaitCallsignIgnoresPromptOlderThanChannel(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.AwaitCallsign(
-			service_tester.Cancelled(),
-			"session-1",
-			s.Store.Clock()(),
-		),
+		s.AwaitCallsign(t.Context(), "session-1", s.Store.Clock()(), 0),
 	)
 }
 
@@ -56,7 +49,7 @@ func TestAwaitCallsignNeedsNoAnnounce(t *testing.T) {
 	assert.String(
 		t,
 		r.Callsign,
-		s.AwaitCallsign(service_tester.Cancelled(), "session-1", since),
+		s.AwaitCallsign(t.Context(), "session-1", since, 0),
 	)
 }
 
@@ -67,7 +60,12 @@ func TestAwaitCallsignWakesOnNextPrompt(t *testing.T) {
 	since := s.Store.Clock()()
 	result := make(chan string, 1)
 	go func() {
-		result <- s.AwaitCallsign(context.Background(), "session-1", since)
+		result <- s.AwaitCallsign(
+			t.Context(),
+			"session-1",
+			since,
+			constant.ChannelHold,
+		)
 	}()
 
 	select {
@@ -90,10 +88,15 @@ func TestAwaitCallsignWakesOnNextPrompt(t *testing.T) {
 func TestAwaitCallsignReleasesWhenCallerGoesAway(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("session-1")
-	x, cancel := context.WithCancel(context.Background())
+	x, cancel := context.WithCancel(t.Context())
 	result := make(chan string, 1)
 	go func() {
-		result <- s.AwaitCallsign(x, "session-1", s.Store.Clock()())
+		result <- s.AwaitCallsign(
+			x,
+			"session-1",
+			s.Store.Clock()(),
+			constant.ChannelHold,
+		)
 	}()
 	s.AwaitSubscribers(1)
 	cancel()
@@ -112,9 +115,10 @@ func TestAwaitCallsignReleasesWhenServiceStops(t *testing.T) {
 	result := make(chan string, 1)
 	go func() {
 		result <- s.AwaitCallsign(
-			context.Background(),
+			t.Context(),
 			"session-1",
 			s.Store.Clock()(),
+			constant.ChannelHold,
 		)
 	}()
 	s.AwaitSubscribers(1)

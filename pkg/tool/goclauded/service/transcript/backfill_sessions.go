@@ -1,7 +1,19 @@
 package transcript
 
-func (s *Service) BackfillSessions() {
-	for _, e := range s.store.UnenrichedSessions() {
-		s.RefreshCached(e.Identifier)
+import "context"
+
+func (s *Service) BackfillSessions(x context.Context) error {
+	sessions, e := s.store.UnenrichedSessions(x)
+
+	if e != nil {
+		return e
 	}
+
+	for _, v := range sessions {
+		if f := s.RefreshCached(x, v.Identifier); f != nil {
+			s.reporter.CaptureException(f)
+		}
+	}
+
+	return nil
 }

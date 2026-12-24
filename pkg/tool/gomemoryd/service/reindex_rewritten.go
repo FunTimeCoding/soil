@@ -9,7 +9,7 @@ func (s *Service) reindexRewritten(x context.Context, identifiers []int64) ([]*m
 	var result []*memory_record.Memory
 
 	for _, identifier := range identifiers {
-		m, e := s.store.GetMemory(identifier)
+		m, e := s.store.GetMemory(x, identifier)
 
 		if e != nil {
 			return nil, e

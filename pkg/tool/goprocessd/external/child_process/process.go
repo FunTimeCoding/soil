@@ -8,14 +8,14 @@ import (
 )
 
 type Process struct {
-	Name                string
-	Command             string
-	ColorIndex          int
-	handle              *process.Process
-	logger              *output_log.Logger
-	stoppedBySupervisor bool
-	waitError           error
-	started             time.Time
-	mutex               sync.Mutex
-	condition           *sync.Cond
+	Name              string
+	Command           string
+	ColorIndex        int
+	handle            *process.Process
+	logger            *output_log.Logger
+	supervisorStopped bool
+	waitError         error
+	started           time.Time
+	mutex             sync.Mutex
+	condition         *sync.Cond
 }

@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomonitord/store/claim"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomonitord/store/claim"
+)
 
 func (s *Service) ClaimItem(
+	x context.Context,
 	item string,
 	owner string,
 ) (*claim.Claim, error) {
@@ -10,5 +14,5 @@ func (s *Service) ClaimItem(
 		return nil, e
 	}
 
-	return s.store.ClaimItem(item, owner)
+	return s.store.ClaimItem(x, item, owner)
 }

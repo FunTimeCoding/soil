@@ -11,7 +11,7 @@ import (
 func TestServedHistoryRecordsOverviewRead(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -33,7 +33,7 @@ func TestServedHistoryRecordsOverviewRead(t *testing.T) {
 func TestServedHistoryCursorWalksForward(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -68,7 +68,7 @@ func TestServedHistoryCursorWalksForward(t *testing.T) {
 func TestServedHistoryFeedFollowsNextLink(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -94,7 +94,7 @@ func TestServedHistoryFeedFollowsNextLink(t *testing.T) {
 func TestServedHistoryResolvesGoneAlert(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -116,7 +116,7 @@ func TestServedHistoryResolvesGoneAlert(t *testing.T) {
 func TestServedHistoryByIdentifierSkipsUnknown(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -133,7 +133,7 @@ func TestServedHistoryByIdentifierSkipsUnknown(t *testing.T) {
 }
 
 func TestServedHistoryRefusesTwoSelectors(t *testing.T) {
-	s := base.New(t, base.SkipGrafana())
+	s := base.New(t, base.WithSkipGrafana())
 	_, e := s.DaemonClient().GetHistory(
 		t.Context(),
 		&client.GetHistoryParams{Name: new("Charlie"), After: new(0)},
@@ -148,7 +148,7 @@ func TestServedHistoryRefusesTwoSelectors(t *testing.T) {
 func TestServedHistoryTopCountsByName(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -172,7 +172,7 @@ func TestServedHistoryTopCountsByName(t *testing.T) {
 func TestServedHistoryStatusBeforeAnyRead(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	v, e := s.DaemonClient().GetHistoryStatus(t.Context())

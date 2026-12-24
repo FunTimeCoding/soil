@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -22,7 +21,7 @@ func TestStatusReportsNothingWhenSound(t *testing.T) {
 		a.Client.MustCallTool(constant.Status, map[string]any{}),
 	)
 	c := s.RESTClient()
-	response, e := c.GetStatusWithResponse(context.Background())
+	response, e := c.GetStatusWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, response.JSON200.Findings)
 }
@@ -32,6 +31,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"",
 			"Nobody",
 			constant.QueueTimeout,
@@ -44,7 +44,7 @@ func TestStatusReportsFindingsAcrossSurfaces(t *testing.T) {
 	assert.StringContains(t, "unowned_queue", result)
 	assert.StringContains(t, "Nobody", result)
 	c := s.RESTClient()
-	response, e := c.GetStatusWithResponse(context.Background())
+	response, e := c.GetStatusWithResponse(t.Context())
 	assert.NoError(t, e)
 	var unowned []client.FindingEntry
 

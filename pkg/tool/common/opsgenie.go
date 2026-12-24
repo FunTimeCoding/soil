@@ -40,12 +40,12 @@ func Opsgenie() *opsgenie.Client {
 	}
 
 	result.ShortUser(mail_address.LocalPart)
-	result.DescriptionToName(
+	result.NameAlias(
 		func(s string) string {
 			return s
 		},
 	)
-	result.TagToTeam(
+	result.TeamAlias(
 		func(s []string) string {
 			return ""
 		},

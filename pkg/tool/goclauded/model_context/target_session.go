@@ -23,7 +23,7 @@ func (s *Server) targetSession(
 		return c.SessionIdentifier, nil, nil
 	}
 
-	r, f := s.roster.ResolveSessionIdentifier(target)
+	r, f := s.roster.ResolveSessionIdentifier(x, target)
 
 	if f != nil {
 		result, e := s.answer(x, f)

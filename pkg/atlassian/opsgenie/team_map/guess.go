@@ -12,8 +12,8 @@ func (m *Map) Guess(
 ) *team.Team {
 	var name string
 
-	if m.tagToName != nil {
-		name = m.tagToName(a.Tags)
+	if m.nameAlias != nil {
+		name = m.nameAlias(a.Tags)
 	}
 
 	if name == "" {

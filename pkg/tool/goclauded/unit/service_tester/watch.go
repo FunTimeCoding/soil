@@ -8,6 +8,7 @@ import (
 func (o *Tester) Watch(sessionIdentifier string) string {
 	callsign := o.Check(sessionIdentifier).Callsign
 	_, e := o.Label.SetLabel(
+		o.t.Context(),
 		sessionIdentifier,
 		callsign,
 		callsign,

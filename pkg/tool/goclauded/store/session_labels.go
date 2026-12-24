@@ -1,11 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
 )
 
 func (s *Store) SessionLabels(
+	x context.Context,
 	sessionIdentifiers []string,
 ) (map[string][]label.Label, error) {
 	result := map[string][]label.Label{}
@@ -15,7 +17,10 @@ func (s *Store) SessionLabels(
 	}
 
 	var rows []label.Label
-	e := s.database.Where("session_identifier IN ?", sessionIdentifiers).Order(
+	e := s.database.WithContext(x).Where(
+		"session_identifier IN ?",
+		sessionIdentifiers,
+	).Order(
 		constant.Key,
 	).Order(
 		constant.Value,

@@ -13,6 +13,7 @@ type Watcher struct {
 	scope  *cancel_scope.Scope
 	rescan func(context.Context) []error
 	sync   func(
+		context.Context,
 		string,
 		string,
 	)

@@ -1,6 +1,7 @@
 package runner
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
@@ -10,6 +11,7 @@ import (
 )
 
 func (r *Runner) Pause(
+	x context.Context,
 	reason string,
 	end *time.Time,
 ) (*pause.Pause, error) {
@@ -24,7 +26,7 @@ func (r *Runner) Pause(
 	now := time.Now()
 
 	if end != nil && !end.After(now) {
-		return nil, validation.New(constant.RunnerPausePast)
+		return nil, validation.New(constant.RunnerPauseExpired)
 	}
 
 	if end != nil && end.Sub(now) > constant.RunnerPauseLongest {
@@ -35,11 +37,11 @@ func (r *Runner) Pause(
 	}
 
 	p := pause.Stub()
-	p.CreatedAt = now
+	p.Start = now
 	p.Reason = reason
 	p.End = end
 
-	if e := r.pauses.Set(p); e != nil {
+	if e := r.pauses.Set(x, p); e != nil {
 		return nil, e
 	}
 

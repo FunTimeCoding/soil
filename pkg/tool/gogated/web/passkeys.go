@@ -14,7 +14,7 @@ func (s *Server) passkeys(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	rows, e := s.service.UserPasskeys(guard.Subject(r))
+	rows, e := s.service.UserPasskeys(r.Context(), guard.Subject(r))
 	errors.Panic(e)
 	content := []gomponents.Node{
 		html.H1(gomponents.Textf("Passkeys (%d)", len(rows))),

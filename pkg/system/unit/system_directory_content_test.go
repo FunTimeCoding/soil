@@ -19,6 +19,7 @@ func TestDirectoryContent(t *testing.T) {
 			"disk",
 			"grafana",
 			"hypertext",
+			"inspection",
 			"license",
 			"limit",
 			"markdown",
@@ -31,7 +32,7 @@ func TestDirectoryContent(t *testing.T) {
 		},
 		system.DirectoryContent(
 			join.Absolute(
-				system.FindDirectoryUp(
+				system.MarkerDirectory(
 					system.WorkDirectory(),
 					gitConstant.Directory,
 				),

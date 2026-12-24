@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
@@ -9,7 +10,7 @@ import (
 	"strings"
 )
 
-func (s *Store) FindDocument(reference string) (*result.Document, bool, error) {
+func (s *Store) FindDocument(x context.Context, reference string) (*result.Document, bool, error) {
 	var collection, path string
 
 	if after, okay := strings.CutPrefix(reference, "qmd://"); okay {
@@ -39,7 +40,8 @@ func (s *Store) FindDocument(reference string) (*result.Document, bool, error) {
 		path = after
 	}
 
-	row := s.database.QueryRow(
+	row := s.database.QueryRowContext(
+		x,
 		`SELECT d.collection, d.path, d.title, d.hash, c.body
 		FROM document d
 		JOIN content c ON c.hash = d.hash
@@ -60,7 +62,13 @@ func (s *Store) FindDocument(reference string) (*result.Document, bool, error) {
 
 	d.VirtualPath = buildVirtualPath(d.Collection, d.Path)
 	d.FilePath = join.Empty(d.Collection, stringsConstant.Slash, d.Path)
-	d.Context = s.ResolveContext(d.Collection, d.Path)
+	description, f := s.ResolveContext(x, d.Collection, d.Path)
+
+	if f != nil {
+		return nil, false, f
+	}
+
+	d.Context = description
 
 	return &d, true, nil
 }

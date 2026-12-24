@@ -22,7 +22,7 @@ func (c *Client) ProjectMergeRequests(
 	for {
 		o := &gitlab.ListProjectMergeRequestsOptions{
 			State:   &state,
-			PerPage: constant.PerPage100,
+			PerPage: constant.PageLimit,
 			Page:    number,
 		}
 		page, _, e := c.client.MergeRequests.ListProjectMergeRequests(
@@ -37,7 +37,7 @@ func (c *Client) ProjectMergeRequests(
 
 		result = append(result, page...)
 
-		if int64(len(page)) < constant.PerPage100 {
+		if int64(len(page)) < constant.PageLimit {
 			break
 		}
 

@@ -7,7 +7,5 @@ type Metric struct {
 	sweptLeases    *prometheus.CounterVec
 	failures       *prometheus.CounterVec
 	seconds        *prometheus.HistogramVec
-	powerState     *prometheus.GaugeVec
 	announcements  *prometheus.CounterVec
-	resting        *prometheus.GaugeVec
 }

@@ -23,7 +23,11 @@ func (s *Server) tag(
 	sourceType, hasSourceType := arguments[constant.SourceType]
 
 	if !hasSourceType {
-		current := s.service.GetSourceType(collection, path)
+		current, f := s.service.GetSourceType(x, collection, path)
+
+		if f != nil {
+			return s.answer(x, f)
+		}
 
 		if current == "" {
 			return response.Success("no tag for %s", path)
@@ -41,7 +45,10 @@ func (s *Server) tag(
 	}
 
 	st, _ := sourceType.(string)
-	s.service.SetSourceType(collection, path, st)
+
+	if g := s.service.SetSourceType(x, collection, path, st); g != nil {
+		return s.answer(x, g)
+	}
 
 	if st == "" {
 		return response.Success("removed tag for %s", path)

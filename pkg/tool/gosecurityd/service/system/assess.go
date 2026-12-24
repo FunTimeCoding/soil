@@ -1,14 +1,15 @@
 package system
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"slices"
 )
 
-func (s *Service) assess(v *system.System) (*system_result.Detail, error) {
-	m, e := s.findings(v)
+func (s *Service) assess(x context.Context, v *system.System) (*system_result.Detail, error) {
+	m, e := s.findings(x, v)
 
 	if e != nil {
 		return nil, e

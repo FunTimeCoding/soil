@@ -19,7 +19,7 @@ func TestSupportedSystemWithFixedPackageIsClean(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("tango", "trixie", "8.6.1-1", "")
-	d, e := o.System().Detail("tango")
+	d, e := o.System().Detail(t.Context(), "tango")
 	assert.NoError(t, e)
 	assert.String(t, "supported", d.Summary.Coverage)
 	assert.True(t, d.Summary.Checked)
@@ -36,7 +36,7 @@ func TestStaleSnapshotIsNotClean(t *testing.T) {
 	o.PutFixturePackage("oscar", "trixie", "8.6.1-1", "")
 	o.Later = constant.SnapshotMaximumAge + time.Hour
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
-	d, e := o.System().Detail("oscar")
+	d, e := o.System().Detail(t.Context(), "oscar")
 	assert.NoError(t, e)
 	assert.True(t, d.Summary.Checked)
 	assert.True(t, d.Summary.Stale)
@@ -51,7 +51,7 @@ func TestStaleTrackerIsNotClean(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("papa", "trixie", "8.6.1-1", "")
 	o.Later = constant.TrackerMaximumAge + time.Hour
-	d, e := o.System().Detail("papa")
+	d, e := o.System().Detail(t.Context(), "papa")
 	assert.NoError(t, e)
 	assert.True(t, d.Summary.Checked)
 	assert.False(t, d.Summary.Stale)
@@ -64,7 +64,7 @@ func TestStaleSnapshotOnUntrackedReleaseIsMarked(t *testing.T) {
 	o := security_tester.New(t)
 	o.PutFixturePackage("quebec", "lima", "8.1.1alpha+20120614-2", "")
 	o.Later = constant.SnapshotMaximumAge + time.Hour
-	d, e := o.System().Detail("quebec")
+	d, e := o.System().Detail(t.Context(), "quebec")
 	assert.NoError(t, e)
 	assert.True(t, d.Summary.Stale)
 	assert.False(t, d.Summary.TrackerStale)
@@ -76,7 +76,7 @@ func TestOlderPackageOnSupportedSystemIsFinding(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("uniform", "trixie", "8.4.0-1", "8.6.1-1")
-	d, e := o.System().Detail("uniform")
+	d, e := o.System().Detail(t.Context(), "uniform")
 	assert.NoError(t, e)
 	assert.False(t, d.Summary.Clean)
 	assert.Count(t, 1, d.Findings)
@@ -100,7 +100,7 @@ func TestOpenStatusIsFindingWithoutFix(t *testing.T) {
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("victor", "trixie", "8.8.1-1", "")
-	d, e := o.System().Detail("victor")
+	d, e := o.System().Detail(t.Context(), "victor")
 	assert.NoError(t, e)
 	assert.Count(t, 1, d.Findings)
 	assert.String(t, "no fix", d.Findings[0].Fix)
@@ -113,7 +113,7 @@ func TestNeverAffectedReleaseHasNoFinding(t *testing.T) {
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("whiskey", "bookworm", "8.4.1-1", "")
-	d, e := o.System().Detail("whiskey")
+	d, e := o.System().Detail(t.Context(), "whiskey")
 	assert.NoError(t, e)
 	assert.Count(t, 0, d.Findings)
 	assert.True(t, d.Summary.Clean)
@@ -123,7 +123,7 @@ func TestTrackedUnsupportedReleaseIsNeverClean(t *testing.T) {
 	o := security_tester.New(t)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("xray", "bullseye", "8.2.5-2.1~deb11u1", "")
-	d, e := o.System().Detail("xray")
+	d, e := o.System().Detail(t.Context(), "xray")
 	assert.NoError(t, e)
 	assert.String(t, "unsupported, tracked", d.Summary.Coverage)
 	assert.True(t, d.Summary.Checked)
@@ -142,7 +142,7 @@ func TestFixOnTrackedReleaseIsPaidOnly(t *testing.T) {
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("yankee", "bullseye", "8.2.5-2.1~deb11u1", "")
-	d, e := o.System().Detail("yankee")
+	d, e := o.System().Detail(t.Context(), "yankee")
 	assert.NoError(t, e)
 	assert.Count(t, 1, d.Findings)
 	assert.String(t, "paid support only", d.Findings[0].Fix)
@@ -166,7 +166,7 @@ func TestFixInCandidateOnTrackedReleaseIsNotPaidOnly(t *testing.T) {
 		"8.2.5-2.1~deb11u1",
 		"8.2.5-2.1~deb11u9",
 	)
-	d, e := o.System().Detail("yankee")
+	d, e := o.System().Detail(t.Context(), "yankee")
 	assert.NoError(t, e)
 	assert.Count(t, 1, d.Findings)
 	assert.String(t, "debian", d.Findings[0].Fix)
@@ -190,7 +190,7 @@ func TestBoardCountsCoverageAndFilters(t *testing.T) {
 	o.PutFixturePackage("uniform", "trixie", "8.4.0-1", "8.6.1-1")
 	o.PutFixturePackage("xray", "bullseye", "8.2.5-2.1~deb11u1", "")
 	o.PutFixturePackage("zulu", "lima", "8.1.1alpha+20120614-2", "")
-	b, e := o.System().Board(system_selection.New())
+	b, e := o.System().Board(t.Context(), system_selection.New())
 	assert.NoError(t, e)
 	assert.Integer(t, 4, b.Total)
 	assert.Integer(t, 2, b.Supported)
@@ -198,11 +198,12 @@ func TestBoardCountsCoverageAndFilters(t *testing.T) {
 	assert.Integer(t, 1, b.Untracked)
 	assert.Integer(t, 1, b.Upgradable)
 	assert.Integer(t, 0, b.Stale)
-	assert.Integer(t, 1, b.WithFix)
-	assert.Integer(t, 1, b.NoFix)
+	assert.Integer(t, 1, b.Fixable)
+	assert.Integer(t, 1, b.Unfixable)
 	assert.Count(t, 4, b.Rows)
 	assert.String(t, "uniform", b.Rows[0].Name)
 	tracked, f := o.System().Board(
+		t.Context(),
 		system_selection.New().WithCoverage(constant.ShowTracked),
 	)
 	assert.NoError(t, f)
@@ -212,6 +213,7 @@ func TestBoardCountsCoverageAndFilters(t *testing.T) {
 	assert.Integer(t, 1, tracked.Tracked)
 	assert.Integer(t, 0, tracked.Supported)
 	c, h := o.System().Facets(
+		t.Context(),
 		system_selection.New().WithCoverage(constant.ShowTracked),
 	)
 	assert.NoError(t, h)
@@ -219,7 +221,10 @@ func TestBoardCountsCoverageAndFilters(t *testing.T) {
 	assert.Integer(t, 2, c.Coverage[constant.ShowSupported])
 	assert.Integer(t, 1, c.Coverage[constant.ShowTracked])
 	assert.Integer(t, 1, c.Coverage[constant.ShowUntracked])
-	_, g := o.System().Board(system_selection.New().WithCoverage("bogus"))
+	_, g := o.System().Board(
+		t.Context(),
+		system_selection.New().WithCoverage("bogus"),
+	)
 	assert.True(t, validation.Is(g))
 }
 
@@ -254,6 +259,7 @@ func TestPackagesGroupFindingsBySourceAndFix(t *testing.T) {
 	assert.NoError(
 		t,
 		o.System().Put(
+			t.Context(),
 			system.New("victor", "trixie", 0),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -268,7 +274,7 @@ func TestPackagesGroupFindingsBySourceAndFix(t *testing.T) {
 			},
 		),
 	)
-	p, e := o.System().Packages("victor", 0)
+	p, e := o.System().Packages(t.Context(), "victor", 0)
 	assert.NoError(t, e)
 	assert.Count(t, 1, p.Upgrade)
 	assert.String(t, "tango-utils", p.Upgrade[0].Source)
@@ -280,7 +286,7 @@ func TestPackagesGroupFindingsBySourceAndFix(t *testing.T) {
 	assert.Count(t, 1, p.Open)
 	assert.String(t, "romeo", p.Open[0].Source)
 	assert.Count(t, 0, p.Paid)
-	_, f := o.System().Packages("whiskey", 0)
+	_, f := o.System().Packages(t.Context(), "whiskey", 0)
 	assert.True(t, not_found.Is(f))
 }
 
@@ -295,7 +301,7 @@ func TestPackagesPutPaidOnlyFixUnderPaid(t *testing.T) {
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("xray", "bullseye", "8.2.5-2.1~deb11u1", "")
-	p, e := o.System().Packages("xray", 0)
+	p, e := o.System().Packages(t.Context(), "xray", 0)
 	assert.NoError(t, e)
 	assert.Count(t, 1, p.Paid)
 	assert.Count(t, 0, p.Open)
@@ -306,7 +312,7 @@ func TestUntrackedReleaseIsNeverClean(t *testing.T) {
 	o := security_tester.New(t)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("zulu", "lima", "8.1.1alpha+20120614-2", "")
-	d, e := o.System().Detail("zulu")
+	d, e := o.System().Detail(t.Context(), "zulu")
 	assert.NoError(t, e)
 	assert.String(t, "unsupported, untracked", d.Summary.Coverage)
 	assert.False(t, d.Summary.Checked)
@@ -316,7 +322,7 @@ func TestUntrackedReleaseIsNeverClean(t *testing.T) {
 func TestSupportedReleaseIsNotCleanBeforeTrackerLoads(t *testing.T) {
 	o := security_tester.New(t)
 	o.PutFixturePackage("alfa", "trixie", "8.6.1-1", "")
-	d, e := o.System().Detail("alfa")
+	d, e := o.System().Detail(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.String(t, "supported", d.Summary.Coverage)
 	assert.False(t, d.Summary.Checked)
@@ -329,11 +335,11 @@ func TestCachedDetailFollowsNewSnapshot(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	s := o.System()
 	o.PutFixturePackage("whiskey", "trixie", "8.4.0-1", "")
-	before, e := s.Detail("whiskey")
+	before, e := s.Detail(t.Context(), "whiskey")
 	assert.NoError(t, e)
 	assert.Count(t, 1, before.Findings)
 	o.PutFixturePackage("whiskey", "trixie", "8.6.1-1", "")
-	after, f := s.Detail("whiskey")
+	after, f := s.Detail(t.Context(), "whiskey")
 	assert.NoError(t, f)
 	assert.Count(t, 0, after.Findings)
 }
@@ -346,7 +352,7 @@ func TestCachedDetailFollowsTrackerChange(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	s := o.System()
 	o.PutFixturePackage("xray", "trixie", "8.4.0-1", "")
-	before, e := s.Detail("xray")
+	before, e := s.Detail(t.Context(), "xray")
 	assert.NoError(t, e)
 	assert.Count(t, 0, before.Findings)
 	o.SecurityTracker.SeedKnown()
@@ -354,7 +360,7 @@ func TestCachedDetailFollowsTrackerChange(t *testing.T) {
 		time.Date(2026, time.November, 19, 9, 0, 0, 0, time.UTC),
 	)
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
-	after, f := s.Detail("xray")
+	after, f := s.Detail(t.Context(), "xray")
 	assert.NoError(t, f)
 	assert.Count(t, 1, after.Findings)
 }
@@ -365,11 +371,11 @@ func TestCachedDetailKeepsAgeCurrent(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	s := o.System()
 	o.PutFixturePackage("yankee", "trixie", "8.6.1-1", "")
-	before, e := s.Detail("yankee")
+	before, e := s.Detail(t.Context(), "yankee")
 	assert.NoError(t, e)
 	assert.True(t, before.Summary.Clean)
 	o.Later = constant.TrackerMaximumAge + time.Hour
-	after, f := s.Detail("yankee")
+	after, f := s.Detail(t.Context(), "yankee")
 	assert.NoError(t, f)
 	assert.True(t, after.Summary.TrackerStale)
 	assert.False(t, after.Summary.Clean)
@@ -381,10 +387,10 @@ func TestSnapshotReplacesPackages(t *testing.T) {
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
 	o.PutFixturePackage("bravo", "trixie", "8.4.0-1", "")
 	o.PutFixturePackage("bravo", "trixie", "8.6.1-1", "")
-	d, e := o.System().Detail("bravo")
+	d, e := o.System().Detail(t.Context(), "bravo")
 	assert.NoError(t, e)
 	assert.Count(t, 0, d.Findings)
-	summaries, f := o.System().Summaries(0)
+	summaries, f := o.System().Summaries(t.Context(), 0)
 	assert.NoError(t, f)
 	assert.Count(t, 1, summaries)
 }
@@ -393,20 +399,28 @@ func TestMalformedSnapshotIsValidation(t *testing.T) {
 	s := security_tester.New(t).System()
 	assert.True(
 		t,
-		validation.Is(s.Put(system.New("../charlie", "trixie", 0), nil)),
+		validation.Is(
+			s.Put(t.Context(), system.New("../charlie", "trixie", 0), nil),
+		),
 	)
-	assert.True(t, validation.Is(s.Put(system.New("charlie", "", 0), nil)))
+	assert.True(
+		t,
+		validation.Is(s.Put(t.Context(), system.New("charlie", "", 0), nil)),
+	)
 }
 
 func TestEmptySnapshotOnTrackedReleaseIsRefused(t *testing.T) {
 	o := security_tester.New(t)
 	o.SecurityTracker.SeedKnown()
 	assert.Count(t, 0, o.Debian().Refresh(t.Context()))
-	e := o.System().Put(system.New("echo", "trixie", 0), nil)
+	e := o.System().Put(t.Context(), system.New("echo", "trixie", 0), nil)
 	assert.True(t, validation.Is(e))
-	_, f := o.System().Detail("echo")
+	_, f := o.System().Detail(t.Context(), "echo")
 	assert.True(t, not_found.Is(f))
-	assert.NoError(t, o.System().Put(system.New("echo", "lima", 0), nil))
+	assert.NoError(
+		t,
+		o.System().Put(t.Context(), system.New("echo", "lima", 0), nil),
+	)
 }
 
 func TestPackageWithoutSourceIsRefused(t *testing.T) {
@@ -419,23 +433,24 @@ func TestPackageWithoutSourceIsRefused(t *testing.T) {
 		installed_package.New("libtango5", "8.4.0-1", "tango-utils", "", ""),
 	} {
 		e := o.System().Put(
+			t.Context(),
 			system.New("foxtrot", "trixie", 0),
 			[]installed_package.Package{*p},
 		)
 		assert.True(t, validation.Is(e))
 	}
 
-	_, f := o.System().Detail("foxtrot")
+	_, f := o.System().Detail(t.Context(), "foxtrot")
 	assert.True(t, not_found.Is(f))
 }
 
 func TestDeletedSystemIsGone(t *testing.T) {
 	o := security_tester.New(t)
 	o.PutFixturePackage("delta", "trixie", "8.6.1-1", "")
-	assert.NoError(t, o.System().Delete("delta"))
-	_, e := o.System().Detail("delta")
+	assert.NoError(t, o.System().Delete(t.Context(), "delta"))
+	_, e := o.System().Detail(t.Context(), "delta")
 	assert.True(t, not_found.Is(e))
-	assert.True(t, not_found.Is(o.System().Delete("delta")))
+	assert.True(t, not_found.Is(o.System().Delete(t.Context(), "delta")))
 }
 
 func TestGroupsCountSystemsPerVulnerability(t *testing.T) {
@@ -445,7 +460,7 @@ func TestGroupsCountSystemsPerVulnerability(t *testing.T) {
 	o.PutFixturePackage("echo", "trixie", "8.4.0-1", "8.6.1-1")
 	o.PutFixturePackage("foxtrot", "trixie", "8.4.0-1", "")
 	o.PutFixturePackage("golf", "trixie", "8.6.1-1", "")
-	groups, e := o.System().Groups(0)
+	groups, e := o.System().Groups(t.Context(), 0)
 	assert.NoError(t, e)
 	assert.Count(t, 1, groups)
 	assert.String(t, "CVE-2099-00001", groups[0].Vulnerability)
@@ -472,6 +487,7 @@ func TestGroupsCountSystemOncePerVulnerability(t *testing.T) {
 	assert.NoError(
 		t,
 		o.System().Put(
+			t.Context(),
 			system.New("sierra", "trixie", 0),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -485,10 +501,10 @@ func TestGroupsCountSystemOncePerVulnerability(t *testing.T) {
 			},
 		),
 	)
-	d, e := o.System().Detail("sierra")
+	d, e := o.System().Detail(t.Context(), "sierra")
 	assert.NoError(t, e)
 	assert.Count(t, 2, d.Findings)
-	groups, f := o.System().Groups(0)
+	groups, f := o.System().Groups(t.Context(), 0)
 	assert.NoError(t, f)
 	assert.Count(t, 1, groups)
 	assert.Strings(t, []string{"sierra"}, groups[0].Systems)
@@ -510,10 +526,16 @@ func TestSummariesSortByPriorityThenFindings(t *testing.T) {
 			"",
 		),
 	}
-	assert.NoError(t, s.Put(system.New("hotel", "trixie", 2), fixed))
-	assert.NoError(t, s.Put(system.New("india", "trixie", 1), fixed))
+	assert.NoError(
+		t,
+		s.Put(t.Context(), system.New("hotel", "trixie", 2), fixed),
+	)
+	assert.NoError(
+		t,
+		s.Put(t.Context(), system.New("india", "trixie", 1), fixed),
+	)
 	o.PutFixturePackage("juliett", "trixie", "8.4.0-1", "")
-	summaries, e := s.Summaries(0)
+	summaries, e := s.Summaries(t.Context(), 0)
 	assert.NoError(t, e)
 	assert.String(t, "juliett", summaries[0].Name)
 	assert.String(t, "india", summaries[1].Name)

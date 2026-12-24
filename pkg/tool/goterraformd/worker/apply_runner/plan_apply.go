@@ -23,7 +23,7 @@ func (r *Runner) planApply(
 	arguments := []string{
 		r.executable,
 		constant.PlanArgument,
-		join.Equals([]string{constant.OutArgument, file}),
+		join.Equals([]string{constant.PlanFileFlag, file}),
 		"-no-color",
 	}
 

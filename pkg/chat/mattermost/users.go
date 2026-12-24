@@ -9,12 +9,12 @@ import (
 func (c *Client) Users(
 	x context.Context,
 	page int,
-	perPage int,
+	pageSize int,
 ) ([]*model.User, error) {
 	result, r, e := c.client.GetUsers(
 		x,
 		page,
-		perPage,
+		pageSize,
 		constant.MattermostEmptyEntityTag,
 	)
 

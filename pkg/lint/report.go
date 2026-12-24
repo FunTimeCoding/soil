@@ -21,7 +21,7 @@ func Report(
 	c := loadConfiguration(repo.Root)
 	o.Registries = c.Registries
 	o.ReflowSkips = c.Reflow.Skip
-	r := output.NewResultsWithDirectory(repo.Root)
+	r := output.NewResults(repo.Root)
 	r.Header = HeaderLine(name, repo.Root, scopeDetail(o, repo.Paths))
 
 	for _, p := range empty {

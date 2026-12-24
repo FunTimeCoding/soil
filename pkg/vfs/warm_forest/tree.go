@@ -15,11 +15,13 @@ func (f *Forest) Tree(root string) *warm_tree.Tree {
 		return t
 	}
 
-	result := warm_tree.NewWithObserver(
+	result := warm_tree.New(
 		clean,
-		func(relative string) {
-			f.record(map[string][]string{clean: {relative}})
-		},
+		warm_tree.WithObserver(
+			func(relative string) {
+				f.record(map[string][]string{clean: {relative}})
+			},
+		),
 	)
 	f.lock.Lock()
 	defer f.lock.Unlock()

@@ -8,12 +8,15 @@ import (
 )
 
 func (s *Store) SetOpenIDConnectNonceUsed(
-	_ context.Context,
+	x context.Context,
 	clientIdentifier string,
 	nonce string,
 	expireTime time.Time,
 ) error {
-	fresh, e := s.markUsed(used_nonce.New(clientIdentifier, nonce, expireTime))
+	fresh, e := s.markUsed(
+		x,
+		used_nonce.New(clientIdentifier, nonce, expireTime),
+	)
 
 	if e != nil {
 		return e

@@ -9,7 +9,7 @@ func New(v *netbox.Rack) *Rack {
 	return &Rack{
 		Identifier: v.GetId(),
 		Name:       v.GetName(),
-		Link:       helper.ToWebLink(v.GetUrl()),
+		Link:       helper.WebLink(v.GetUrl()),
 		Raw:        v,
 	}
 }

@@ -19,7 +19,7 @@ func (s *Server) ListSystems(
 		return server.ListSystems400JSONResponse(*error_response.New(e)), nil
 	}
 
-	b, f := s.system.Board(selected)
+	b, f := s.system.Board(x, selected)
 
 	if validation.Is(f) {
 		return server.ListSystems400JSONResponse(*error_response.New(f)), nil

@@ -7,5 +7,5 @@ import (
 )
 
 func HeaderFileMode(h *tar.Header) os.FileMode {
-	return os.FileMode(integers64.ToUnsigned32(h.Mode))
+	return os.FileMode(integers64.MustUnsignedInteger32(h.Mode))
 }

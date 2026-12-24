@@ -9,6 +9,6 @@ import (
 
 func TestStoreSubscriptionQueryUnsetRefused(t *testing.T) {
 	s := worker_tester.New(t).Store()
-	_, e := s.Subscriptions(subscription_query.New())
+	_, e := s.Subscriptions(t.Context(), subscription_query.New())
 	assert.String(t, "a subscription query names no criterion", e.Error())
 }

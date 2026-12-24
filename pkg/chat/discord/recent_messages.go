@@ -13,8 +13,8 @@ func (c *Client) RecentMessages(
 	channel snowflake.ID,
 	limit int,
 ) ([]*message.Message, error) {
-	if limit <= 0 || limit > constant.DiscordMessageMaxPerPage {
-		limit = constant.DiscordMessageMaxPerPage
+	if limit <= 0 || limit > constant.DiscordMessagePageLimit {
+		limit = constant.DiscordMessagePageLimit
 	}
 
 	page, e := c.client.GetMessages(channel, 0, 0, 0, limit, rest.WithCtx(x))

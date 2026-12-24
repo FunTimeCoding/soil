@@ -12,7 +12,14 @@ func (s *Server) raids(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	rows := s.service.Raids()
+	rows, e := s.service.Raids(r.Context())
+
+	if e != nil {
+		s.view.Answer(w, r, s.reporter, e)
+
+		return
+	}
+
 	s.view.RenderPage(
 		w,
 		constant.RaidsTitle,

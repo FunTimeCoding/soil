@@ -20,7 +20,7 @@ func TestIndexStoresEverythingUnderOneGeneration(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	entries, e := os.ReadDir(store)
@@ -35,13 +35,13 @@ func TestIndexKeepsEachBuildApartInsideItsGeneration(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)).WithFingerprint(
 			"first",
 		),
 		alfa,
 	)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)).WithFingerprint(
 			"second",
 		),
 		alfa,
@@ -79,7 +79,7 @@ func TestIndexLeavesForeignFileInItsRoot(t *testing.T) {
 	old := time.Now().Add(-30 * 24 * time.Hour)
 	assert.NoError(t, os.Chtimes(foreign, old, old))
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	index.Prune(store)
@@ -97,7 +97,7 @@ func TestIndexRemovesFlatLayoutPastRetention(t *testing.T) {
 	old := time.Now().Add(-4 * 24 * time.Hour)
 	assert.NoError(t, os.Chtimes(flat, old, old))
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	_, e := os.Stat(flat)
@@ -114,7 +114,7 @@ func TestIndexPruneLeavesOnlyCurrentGeneration(t *testing.T) {
 		os.MkdirAll(filepath.Join(store, "go1.0-0123456789ab"), 0755),
 	)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	assert.Any(t, []string{"go1.0-0123456789ab"}, index.Prune(store))

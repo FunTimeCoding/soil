@@ -29,7 +29,7 @@ func (s *Server) events(
 	o.Kind = q.Get(constant.Kind)
 	o.Limit = constant.EventPageSize + 1
 	o.Offset = (page - 1) * constant.EventPageSize
-	events, e := s.service.Query(o)
+	events, e := s.service.Query(r.Context(), o)
 	errors.Panic(e)
 	more := len(events) > constant.EventPageSize
 

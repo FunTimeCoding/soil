@@ -14,6 +14,6 @@ func New(
 		Kind:             kind,
 		TargetIdentifier: targetIdentifier,
 		Locator:          locator,
-		At:               time.Now(),
+		Time:             time.Now(),
 	}
 }

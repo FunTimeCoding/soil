@@ -27,7 +27,7 @@ func (s *Service) moveMethodsBody(
 	targetFile string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 
 	if packagePath == targetPackagePath {
 		return commit.FailValidation(

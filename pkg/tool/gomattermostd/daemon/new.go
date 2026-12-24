@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
@@ -19,13 +20,14 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Mattermost,
 	l *logger.Logger,
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	s := store.New(d)
 	m := o.Mattermost()
 	g := peer.New(constant.MattermostPeer, m.Host(), m, l, r)

@@ -15,5 +15,5 @@ func (s *Service) Record(x context.Context) (*outcome.Outcome, error) {
 		return nil, e
 	}
 
-	return s.recorder.Observe("", alerts, now)
+	return s.recorder.Observe(x, "", alerts, now)
 }

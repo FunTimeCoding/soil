@@ -12,6 +12,7 @@ func (s *Server) deleteSession(
 ) {
 	errors.Panic(
 		s.service.DeleteAuthenticationSession(
+			r.Context(),
 			r.PathValue(constant.IdentifierParameter),
 		),
 	)

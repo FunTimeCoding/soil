@@ -20,7 +20,7 @@ func TestRootValidityRunsOnServiceClock(t *testing.T) {
 		service_tester.WithClock(clock_tester.Window),
 	).
 		Chain().
-		Authority(constant.RootAuthority)
+		Authority(t.Context(), constant.RootAuthority)
 	assert.NoError(t, e)
 	assert.True(
 		t,
@@ -33,7 +33,7 @@ func TestIntermediateValidityRunsOnServiceClock(t *testing.T) {
 		Chain()
 	f := certificate_filter.New()
 	f.Kind(string(constant.KindIntermediate))
-	intermediate, e := v.Certificates(f)
+	intermediate, e := v.Certificates(t.Context(), f)
 	assert.NoError(t, e)
 	assert.Count(t, 1, intermediate)
 	assert.True(
@@ -48,6 +48,7 @@ func TestIssuedValidityRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
@@ -64,6 +65,7 @@ func TestSignedValidityRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	r, e := v.SignRequest(
+		t.Context(),
 		&server.SigningRequestBody{
 			Authority: constant.FixtureClusterAuthority,
 			Kind:      server.LeafKind(constant.KindServer),
@@ -83,13 +85,14 @@ func TestRevokeStampRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
 		),
 	)
 	assert.NoError(t, e)
-	revoked, f := v.Revoke(r.Serial)
+	revoked, f := v.Revoke(t.Context(), r.Serial)
 	assert.NoError(t, f)
 	assert.FatalNotNil(t, revoked.Revoked)
 	assert.True(t, revoked.Revoked.Equal(clock_tester.Window()))
@@ -98,7 +101,7 @@ func TestRevokeStampRunsOnServiceClock(t *testing.T) {
 func TestRevocationListRunsOnServiceClock(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
-	b, e := v.RevocationList(constant.FixtureClusterAuthority)
+	b, e := v.RevocationList(t.Context(), constant.FixtureClusterAuthority)
 	assert.NoError(t, e)
 	block, _ := pem.Decode(b)
 	list, f := x509.ParseRevocationList(block.Bytes)
@@ -111,7 +114,7 @@ func TestPublishStampRunsOnServiceClock(t *testing.T) {
 		Chain()
 	_, _, e := v.Publish(t.Context())
 	assert.NoError(t, e)
-	published, f := v.Certificates(certificate_filter.New())
+	published, f := v.Certificates(t.Context(), certificate_filter.New())
 	assert.NoError(t, f)
 	assert.Count(t, 2, published)
 

@@ -49,7 +49,7 @@ const (
 	PlanArgument  = "plan"
 	ShowArgument  = "show"
 	ApplyArgument = "apply"
-	OutArgument   = "-out"
+	PlanFileFlag  = "-out"
 	PlanPattern   = "goterraformd-plan-*"
 	PlanFile      = "plan"
 

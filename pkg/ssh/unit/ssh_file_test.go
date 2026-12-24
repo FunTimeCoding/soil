@@ -61,7 +61,7 @@ func TestLostConnectionIsDropped(t *testing.T) {
 }
 
 func TestUndialledClientAnswersError(t *testing.T) {
-	c := ssh.NewWithPassword("alfa", "localhost", "", false)
+	c := ssh.New("alfa", "localhost", false, ssh.WithPassword(""))
 	defer c.Close()
 	_, e := c.ReadFile("/alfa")
 	assert.Error(t, e)

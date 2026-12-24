@@ -9,7 +9,10 @@ import (
 
 func (r *OpeningRow) detailRow() gomponents.Node {
 	if !r.expanded {
-		return html.Tr(html.ID(r.detailIdentifier()), html.Hidden("hidden"))
+		return html.Tr(
+			html.ID(r.detailIdentifier()),
+			html.Hidden(constant.HiddenAttributeValue),
+		)
 	}
 
 	return html.Tr(

@@ -1,7 +1,9 @@
 package service
 
-func (s *Service) Delete(identifier uint) error {
-	if e := s.store.Delete(identifier); e != nil {
+import "context"
+
+func (s *Service) Delete(x context.Context, identifier uint) error {
+	if e := s.store.Delete(x, identifier); e != nil {
 		return e
 	}
 

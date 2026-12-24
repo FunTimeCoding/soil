@@ -20,6 +20,7 @@ func (s *Server) passkeyBegin(
 	}
 
 	assertion, f := s.service.BeginPasskeyAuthentication(
+		r.Context(),
 		cookie.Value,
 		passkeyMediation(r),
 	)

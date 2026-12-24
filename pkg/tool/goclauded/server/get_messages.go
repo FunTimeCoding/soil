@@ -16,7 +16,7 @@ func (s *Server) GetMessages(
 		identifiers = append(identifiers, uint(i))
 	}
 
-	found, e := s.message.ReadMessages(identifiers)
+	found, e := s.message.ReadMessages(x, identifiers)
 
 	if e != nil {
 		return server.GetMessages500JSONResponse(*s.answer(x, e)), nil

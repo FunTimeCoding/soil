@@ -1,22 +1,27 @@
 package store
 
-import "database/sql"
+import (
+	"context"
+	"database/sql"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
 func (s *Store) GetSourceType(
+	x context.Context,
 	collection string,
 	pathPrefix string,
-) string {
-	pathPrefix = normalizePathPrefix(pathPrefix)
+) (string, error) {
 	var sourceType string
-	e := s.database.QueryRow(
+	e := s.database.QueryRowContext(
+		x,
 		"SELECT source_type FROM source_type_tag WHERE collection = ? AND path_prefix = ?",
 		collection,
-		pathPrefix,
+		normalizePathPrefix(pathPrefix),
 	).Scan(&sourceType)
 
-	if e == sql.ErrNoRows {
-		return ""
+	if errors.Is(e, sql.ErrNoRows) {
+		return "", nil
 	}
 
-	return sourceType
+	return sourceType, e
 }

@@ -13,7 +13,7 @@ func (s *Server) revokeCertificate(
 	_ mcp.CallToolRequest,
 	a argument.Serial,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Revoke(a.Serial)
+	result, e := s.service.Revoke(x, a.Serial)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -15,6 +15,7 @@ func (s *Server) MitigateFlag(
 	a argument.MitigateFlag,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.flag.Mitigate(
+		x,
 		remediation_subject.Subject(a.Identifier),
 		a.Mitigation,
 	)

@@ -16,7 +16,7 @@ func describeCredentials(
 				"title":       v.Title,
 				"user":        v.User,
 				"locator":     v.Locator,
-				"modified_at": v.ModifiedAt,
+				"modify_time": v.ModifyTime,
 			},
 		)
 	}

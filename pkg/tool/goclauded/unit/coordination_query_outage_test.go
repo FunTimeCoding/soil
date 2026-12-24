@@ -70,13 +70,13 @@ func TestReconcileCatchesUpCompletionWriteMissed(t *testing.T) {
 	assert.String(t, "test-completion/1", pushed[0].Path)
 }
 
-func TestCatchUpSearchStopsWhenCancelled(t *testing.T) {
+func TestBackfillStopsWhenCancelled(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("alfa", "alfa-slug")
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	assert.Count(t, 0, s.Search.CatchUpSearch(x))
-	r, e := s.Index.Search("login bug", nil, 20)
+	assert.Count(t, 0, s.Search.Backfill(x))
+	r, e := s.Index.Search(t.Context(), "login bug", nil, 20)
 	assert.NoError(t, e)
 	assert.Count(t, 0, r)
 }

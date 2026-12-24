@@ -2,6 +2,7 @@ package apply_runner
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/constant"
 	"time"
@@ -18,7 +19,15 @@ func (r *Runner) apply(
 	record.TriggerSource = triggerSource
 	record.Status = provisionConstant.StoreStatusRunning
 	record.GitHead = r.provision.CurrentHead(x)
-	r.store.Create(record)
+
+	if f := r.store.Create(x, record); f != nil {
+		if classify.Reportable(f) {
+			r.reporter.CaptureException(f)
+		}
+
+		return nil
+	}
+
 	r.logger.Structured("terraform_apply_start")
 	target, _ := parameters[constant.Target].(string)
 	record.Scope = target
@@ -36,7 +45,11 @@ func (r *Runner) apply(
 
 	r.metrics.RunsTotal.WithLabelValues(record.Status).Inc()
 	r.metrics.ApplyDuration.Observe(time.Since(start).Seconds())
-	r.store.Update(record)
+
+	if g := r.store.Update(context.WithoutCancel(x), record); g != nil &&
+		classify.Reportable(g) {
+		r.reporter.CaptureException(g)
+	}
 
 	return record
 }

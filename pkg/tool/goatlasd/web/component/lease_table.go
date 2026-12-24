@@ -35,7 +35,7 @@ func LeaseTable(
 				html.Td(html.Small(gomponents.Text(e.HardwareAddress))),
 				html.Td(gomponents.Text(e.Hostname)),
 				gomponents.If(hostColumn, HostCell(e.HostKind, e.HostName)),
-				layout.TimeCell(e.SeenAt),
+				layout.TimeCell(e.ObserveTime),
 			),
 		)
 	}

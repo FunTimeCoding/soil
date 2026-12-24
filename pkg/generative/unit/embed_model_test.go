@@ -90,6 +90,6 @@ func TestUnknownEmbedSchemeHasNoDefaultModel(t *testing.T) {
 	assert.PanicContains(
 		t,
 		"unknown embed target scheme: bravo",
-		func() { embed.DefaultModel("bravo") },
+		func() { embed.DefaultModel(constant.FixtureUnknownEmbedScheme) },
 	)
 }

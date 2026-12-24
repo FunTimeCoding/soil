@@ -1,7 +1,7 @@
 package environment
 
 import (
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"os"
 )
 
@@ -15,5 +15,5 @@ func FallbackInteger(
 		return fallback
 	}
 
-	return strings.MustToInteger(result)
+	return integers.MustParse(result)
 }

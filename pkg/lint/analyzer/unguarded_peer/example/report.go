@@ -20,7 +20,7 @@ func Report() {
 	o.Strict = true
 	all, _, e := resolve.Load(o, goModConstant.AllPackages)
 	errors.Panic(e)
-	results := output.NewResultsWithDirectory(root)
+	results := output.NewResults(root)
 
 	for _, p := range resolve.PreferTestVariants(all) {
 		unguarded_peer.Check(p, results)

@@ -19,7 +19,7 @@ func (c *Client) RunnerJobs(
 		page, _, e := c.client.Runners.ListRunnerJobs(
 			runner,
 			&gitlab.ListRunnerJobsOptions{
-				PerPage: constant.PerPage100,
+				PerPage: constant.PageLimit,
 				Page:    number,
 				OrderBy: new(constant.Identifier),
 				Sort:    new(constant.Descending),
@@ -33,7 +33,7 @@ func (c *Client) RunnerJobs(
 
 		result = append(result, page...)
 
-		if int64(len(page)) < constant.PerPage100 {
+		if int64(len(page)) < constant.PageLimit {
 			break
 		}
 

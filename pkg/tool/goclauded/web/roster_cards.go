@@ -1,9 +1,12 @@
 package web
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/types/roster_card"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/roster_card"
+)
 
-func (s *Server) rosterCards() ([]*roster_card.Card, error) {
-	sessions, e := s.roster.ListSessions()
+func (s *Server) rosterCards(x context.Context) ([]*roster_card.Card, error) {
+	sessions, e := s.roster.ListSessions(x)
 
 	if e != nil {
 		return nil, e
@@ -15,25 +18,25 @@ func (s *Server) rosterCards() ([]*roster_card.Card, error) {
 		identifiers = append(identifiers, v.Identifier)
 	}
 
-	labels, f := s.label.SessionLabels(identifiers)
+	labels, f := s.label.SessionLabels(x, identifiers)
 
 	if f != nil {
 		return nil, f
 	}
 
-	pulses, g := s.message.LatestPulses(identifiers)
+	pulses, g := s.message.LatestPulses(x, identifiers)
 
 	if g != nil {
 		return nil, g
 	}
 
-	queued, h := s.message.QueuedCounts(sessions)
+	queued, h := s.message.QueuedCounts(x, sessions)
 
 	if h != nil {
 		return nil, h
 	}
 
-	cruise, i := s.cruise.Settings(identifiers)
+	cruise, i := s.cruise.Settings(x, identifiers)
 
 	if i != nil {
 		return nil, i

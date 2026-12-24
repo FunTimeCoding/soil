@@ -62,6 +62,7 @@ func TestToolsOnMattermostOutage(t *testing.T) {
 			constant.GetChannel:        {"channel_id": "alfa"},
 			constant.GetChannelHistory: {"channel_id": "alfa"},
 			constant.PostMessage:       {"channel_id": "alfa"},
+			constant.SetChannelHeader:  {"channel_id": "alfa"},
 			constant.UploadFile:        {"channel_id": "alfa", "path": path},
 		},
 	)

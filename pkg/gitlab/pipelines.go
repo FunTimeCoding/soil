@@ -15,7 +15,7 @@ func (c *Client) Pipelines(
 	limit int64,
 ) ([]*pipeline.Pipeline, error) {
 	if limit == 0 {
-		limit = constant.PerPage1000
+		limit = constant.PageLimit
 	}
 
 	o := &gitlab.ListProjectPipelinesOptions{PerPage: limit}

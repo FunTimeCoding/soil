@@ -88,14 +88,14 @@ func TestListDocumentSourced(t *testing.T) {
 	child.ProvenanceHash = "shard-hash"
 	child.Ordinal = 1
 	s.CreateMemory(child)
-	sourced, e := s.Store.ListDocumentSourced("alfa")
+	sourced, e := s.Store.ListDocumentSourced(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.Count(t, 2, sourced)
 	assert.String(t, "Example", sourced[0].Name)
 	assert.String(t, "parent-hash", sourced[0].ProvenanceHash)
 	assert.String(t, "Shard", sourced[1].Name)
 	assert.Integer(t, 1, sourced[1].Ordinal)
-	empty, f := s.Store.ListDocumentSourced("")
+	empty, f := s.Store.ListDocumentSourced(t.Context(), "")
 	assert.NoError(t, f)
 	assert.Count(t, 0, empty)
 }
@@ -153,7 +153,7 @@ func TestChildrenOrderedByOrdinal(t *testing.T) {
 	first.ParentIdentifier = &parent
 	first.Ordinal = 1
 	s.CreateMemory(first)
-	children, e := s.Store.ListChildren(parent)
+	children, e := s.Store.ListChildren(t.Context(), parent)
 	assert.NoError(t, e)
 	assert.Count(t, 2, children)
 	assert.String(t, "first shard", children[0].Name)

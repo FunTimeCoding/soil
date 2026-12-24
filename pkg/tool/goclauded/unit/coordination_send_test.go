@@ -13,8 +13,8 @@ func TestSendDirectMessage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	b.CheckLive()
 	a.Client.MustCallTool(
 		constant.Send,
@@ -37,8 +37,8 @@ func TestImmediateBroadcastSaysItWasQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	answer := a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{
@@ -53,8 +53,8 @@ func TestRestReportsWhetherSendWokeAnyone(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	broadcast, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{
@@ -82,8 +82,8 @@ func TestRestSendPastImmediateLimitSaysItWasHeld(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	request := client.SendRequest{
 		Callsign: a.Name(),
 		Body:     "tango",
@@ -106,7 +106,7 @@ func TestBroadcastReachesAnotherSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
+	a.Announce(constant.FixtureSenderTopic)
 	b.Announce("listener")
 	b.CheckLive()
 	a.Client.MustCallTool(

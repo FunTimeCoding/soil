@@ -11,7 +11,7 @@ func (s *Server) GetRevocationList(
 	x context.Context,
 	r server.GetRevocationListRequestObject,
 ) (server.GetRevocationListResponseObject, error) {
-	result, e := s.service.RevocationList(r.Params.Authority)
+	result, e := s.service.RevocationList(x, r.Params.Authority)
 
 	if not_found.Is(e) {
 		return server.GetRevocationList404JSONResponse(*error_response.New(e)), nil

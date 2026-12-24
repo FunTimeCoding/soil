@@ -20,7 +20,7 @@ func (s *Server) alerts(
 		return
 	}
 
-	records, e := s.service.Alerts(record_query.New().Name(name))
+	records, e := s.service.Alerts(r.Context(), record_query.New().Name(name))
 	errors.Panic(e)
 	s.view.RenderPage(w, name, "", alert_page.Occurrences(name, records))
 }

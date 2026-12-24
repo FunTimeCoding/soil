@@ -19,7 +19,7 @@ func (s *Server) update(
 		return response.Fail("memory_id is required")
 	}
 
-	existing, f := s.service.GetMemory(int64(identifier))
+	existing, f := s.service.GetMemory(x, int64(identifier))
 
 	if f != nil {
 		return s.answer(x, f)
@@ -38,9 +38,9 @@ func (s *Server) update(
 	}
 
 	return response.Success(
-		s.withReferences(
+		s.appendReferences(
 			x,
-			withRewritten(
+			appendRewritten(
 				fmt.Sprintf("Updated memory %d", m.Identifier),
 				rewritten,
 			),

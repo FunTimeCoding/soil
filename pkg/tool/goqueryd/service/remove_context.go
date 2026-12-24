@@ -1,8 +1,11 @@
 package service
 
+import "context"
+
 func (s *Service) RemoveContext(
+	x context.Context,
 	collection string,
 	pathPrefix string,
-) bool {
-	return s.store.RemoveContext(collection, pathPrefix)
+) (bool, error) {
+	return s.store.RemoveContext(x, collection, pathPrefix)
 }

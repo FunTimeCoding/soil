@@ -16,6 +16,7 @@ func (s *Server) conversationSearch(
 	}
 
 	sidebar, e := s.conversationSidebarNode(
+		q.Context(),
 		q.URL.Query().Get(constant.QueryField),
 		searchKinds(q),
 		"",

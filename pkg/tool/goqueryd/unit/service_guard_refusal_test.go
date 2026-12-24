@@ -7,14 +7,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/store_tester"
 	"github.com/prometheus/client_golang/prometheus"
 	"net/http"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -41,13 +42,7 @@ func TestMaintenanceReportsUnexpectedEmbeddingFailure(t *testing.T) {
 	r := q.Reporter
 	l := logger.New(context.Background())
 	v := q.Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	assert.Count(t, 0, r.Events())
 	w := operation_clock.New(
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
@@ -75,8 +70,8 @@ func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	l := logger.New(context.Background())
 	v := q.Service()
 	directory := t.TempDir()
-	store_tester.New(t).WriteFixture(directory, "alfa.md", "# Alfa\n\nzulu.\n")
-	v.AddCollection("notes", directory, constant.DefaultGlob)
+	system.SaveFile(filepath.Join(directory, "alfa.md"), "# Alfa\n\nzulu.\n")
+	q.AddCollection("notes", directory, constant.DefaultGlob)
 	w := operation_clock.New(
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
 		l,
@@ -87,10 +82,10 @@ func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 
-	for time.Now().Before(deadline) && v.MustStatus().FailedEmbeddings == 0 {
+	for time.Now().Before(deadline) && q.Status().FailedEmbeddings == 0 {
 		time.Sleep(time.Millisecond)
 	}
 
-	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
+	assert.Integer(t, 1, q.Status().FailedEmbeddings)
 	assert.Count(t, 0, r.Events())
 }

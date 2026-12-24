@@ -7,7 +7,7 @@ import (
 
 func WithClockedMetric() Option {
 	return func(s *Server) {
-		SkipGrafana()(s)
+		WithSkipGrafana()(s)
 		WithMetric(
 			metric_tester.WithInstances("alfa", "bravo"),
 			metric_tester.WithClock(clock_tester.Window),

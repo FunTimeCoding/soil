@@ -13,7 +13,12 @@ func (s *Server) AnnouncePowerState(
 	x context.Context,
 	r server.AnnouncePowerStateRequestObject,
 ) (server.AnnouncePowerStateResponseObject, error) {
-	e := s.service.Announce(x, r.Host, string(r.Body.State), r.Body.Since)
+	e := s.service.Announce(
+		context.WithoutCancel(x),
+		r.Host,
+		string(r.Body.State),
+		r.Body.StartTime,
+	)
 
 	if validation.Is(e) {
 		return server.AnnouncePowerState400JSONResponse(*error_response.New(e)), nil

@@ -64,7 +64,7 @@ func (s *Server) add(
 		e.Timestamp = t
 	}
 
-	if h := s.service.Add(e); h != nil {
+	if h := s.service.Add(x, e); h != nil {
 		return s.answer(x, h)
 	}
 

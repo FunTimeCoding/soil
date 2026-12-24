@@ -17,7 +17,7 @@ func (s *Service) RenameReceivers(
 	renames []*receiver_rename.Rename,
 	dryRun bool,
 ) (*output.Results, error) {
-	refused := output.NewResultsWithDirectory(directory)
+	refused := output.NewResults(directory)
 
 	if len(renames) == 0 {
 		return commit.FailValidation(refused, "no receivers given")

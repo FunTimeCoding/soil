@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestToString(t *testing.T) {
-	assert.String(t, "1", booleans.ToString(true))
-	assert.String(t, "0", booleans.ToString(false))
+func TestFormat(t *testing.T) {
+	assert.String(t, "1", booleans.Format(true))
+	assert.String(t, "0", booleans.Format(false))
 }

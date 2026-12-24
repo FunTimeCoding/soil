@@ -13,5 +13,11 @@ func New(
 	g *peer.Guard,
 	m *metric.Metric,
 ) *Service {
-	return &Service{store: s, query: q, queryGuard: g, metric: m}
+	return &Service{
+		store:      s,
+		query:      q,
+		queryGuard: g,
+		metric:     m,
+		counts:     map[string]int{},
+	}
 }

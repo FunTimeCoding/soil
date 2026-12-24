@@ -43,7 +43,7 @@ func (c *Client) PutPage(
 		draft.Status = constant.ConfluenceDraftStatus
 		e.Draft = &draft
 
-		return toPage(e.Draft), nil
+		return importPage(e.Draft), nil
 	}
 
 	if e.Page == nil {
@@ -57,5 +57,5 @@ func (c *Client) PutPage(
 	e.Page.Status = constant.ConfluenceCurrentStatus
 	e.Draft = nil
 
-	return toPage(e.Page), nil
+	return importPage(e.Page), nil
 }

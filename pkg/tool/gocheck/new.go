@@ -71,6 +71,8 @@ func New(
 	result.AddCommand(renameCommand(t, v))
 	result.AddCommand(reportCommand(t, v))
 	result.AddCommand(prepositionCommand(t, v))
+	result.AddCommand(unreachedCommand(t, v))
+	result.AddCommand(inspectionCommand(t, v))
 	result.AddCommand(auditCommand(t, v))
 
 	return result

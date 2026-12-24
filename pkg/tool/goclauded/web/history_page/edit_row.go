@@ -26,7 +26,7 @@ func EditRow(e *event.Event) gomponents.Node {
 				).
 				Lines("3").
 				Focus().
-				Beside(
+				Control(
 					load.New(EventPath(e.Identifier, false), "Cancel").
 						Swap(target(e.Identifier), webConstant.SwapOuter).
 						Button().

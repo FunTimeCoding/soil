@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
@@ -8,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
+	historyMigrate "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/migrate"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/recorder"
 	historyStore "github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store"
@@ -31,6 +33,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Observe,
 	l *logger.Logger,
 	r face.Reporter,
@@ -43,7 +46,8 @@ func New(
 	dashboards := dashboard_set.New()
 	m := metric.New(p, o.Inventory, dashboards, o.Clock)
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
+	historyMigrate.AutoMigrate(d.WithContext(x))
 	known := store.New(d)
 	records := historyStore.New(d)
 	history := reader.New(records, o.Clock)

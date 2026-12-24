@@ -45,7 +45,7 @@ func (s *Server) GetEvents(
 		o.Offset = *r.Params.Offset
 	}
 
-	events, e := s.service.Query(o)
+	events, e := s.service.Query(x, o)
 
 	if e != nil {
 		return server.GetEvents500JSONResponse(*s.answer(x, e)), nil

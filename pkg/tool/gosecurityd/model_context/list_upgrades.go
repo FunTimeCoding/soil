@@ -19,7 +19,7 @@ func (s *Server) ListUpgrades(
 		return s.answer(x, e)
 	}
 
-	result, f := s.system.Upgrades(selected, a.Release, a.Kernel)
+	result, f := s.system.Upgrades(x, selected, a.Release, a.Kernel)
 
 	if f != nil {
 		return s.answer(x, f)

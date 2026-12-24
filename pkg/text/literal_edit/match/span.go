@@ -16,7 +16,7 @@ func span(
 	line := lineNumber(content, start)
 	end := len(content)
 
-	if b.Closing != constant.ToEndMarker {
+	if b.Closing != constant.OpenEndMarker {
 		from := start + len(b.Search)
 		i := strings.Index(content[from:], b.End)
 

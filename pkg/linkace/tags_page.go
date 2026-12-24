@@ -28,6 +28,6 @@ func (c *Client) TagsPage(
 		Total:       r.Total,
 		CurrentPage: r.CurrentPage,
 		LastPage:    r.LastPage,
-		PerPage:     r.PerPage,
+		PageSize:    r.PageSize,
 	}, nil
 }

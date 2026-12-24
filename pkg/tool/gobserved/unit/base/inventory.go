@@ -10,7 +10,7 @@ func (s *Server) Inventory() *instance.Inventory {
 	s.t.Helper()
 	var result []instance.Instance
 
-	if !s.withoutGrafana {
+	if !s.skipGrafana {
 		i := instance.New(constant.FixtureInstance)
 		i.Grafana = s.Grafana
 		result = append(result, *i)

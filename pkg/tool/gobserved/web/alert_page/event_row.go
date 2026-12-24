@@ -10,7 +10,7 @@ import (
 
 func eventRow(e *alert_log.Event) gomponents.Node {
 	return html.Tr(
-		html.Td(gomponents.Text(time.FormatCompact(e.At))),
+		html.Td(gomponents.Text(time.FormatCompact(e.Time))),
 		html.Td(levelBadge(e.Severity)),
 		html.Td(html.Strong(gomponents.Text(e.Reason))),
 		html.Td(

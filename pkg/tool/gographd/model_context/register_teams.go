@@ -110,7 +110,7 @@ func (s *Server) registerTeams() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ReplyToThread,
+			constant.Reply,
 			mcp.WithDescription(
 				"Reply to a channel message as the authenticated user; line breaks are kept",
 			),
@@ -143,6 +143,6 @@ func (s *Server) registerTeams() {
 				),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ReplyToThread),
+		mcp.NewTypedToolHandler(s.Reply),
 	)
 }

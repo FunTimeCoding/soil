@@ -21,6 +21,7 @@ func (s *Server) relate(
 
 	relationType := q.GetString(constant.Type, "")
 	e := s.service.CreateRelation(
+		x,
 		sourceIdentifier,
 		targetIdentifier,
 		relationType,

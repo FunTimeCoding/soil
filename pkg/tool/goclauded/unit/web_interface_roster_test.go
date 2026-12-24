@@ -20,6 +20,7 @@ func TestRosterCardCountsWhatIsQueued(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
+				t.Context(),
 				"session-1",
 				r.Callsign,
 				constant.QueueMessage,
@@ -106,7 +107,11 @@ func TestToggleLightsAllowInPlace(t *testing.T) {
 		answer,
 		`form:has(input[value="curl"]) input[value="off"]`,
 	)
-	values, e := s.Store.Store.GetLabel("session-1", constant.AllowLabel)
+	values, e := s.Store.Store.GetLabel(
+		t.Context(),
+		"session-1",
+		constant.AllowLabel,
+	)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"curl"}, values)
 }
@@ -123,7 +128,11 @@ func TestToggleRefusesUnknownWithAlert(t *testing.T) {
 		true,
 	)
 	assert.StringContains(t, "no toggle &#34;python3&#34;", answer)
-	values, e := s.Store.Store.GetLabel("session-1", constant.AllowLabel)
+	values, e := s.Store.Store.GetLabel(
+		t.Context(),
+		"session-1",
+		constant.AllowLabel,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, values)
 }
@@ -139,7 +148,7 @@ func TestDetailPageEnablesCruise(t *testing.T) {
 		},
 		false,
 	)
-	setting, e := s.Store.Store.CruiseSetting("session-1")
+	setting, e := s.Store.Store.CruiseSetting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Duration(t, 15*time.Minute, *setting.Grace)
 }
@@ -155,7 +164,7 @@ func TestDetailPageTurnsCruiseOff(t *testing.T) {
 		},
 		false,
 	)
-	setting, e := s.Store.Store.CruiseSetting("session-1")
+	setting, e := s.Store.Store.CruiseSetting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Duration(t, 0, *setting.Grace)
 }

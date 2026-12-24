@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/resolve_result"
@@ -8,11 +9,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/match"
 )
 
-func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, error) {
+func (s *Store) ResolveSessionIdentifier(x context.Context, query string) (*resolve_result.Result, error) {
 	seen := map[string]bool{}
 	var matches []*match.Match
 	var callsignSession session.Session
-	r := s.database.Where("callsign = ?", query).Limit(1).Find(&callsignSession)
+	r := s.database.WithContext(x).Where("callsign = ?", query).Limit(1).Find(
+		&callsignSession,
+	)
 
 	if r.Error != nil {
 		return nil, r.Error
@@ -27,7 +30,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 	}
 
 	var identifierSession session.Session
-	r = s.database.Where("identifier = ?", query).Limit(1).Find(
+	r = s.database.WithContext(x).Where("identifier = ?", query).Limit(1).Find(
 		&identifierSession,
 	)
 
@@ -44,7 +47,9 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 	}
 
 	var aliasSession session.Session
-	r = s.database.Where("alias = ?", query).Limit(1).Find(&aliasSession)
+	r = s.database.WithContext(x).Where("alias = ?", query).Limit(1).Find(
+		&aliasSession,
+	)
 
 	if r.Error != nil {
 		return nil, r.Error
@@ -57,7 +62,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 
 	var slugSessions []session.Session
 
-	if e := s.database.Where(
+	if e := s.database.WithContext(x).Where(
 		"slug = ?",
 		query,
 	).Find(&slugSessions).Error; e != nil {
@@ -76,7 +81,7 @@ func (s *Store) ResolveSessionIdentifier(query string) (*resolve_result.Result, 
 
 	var prefixSessions []session.Session
 
-	if e := s.database.Where(
+	if e := s.database.WithContext(x).Where(
 		"identifier LIKE ?",
 		fmt.Sprintf("%s%%", query),
 	).Find(

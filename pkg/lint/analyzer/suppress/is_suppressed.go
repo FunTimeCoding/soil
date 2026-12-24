@@ -20,7 +20,7 @@ func IsSuppressed(
 
 		for _, group := range file.Comments {
 			for _, comment := range group.List {
-				if !onBoundary(fileSet, node, comment) {
+				if !annotates(fileSet, comment, node) {
 					continue
 				}
 

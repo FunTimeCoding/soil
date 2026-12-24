@@ -20,7 +20,7 @@ func Report() {
 	o.Strict = true
 	all, _, e := resolve.Load(o, goModConstant.AllPackages)
 	errors.Panic(e)
-	results := output.NewResultsWithDirectory(soil.CurrentDirectory)
+	results := output.NewResults(soil.CurrentDirectory)
 
 	for _, p := range resolve.PreferTestVariants(all) {
 		forwarding_function.Check(p, results)

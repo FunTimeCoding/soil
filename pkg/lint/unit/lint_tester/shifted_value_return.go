@@ -33,7 +33,7 @@ func (o *Tester) ShiftedValueReturn(pattern string) *output.Results {
 	loaded, _, f := resolve.Load(l, pattern)
 	assert.NoError(o.t, f)
 	s := load_source.New(l.Overlay, loaded...)
-	results := output.NewResultsWithDirectory(directory)
+	results := output.NewResults(directory)
 
 	for _, p := range resolve.PreferTestVariants(loaded) {
 		if p.Name == "example" {

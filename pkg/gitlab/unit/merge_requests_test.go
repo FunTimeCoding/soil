@@ -13,7 +13,7 @@ func TestMergeRequestsQuery(t *testing.T) {
 	f := merge_request_filter.New(7)
 	since := time.Date(2026, 11, 18, 0, 0, 0, 0, time.UTC)
 	draft := true
-	f.UpdatedAfter = &since
+	f.UpdateStart = &since
 	f.Author = "alfa"
 	f.Reviewer = "bravo"
 	f.Assignee = "charlie"

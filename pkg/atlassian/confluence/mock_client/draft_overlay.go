@@ -26,11 +26,11 @@ func (c *Client) DraftOverlay(
 	}
 
 	if e.Draft != nil {
-		return toPage(e.Draft), nil
+		return importPage(e.Draft), nil
 	}
 
 	if e.Page != nil {
-		return toPage(e.Page), nil
+		return importPage(e.Page), nil
 	}
 
 	return nil, not_found.New(constant.ConfluencePageKind, identifier)

@@ -22,7 +22,10 @@ func TestShutdownInLifecycleOrderStillFlushesWindow(t *testing.T) {
 		time.Hour,
 	)
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	r.Start()
 	r.PushReply(asked)
 	time.Sleep(10 * constant.FixtureFlushInterval)

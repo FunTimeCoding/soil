@@ -2,17 +2,18 @@ package daemon
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/lease"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	provisionFace "github.com/funtimecoding/soil/pkg/provision/face"
+	"github.com/funtimecoding/soil/pkg/provision/metric/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/metric/success_collector"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
-	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
@@ -26,6 +27,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Terraform,
 	l *logger.Logger,
 	r face.Reporter,
@@ -33,10 +35,10 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d, constant.RunsTable)
+	migrate.AutoMigrate(d.WithContext(x), constant.RunsTable)
 	s := store.New(d, constant.RunsTable)
-	s.AbandonRunning()
-	migrate.AutoMigratePause(d, constant.PauseTable)
+	errors.Panic(s.AbandonRunning(x))
+	migrate.AutoMigratePause(d.WithContext(x), constant.PauseTable)
 	p := pause_store.New(d, constant.PauseTable)
 	result := &Daemon{
 		database:   d,
@@ -59,8 +61,8 @@ func New(
 
 	k := o.Cluster()
 	result.lock = lock_observer.New(
-		func(x context.Context) (*lease.Lease, error) {
-			return k.Lease(x, o.StateNamespace, o.StateLease)
+		func(y context.Context) (*lease.Lease, error) {
+			return k.Lease(y, o.StateNamespace, o.StateLease)
 		},
 		constant.LockObserveInterval,
 		l,
@@ -78,13 +80,14 @@ func New(
 		result.lock,
 		targets,
 	)
+	result.success = success_collector.New(
+		s,
+		func() []string { return []string{constant.FullApplyScope} },
+	)
 	y.MustRegister(
 		result.lock,
 		pause_collector.New(result.runner),
-		success_collector.New(
-			s,
-			func() []string { return []string{constant.FullApplyScope} },
-		),
+		result.success,
 	)
 	result.service = service.New(s, result.runner)
 	result.server = server.New(result.service, r, t)

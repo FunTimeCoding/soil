@@ -8,13 +8,13 @@ import (
 )
 
 type Overview struct {
-	Alerts        []*alert.Alert
-	Pending       []*pending.Pending
-	Silences      []*silence.Silence
-	Rules         map[string][]*rule.Rule
-	AlertOrigin   map[string]string
-	SilenceOrigin map[string]string
-	Down          []string
-	RulesDown     []string
-	Read          bool
+	Alerts                   []*alert.Alert
+	Pending                  []*pending.Pending
+	Silences                 []*silence.Silence
+	Rules                    map[string][]*rule.Rule
+	AlertOrigin              map[string]string
+	SilenceOrigin            map[string]string
+	UnreachableInstances     []string
+	UnreachableRuleInstances []string
+	Read                     bool
 }

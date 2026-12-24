@@ -1,11 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
 func (s *Store) PushQueueBroadcast(
+	x context.Context,
 	sessions []session.Session,
 	template *queue.Entry,
 ) error {
@@ -22,5 +24,5 @@ func (s *Store) PushQueueBroadcast(
 		return nil
 	}
 
-	return s.database.Create(&entries).Error
+	return s.database.WithContext(x).Create(&entries).Error
 }

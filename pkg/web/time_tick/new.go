@@ -6,5 +6,5 @@ func New(
 	at time.Time,
 	label string,
 ) *Tick {
-	return &Tick{At: at, Label: label}
+	return &Tick{Time: at, Label: label}
 }

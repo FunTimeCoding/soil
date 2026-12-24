@@ -47,7 +47,7 @@ func TestToUnstructured(t *testing.T) {
 	assert.Any(
 		t,
 		&unstructured.Unstructured{Object: map[string]any{"kind": "Pod"}},
-		notation.ToUnstructured([]byte(`{"kind":"Pod"}`)),
+		notation.Unstructured([]byte(`{"kind":"Pod"}`)),
 	)
 }
 

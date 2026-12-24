@@ -18,17 +18,17 @@ func FindHostnames(host string) ([]string, error) {
 	host = clean
 
 	if net.ParseIP(host) != nil {
-		names, lookUpFail := net.LookupAddr(host)
+		names, lookupFail := net.LookupAddr(host)
 
-		if lookUpFail != nil {
+		if lookupFail != nil {
 			if strings.HasSuffix(
-				lookUpFail.Error(),
+				lookupFail.Error(),
 				"nodename nor servname provided, or not known",
 			) {
 				return result, nil
 			}
 
-			return result, fmt.Errorf("lookup: %w", lookUpFail)
+			return result, fmt.Errorf("lookup: %w", lookupFail)
 		}
 
 		result = names

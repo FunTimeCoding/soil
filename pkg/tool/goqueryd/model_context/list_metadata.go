@@ -21,14 +21,20 @@ func (s *Server) listMetadata(
 	key := q.GetString(constant.Key, "")
 
 	if key != "" {
-		return response.Success(
-			notation.MarshalIndent(
-				s.service.CollectionKeyFacets(collection, key),
-			),
-		)
+		facets, f := s.service.CollectionKeyFacets(x, collection, key)
+
+		if f != nil {
+			return s.answer(x, f)
+		}
+
+		return response.Success(notation.MarshalIndent(facets))
 	}
 
-	return response.Success(
-		notation.MarshalIndent(s.service.CollectionFacets(collection, nil)),
-	)
+	facets, g := s.service.CollectionFacets(x, collection, nil)
+
+	if g != nil {
+		return s.answer(x, g)
+	}
+
+	return response.Success(notation.MarshalIndent(facets))
 }

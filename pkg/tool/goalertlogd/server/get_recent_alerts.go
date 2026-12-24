@@ -20,11 +20,11 @@ func (s *Server) GetRecentAlerts(
 		w.WithEnd(*r.Params.End)
 	}
 
-	records, e := s.service.RecentAlerts(w)
+	records, e := s.service.RecentAlerts(x, w)
 
 	if e != nil {
 		return server.GetRecentAlerts500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.GetRecentAlerts200JSONResponse(toResponse(records)), nil
+	return server.GetRecentAlerts200JSONResponse(alertResponses(records)), nil
 }

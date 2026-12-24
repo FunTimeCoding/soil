@@ -86,7 +86,7 @@ func TestBrowserSentinelDebug(t *testing.T) {
 		sidebarHeight,
 		sidebarClient,
 	)
-	b.ScrollToBottom(".sidebar")
+	b.ScrollEnd(".sidebar")
 	var scrollTop float64
 	b.Evaluate("document.querySelector('.sidebar').scrollTop", &scrollTop)
 	console.Format("after scroll, scrollTop: %.0f\n", scrollTop)
@@ -110,7 +110,7 @@ func TestConversationsSidebarInfiniteScroll(t *testing.T) {
 	initial := b.CountElements(".sidebar-entry")
 	assert.True(t, initial > 0)
 	console.Format("initial entries: %d\n", initial)
-	b.ScrollToBottom(".sidebar")
+	b.ScrollEnd(".sidebar")
 	time.Sleep(2 * time.Second)
 	after := b.CountElements(".sidebar-entry")
 	console.Format("after scroll: %d\n", after)

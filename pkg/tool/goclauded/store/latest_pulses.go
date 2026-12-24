@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/pulse"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/pulse"
+)
 
 func (s *Store) LatestPulses(
+	x context.Context,
 	sessionIdentifiers []string,
 ) (map[string]*pulse.Pulse, error) {
 	result := map[string]*pulse.Pulse{}
@@ -12,7 +16,10 @@ func (s *Store) LatestPulses(
 	}
 
 	var rows []pulse.Pulse
-	e := s.database.Where("session_identifier IN ?", sessionIdentifiers).Order(
+	e := s.database.WithContext(x).Where(
+		"session_identifier IN ?",
+		sessionIdentifiers,
+	).Order(
 		"create_time DESC, identifier DESC",
 	).Find(
 		&rows,

@@ -7,14 +7,19 @@ import (
 )
 
 func (s *Store) UpdateRefreshTokenSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 	q oauth2.Requester,
 ) error {
-	_, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
+	_, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
 		q,
 	)
-	r := s.mapper.Model(refresh_token.Stub()).
+
+	if e != nil {
+		return e
+	}
+
+	r := s.database(x).Model(refresh_token.Stub()).
 		Where("signature = ?", signature).
 		Updates(
 			map[string]any{

@@ -1,11 +1,13 @@
 package search
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/conversation"
 )
 
 func (s *Service) SearchConversations(
+	x context.Context,
 	query string,
 	kinds []string,
 	limit int,
@@ -15,6 +17,7 @@ func (s *Service) SearchConversations(
 	}
 
 	result, e := s.search.Search(
+		x,
 		query,
 		kinds,
 		min(limit, constant.SearchConversationMaximum),
@@ -25,7 +28,7 @@ func (s *Service) SearchConversations(
 	}
 
 	for _, c := range result {
-		c.Name = s.sessionName(c.Session)
+		c.Name = s.sessionName(x, c.Session)
 	}
 
 	return result, nil

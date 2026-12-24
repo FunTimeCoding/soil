@@ -26,7 +26,7 @@ func (s *Service) moveSymbolsFollow(
 	targetPackagePath string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	objects := func(
 		loaded []*packages.Package,
 		loadedSet *token.FileSet,

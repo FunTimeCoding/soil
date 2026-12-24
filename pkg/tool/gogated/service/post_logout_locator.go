@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"net/url"
 	"strings"
 )
 
 func (s *Service) PostLogoutLocator(
+	x context.Context,
 	clientIdentifier string,
 	locator string,
 ) (string, error) {
@@ -20,7 +22,7 @@ func (s *Service) PostLogoutLocator(
 		return "", nil
 	}
 
-	row, f := s.store.ClientRow(clientIdentifier)
+	row, f := s.store.ClientRow(x, clientIdentifier)
 
 	if not_found.Is(f) {
 		return "", nil

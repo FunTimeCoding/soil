@@ -41,6 +41,7 @@ func (s *Server) register(
 	}
 
 	result, e := s.service.RegisterClient(
+		r.Context(),
 		register_client.NewRequest(
 			body.RedirectLocators,
 			grantTypes,

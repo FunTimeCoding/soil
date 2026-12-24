@@ -1,13 +1,15 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/status"
 )
 
-func (s *Store) Status() (*status.Status, error) {
+func (s *Store) Status(x context.Context) (*status.Status, error) {
 	r := status.Stub()
-	rows, e := s.database.Query(
+	rows, e := s.database.QueryContext(
+		x,
 		`
 		SELECT c.name, c.path, c.pattern, c.type,
 			COUNT(d.identifier) AS document_count
@@ -21,7 +23,7 @@ func (s *Store) Status() (*status.Status, error) {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 
 	for rows.Next() {
 		var c status.CollectionStatus
@@ -44,7 +46,8 @@ func (s *Store) Status() (*status.Status, error) {
 		return nil, e
 	}
 
-	row := s.database.QueryRow(
+	row := s.database.QueryRowContext(
+		x,
 		`SELECT COUNT(*) FROM embedding e
 		WHERE EXISTS (SELECT 1 FROM document d WHERE d.hash = e.hash)`,
 	)
@@ -53,7 +56,8 @@ func (s *Store) Status() (*status.Status, error) {
 		return nil, e
 	}
 
-	row = s.database.QueryRow(
+	row = s.database.QueryRowContext(
+		x,
 		`
 		SELECT COUNT(DISTINCT d.hash) FROM document d
 		WHERE NOT EXISTS (SELECT 1 FROM embedding e WHERE e.hash = d.hash)
@@ -65,7 +69,8 @@ func (s *Store) Status() (*status.Status, error) {
 		return nil, e
 	}
 
-	row = s.database.QueryRow(
+	row = s.database.QueryRowContext(
+		x,
 		`SELECT COUNT(*) FROM embedding_failure f
 		WHERE EXISTS (SELECT 1 FROM document d WHERE d.hash = f.hash)`,
 	)

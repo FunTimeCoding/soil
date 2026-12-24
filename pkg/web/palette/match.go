@@ -8,8 +8,8 @@ func Match(
 		return 0, nil
 	}
 
-	patternRunes := toLowerRunes(pattern)
-	textRunes := toLowerRunes(text)
+	patternRunes := lowerRunes(pattern)
+	textRunes := lowerRunes(text)
 	originalRunes := []rune(text)
 
 	if len(patternRunes) > len(textRunes) {

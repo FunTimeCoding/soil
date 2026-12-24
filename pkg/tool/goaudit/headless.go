@@ -13,7 +13,7 @@ func headless(
 	e []*scan.Service,
 	identityWarnings []*concern.Concern,
 ) *output.Results {
-	r := output.NewResultsWithDirectory(root)
+	r := output.NewResults(root)
 
 	for _, s := range e {
 		for _, c := range s.Concerns {

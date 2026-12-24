@@ -13,9 +13,9 @@ import (
 
 func TestWhitelistKeepsNormalizedDomains(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.NoError(t, s.Keep(" .Gate.Example "))
-	assert.NoError(t, s.Keep("alfa.example"))
-	entries, e := s.Entries()
+	assert.NoError(t, s.Keep(t.Context(), " .Gate.Example "))
+	assert.NoError(t, s.Keep(t.Context(), "alfa.example"))
+	entries, e := s.Entries(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 2, entries)
 	assert.String(t, "alfa.example", entries[0].Domain)
@@ -24,8 +24,8 @@ func TestWhitelistKeepsNormalizedDomains(t *testing.T) {
 
 func TestWhitelistDomainTwiceConflict(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.NoError(t, s.Keep("gate.example"))
-	assert.True(t, conflict.Is(s.Keep("GATE.example")))
+	assert.NoError(t, s.Keep(t.Context(), "gate.example"))
+	assert.True(t, conflict.Is(s.Keep(t.Context(), "GATE.example")))
 }
 
 func TestWhitelistNonDomainValidation(t *testing.T) {
@@ -39,10 +39,10 @@ func TestWhitelistNonDomainValidation(t *testing.T) {
 		"user@gate.example",
 		"gate example",
 	} {
-		assert.True(t, validation.Is(s.Keep(v)))
+		assert.True(t, validation.Is(s.Keep(t.Context(), v)))
 	}
 
-	entries, e := s.Entries()
+	entries, e := s.Entries(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, entries)
 }
@@ -57,8 +57,8 @@ func TestCleanProfileKeepsWhitelistedDomains(t *testing.T) {
 		"example",
 		"tracker.test",
 	)
-	assert.NoError(t, o.Service().Keep("gate.example"))
-	removed, e := o.Service().CleanProfile()
+	assert.NoError(t, o.Service().Keep(t.Context(), "gate.example"))
+	removed, e := o.Service().CleanProfile(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 3, int(removed))
 	assert.Strings(
@@ -69,7 +69,7 @@ func TestCleanProfileKeepsWhitelistedDomains(t *testing.T) {
 }
 
 func TestCleanProfileWithoutDatabaseNothing(t *testing.T) {
-	removed, e := whitelist_tester.New(t).Service().CleanProfile()
+	removed, e := whitelist_tester.New(t).Service().CleanProfile(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 0, int(removed))
 }
@@ -77,7 +77,7 @@ func TestCleanProfileWithoutDatabaseNothing(t *testing.T) {
 func TestCleanProfileUnknownSchemaReported(t *testing.T) {
 	o := whitelist_tester.New(t)
 	o.Cookies(constant.FixtureCookieHostTable)
-	_, e := o.Service().CleanProfile()
+	_, e := o.Service().CleanProfile(t.Context())
 	assert.Error(t, e)
 	assert.True(t, classify.Reportable(e))
 }
@@ -91,7 +91,7 @@ func TestProfileDomainsCountedWithKeepingEntry(t *testing.T) {
 		"dash.gate.example",
 	)
 	o.CookiePath("tracker.test", "/deep")
-	assert.NoError(t, o.Service().Keep("gate.example"))
+	assert.NoError(t, o.Service().Keep(t.Context(), "gate.example"))
 	assert.Strings(
 		t,
 		[]string{
@@ -124,12 +124,12 @@ func TestProfileDomainsParentFromPublicSuffix(t *testing.T) {
 
 func TestWhitelistChangesNotified(t *testing.T) {
 	o := whitelist_tester.New(t)
-	assert.NoError(t, o.Service().Keep("gate.example"))
+	assert.NoError(t, o.Service().Keep(t.Context(), "gate.example"))
 	assert.Integer(t, 1, o.Notifier.Notified)
-	assert.Error(t, o.Service().Keep("https://gate.example"))
-	assert.Error(t, o.Service().Release("other.example"))
+	assert.Error(t, o.Service().Keep(t.Context(), "https://gate.example"))
+	assert.Error(t, o.Service().Release(t.Context(), "other.example"))
 	assert.Integer(t, 1, o.Notifier.Notified)
-	assert.NoError(t, o.Service().Release("gate.example"))
+	assert.NoError(t, o.Service().Release(t.Context(), "gate.example"))
 	assert.Integer(t, 2, o.Notifier.Notified)
 }
 
@@ -162,10 +162,10 @@ func TestProfileDomainsWithoutDatabaseEmpty(t *testing.T) {
 
 func TestWhitelistReleaseRemovesEntry(t *testing.T) {
 	s := whitelist_tester.New(t).Service()
-	assert.NoError(t, s.Keep("gate.example"))
-	assert.NoError(t, s.Release("Gate.Example"))
-	entries, e := s.Entries()
+	assert.NoError(t, s.Keep(t.Context(), "gate.example"))
+	assert.NoError(t, s.Release(t.Context(), "Gate.Example"))
+	entries, e := s.Entries(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, entries)
-	assert.True(t, not_found.Is(s.Release("gate.example")))
+	assert.True(t, not_found.Is(s.Release(t.Context(), "gate.example")))
 }

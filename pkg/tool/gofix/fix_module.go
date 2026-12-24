@@ -12,10 +12,10 @@ func (r *run) fixModule(
 	reported map[string]bool,
 	faces *face.Set,
 ) {
-	all, fileSet := r.remembered(o.Root, resolve.WithMainModule(patterns))
+	all, fileSet := r.remembered(o.Root, resolve.IncludeMainModule(patterns))
 
 	if faces == nil {
-		faces = face.NewWithIndex(r.indexSnapshot(o), all)
+		faces = face.New(all, face.WithIndex(r.indexSnapshot(o)))
 	}
 
 	violations := FindViolations(all, reported, faces)

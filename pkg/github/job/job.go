@@ -11,6 +11,6 @@ type Job struct {
 	Status     string
 	Conclusion string
 	Hash       string
-	CreatedAt  time.Time
+	CreateTime time.Time
 	Raw        *github.WorkflowJob
 }

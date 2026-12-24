@@ -13,7 +13,7 @@ func (s *Server) PutMemory(
 	x context.Context,
 	r server.PutMemoryRequestObject,
 ) (server.PutMemoryResponseObject, error) {
-	existing, e := s.service.GetMemory(r.Identifier)
+	existing, e := s.service.GetMemory(x, r.Identifier)
 
 	if not_found.Is(e) {
 		return server.PutMemory404JSONResponse(*error_response.New(e)), nil

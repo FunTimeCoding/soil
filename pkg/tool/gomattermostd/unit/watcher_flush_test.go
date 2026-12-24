@@ -22,14 +22,21 @@ func TestFlushNotifiesEverySubscriberAndTouchesRoot(t *testing.T) {
 	)
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
 	r.Goclauded.Store.HoldCallsign("lima-session", "lima")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
-	r.Store.MustCreate(subscription.New("lima", "alfa", "bravo", ""))
-	r.Store.MustTouchRoot("alfa", time.Now().Add(-8*24*time.Hour))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("lima", "alfa", "bravo", ""),
+	)
+	r.Store.MustTouchRoot(t.Context(), "alfa", time.Now().Add(-8*24*time.Hour))
 	r.Start()
 	r.PushReply(asked)
 	r.Eventually(
 		func() bool {
 			return r.Store.MustSubscriptions(
+				t.Context(),
 				subscription_query.New().Root("alfa"),
 			)[0].LastEventTime.After(
 				time.Now().Add(-time.Minute),
@@ -54,7 +61,10 @@ func TestRootInsideItsWindowWaitsForCloseToFlush(t *testing.T) {
 		time.Hour,
 	)
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	r.Start()
 	r.PushReply(asked)
 	time.Sleep(10 * constant.FixtureFlushInterval)

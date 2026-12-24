@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) EnsureSession(sessionIdentifier string) *ensure_result.Result {
-	result, e := o.Store.EnsureSession(sessionIdentifier)
+	result, e := o.Store.EnsureSession(o.t.Context(), sessionIdentifier)
 	assert.NoError(o.t, e)
 
 	return result

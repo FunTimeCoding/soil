@@ -9,13 +9,13 @@ func (s *Server) GetSessionCruise(
 	x context.Context,
 	r server.GetSessionCruiseRequestObject,
 ) (server.GetSessionCruiseResponseObject, error) {
-	c, e := s.cruise.Setting(r.Identifier)
+	c, e := s.cruise.Setting(x, r.Identifier)
 
 	if e != nil {
 		return server.GetSessionCruise500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.GetSessionCruise200JSONResponse(
-		toCruiseResponse(c, s.cruise.Grace(c)),
+		cruiseResponse(c, s.cruise.Grace(c)),
 	), nil
 }

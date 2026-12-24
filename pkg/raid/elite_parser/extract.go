@@ -6,7 +6,7 @@ func Extract(fight *elite.Fight) []*PlayerFightStatistic {
 	var result []*PlayerFightStatistic
 
 	for _, player := range fight.Players {
-		if player.NotInSquad {
+		if player.NonSquad {
 			continue
 		}
 

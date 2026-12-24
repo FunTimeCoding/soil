@@ -22,7 +22,7 @@ func TestExportedRenameReachesReplacingModule(t *testing.T) {
 		)
 		o := m.Options(library, false, full, "./alfa/...")
 		o.Replacing = []string{user}
-		m.RunDefault(o, output.NewResultsWithDirectory(library))
+		m.RunDefault(o, output.NewResults(library))
 		assert.String(
 			t,
 			"package user\n\nimport \"other.test/lib/alfa\"\n\nfunc Use() string {\n\treturn alfa.SendMessage()\n}\n",
@@ -46,7 +46,7 @@ func TestExportedRenameDiffLeavesReplacingModule(t *testing.T) {
 	printed := assert.Capture(
 		t,
 		func() {
-			m.RunDefault(o, output.NewResultsWithDirectory(library))
+			m.RunDefault(o, output.NewResults(library))
 		},
 	)
 	assert.String(
@@ -73,7 +73,7 @@ func TestExportedRenameRefusedWhenReplacingModuleFailsToLoad(t *testing.T) {
 	)
 	o := m.Options(library, false, false, "./alfa/...")
 	o.Replacing = []string{user}
-	r := output.NewResultsWithDirectory(library)
+	r := output.NewResults(library)
 	m.RunDefault(o, r)
 	assert.String(
 		t,

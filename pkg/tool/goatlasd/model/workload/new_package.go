@@ -14,7 +14,7 @@ func NewPackage(
 	packageName string,
 	version string,
 	h host.Host,
-	seenAt time.Time,
+	observeTime time.Time,
 ) *Workload {
 	return &Workload{
 		Source:      source,
@@ -23,6 +23,6 @@ func NewPackage(
 		Name:        name,
 		Package:     packageName,
 		Version:     version,
-		Attribution: *attribution.New(&h, seenAt),
+		Attribution: *attribution.New(&h, observeTime),
 	}
 }

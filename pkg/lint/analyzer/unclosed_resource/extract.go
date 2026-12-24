@@ -58,7 +58,7 @@ func Extract(p *packages.Package) *fact.Summary {
 
 			if lends(p, f, o, &lending) {
 				if len(lending) > 0 {
-					result.LendsVia[k] = lending
+					result.LendDelegates[k] = lending
 				} else {
 					result.Lends = append(result.Lends, k)
 				}
@@ -66,7 +66,7 @@ func Extract(p *packages.Package) *fact.Summary {
 
 			if spends(p, f, o) {
 				if via := spentDelegates(p, f, o); len(via) > 0 {
-					result.SpentVia[k] = via
+					result.SpentDelegates[k] = via
 				} else {
 					result.Spent = append(result.Spent, k)
 				}

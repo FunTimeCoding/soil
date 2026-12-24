@@ -14,8 +14,8 @@ func TestCheckContextCutsLongMessage(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	b.CheckLive()
 	a.Client.MustCallTool(
 		constant.Send,
@@ -34,8 +34,8 @@ func TestCheckPreviewRendersWithoutConsuming(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	b.CheckLive()
 	a.Client.MustCallTool(
 		constant.Send,
@@ -63,8 +63,8 @@ func TestRestReadMessages(t *testing.T) {
 	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.Count(t, 1, r.JSON200.Messages)
-	assert.String(t, "Ash", r.JSON200.Messages[0].From)
-	assert.String(t, "Cedar", r.JSON200.Messages[0].To)
+	assert.String(t, "Ash", r.JSON200.Messages[0].Sender)
+	assert.String(t, "Cedar", r.JSON200.Messages[0].Recipient)
 	assert.String(t, "an answer", r.JSON200.Messages[0].Body)
 	assert.Count(t, 1, r.JSON200.Missing)
 	assert.Integer(t, 999, r.JSON200.Missing[0])

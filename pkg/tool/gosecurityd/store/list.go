@@ -1,13 +1,14 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/flag"
 )
 
-func (s *Store) List(includeMitigated bool) ([]flag.Flag, error) {
-	q := s.database.Model(flag.Stub())
+func (s *Store) List(x context.Context, includeMitigated bool) ([]flag.Flag, error) {
+	q := s.database.WithContext(x).Model(flag.Stub())
 
 	if !includeMitigated {
 		q = q.Where(map[string]any{"mitigated": false})

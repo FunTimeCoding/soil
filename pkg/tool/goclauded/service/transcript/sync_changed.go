@@ -1,11 +1,13 @@
 package transcript
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
 )
 
 func (s *Service) SyncChanged(
+	x context.Context,
 	identifier string,
 	sourcePath string,
 ) {
@@ -17,5 +19,5 @@ func (s *Service) SyncChanged(
 		)
 	}
 
-	s.EnrichSession(identifier)
+	s.EnrichSession(x, identifier)
 }

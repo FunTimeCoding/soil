@@ -4,8 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/migrate"
 	"testing"
 )
 
@@ -63,7 +62,7 @@ func TestMigrationDropsActiveColumnAndItsRemovedRows(t *testing.T) {
 		errors.Panic(e)
 	}
 
-	store.New(database, constant.FixtureEmbedModel)
+	migrate.AutoMigrate(t.Context(), database)
 	var columns int
 	assert.NoError(
 		t,

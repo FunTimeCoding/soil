@@ -10,7 +10,7 @@ func NewOversize(r *client.OversizeReport) *Oversize {
 
 		for _, c := range f.Chunks {
 			if c.EmbedTokens > r.EmbedTokenLimit {
-				s.OverEmbedder++
+				s.EmbedOversize++
 			}
 		}
 	}

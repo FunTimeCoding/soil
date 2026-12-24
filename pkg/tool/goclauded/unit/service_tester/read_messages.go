@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) ReadMessages(identifiers ...uint) []*message.Message {
-	result, e := o.Message.ReadMessages(identifiers)
+	result, e := o.Message.ReadMessages(o.t.Context(), identifiers)
 	assert.NoError(o.t, e)
 
 	return result

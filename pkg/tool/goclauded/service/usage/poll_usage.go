@@ -20,7 +20,7 @@ func (s *Service) PollUsage(x context.Context) []error {
 	browser.OpenWeek(x)
 	time.Sleep(time.Second)
 
-	if e := s.RecordUsagePage(browser.ReadUsage(x)); e != nil {
+	if e := s.RecordUsagePage(x, browser.ReadUsage(x)); e != nil {
 		return []error{e}
 	}
 

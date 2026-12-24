@@ -8,7 +8,7 @@ import (
 )
 
 func (c *Client) CommitActions(
-	_ context.Context,
+	x context.Context,
 	_ int64,
 	branch string,
 	message string,
@@ -16,6 +16,10 @@ func (c *Client) CommitActions(
 ) (*commit.Commit, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
+	}
+
+	if e := c.failures.Wait(context.WithoutCancel(x)); e != nil {
+		return nil, e
 	}
 
 	o := recorded_commit.New(branch, message)

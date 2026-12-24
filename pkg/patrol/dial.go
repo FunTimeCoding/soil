@@ -6,12 +6,11 @@ import (
 )
 
 func (c *Client) dial(x context.Context) (*ssh.Client, error) {
-	result := ssh.NewWithFile(
+	result := ssh.New(
 		c.user,
 		c.host,
-		c.keyDirectory,
-		c.keyName,
 		true,
+		ssh.WithKeyFile(c.keyDirectory, c.keyName),
 	).WithKnownHosts(c.knownHosts).NoPanic()
 
 	if e := result.Dial(x); e != nil {

@@ -35,7 +35,7 @@ func TestRelationStampRunsOnServiceClock(t *testing.T) {
 			},
 		),
 	)
-	relations, f := s.Store().ListRelations()
+	relations, f := s.Store().ListRelations(t.Context())
 	assert.NoError(t, f)
 	assert.Count(t, 1, relations)
 	assert.String(t, "2026-08-16T20:00:00Z", relations[0].CreateTime)
@@ -43,7 +43,7 @@ func TestRelationStampRunsOnServiceClock(t *testing.T) {
 
 func TestMemoryCreateStampRunsOnServiceClock(t *testing.T) {
 	s := base.New(t, service_tester.WithClock(window_tester.Now))
-	m, e := s.Store().GetMemory(s.ClockedMemory())
+	m, e := s.Store().GetMemory(t.Context(), s.ClockedMemory())
 	assert.NoError(t, e)
 	assert.String(t, "2026-08-16T20:00:00Z", m.CreateTime)
 }
@@ -57,7 +57,7 @@ func TestMemoryUpdateStampRunsOnServiceClock(t *testing.T) {
 		client.PutMemoryJSONRequestBody{Content: new("changed content")},
 	)
 	assert.NoError(t, e)
-	m, f := s.Store().GetMemory(identifier)
+	m, f := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, f)
 	assert.String(t, "2026-08-16T20:00:00Z", m.UpdateTime)
 }
@@ -71,7 +71,7 @@ func TestMemoryForgetStampRunsOnServiceClock(t *testing.T) {
 		&client.DeleteMemoryParams{},
 	)
 	assert.NoError(t, e)
-	m, f := s.Store().GetMemory(identifier)
+	m, f := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, f)
 	assert.False(t, m.IsActive)
 	assert.String(t, "2026-08-16T20:00:00Z", m.UpdateTime)
@@ -92,7 +92,7 @@ func TestImpressionArrivalStampRunsOnServiceClock(t *testing.T) {
 		client.PostImpressionsJSONRequestBody{Content: "arrived impression"},
 	)
 	assert.NoError(t, f)
-	impressions, g := s.Store().RecentImpressions("")
+	impressions, g := s.Store().RecentImpressions(t.Context(), "")
 	assert.NoError(t, g)
 	assert.Count(t, 1, impressions)
 	assert.String(t, "2026-08-16T20:00:00Z", impressions[0].CreateTime)

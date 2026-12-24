@@ -96,4 +96,20 @@ func migrateForeignKeys(d *gorm.DB) {
 		)`,
 		"identifier, session_identifier, call_identifier, reference, kind, name, tier, query, load_time",
 	)
+	addForeignKeys(
+		d,
+		constant.ToolCallTable,
+		`CREATE TABLE tool_call_new (
+			identifier INTEGER PRIMARY KEY AUTOINCREMENT,
+			session_identifier TEXT NOT NULL
+				REFERENCES session(identifier) ON DELETE CASCADE,
+			call_identifier TEXT,
+			tool TEXT,
+			input TEXT,
+			failed NUMERIC,
+			call_time DATETIME,
+			UNIQUE (session_identifier, call_identifier)
+		)`,
+		"identifier, session_identifier, call_identifier, tool, input, failed, call_time",
+	)
 }

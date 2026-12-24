@@ -43,7 +43,7 @@ func (s *Service) authenticateDirectory(
 		return nil, nil
 	}
 
-	row, e := s.store.User(user_query.New().Directory(found.Unique))
+	row, e := s.store.User(x, user_query.New().Directory(found.Unique))
 
 	if e != nil {
 		return nil, e
@@ -51,6 +51,7 @@ func (s *Service) authenticateDirectory(
 
 	if row != nil {
 		return row, s.store.RefreshDirectoryUser(
+			x,
 			row,
 			found.Account,
 			found.Mail,
@@ -58,7 +59,7 @@ func (s *Service) authenticateDirectory(
 		)
 	}
 
-	existing, e := s.store.User(user_query.New().Mail(found.Mail))
+	existing, e := s.store.User(x, user_query.New().Mail(found.Mail))
 
 	if e != nil {
 		return nil, e
@@ -69,6 +70,7 @@ func (s *Service) authenticateDirectory(
 	}
 
 	return s.store.CreateDirectoryUser(
+		x,
 		found.Unique,
 		found.Account,
 		found.Mail,

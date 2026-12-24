@@ -13,6 +13,7 @@ func (s *Server) flags(
 	r *http.Request,
 ) {
 	section, e := s.section(
+		r.Context(),
 		url.Values{},
 		"",
 		r.URL.Query().Get(constant.ShowField),

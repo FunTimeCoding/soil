@@ -2,11 +2,15 @@ package roster
 
 import "context"
 
-func (s *Service) RunTimeoutSweep(context.Context) []error {
-	result := s.sweepInactivity()
-	result = append(result, s.sweepCompleteTimeout()...)
-	s.sweepCallsignRelease()
-	s.cleanupQueue()
+func (s *Service) RunTimeoutSweep(x context.Context) []error {
+	result := s.sweepInactivity(x)
+	result = append(result, s.sweepCompleteTimeout(x)...)
 
-	return append(result, s.sweepEmptySessions()...)
+	if e := s.sweepCallsignRelease(x); e != nil {
+		result = append(result, e)
+	}
+
+	result = append(result, s.cleanupQueue(x)...)
+
+	return append(result, s.sweepEmptySessions(x)...)
 }

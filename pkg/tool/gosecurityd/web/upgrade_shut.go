@@ -11,6 +11,7 @@ func (s *Server) upgradeShut(
 	r *http.Request,
 ) {
 	g, e := s.system.Upgrade(
+		r.Context(),
 		r.URL.Query().Get(constant.ReleaseParameter),
 		r.URL.Query().Get(constant.SourceParameter),
 	)

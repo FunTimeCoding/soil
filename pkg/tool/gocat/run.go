@@ -103,21 +103,21 @@ func Run(directory string) {
 		console.Line()
 	}
 
-	pastWasEmpty := false
+	previousEmpty := false
 
 	for i, line := range codeLines {
 		trimmed := strings.TrimSpace(line)
 		isEmpty := trimmed == ""
 		isTopLevel := functionRegex.MatchString(trimmed)
 
-		if isTopLevel && i > 0 && !pastWasEmpty {
+		if isTopLevel && i > 0 && !previousEmpty {
 			console.Line()
 		}
 
-		if !isEmpty || !pastWasEmpty {
+		if !isEmpty || !previousEmpty {
 			console.Line(line)
 		}
 
-		pastWasEmpty = isEmpty
+		previousEmpty = isEmpty
 	}
 }

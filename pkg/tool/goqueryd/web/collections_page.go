@@ -12,7 +12,7 @@ func (s *Server) collectionsPage(
 	w http.ResponseWriter,
 	q *http.Request,
 ) {
-	status, e := s.service.Status()
+	status, e := s.service.Status(q.Context())
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

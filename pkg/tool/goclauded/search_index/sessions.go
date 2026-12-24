@@ -1,15 +1,18 @@
 package search_index
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (x *Index) Sessions() ([]string, error) {
-	rows, e := x.database.Query("SELECT session FROM harbor_file")
+func (i *Index) Sessions(x context.Context) ([]string, error) {
+	rows, e := i.database.QueryContext(x, "SELECT session FROM harbor_file")
 
 	if e != nil {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []string
 
 	for rows.Next() {

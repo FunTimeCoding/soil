@@ -14,7 +14,7 @@ func (s *Service) DirectoryAllows(
 		return true, nil
 	}
 
-	row, e := s.store.User(user_query.New().Identifier(identifier))
+	row, e := s.store.User(x, user_query.New().Identifier(identifier))
 
 	if e != nil {
 		return false, e

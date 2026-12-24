@@ -15,27 +15,28 @@ func (s *Service) UpdateMemory(
 		return nil, nil, e
 	}
 
-	existing, e := s.store.GetMemory(identifier)
+	existing, e := s.store.GetMemory(x, identifier)
 
 	if e != nil {
 		return nil, nil, e
 	}
 
 	keepStored(o, existing)
-	rewritten, e := s.store.UpdateMemory(identifier, o, s.clock())
+	rewritten, e := s.store.UpdateMemory(x, identifier, o, s.clock())
 
 	if e != nil {
 		return nil, nil, e
 	}
 
-	m, e := s.store.GetMemory(identifier)
+	y := context.WithoutCancel(x)
+	m, e := s.store.GetMemory(y, identifier)
 
 	if e != nil {
 		return nil, nil, e
 	}
 
-	s.index(x, m)
-	citing, e := s.reindexRewritten(x, rewritten)
+	s.index(y, m)
+	citing, e := s.reindexRewritten(y, rewritten)
 
 	if e != nil {
 		return nil, nil, e

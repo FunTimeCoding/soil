@@ -17,7 +17,14 @@ func (s *Server) historyEvent(
 	var found *event.Event
 
 	if e == nil && identifier > 0 {
-		found = s.event.GetEvent(uint(identifier))
+		var f error
+		found, f = s.event.GetEvent(q.Context(), uint(identifier))
+
+		if f != nil {
+			s.view.Answer(w, q, s.reporter, f)
+
+			return nil, false
+		}
 	}
 
 	if found == nil {

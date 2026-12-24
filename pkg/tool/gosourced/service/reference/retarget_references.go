@@ -19,7 +19,7 @@ func (s *Service) RetargetReferences(
 	moves []*path_move.Move,
 	dryRun bool,
 ) (*output.Results, error) {
-	refused := output.NewResultsWithDirectory(directory)
+	refused := output.NewResults(directory)
 
 	if len(moves) == 0 {
 		return commit.FailValidation(refused, "no moves given")
@@ -51,7 +51,7 @@ func (s *Service) RetargetReferences(
 				out.Relocate(modulePath(d, m.Old), modulePath(d, m.New))
 			}
 
-			return output.NewResultsWithDirectory(d), nil
+			return output.NewResults(d), nil
 		},
 	)
 

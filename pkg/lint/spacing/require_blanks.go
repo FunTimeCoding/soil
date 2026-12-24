@@ -7,9 +7,9 @@ import (
 )
 
 func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
-	preceded := !s.pastWasBlank && s.pastLine != ""
+	preceded := !s.previousBlank && s.previousLine != ""
 
-	if h.ControlStart && preceded && !h.PastOpensBlock {
+	if h.ControlStart && preceded && !h.PreviousOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
 			constant.UnspacedControlStartKey,
@@ -17,10 +17,10 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 			h.Number,
 			h.Line,
 		)
-		s.needBlankAfterClosingBrace = false
+		s.pendingBraceBlank = false
 	}
 
-	if h.Exit && preceded && !h.PastOpensBlock {
+	if h.Exit && preceded && !h.PreviousOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
 			constant.UnspacedExitKey,
@@ -28,10 +28,10 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 			h.Number,
 			h.Line,
 		)
-		s.needBlankAfterClosingBrace = false
+		s.pendingBraceBlank = false
 	}
 
-	if h.TopLevelDeclaration && preceded && !h.PastOpensBlock {
+	if h.TopLevelDeclaration && preceded && !h.PreviousOpensBlock {
 		s.report.ChangedLine("")
 		s.concern(
 			constant.UnspacedDeclarationKey,
@@ -41,9 +41,9 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 		)
 	}
 
-	pastIsVariable := strings.HasPrefix(h.PastTrimmed, "var ")
-	pastIsConstant := strings.HasPrefix(h.PastTrimmed, "const ")
-	crossKind := (pastIsVariable && h.Constant) || (pastIsConstant && h.Variable)
+	previousVariable := strings.HasPrefix(h.PreviousTrimmed, "var ")
+	previousConstant := strings.HasPrefix(h.PreviousTrimmed, "const ")
+	crossKind := (previousVariable && h.Constant) || (previousConstant && h.Variable)
 
 	if crossKind && preceded {
 		s.report.ChangedLine("")
@@ -55,7 +55,7 @@ func (s *Spacing) requireBlanks(h *spacing_shape.Shape) {
 		)
 	}
 
-	if s.needBlankAfterClosingBrace && !h.Blank && !h.ClosingBrace {
+	if s.pendingBraceBlank && !h.Blank && !h.ClosingBrace {
 		s.report.ChangedLine("")
 		s.concern(
 			constant.UnspacedControlEndKey,

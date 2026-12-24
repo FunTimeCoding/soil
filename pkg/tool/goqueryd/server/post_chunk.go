@@ -9,7 +9,7 @@ func (s *Server) PostChunk(
 	x context.Context,
 	r server.PostChunkRequestObject,
 ) (server.PostChunkResponseObject, error) {
-	p := s.service.Preview(r.Body.Path, r.Body.Body)
+	p := s.service.Preview(x, r.Body.Path, r.Body.Body)
 	chunks := make([]server.PreviewChunk, len(p.Chunks))
 
 	for i, c := range p.Chunks {

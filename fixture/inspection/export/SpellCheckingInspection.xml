@@ -1,0 +1,26 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/pkg/alfa/bravo.go</file>
+  <line>1</line>
+  <module>repository</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pkg/alfa/bravo.go" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word &apos;alfa&apos;</description>
+  <highlighted_element>alfa</highlighted_element>
+  <language>go</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pkg/alfa/generated.go</file>
+  <line>3</line>
+  <module>repository</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pkg/alfa/generated.go" />
+  <problem_class id="SpellCheckingInspection" severity="TYPO" attribute_key="TYPO">Typo</problem_class>
+  <description>Typo: In word &apos;alfa&apos;</description>
+  <highlighted_element>alfa</highlighted_element>
+  <language>go</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+</problems>

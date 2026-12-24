@@ -16,7 +16,7 @@ func extractIdentity(p *elite.Player) *Identity {
 	}
 
 	if len(p.StatsAll) > 0 {
-		result.DistToCom = p.StatsAll[0].DistToCom
+		result.CommanderDistance = p.StatsAll[0].CommanderDistance
 	}
 
 	return result

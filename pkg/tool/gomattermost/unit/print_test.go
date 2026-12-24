@@ -17,7 +17,10 @@ func TestPrintShowsWindowEachThreadAndItsSummary(t *testing.T) {
 	var output bytes.Buffer
 	var failure bytes.Buffer
 	gomattermost.Print(
-		terminal.NewWith(command_end_recorder.New(), &output, &failure, nil),
+		terminal.New(
+			command_end_recorder.New(),
+			terminal.WithStreams(&output, &failure, nil),
+		),
 		time.Date(2026, 11, 4, 0, 0, 0, 0, time.UTC),
 		[]*thread_summary.Summary{
 			thread_summary.New(
@@ -58,7 +61,10 @@ func TestPrintShowsWindowEachThreadAndItsSummary(t *testing.T) {
 func TestPrintSaysWhenNothingIsUnresolved(t *testing.T) {
 	var output bytes.Buffer
 	gomattermost.Print(
-		terminal.NewWith(command_end_recorder.New(), &output, &output, nil),
+		terminal.New(
+			command_end_recorder.New(),
+			terminal.WithStreams(&output, &output, nil),
+		),
 		time.Date(2026, 11, 4, 0, 0, 0, 0, time.UTC),
 		nil,
 	)

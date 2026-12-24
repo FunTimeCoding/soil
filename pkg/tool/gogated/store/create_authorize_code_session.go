@@ -7,16 +7,20 @@ import (
 )
 
 func (s *Store) CreateAuthorizeCodeSession(
-	_ context.Context,
+	x context.Context,
 	code string,
 	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
 		q,
 	)
 
-	return s.mapper.Create(
+	if e != nil {
+		return e
+	}
+
+	return s.database(x).Create(
 		authorization_code.New(
 			code,
 			requestIdentifier,

@@ -20,7 +20,7 @@ func (s *Server) getGroup(
 		return response.Fail("memory_id is required")
 	}
 
-	parent, children, e := s.service.GetMemoryGroup(identifier)
+	parent, children, e := s.service.GetMemoryGroup(x, identifier)
 
 	if e != nil {
 		return s.answerMessage(x, e, "load memory group")
@@ -34,7 +34,7 @@ func (s *Server) getGroup(
 		identifiers = append(identifiers, children[i].Identifier)
 	}
 
-	edges, f := s.service.ListIncidentRelations(identifiers)
+	edges, f := s.service.ListIncidentRelations(x, identifiers)
 
 	if f != nil {
 		return s.answerMessage(x, f, "load group relations")

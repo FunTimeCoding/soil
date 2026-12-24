@@ -1,8 +1,12 @@
 package roster
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+)
 
 func (s *Service) RecordCompaction(
+	x context.Context,
 	sessionIdentifier string,
 	phase constant.CompactionPhase,
 	trigger string,
@@ -13,7 +17,7 @@ func (s *Service) RecordCompaction(
 		return e
 	}
 
-	r, found, f := s.store.FindSession(sessionIdentifier)
+	r, found, f := s.store.FindSession(x, sessionIdentifier)
 
 	if f != nil {
 		return f
@@ -24,6 +28,7 @@ func (s *Service) RecordCompaction(
 	}
 
 	if g := s.store.LogEvent(
+		x,
 		sessionIdentifier,
 		constant.Compaction,
 		r.CallsignValue(),
@@ -37,6 +42,7 @@ func (s *Service) RecordCompaction(
 	s.notify()
 
 	return s.tellWatchers(
+		x,
 		sessionIdentifier,
 		compactionNotice(r.CallsignValue(), phase, trigger, r.Topic),
 		d,

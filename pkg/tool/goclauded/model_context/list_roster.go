@@ -20,7 +20,7 @@ func (s *Server) listRoster(
 		return s.answer(x, e)
 	}
 
-	sessions, e := s.roster.ListSessions()
+	sessions, e := s.roster.ListSessions(x)
 
 	if e != nil {
 		return s.answer(x, e)
@@ -36,13 +36,13 @@ func (s *Server) listRoster(
 		identifiers = append(identifiers, i.Identifier)
 	}
 
-	labels, f := s.label.SessionLabels(identifiers)
+	labels, f := s.label.SessionLabels(x, identifiers)
 
 	if f != nil {
 		return s.answer(x, f)
 	}
 
-	pulses, g := s.message.LatestPulses(identifiers)
+	pulses, g := s.message.LatestPulses(x, identifiers)
 
 	if g != nil {
 		return s.answer(x, g)

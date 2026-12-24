@@ -14,7 +14,7 @@ func (s *Server) dashboard(
 	w http.ResponseWriter,
 	q *http.Request,
 ) {
-	roster, e := s.rosterSection()
+	roster, e := s.rosterSection(q.Context())
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)
@@ -30,7 +30,7 @@ func (s *Server) dashboard(
 		return
 	}
 
-	usage, _, g := s.usage.FindUsage()
+	usage, _, g := s.usage.FindUsage(q.Context())
 
 	if g != nil {
 		s.view.Answer(w, q, s.reporter, g)

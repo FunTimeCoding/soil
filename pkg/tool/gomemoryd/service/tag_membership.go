@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) TagMembership() (map[string][]int64, error) {
-	return s.store.TagMembership()
+import "context"
+
+func (s *Service) TagMembership(x context.Context) (map[string][]int64, error) {
+	return s.store.TagMembership(x)
 }

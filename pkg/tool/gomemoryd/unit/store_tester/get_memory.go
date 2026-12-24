@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) GetMemory(identifier int64) *memory_record.Memory {
 	o.t.Helper()
-	m, e := o.Store.GetMemory(identifier)
+	m, e := o.Store.GetMemory(o.t.Context(), identifier)
 	assert.NoError(o.t, e)
 
 	return m

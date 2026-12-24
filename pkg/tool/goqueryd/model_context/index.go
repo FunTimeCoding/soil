@@ -13,6 +13,7 @@ func (s *Server) index(
 	q mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	results, e := s.service.IndexCollections(
+		x,
 		q.GetString(constant.Collection, ""),
 	)
 

@@ -7,6 +7,8 @@ func (d *Daemon) Close() {
 		func() {
 			d.modelContext.Close()
 			d.observer.Close()
+			d.dependencies.Close()
+			d.powerStates.Close()
 
 			if d.restClock != nil {
 				d.restClock.Close()

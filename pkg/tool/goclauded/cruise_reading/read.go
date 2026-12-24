@@ -15,7 +15,7 @@ func Read(
 	result.StateKnown = v.LastTurnEndTime != nil
 
 	if result.StateKnown {
-		result.IdleSince = *v.LastTurnEndTime
+		result.IdleStartTime = *v.LastTurnEndTime
 		result.Idle = v.LastPromptTime == nil || v.LastTurnEndTime.After(
 			*v.LastPromptTime,
 		)

@@ -25,6 +25,7 @@ func (s *Server) eventStream() http.HandlerFunc {
 			}
 
 			events, e := s.event.NextEvents(
+				r.Context(),
 				name,
 				kindList(r),
 				streamOverride(r),

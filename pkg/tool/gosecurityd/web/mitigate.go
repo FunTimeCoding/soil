@@ -16,6 +16,7 @@ func (s *Server) mitigate(
 	errors.Panic(r.ParseForm())
 	name := r.FormValue(generativeConstant.ParameterIdentifier)
 	_, e := s.flag.Mitigate(
+		r.Context(),
 		remediation_subject.Subject(name),
 		r.FormValue("mitigation"),
 	)

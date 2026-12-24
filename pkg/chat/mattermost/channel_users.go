@@ -18,7 +18,7 @@ func (c *Client) ChannelUsers(
 			x,
 			h.Id,
 			page,
-			constant.MattermostPerPage,
+			constant.MattermostPageSize,
 			constant.MattermostEmptyEntityTag,
 		)
 

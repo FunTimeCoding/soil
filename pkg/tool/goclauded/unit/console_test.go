@@ -67,6 +67,7 @@ func TestCheckTimeout(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"session-1",
 			callsign,
 			constant.QueueTimeout,
@@ -144,7 +145,7 @@ func TestStatusLineRecordsFableFromModelScope(t *testing.T) {
 	c.StatusLine(
 		[]byte(fixture.Read(systemConstant.ClaudePath, "status-line.json")),
 	)
-	snapshot, e := s.Store.Store.LatestFableSnapshot()
+	snapshot, e := s.Store.Store.LatestFableSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.Integer(t, 34, snapshot.Percent)
@@ -167,7 +168,7 @@ func TestStatusLineWithoutModelScopeRecordsNoFable(t *testing.T) {
 		`"display_name": "Opus"`,
 	)
 	c.StatusLine([]byte(body))
-	snapshot, e := s.Store.Store.LatestFableSnapshot()
+	snapshot, e := s.Store.Store.LatestFableSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.Nil(t, snapshot)
 }
@@ -182,7 +183,7 @@ func TestStatusLineLeavesMissingResetZero(t *testing.T) {
 		`"resets_at": 0`,
 	)
 	c.StatusLine([]byte(body))
-	snapshot, e := s.Store.Store.LatestRateSnapshot()
+	snapshot, e := s.Store.Store.LatestRateSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.True(t, snapshot.FiveHourReset.IsZero())
@@ -203,7 +204,7 @@ func TestStatusLineRecordsWeekWithoutFiveHour(t *testing.T) {
 	)
 	assert.StringNotContains(t, "five_hour", body)
 	c.StatusLine([]byte(body))
-	snapshot, e := s.Store.Store.LatestRateSnapshot()
+	snapshot, e := s.Store.Store.LatestRateSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, snapshot)
 	assert.Integer(t, 1, snapshot.SevenDayPercent)
@@ -225,7 +226,7 @@ func TestStatusLineSkipsSnapshotWithoutSevenDay(t *testing.T) {
 	)
 	assert.StringNotContains(t, "seven_day", body)
 	c.StatusLine([]byte(body))
-	snapshot, e := s.Store.Store.LatestRateSnapshot()
+	snapshot, e := s.Store.Store.LatestRateSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.Nil(t, snapshot)
 }
@@ -236,13 +237,13 @@ func TestStatusLineRateSnapshotDedupe(t *testing.T) {
 	c.Register("11111111-2222-3333-4444-555555555555")
 	body := []byte(fixture.Read(systemConstant.ClaudePath, "status-line.json"))
 	c.StatusLine(body)
-	first, e := s.Store.Store.LatestRateSnapshot()
+	first, e := s.Store.Store.LatestRateSnapshot(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, first)
 	assert.Integer(t, 31, first.FiveHourPercent)
 	assert.Integer(t, 1, first.SevenDayPercent)
 	c.StatusLine(body)
-	second, f := s.Store.Store.LatestRateSnapshot()
+	second, f := s.Store.Store.LatestRateSnapshot(t.Context())
 	assert.NoError(t, f)
 	assert.Integer(t, int(first.Identifier), int(second.Identifier))
 }

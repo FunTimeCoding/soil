@@ -1,11 +1,15 @@
 package document
 
-import timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
+import (
+	"context"
+	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
+)
 
 func (s *Service) SessionMetadata(
+	x context.Context,
 	sessionIdentifier string,
 ) (string, map[string][]string, error) {
-	session, found, e := s.store.FindSession(sessionIdentifier)
+	session, found, e := s.store.FindSession(x, sessionIdentifier)
 
 	if e != nil {
 		return "", nil, e

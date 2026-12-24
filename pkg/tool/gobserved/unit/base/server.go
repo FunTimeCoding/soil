@@ -13,12 +13,12 @@ import (
 
 type Server struct {
 	*service_tester.Tester
-	Metric         *metric_tester.Tester
-	Alert          *alert_tester.Tester
-	Log            *log_tester.Tester
-	option         *option.Observe
-	daemon         *daemon.Daemon
-	withoutGrafana bool
-	served         *model_context_server.Server
-	t              *testing.T
+	Metric      *metric_tester.Tester
+	Alert       *alert_tester.Tester
+	Log         *log_tester.Tester
+	option      *option.Observe
+	daemon      *daemon.Daemon
+	skipGrafana bool
+	served      *model_context_server.Server
+	t           *testing.T
 }

@@ -1,14 +1,15 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 )
 
-func (s *Store) Certificate(serial string) (*record.Record, error) {
+func (s *Store) Certificate(x context.Context, serial string) (*record.Record, error) {
 	var result []record.Record
-	e := s.database.
+	e := s.database.WithContext(x).
 		Where("serial = ?", serial).
 		Limit(1).
 		Find(&result).Error

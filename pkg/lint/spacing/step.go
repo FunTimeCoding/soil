@@ -18,7 +18,7 @@ func (s *Spacing) step(
 
 	s.requireBlanks(h)
 
-	if h.Blank && s.pastWasBlank {
+	if h.Blank && s.previousBlank {
 		s.extraneousBlank(h)
 
 		return
@@ -32,6 +32,6 @@ func (s *Spacing) step(
 
 	s.report.ChangedLine(line)
 	s.closeBlock(h)
-	s.pastLine = line
-	s.pastWasBlank = h.Blank
+	s.previousLine = line
+	s.previousBlank = h.Blank
 }

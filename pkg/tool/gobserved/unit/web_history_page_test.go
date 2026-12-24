@@ -13,7 +13,7 @@ import (
 )
 
 func TestHistoryPageOffersWindowsDayCurrent(t *testing.T) {
-	body := base.New(t, base.SkipGrafana()).Served().Body(
+	body := base.New(t, base.WithSkipGrafana()).Served().Body(
 		t,
 		constant.HistoryPath,
 	)
@@ -34,7 +34,7 @@ func TestHistoryPageOffersWindowsDayCurrent(t *testing.T) {
 }
 
 func TestHistoryPageUnknownWindowFallsToDay(t *testing.T) {
-	body := base.New(t, base.SkipGrafana()).Served().Body(
+	body := base.New(t, base.WithSkipGrafana()).Served().Body(
 		t,
 		"/history?window=decade",
 	)
@@ -47,7 +47,7 @@ func TestHistoryPageUnknownWindowFallsToDay(t *testing.T) {
 }
 
 func TestHistoryPageOfRuleLeadsBack(t *testing.T) {
-	body := base.New(t, base.SkipGrafana()).Served().Body(
+	body := base.New(t, base.WithSkipGrafana()).Served().Body(
 		t,
 		"/history?name=Charlie",
 	)
@@ -64,7 +64,7 @@ func TestHistoryPageOfRuleLeadsBack(t *testing.T) {
 func TestHistoryRegionShowsRulesAndRecords(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -82,7 +82,7 @@ func TestHistoryRegionShowsRulesAndRecords(t *testing.T) {
 func TestHistoryRegionQuietWindowSays(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	body := s.Served().Body(t, "/history/region?window=day")
@@ -92,7 +92,7 @@ func TestHistoryRegionQuietWindowSays(t *testing.T) {
 func TestHistoryRegionRuleDrawsStrip(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -109,7 +109,7 @@ func TestHistoryRegionRuleDrawsStrip(t *testing.T) {
 }
 
 func TestBannerLeadsToHistory(t *testing.T) {
-	body := base.New(t, base.SkipGrafana()).Served().Body(
+	body := base.New(t, base.WithSkipGrafana()).Served().Body(
 		t,
 		constant.MetricsPath,
 	)
@@ -126,7 +126,7 @@ func TestHistoryWindowsSpanDayWeekMonth(t *testing.T) {
 func TestHistoryRegionResolvedRecordNotFiring(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(

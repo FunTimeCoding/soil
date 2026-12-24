@@ -1,7 +1,9 @@
 package whitelist
 
-func (s *Service) Kept(domain string) (bool, error) {
-	entries, e := s.store.Entries()
+import "context"
+
+func (s *Service) Kept(x context.Context, domain string) (bool, error) {
+	entries, e := s.store.Entries(x)
 
 	if e != nil {
 		return false, e

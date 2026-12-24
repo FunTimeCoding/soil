@@ -15,6 +15,7 @@ func TestRosterCardClampsDescriptionAndKeepsItWhole(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.EditSession(
+			t.Context(),
 			"session-1",
 			edit_session.New().WithDescription(
 				"Charted the session from start to end, every turn read and every file named",
@@ -36,6 +37,7 @@ func TestRosterCardClampsTopicAndKeepsItWhole(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.EditSession(
+			t.Context(),
 			"session-1",
 			edit_session.New().WithTopic(
 				"lead: lanes for the language, the count, the wire and the whiteboard",

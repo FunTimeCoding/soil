@@ -14,7 +14,7 @@ func (r *Reading) Wakes(now time.Time) bool {
 		return false
 	}
 
-	idle := now.Sub(r.IdleSince)
+	idle := now.Sub(r.IdleStartTime)
 
 	return idle >= r.Grace && idle < constant.WakeWindow
 }

@@ -1,12 +1,16 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/cruise_setting"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/cruise_setting"
+)
 
 func (s *Store) CruiseSetting(
+	x context.Context,
 	sessionIdentifier string,
 ) (*cruise_setting.Setting, error) {
 	var result cruise_setting.Setting
-	found := s.database.Where(
+	found := s.database.WithContext(x).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Limit(1).Find(&result)

@@ -13,7 +13,7 @@ func (s *Server) GetUpgrade(
 	_ mcp.CallToolRequest,
 	a argument.GetUpgrade,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.system.Upgrade(a.Release, a.Source)
+	result, e := s.system.Upgrade(x, a.Release, a.Source)
 
 	if e != nil {
 		return s.answer(x, e)

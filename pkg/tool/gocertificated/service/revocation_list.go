@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"crypto/x509"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
@@ -8,14 +9,15 @@ import (
 	"math/big"
 )
 
-func (s *Service) RevocationList(name string) ([]byte, error) {
-	a, e := s.signingAuthority(name)
+func (s *Service) RevocationList(x context.Context, name string) ([]byte, error) {
+	a, e := s.signingAuthority(x, name)
 
 	if e != nil {
 		return nil, e
 	}
 
 	revoked, g := s.store.Certificates(
+		x,
 		certificate_filter.New().Authority(name).Revoked(true),
 	)
 

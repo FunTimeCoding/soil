@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/peer"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/salt/basic/response/local_return"
@@ -31,7 +32,15 @@ func (r *Runner) apply(
 	record.TriggerSource = triggerSource
 	record.Status = provisionConstant.StoreStatusRunning
 	record.GitHead = head
-	r.store.Create(record)
+
+	if f := r.store.Create(x, record); f != nil {
+		if classify.Reportable(f) {
+			r.reporter.CaptureException(f)
+		}
+
+		return nil
+	}
+
 	r.logger.Structured("highstate_start", constant.Target, target)
 	start := time.Now()
 	result, e := peer.GuardedWrite(
@@ -77,7 +86,10 @@ func (r *Runner) apply(
 		}
 	}
 
-	r.store.Update(record)
+	if g := r.store.Update(context.WithoutCancel(x), record); g != nil &&
+		classify.Reportable(g) {
+		r.reporter.CaptureException(g)
+	}
 
 	return record
 }

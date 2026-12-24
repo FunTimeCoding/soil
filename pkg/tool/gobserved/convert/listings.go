@@ -10,17 +10,17 @@ func Listings(v []*listing.Listing) []server.Dashboard {
 
 	for _, l := range v {
 		d := server.Dashboard{
-			Identifier:    l.Identifier,
-			Title:         l.Title,
-			InGit:         l.InGit,
-			InGrafana:     l.InGrafana,
-			EditedOutside: l.EditedOutside,
+			Identifier: l.Identifier,
+			Title:      l.Title,
+			InGit:      l.InGit,
+			InGrafana:  l.InGrafana,
+			Drifted:    l.Drifted,
 		}
 
 		if l.InGrafana {
 			d.Version = new(l.Version)
 			d.EditedBy = new(l.Editor)
-			d.EditedAt = new(l.EditedAt)
+			d.EditTime = new(l.EditTime)
 		}
 
 		result = append(result, d)

@@ -14,8 +14,8 @@ func (s *Spacing) passRawString(line string) bool {
 	}
 
 	s.report.ChangedLine(line)
-	s.pastLine = line
-	s.pastWasBlank = strings.TrimSpace(line) == ""
+	s.previousLine = line
+	s.previousBlank = strings.TrimSpace(line) == ""
 
 	return true
 }

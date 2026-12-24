@@ -45,21 +45,21 @@ func (c *Client) SearchItems(
 		matched = append(matched, *i)
 	}
 
-	page, perPage := 1, 25
+	page, pageSize := 1, 25
 
 	if p.Page != nil {
 		page = max(*p.Page, 1)
 	}
 
-	if p.PerPage != nil && *p.PerPage > 0 {
-		perPage = *p.PerPage
+	if p.PageSize != nil && *p.PageSize > 0 {
+		pageSize = *p.PageSize
 	}
 
 	result := &client.SearchResult{Total: len(matched), Page: page}
-	start := (page - 1) * perPage
+	start := (page - 1) * pageSize
 
 	if start < len(matched) {
-		result.Items = matched[start:min(start+perPage, len(matched))]
+		result.Items = matched[start:min(start+pageSize, len(matched))]
 	}
 
 	return result, nil

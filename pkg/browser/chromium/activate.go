@@ -23,7 +23,7 @@ func (c *Client) Activate(
 	b, e := c.browser()
 	errors.Panic(e)
 	t1 := time.Now()
-	y, done := scope.Within(x, c.context)
+	y, done := scope.Link(x, c.context)
 	defer done()
 	_, e = cdp.Call(
 		y,
@@ -37,7 +37,7 @@ func (c *Client) Activate(
 	t, e := c.TargetContext(targetIdentifier)
 	errors.Panic(e)
 	errors.Panic(scope.Attach(t))
-	z, finish := scope.Within(x, t)
+	z, finish := scope.Link(x, t)
 	defer finish()
 	_, e = chromedp.Call(z, page.Reload, page.ReloadParams{})
 	console.Format("    Reload took %v (error: %v)\n", time.Since(t2), e)

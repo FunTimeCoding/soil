@@ -23,7 +23,7 @@ func Run(
 	t := s.Recorder()
 	l := s.Logger()
 	m := metric.New()
-	d := daemon.New(o, l, r, t)
+	d := daemon.New(x, o, l, r, t)
 	defer d.Close()
 	m.Peers(d.Workers())
 	errors.Panic(d.Wait(x))

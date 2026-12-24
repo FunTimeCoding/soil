@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric/power_state_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
@@ -36,7 +37,7 @@ func TestPowerStateResolvesItsHost(t *testing.T) {
 		constant.FixturePowerStateStart.Add(time.Hour),
 	)
 	assert.NoError(t, g)
-	held, h := v.Service.PowerStates()
+	held, h := v.Service.PowerStates(t.Context())
 	assert.NoError(t, h)
 	assert.Count(t, 1, held)
 	assert.String(t, "delta", held[0].HostName)
@@ -44,7 +45,7 @@ func TestPowerStateResolvesItsHost(t *testing.T) {
 	assert.String(t, "awake", held[0].State)
 	assert.True(
 		t,
-		held[0].Since.Equal(constant.FixturePowerStateStart.Add(time.Hour)),
+		held[0].StartTime.Equal(constant.FixturePowerStateStart.Add(time.Hour)),
 	)
 }
 
@@ -58,7 +59,7 @@ func TestPowerStateLoadsInventoryBeforeAnyCollection(t *testing.T) {
 		constant.FixturePowerStateStart,
 	)
 	assert.NoError(t, e)
-	held, f := v.Service.PowerStates()
+	held, f := v.Service.PowerStates(t.Context())
 	assert.NoError(t, f)
 	assert.Count(t, 1, held)
 	assert.String(t, "dark_wake", held[0].State)
@@ -151,7 +152,7 @@ atlas_power_state_announcements_total{host="delta",state="dark_wake"} 1
 		testutil.GatherAndCompare(
 			v.Registry,
 			strings.NewReader(expected),
-			"atlas_power_state",
+			constant.PowerStateMetric,
 			"atlas_power_state_announcements_total",
 		),
 	)
@@ -171,7 +172,10 @@ func TestPowerStateSeriesSurviveRestart(t *testing.T) {
 	)
 	y := prometheus.NewRegistry()
 	restarted := service.New(v.Store, v.Netbox, nil, nil, nil, 0, metric.New(y))
-	assert.NoError(t, restarted.RestorePowerStates())
+	c := power_state_collector.New(restarted.PowerStates)
+	y.MustRegister(c)
+	c.Start(t.Context())
+	t.Cleanup(c.Close)
 	expected := `
 # HELP atlas_power_state The power state a host last announced, 1 for the state it holds
 # TYPE atlas_power_state gauge
@@ -184,7 +188,7 @@ atlas_power_state{host="delta",state="dark_wake"} 0
 		testutil.GatherAndCompare(
 			y,
 			strings.NewReader(expected),
-			"atlas_power_state",
+			constant.PowerStateMetric,
 		),
 	)
 }

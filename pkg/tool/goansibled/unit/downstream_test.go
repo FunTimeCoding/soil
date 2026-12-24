@@ -38,7 +38,7 @@ func TestHostEventsReachingNoLiveHostSkipRun(t *testing.T) {
 		},
 	)
 	assert.Count(t, 0, runs)
-	recent, e := o.Service().Recent(10, "")
+	recent, e := o.Service().Recent(t.Context(), 10, "")
 	errors.Panic(e)
 	assert.Count(t, 1, recent)
 }

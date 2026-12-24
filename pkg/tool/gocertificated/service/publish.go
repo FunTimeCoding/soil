@@ -6,7 +6,7 @@ import (
 )
 
 func (s *Service) Publish(x context.Context) (string, []*change.Change, error) {
-	pending, e := s.store.Unpublished()
+	pending, e := s.store.Unpublished(x)
 
 	if e != nil {
 		return "", nil, e
@@ -43,5 +43,9 @@ func (s *Service) Publish(x context.Context) (string, []*change.Change, error) {
 		serial = append(serial, r.Serial)
 	}
 
-	return commit, change, s.store.MarkPublished(serial, s.clock())
+	return commit, change, s.store.MarkPublished(
+		context.WithoutCancel(x),
+		serial,
+		s.clock(),
+	)
 }

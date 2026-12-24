@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/generative/model_context/selection"
@@ -21,6 +22,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Gitlab,
 	l *logger.Logger,
 	r face.Reporter,
@@ -35,7 +37,7 @@ func New(
 	}
 
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	s := service.New(p, o.Inventory)
 	result := &Daemon{
 		inventory: o.Inventory,

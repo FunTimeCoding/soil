@@ -27,7 +27,7 @@ func (s *Server) identifierToken(g *grant) string {
 		"uti": uuid.New().String(),
 	}
 
-	if g.nonce != "" && !s.withoutNonce {
+	if g.nonce != "" && !s.skipNonce {
 		claims["nonce"] = g.nonce
 	}
 

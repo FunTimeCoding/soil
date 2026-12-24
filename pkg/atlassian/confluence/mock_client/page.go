@@ -29,5 +29,5 @@ func (c *Client) Page(
 		return nil, not_found.New(constant.ConfluencePageKind, identifier)
 	}
 
-	return toPage(e.Page), nil
+	return importPage(e.Page), nil
 }

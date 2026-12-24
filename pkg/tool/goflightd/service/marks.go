@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/mark"
+)
 
-func (s *Service) Marks(limit int) ([]mark.Mark, error) {
-	return s.store.RecentMarks(limit)
+func (s *Service) Marks(x context.Context, limit int) ([]mark.Mark, error) {
+	return s.store.RecentMarks(x, limit)
 }

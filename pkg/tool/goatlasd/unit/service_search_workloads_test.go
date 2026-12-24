@@ -8,6 +8,6 @@ import (
 
 func TestSearchWorkloadsRefusesEmptyName(t *testing.T) {
 	v := service_tester.New(t)
-	_, e := v.Service.SearchWorkloads("")
+	_, e := v.Service.SearchWorkloads(t.Context(), "")
 	assert.String(t, "a workload search needs a name", e.Error())
 }

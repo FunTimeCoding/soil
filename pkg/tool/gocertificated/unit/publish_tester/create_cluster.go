@@ -15,6 +15,7 @@ func (o *Tester) CreateCluster() {
 	}
 	address := []string{constant.FixtureAddress}
 	_, e := o.Service.CreateAuthority(
+		o.t.Context(),
 		&server.AuthorityBody{
 			Name:             constant.FixtureClusterAuthority,
 			Kind:             server.AuthorityKind(constant.KindIntermediate),

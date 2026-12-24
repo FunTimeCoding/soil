@@ -11,6 +11,6 @@ func (c *Client) deliver(
 	m *message.Message,
 ) {
 	if v := recovery.Catch(func() { c.subscriber(x, m) }); v != nil {
-		panic(withEventContext(m, v))
+		panic(eventValue(m, v))
 	}
 }

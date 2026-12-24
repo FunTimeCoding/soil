@@ -35,7 +35,7 @@ func (r *run) containedViolations(
 		}
 
 		one := []Violation{v}
-		probe := newRun(r.workspace, output.NewResultsWithDirectory(o.Root))
+		probe := newRun(r.workspace, output.NewResults(o.Root))
 		touched := r.workspace.Probe(
 			func() {
 				if anyExported(one) {
@@ -57,9 +57,9 @@ func (r *run) containedViolations(
 		var outside []string
 
 		for _, path := range touched {
-			if relative := rootRelative(o.Root, path); !lint.WithinScopes(
-				relative,
+			if relative := rootRelative(o.Root, path); !lint.Covers(
 				o.Scopes,
+				relative,
 			) {
 				outside = append(outside, relative)
 			}

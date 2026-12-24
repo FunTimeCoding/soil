@@ -13,7 +13,7 @@ func (s *Server) GetAlerts(
 	x context.Context,
 	r server.GetAlertsRequestObject,
 ) (server.GetAlertsResponseObject, error) {
-	page, e := s.alertRecords(r.Params)
+	page, e := s.alertRecords(x, r.Params)
 
 	if validation.Is(e) {
 		return server.GetAlerts400JSONResponse(*error_response.New(e)), nil
@@ -24,7 +24,7 @@ func (s *Server) GetAlerts(
 	}
 
 	return server.GetAlerts200JSONResponse{
-		Body: toResponse(page.Records),
+		Body: alertResponses(page.Records),
 		Headers: server.GetAlerts200ResponseHeaders{
 			Link: page.Link(constant.AlertFeedPath, reader.Page(r.Params.Limit)),
 		},

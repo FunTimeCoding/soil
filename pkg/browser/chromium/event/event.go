@@ -10,5 +10,5 @@ type Event struct {
 	TargetIdentifier  string
 	SessionIdentifier string
 	Locator           string
-	At                time.Time
+	Time              time.Time
 }

@@ -16,7 +16,7 @@ func (s *Server) UnmuteEvent(
 		return response.Fail("identifier is required")
 	}
 
-	e := s.service.UnmuteEvent(uint(a.Identifier))
+	e := s.service.UnmuteEvent(x, uint(a.Identifier))
 
 	if e != nil {
 		return s.answerMessage(x, e, "delete mute rule")

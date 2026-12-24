@@ -11,8 +11,8 @@ func (c *Client) AllChannels(
 	limit int,
 	offset int,
 ) ([]*model.ChannelWithTeamData, error) {
-	if limit <= 0 || limit > constant.MattermostMaxPerPage {
-		limit = constant.MattermostMaxPerPage
+	if limit <= 0 || limit > constant.MattermostPageLimit {
+		limit = constant.MattermostPageLimit
 	}
 
 	if offset < 0 {

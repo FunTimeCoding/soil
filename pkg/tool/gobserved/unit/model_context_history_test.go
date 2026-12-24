@@ -14,7 +14,7 @@ import (
 func TestAlertHistoryToolAnswersRecentWindow(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -35,7 +35,7 @@ func TestAlertHistoryToolAnswersRecentWindow(t *testing.T) {
 func TestAlertHistoryToolNarrowsToName(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -63,7 +63,7 @@ func TestAlertHistoryToolNarrowsToName(t *testing.T) {
 func TestAlertHistoryToolNameWithinWindow(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(
@@ -90,7 +90,7 @@ func TestAlertHistoryToolNameWithinWindow(t *testing.T) {
 func TestAlertHistoryToolPages(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 
@@ -119,7 +119,7 @@ func TestAlertHistoryToolPages(t *testing.T) {
 func TestAlertHistoryToolRefusesInvalidStart(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	assert.StringContains(
@@ -135,7 +135,7 @@ func TestAlertHistoryToolRefusesInvalidStart(t *testing.T) {
 func TestTopAlertsToolCountsByName(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa")),
 	)
 	s.Alert.Alfa().Alertmanager.Add(

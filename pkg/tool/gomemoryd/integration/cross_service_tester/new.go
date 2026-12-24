@@ -34,7 +34,13 @@ func New(t *testing.T) *Tester {
 	}
 	r := memory.New()
 	memoryServer := model_context_server.New(t, &o.Web)
-	v := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
+	v := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+	)
 	memoryServer.Mount(v)
 	queryClient := q.ContextServer.Connect(t)
 	memoryClient := memoryServer.Connect(t)

@@ -27,7 +27,7 @@ const (
 	RecordingMiddlewareFunction = "RecordingMiddleware"
 	FacePackage                 = "face"
 	RecorderType                = "Recorder"
-	WithRecorderMethod          = "WithRecorder"
+	RecorderOptionMethod        = "WithRecorder"
 	RawServerFunction           = "NewMCPServer"
 	MetricPackage               = "metric"
 	NewFunction                 = "New"

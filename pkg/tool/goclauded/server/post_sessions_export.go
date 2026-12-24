@@ -11,8 +11,14 @@ func (s *Server) PostSessionsExport(
 ) (server.PostSessionsExportResponseObject, error) {
 	var paths []string
 
-	for _, e := range s.transcript.Sessions() {
-		paths = append(paths, s.transcript.ExportSession(e))
+	for _, v := range s.transcript.Sessions() {
+		path, e := s.transcript.ExportSession(x, v)
+
+		if e != nil {
+			return server.PostSessionsExport500JSONResponse(*s.answer(x, e)), nil
+		}
+
+		paths = append(paths, path)
 	}
 
 	return server.PostSessionsExport200JSONResponse{Paths: paths}, nil

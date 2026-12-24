@@ -12,13 +12,13 @@ import (
 
 func (s *Server) dashboard(
 	w http.ResponseWriter,
-	_ *http.Request,
+	r *http.Request,
 ) {
-	authority, e := s.service.Authorities()
+	authority, e := s.service.Authorities(r.Context())
 	errors.Panic(e)
-	pending, f := s.service.Pending()
+	pending, f := s.service.Pending(r.Context())
 	errors.Panic(f)
-	expiring, g := s.service.Expiring()
+	expiring, g := s.service.Expiring(r.Context())
 	errors.Panic(g)
 	s.view.RenderSummaryPage(
 		w,

@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Store) queryMemories(
+	x context.Context,
 	memoryType string,
 	tag string,
 	scope string,
@@ -51,7 +53,7 @@ func (s *Store) queryMemories(
 	}
 
 	parts = append(parts, `ORDER BY m.update_time DESC`)
-	rows, e := s.database.Query(join.Space(parts...), arguments...)
+	rows, e := s.database.QueryContext(x, join.Space(parts...), arguments...)
 
 	if e != nil {
 		return nil, e
@@ -77,7 +79,7 @@ func (s *Store) queryMemories(
 			return nil, e
 		}
 
-		m.Tags = s.memoryTags(m.Identifier)
+		m.Tags = s.memoryTags(x, m.Identifier)
 		result = append(result, m)
 	}
 

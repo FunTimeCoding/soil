@@ -21,5 +21,5 @@ func (c *Client) Me(x context.Context) (*user.User, error) {
 		return nil, e
 	}
 
-	return toUser(&result), nil
+	return importUser(&result), nil
 }

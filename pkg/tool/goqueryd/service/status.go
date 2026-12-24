@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goqueryd/store/status"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/status"
+)
 
-func (s *Service) Status() (*status.Status, error) {
-	return s.store.Status()
+func (s *Service) Status(x context.Context) (*status.Status, error) {
+	return s.store.Status(x)
 }

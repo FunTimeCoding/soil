@@ -1,52 +1,54 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
 )
 
 func (s *Store) DeleteDocument(
+	x context.Context,
 	collection string,
 	path string,
 ) (bool, error) {
-	var hash string
-	e := s.database.QueryRow(
-		"SELECT hash FROM document WHERE collection = ? AND path = ?",
-		collection,
-		path,
-	).Scan(&hash)
+	deleted := false
+	e := s.transact(
+		x,
+		func(t *sql.Tx) error {
+			var hash string
+			f := t.QueryRowContext(
+				x,
+				"SELECT hash FROM document WHERE collection = ? AND path = ?",
+				collection,
+				path,
+			).Scan(&hash)
 
-	if e == sql.ErrNoRows {
-		return false, nil
-	}
+			if errors.Is(f, sql.ErrNoRows) {
+				return nil
+			}
 
-	if e != nil {
-		return false, e
-	}
+			if f != nil {
+				return f
+			}
 
-	_, e = s.database.Exec(
-		"DELETE FROM document WHERE collection = ? AND path = ?",
-		collection,
-		path,
+			if _, g := t.ExecContext(
+				x,
+				"DELETE FROM document WHERE collection = ? AND path = ?",
+				collection,
+				path,
+			); g != nil {
+				return g
+			}
+
+			deleted = true
+
+			return dropContent(x, t, hash)
+		},
 	)
 
 	if e != nil {
 		return false, e
 	}
 
-	var otherRefs int
-	errors.Panic(
-		s.database.QueryRow(
-			"SELECT COUNT(*) FROM document WHERE hash = ?",
-			hash,
-		).Scan(&otherRefs),
-	)
-
-	if otherRefs == 0 {
-		errors.Panic(s.DeleteEmbeddings(hash))
-		_, e = s.database.Exec("DELETE FROM content WHERE hash = ?", hash)
-		errors.Panic(e)
-	}
-
-	return true, nil
+	return deleted, nil
 }

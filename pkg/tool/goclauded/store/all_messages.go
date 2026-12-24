@@ -1,22 +1,21 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
 )
 
 func (s *Store) AllMessages(
+	x context.Context,
 	limit int,
 	skip int,
-) []message.Message {
+) ([]message.Message, error) {
 	var result []message.Message
-	errors.Panic(
-		s.database.
-			Order("create_time DESC").
-			Limit(limit).
-			Offset(skip).
-			Find(&result).Error,
-	)
+	e := s.database.WithContext(x).
+		Order("create_time DESC").
+		Limit(limit).
+		Offset(skip).
+		Find(&result).Error
 
-	return result
+	return result, e
 }

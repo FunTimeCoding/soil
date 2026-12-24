@@ -1,5 +1,7 @@
 package roster
 
-func (s *Service) ResolveCallsign(c string) (string, error) {
-	return s.store.ResolveCallsign(c)
+import "context"
+
+func (s *Service) ResolveCallsign(x context.Context, c string) (string, error) {
+	return s.store.ResolveCallsign(x, c)
 }

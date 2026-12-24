@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/telegram/message"
 	"github.com/funtimecoding/soil/pkg/chat/unit/store_tester"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
-	"github.com/go-telegram-bot-api/telegram-bot-api/v5"
+	"github.com/go-telegram/bot/models"
 	"github.com/mattermost/mattermost/server/public/model"
 	"testing"
 )
@@ -82,29 +82,29 @@ func TestMattermostReactionDecode(t *testing.T) {
 }
 
 func TestMessage(t *testing.T) {
-	assert.NotNil(
-		t,
-		message.New(
-			&tgbotapi.Message{
-				From: &tgbotapi.User{UserName: stringsConstant.UpperAlfa},
-			},
-		),
+	m := message.New(
+		&models.Message{
+			From: &models.User{Username: stringsConstant.UpperAlfa},
+			Text: "bravo",
+		},
 	)
+	assert.String(t, "Alfa", m.Sender)
+	assert.String(t, "bravo", m.Text)
 }
 
-func TestNewSlice(t *testing.T) {
-	assert.Count(t, 0, message.NewSlice([]*tgbotapi.Message{}))
+func TestMessageWithoutSender(t *testing.T) {
+	assert.String(t, "", message.New(&models.Message{Text: "bravo"}).Sender)
 }
 
 func TestStoreRoundTrip(t *testing.T) {
 	s := store_tester.New(t)
-	s.MustSaveChannel(-100, "announcements")
-	s.MustSaveChannel(-100, "announcements")
-	s.MustSaveUser(7, "admin")
-	assert.Integer(t, 1, len(s.MustChannels()))
-	assert.Integer(t, 1, len(s.MustUsers()))
-	h := s.MustChannel("announcements")
+	s.MustSaveChannel(t.Context(), -100, "announcements")
+	s.MustSaveChannel(t.Context(), -100, "announcements")
+	s.MustSaveUser(t.Context(), 7, "admin")
+	assert.Integer(t, 1, len(s.MustChannels(t.Context())))
+	assert.Integer(t, 1, len(s.MustUsers(t.Context())))
+	h := s.MustChannel(t.Context(), "announcements")
 	assert.FatalNotNil(t, h)
 	assert.Integer(t, -100, h.Identifier)
-	assert.Nil(t, s.MustChannel("missing"))
+	assert.Nil(t, s.MustChannel(t.Context(), "missing"))
 }

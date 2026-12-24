@@ -9,6 +9,6 @@ import (
 
 type Control interface {
 	Status(x context.Context) (*status.Status, error)
-	Pause(reason string, end *time.Time) (*pause.Pause, error)
-	Resume() error
+	Pause(x context.Context, reason string, end *time.Time) (*pause.Pause, error)
+	Resume(x context.Context) error
 }

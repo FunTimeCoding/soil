@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/distance"
 	"sort"
@@ -8,10 +9,12 @@ import (
 )
 
 func (s *Store) FindSimilarFiles(
+	x context.Context,
 	query string,
 	limit int,
 ) ([]string, error) {
-	rows, e := s.database.Query(
+	rows, e := s.database.QueryContext(
+		x,
 		"SELECT collection || '/' || path FROM document",
 	)
 
@@ -19,7 +22,7 @@ func (s *Store) FindSimilarFiles(
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	lower := strings.ToLower(query)
 	var candidates []string
 	distances := map[string]int{}

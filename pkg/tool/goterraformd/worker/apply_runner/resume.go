@@ -1,5 +1,7 @@
 package apply_runner
 
-func (r *Runner) Resume() error {
-	return r.provision.Resume()
+import "context"
+
+func (r *Runner) Resume(x context.Context) error {
+	return r.provision.Resume(x)
 }

@@ -1,6 +1,11 @@
 package apply_runner
 
-func (r *Runner) cleanup() {
-	r.store.Cleanup()
-	r.events.Cleanup()
+import "context"
+
+func (r *Runner) cleanup(x context.Context) error {
+	if e := r.store.Cleanup(x); e != nil {
+		return e
+	}
+
+	return r.events.Cleanup(x)
 }

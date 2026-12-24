@@ -49,6 +49,15 @@ Use send to warn other sessions before disruptive operations
 (linting, broad refactors, package renames). Broadcast to all
 or address a specific session by name.
 
+## Decisions
+
+Past the first decision in a message, hand the rest to the queue with
+push_decision, under your callsign. Answers come back as one queued pulse
+once they settle - a few quiet minutes after the last, at most half an hour
+after the first - so there is nothing to poll. decision_status lists what is
+answered; clear_decision closes each one you acted on. add_turn follows up on
+one decision, and bump_decision raises one that is blocking you.
+
 ## Hook context
 
 A UserPromptSubmit hook fires every turn and shows:

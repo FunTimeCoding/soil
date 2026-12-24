@@ -22,7 +22,7 @@ func (c *Client) DraftPages(_ context.Context) ([]*page.Page, error) {
 		}
 
 		if e.Page.Status == "draft" {
-			result = append(result, toPage(e.Page))
+			result = append(result, importPage(e.Page))
 		}
 	}
 

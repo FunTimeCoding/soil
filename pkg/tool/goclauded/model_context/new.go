@@ -6,12 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/decision_queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/label"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/memory"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/message"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/roster"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/search"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/seed_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
 )
 
@@ -24,6 +26,8 @@ func New(
 	memoryService *memory.Service,
 	usageService *usage.Service,
 	searchService *search.Service,
+	decisionService *decision_queue.Service,
+	seedService *seed_tracker.Service,
 	r face.Reporter,
 	l *logger.Logger,
 	t face.Recorder,
@@ -38,6 +42,8 @@ func New(
 		memory:    memoryService,
 		usage:     usageService,
 		search:    searchService,
+		decisions: decisionService,
+		seeds:     seedService,
 		reporter:  r,
 		logger:    l,
 		telemetry: t,

@@ -6,8 +6,8 @@ type Link struct {
 	Subject          string    `json:"subject"`
 	Issuer           string    `json:"issuer"`
 	Serial           string    `json:"serial"`
-	NotBefore        time.Time `json:"not_before"`
-	NotAfter         time.Time `json:"not_after"`
+	Start            time.Time `json:"not_before"`
+	End              time.Time `json:"not_after"`
 	DaysLeft         int       `json:"days_left"`
 	Host             []string  `json:"host,omitempty"`
 	Fingerprint      string    `json:"fingerprint"`

@@ -30,6 +30,7 @@ return &Client{
 | `Timeout(d)` | bounds each whole request |
 | `Traced()` | sends the Sentry trace along (`generated-api.md`) |
 | `BasicAuth(u, p)`, `BearerAuth(token)` | adds the credentials |
+| `Headers(h)` | sets static headers on every request, such as an MCP server's from `.mcp.json` |
 | `Observe(o)` | records durations, `o` from the daemon's `Metric.Upstream` |
 | `Verbose()` | logs each request and response, without the credentials |
 | `Socket(path)` | dials a Unix socket instead of the network |
@@ -117,10 +118,13 @@ Closing drops idle connections only, so a client closed twice, or used after
 
 ## Exceptions
 
-- `generative/model_context_client`, a test client, wraps the transport it is
-  given in a bearer round-tripper and a session-header round-tripper, each
-  cloning the request before it sets its header: the MCP SDK's streamable
-  transport takes no static header of its own.
+- `generative/model_context_client`, a test client, wraps the transport a test
+  server hands it in `go:pkg/web/header_transport` for the test token and a
+  session's header, since that transport is the test server's and not a pool
+  of its own; everywhere else the same headers go through `Headers(h)`. Both
+  it and `gomcp` connect through `go:pkg/generative/model_context_session/Open`,
+  which takes the caller's client: the MCP SDK's streamable transport takes no
+  static header of its own.
 - gokubernetesd's port-forward and exec use client-go's SPDY transport, built
   from `rest.Config`.
 - A test that needs a transport the builder can't express, such as a failing

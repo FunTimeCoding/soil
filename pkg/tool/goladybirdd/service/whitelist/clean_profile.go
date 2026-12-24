@@ -1,25 +1,26 @@
 package whitelist
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 )
 
-func (s *Service) CleanProfile() (int64, error) {
-	entries, e := s.store.Entries()
+func (s *Service) CleanProfile(x context.Context) (int64, error) {
+	entries, e := s.store.Entries(x)
 
 	if e != nil {
 		return 0, e
 	}
 
-	d, found, f := s.openProfile()
+	d, found, f := s.openProfile(x)
 
 	if f != nil || !found {
 		return 0, f
 	}
 
 	defer errors.LogClose(d)
-	domains, f := cookieDomains(d)
+	domains, f := cookieDomains(x, d)
 
 	if f != nil {
 		return 0, f
@@ -32,7 +33,7 @@ func (s *Service) CleanProfile() (int64, error) {
 			continue
 		}
 
-		r, g := d.Exec(constant.CookieDeleteQuery, v)
+		r, g := d.ExecContext(x, constant.CookieDeleteQuery, v)
 
 		if g != nil {
 			return result, g

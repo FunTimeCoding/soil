@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -17,6 +18,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
@@ -25,11 +27,12 @@ func New(
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d)
 	s := store.New(d)
-	signingKey, keyIdentifier, e := s.EnsureSigningKey()
+	signingKey, keyIdentifier, e := s.EnsureSigningKey(x)
 	errors.Panic(e)
-	errors.Panic(s.SeedAdministrator(o.SuperUserMail, o.SuperUserPassword))
+	errors.Panic(s.SeedAdministrator(x, o.SuperUserMail, o.SuperUserPassword))
 	errors.Panic(
 		s.SeedAdminClient(
+			x,
 			o.AdminClientIdentifier,
 			o.AdminClientSecret,
 			o.Issuer,

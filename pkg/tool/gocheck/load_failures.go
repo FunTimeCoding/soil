@@ -12,7 +12,7 @@ func loadFailures(
 	root string,
 	loaded []*packages.Package,
 ) *output.Results {
-	result := output.NewResultsWithDirectory(root)
+	result := output.NewResults(root)
 	seen := map[string]bool{}
 
 	for _, p := range loaded {

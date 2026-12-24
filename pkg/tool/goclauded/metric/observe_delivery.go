@@ -9,7 +9,7 @@ func (m *Metric) ObserveDelivery(characters int) bool {
 		return false
 	}
 
-	m.overLimit.Inc()
+	m.oversize.Inc()
 
 	return true
 }

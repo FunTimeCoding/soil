@@ -13,21 +13,21 @@ func TestCreatingFlaggedVulnerabilityAgainIsConflict(t *testing.T) {
 	s := security_tester.New(t).Store()
 	first := flag.Stub()
 	first.Subject = vulnerabilityConstant.FixtureIdentifier
-	assert.NoError(t, s.Create(first))
+	assert.NoError(t, s.Create(t.Context(), first))
 	second := flag.Stub()
 	second.Subject = vulnerabilityConstant.FixtureIdentifier
-	e := s.Create(second)
+	e := s.Create(t.Context(), second)
 	assert.True(t, conflict.Is(e))
 	assert.String(t, "flag already exists: CVE-2099-00001", e.Error())
 }
 
 func TestFlagRacingAnotherSubmitIsConflict(t *testing.T) {
 	o := security_tester.New(t)
-	o.NationalDatabase.During(
+	o.NationalDatabase.Hook(
 		func() {
 			competing := flag.Stub()
 			competing.Subject = vulnerabilityConstant.FixtureIdentifier
-			assert.NoError(t, o.Store().Create(competing))
+			assert.NoError(t, o.Store().Create(t.Context(), competing))
 		},
 	)
 	_, e := o.Flag().Flag(

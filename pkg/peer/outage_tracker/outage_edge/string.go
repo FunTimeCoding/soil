@@ -3,7 +3,7 @@ package outage_edge
 import "fmt"
 
 func (e *Edge) String() string {
-	if e.Down {
+	if e.Unreachable {
 		return fmt.Sprintf("%s down: %s", e.Host, e.Reason)
 	}
 

@@ -13,7 +13,7 @@ func (s *Service) ReferenceReports(x context.Context) ([]*memory_reference.Repor
 		return nil, unrooted()
 	}
 
-	memories, e := s.ListFullMemories("", constant.AllScope)
+	memories, e := s.ListFullMemories(x, "", constant.AllScope)
 
 	if e != nil {
 		return nil, e
@@ -31,7 +31,9 @@ func (s *Service) ReferenceReports(x context.Context) ([]*memory_reference.Repor
 			m.Content,
 			base_directory.Parse(m.Metadata[constant.BaseKey]),
 			r,
-			s.named,
+			func(scope string, name string) bool {
+				return s.named(x, scope, name)
+			},
 		)
 
 		if len(f) > 0 {

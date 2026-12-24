@@ -1,14 +1,15 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
-func (s *Store) documentIdentifiers(keys []record.DocumentKey) map[record.DocumentKey]int {
+func (s *Store) documentIdentifiers(x context.Context, keys []record.DocumentKey) (map[record.DocumentKey]int, error) {
 	if len(keys) == 0 {
-		return nil
+		return nil, nil
 	}
 
 	var arguments []any
@@ -17,7 +18,8 @@ func (s *Store) documentIdentifiers(keys []record.DocumentKey) map[record.Docume
 		arguments = append(arguments, k.Collection, k.Path)
 	}
 
-	rows, e := s.database.Query(
+	rows, e := s.database.QueryContext(
+		x,
 		fmt.Sprintf(
 			`SELECT collection, path, identifier
 			FROM document
@@ -28,23 +30,29 @@ func (s *Store) documentIdentifiers(keys []record.DocumentKey) map[record.Docume
 	)
 
 	if e != nil {
-		return nil
+		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	result := map[record.DocumentKey]int{}
 
 	for rows.Next() {
 		var collection, path string
 		var identifier int
-		errors.Panic(rows.Scan(&collection, &path, &identifier))
+
+		if f := rows.Scan(&collection, &path, &identifier); f != nil {
+			return nil, f
+		}
+
 		result[record.DocumentKey{
 			Collection: collection,
 			Path:       path,
 		}] = identifier
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return nil, g
+	}
 
-	return result
+	return result, nil
 }

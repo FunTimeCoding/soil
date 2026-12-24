@@ -22,19 +22,20 @@ func (s *Service) CreateMemory(x context.Context, o *save_option.Option) (*memor
 	}
 
 	o.Metadata = applyBase(o.Metadata, o.Base)
-	identifier, e := s.store.CreateMemory(o, s.clock())
+	identifier, e := s.store.CreateMemory(x, o, s.clock())
 
 	if e != nil {
 		return nil, e
 	}
 
-	m, e := s.store.GetMemory(identifier)
+	y := context.WithoutCancel(x)
+	m, e := s.store.GetMemory(y, identifier)
 
 	if e != nil {
 		return nil, e
 	}
 
-	s.index(x, m)
+	s.index(y, m)
 
 	return m, nil
 }

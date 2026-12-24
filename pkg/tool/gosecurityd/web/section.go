@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/web/flag_page"
 	"maragu.dev/gomponents"
@@ -9,11 +10,12 @@ import (
 )
 
 func (s *Server) section(
+	x context.Context,
 	values url.Values,
 	alert string,
 	show string,
 ) (gomponents.Node, error) {
-	o, e := s.overview.Overview(show)
+	o, e := s.overview.Overview(x, show)
 
 	if e != nil {
 		return nil, e
@@ -25,7 +27,7 @@ func (s *Server) section(
 		names = append(names, r.Flag.Subject)
 	}
 
-	hits, f := s.system.Hits(names)
+	hits, f := s.system.Hits(x, names)
 
 	if f != nil {
 		return nil, f

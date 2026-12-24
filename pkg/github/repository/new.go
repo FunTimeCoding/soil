@@ -17,7 +17,7 @@ func New(v *github.Repository) *Repository {
 		Owner:      v.GetOwner().GetLogin(),
 		Name:       v.GetName(),
 		FullName:   v.GetFullName(),
-		CreatedAt:  create,
+		CreateTime: create,
 		Raw:        v,
 	}
 }

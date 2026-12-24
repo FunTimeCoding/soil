@@ -3,6 +3,6 @@ package time_tick
 import "time"
 
 type Tick struct {
-	At    time.Time
+	Time  time.Time
 	Label string
 }

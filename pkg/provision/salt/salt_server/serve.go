@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
+	"github.com/funtimecoding/soil/pkg/provision/types/salt_command_request"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 	"strings"
@@ -13,10 +14,24 @@ func (s *Server) serve(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	s.wait(r)
+	path := strings.TrimPrefix(r.URL.Path, webConstant.RootPath)
+	c := salt_command_request.New()
+
+	if path == "" {
+		decoded, e := command(r)
+
+		if e != nil {
+			http.Error(w, e.Error(), http.StatusBadRequest)
+
+			return
+		}
+
+		c = decoded
+	}
+
+	s.wait(path, c)
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
-	path := strings.TrimPrefix(r.URL.Path, webConstant.RootPath)
 
 	if path == constant.SaltLoginPath {
 		s.login(w, r)
@@ -72,7 +87,8 @@ func (s *Server) serve(
 		return
 	}
 
-	if path == "" && len(s.pending) > 0 && accepts(r) {
+	if path == "" && len(s.pending) > 0 &&
+		c.Function == constant.SaltKeyAccept {
 		write(
 			w,
 			fmt.Sprintf(

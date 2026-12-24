@@ -23,7 +23,7 @@ func (s *Server) leases(
 		f.Unclaimed()
 	}
 
-	v, e := s.service.Leases(f)
+	v, e := s.service.Leases(r.Context(), f)
 	errors.Panic(e)
 	s.view.RenderSummaryPage(
 		w,

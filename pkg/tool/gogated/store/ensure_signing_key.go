@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/x509"
@@ -11,13 +12,13 @@ import (
 	"github.com/google/uuid"
 )
 
-func (s *Store) EnsureSigningKey() (*rsa.PrivateKey, string, error) {
+func (s *Store) EnsureSigningKey(x context.Context) (*rsa.PrivateKey, string, error) {
 	var count int64
-	s.mapper.Model(signing_key.Stub()).Count(&count)
+	s.database(x).Model(signing_key.Stub()).Count(&count)
 
 	if count > 0 {
 		var row signing_key.SigningKey
-		e := s.mapper.First(&row).Error
+		e := s.database(x).First(&row).Error
 
 		if e != nil {
 			return nil, "", e
@@ -50,7 +51,7 @@ func (s *Store) EnsureSigningKey() (*rsa.PrivateKey, string, error) {
 	publicEncoded := string(
 		pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: publicBytes}),
 	)
-	e = s.mapper.Create(
+	e = s.database(x).Create(
 		signing_key.New(
 			identifier,
 			privateEncoded,

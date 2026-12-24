@@ -44,13 +44,13 @@ func renameFollow(
 	stem := strings.TrimSuffix(filepath.Base(path), soil.GoExtension)
 	suffix := platformSuffix(stem)
 
-	if strings.TrimSuffix(stem, suffix) != camel.ToSnake(declaration.Name()) {
+	if strings.TrimSuffix(stem, suffix) != camel.Snake(declaration.Name()) {
 		return
 	}
 
 	target := filepath.Join(
 		filepath.Dir(path),
-		join.Empty(camel.ToSnake(newName), suffix, soil.GoExtension),
+		join.Empty(camel.Snake(newName), suffix, soil.GoExtension),
 	)
 
 	if target == path {

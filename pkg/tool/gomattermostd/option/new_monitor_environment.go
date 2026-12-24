@@ -2,7 +2,7 @@ package option
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"os"
 	"time"
@@ -23,7 +23,7 @@ func NewMonitorEnvironment() *Monitor {
 		Interval: interval,
 		Channels: parseList(environment.Required("MONITORING_CHANNELS")),
 		Topics:   parseList(environment.Required("MONITORING_TOPICS")),
-		MessageLimit: strings.MustToInteger(
+		MessageLimit: integers.MustParse(
 			environment.Required("MONITORING_MESSAGE_LIMIT"),
 		),
 		NotificationChannel: os.Getenv("MONITORING_NOTIFICATION_CHANNEL"),

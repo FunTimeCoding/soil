@@ -1,9 +1,12 @@
 package service
 
+import "context"
+
 func (s *Service) AddContext(
+	x context.Context,
 	collection string,
 	pathPrefix string,
 	description string,
-) {
-	s.store.AddContext(collection, pathPrefix, description)
+) error {
+	return s.store.AddContext(x, collection, pathPrefix, description)
 }

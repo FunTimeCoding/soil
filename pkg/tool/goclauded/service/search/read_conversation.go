@@ -1,12 +1,14 @@
 package search
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
 )
 
 func (s *Service) ReadConversation(
+	x context.Context,
 	session string,
 	around string,
 	count int,
@@ -16,6 +18,7 @@ func (s *Service) ReadConversation(
 	}
 
 	result, e := s.search.Window(
+		x,
 		session,
 		around,
 		min(count, constant.ReadWindowMaximum),

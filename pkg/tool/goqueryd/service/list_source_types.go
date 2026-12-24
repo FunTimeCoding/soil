@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
+)
 
-func (s *Service) ListSourceTypes() []record.SourceTypeTag {
-	return s.store.ListSourceTypes()
+func (s *Service) ListSourceTypes(x context.Context) ([]record.SourceTypeTag, error) {
+	return s.store.ListSourceTypes(x)
 }

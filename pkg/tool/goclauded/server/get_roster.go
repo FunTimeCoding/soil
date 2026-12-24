@@ -32,7 +32,7 @@ func (s *Server) GetRoster(
 		window = time.Duration(d)
 	}
 
-	entries, e := s.roster.Roster(window)
+	entries, e := s.roster.Roster(x, window)
 
 	if e != nil {
 		if validation.Is(e) {
@@ -53,7 +53,7 @@ func (s *Server) GetRoster(
 				Callsign:   v.Callsign,
 				Identifier: v.Identifier,
 				LastSeen:   v.LastSeen,
-				OnRoster:   v.OnRoster,
+				Listed:     v.Listed,
 			},
 		)
 	}

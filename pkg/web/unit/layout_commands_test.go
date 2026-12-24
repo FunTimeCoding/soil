@@ -11,7 +11,7 @@ import (
 func TestPaletteLeadsWithDaemonsWayHome(t *testing.T) {
 	c := layout.New(identity.New("alfa", "alfa tool", "alfa"), "", nil).
 		WithItems(navigation_item.New("/bravo", "Bravo")).
-		Commands()
+		Commands(t.Context())
 	assert.Count(t, 2, c)
 	assert.String(t, "alfa", c[0].Label)
 	assert.String(t, "/", c[0].Path)
@@ -26,6 +26,6 @@ func TestLayoutWithNothingToListHasNoWayHome(t *testing.T) {
 			identity.New("alfa", "alfa tool", "alfa"),
 			"",
 			nil,
-		).Commands(),
+		).Commands(t.Context()),
 	)
 }

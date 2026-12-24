@@ -1,13 +1,22 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+)
 
-func (s *Store) CountUnkeyedRows() map[string]int64 {
+func (s *Store) CountUnkeyedRows(x context.Context) (map[string]int64, error) {
 	result := map[string]int64{}
 
 	for _, t := range constant.SessionKeyTables {
-		result[t] = unkeyedRows(s.database, t)
+		count, e := unkeyedRows(s.database.WithContext(x), t)
+
+		if e != nil {
+			return nil, e
+		}
+
+		result[t] = count
 	}
 
-	return result
+	return result, nil
 }

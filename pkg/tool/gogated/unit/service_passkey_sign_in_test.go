@@ -12,14 +12,15 @@ import (
 
 func TestPasskeySignInBeginStoresChallenge(t *testing.T) {
 	b := base.New(t)
-	session, e := b.Service().CreateLoginSession("query")
+	session, e := b.Service().CreateLoginSession(t.Context(), "query")
 	assert.NoError(t, e)
 	assertion, f := b.Service().BeginPasskeyAuthentication(
+		t.Context(),
 		session,
 		protocol.MediationDefault,
 	)
 	assert.NoError(t, f)
-	stored, g := b.Store().TakePasskeyChallenge(session)
+	stored, g := b.Store().TakePasskeyChallenge(t.Context(), session)
 	assert.NoError(t, g)
 	var result webauthn.SessionData
 	assert.NoError(t, notation.Decode(stored, &result))
@@ -32,9 +33,10 @@ func TestPasskeySignInBeginStoresChallenge(t *testing.T) {
 
 func TestPasskeySignInConditionalBeginAsksAutofill(t *testing.T) {
 	b := base.New(t)
-	session, e := b.Service().CreateLoginSession("query")
+	session, e := b.Service().CreateLoginSession(t.Context(), "query")
 	assert.NoError(t, e)
 	assertion, f := b.Service().BeginPasskeyAuthentication(
+		t.Context(),
 		session,
 		protocol.MediationConditional,
 	)
@@ -44,6 +46,7 @@ func TestPasskeySignInConditionalBeginAsksAutofill(t *testing.T) {
 
 func TestPasskeySignInBeginUnknownSessionNotFound(t *testing.T) {
 	_, e := base.New(t).Service().BeginPasskeyAuthentication(
+		t.Context(),
 		"missing",
 		protocol.MediationDefault,
 	)

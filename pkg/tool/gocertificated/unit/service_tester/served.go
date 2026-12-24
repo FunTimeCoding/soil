@@ -13,13 +13,14 @@ func (o *Tester) Served() (*service.Service, tls.Certificate) {
 	o.t.Helper()
 	v := o.Chain()
 	r, key, e := v.IssueCertificate(
+		o.t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureLocalHost},
 		),
 	)
 	assert.NoError(o.t, e)
-	cluster, f := v.Authority(constant.FixtureClusterAuthority)
+	cluster, f := v.Authority(o.t.Context(), constant.FixtureClusterAuthority)
 	assert.NoError(o.t, f)
 	pair, g := tls.X509KeyPair(
 		[]byte(join.Empty(r.Certificate, cluster.Certificate)),

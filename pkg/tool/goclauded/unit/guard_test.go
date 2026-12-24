@@ -19,6 +19,8 @@ func TestGuard(t *testing.T) {
 	c.VerifyOpen(t, constant.DashboardPath)
 	c.VerifyOpen(t, constant.StatusPath)
 	c.VerifyOpen(t, constant.PermissionsPath)
+	c.VerifyOpen(t, constant.DecisionSessionsPath)
+	c.VerifyOpen(t, constant.DecisionCountersPath)
 	c.VerifyOpen(t, "/event")
 	c.VerifyModelContext(t)
 }

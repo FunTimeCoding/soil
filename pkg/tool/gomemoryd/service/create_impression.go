@@ -1,8 +1,12 @@
 package service
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (s *Service) CreateImpression(
+	x context.Context,
 	content string,
 	source string,
 	captureTime string,
@@ -19,5 +23,5 @@ func (s *Service) CreateImpression(
 		at = parsed.UTC()
 	}
 
-	return s.store.CreateImpression(content, source, at)
+	return s.store.CreateImpression(x, content, source, at)
 }

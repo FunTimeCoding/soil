@@ -23,7 +23,7 @@ func (s *Server) GetTopAlerts(
 		w.WithEnd(*r.Params.End)
 	}
 
-	records, e := s.service.TopAlerts(n, w)
+	records, e := s.service.TopAlerts(x, n, w)
 
 	if e != nil {
 		return server.GetTopAlerts500JSONResponse(*s.answer(x, e)), nil

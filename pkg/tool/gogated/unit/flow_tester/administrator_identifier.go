@@ -8,7 +8,10 @@ import (
 
 func (o *Tester) AdministratorIdentifier() string {
 	o.t.Helper()
-	row, e := o.server.Store().User(user_query.New().Mail(constant.FixtureMail))
+	row, e := o.server.Store().User(
+		o.t.Context(),
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.NoError(o.t, e)
 
 	return row.Identifier

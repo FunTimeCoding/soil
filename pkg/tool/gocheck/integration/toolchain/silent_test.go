@@ -51,7 +51,7 @@ func TestFixReturnsLoadFailureInsteadOfExiting(t *testing.T) {
 	fix.Patterns = []string{"./..."}
 	fix.Diff = true
 	fix.Index = t.TempDir()
-	_, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
+	_, failed := gofix.RunDefault(fix, output.NewResults(root))
 	failure, okay := load_failure.As(failed)
 	assert.True(t, okay)
 	assert.String(t, "example/pkg/broken", failure.Package)

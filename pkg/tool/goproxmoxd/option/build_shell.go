@@ -15,5 +15,10 @@ func BuildShell(i *instance.Instance) (face.SSHClient, error) {
 		)
 	}
 
-	return ssh.NewWithPassword(i.SSHUser, i.Host, i.SSHPassword, false), nil
+	return ssh.New(
+		i.SSHUser,
+		i.Host,
+		false,
+		ssh.WithPassword(i.SSHPassword),
+	), nil
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/repository_publisher"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
 	"strconv"
@@ -20,6 +21,7 @@ func (o *Tester) Service() *service.Service {
 	}
 
 	d := lite.NewMemory()
+	migrate.AutoMigrate(d)
 	o.t.Cleanup(func() { relational.CloseMapper(d) })
 	g := peer.New(
 		constant.ForgePeer,

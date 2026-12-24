@@ -13,7 +13,14 @@ func (o *Tester) SearchMemories(
 	scope string,
 ) []memory_record.SearchResult {
 	o.t.Helper()
-	result, e := o.Store.SearchMemories(query, limit, memoryType, tag, scope)
+	result, e := o.Store.SearchMemories(
+		o.t.Context(),
+		query,
+		limit,
+		memoryType,
+		tag,
+		scope,
+	)
 	assert.NoError(o.t, e)
 
 	return result

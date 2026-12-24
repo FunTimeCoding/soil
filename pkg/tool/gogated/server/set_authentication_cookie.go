@@ -15,7 +15,7 @@ func setAuthenticationCookie(
 			Name:     constant.AuthenticationCookieName,
 			Value:    identifier,
 			Path:     "/",
-			MaxAge:   int(constant.AuthenticationIdleTimeToLive.Seconds()),
+			MaxAge:   int(constant.AuthenticationIdleLifetime.Seconds()),
 			HttpOnly: true,
 			Secure:   true,
 			SameSite: http.SameSiteLaxMode,

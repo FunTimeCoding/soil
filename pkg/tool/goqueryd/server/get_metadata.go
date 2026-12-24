@@ -16,7 +16,12 @@ func (s *Server) GetMetadata(
 	}
 
 	if key != "" {
-		facets := s.service.CollectionKeyFacets(r.Params.Collection, key)
+		facets, e := s.service.CollectionKeyFacets(x, r.Params.Collection, key)
+
+		if e != nil {
+			return server.GetMetadata500JSONResponse(*s.answer(x, e)), nil
+		}
+
 		result := make(server.GetMetadata200JSONResponse, len(facets))
 
 		for i, f := range facets {
@@ -26,7 +31,12 @@ func (s *Server) GetMetadata(
 		return result, nil
 	}
 
-	facets := s.service.CollectionFacets(r.Params.Collection, nil)
+	facets, e := s.service.CollectionFacets(x, r.Params.Collection, nil)
+
+	if e != nil {
+		return server.GetMetadata500JSONResponse(*s.answer(x, e)), nil
+	}
+
 	result := make(server.GetMetadata200JSONResponse, len(facets))
 
 	for i, f := range facets {

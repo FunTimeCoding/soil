@@ -2,8 +2,8 @@ package cruise
 
 import "context"
 
-func (s *Service) Release(context.Context) []error {
-	held, e := s.store.HeldCruiseSessions()
+func (s *Service) Release(x context.Context) []error {
+	held, e := s.store.HeldCruiseSessions(x)
 
 	if e != nil {
 		return []error{e}
@@ -13,7 +13,7 @@ func (s *Service) Release(context.Context) []error {
 	released := false
 
 	for _, identifier := range held {
-		promoted, f := s.releaseHeld(identifier)
+		promoted, f := s.releaseHeld(x, identifier)
 
 		if f != nil {
 			result = append(result, f)

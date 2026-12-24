@@ -28,7 +28,7 @@ func wholeLoad(
 		}
 	}
 
-	return load.Around(
+	return load.Reached(
 		directory,
 		snapshot.Graph().Tags,
 		load.ReachedPaths(snapshot.Graph(), reachable),

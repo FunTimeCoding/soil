@@ -24,7 +24,7 @@ func EditForm(
 				Focus().
 				TextArea(constant.Description, "Description", description).
 				Lines("3").
-				Beside(
+				Control(
 					load.New(panelPath(identifier), "Cancel").
 						Swap(constant.PanelTarget, webConstant.SwapInner).
 						Button().

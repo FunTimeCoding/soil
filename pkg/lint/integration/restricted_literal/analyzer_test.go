@@ -24,7 +24,7 @@ func TestCheckRules(t *testing.T) {
 		t.Fatalf("load: %s", e)
 	}
 
-	results := output.NewResultsWithDirectory(fmt.Sprintf("%s/", directory))
+	results := output.NewResults(fmt.Sprintf("%s/", directory))
 
 	for _, p := range loaded {
 		if len(p.Errors) > 0 {
@@ -59,7 +59,7 @@ func TestCheckRulesMatchUnderlyingType(t *testing.T) {
 		t.Fatalf("load: %s", e)
 	}
 
-	results := output.NewResultsWithDirectory(fmt.Sprintf("%s/", directory))
+	results := output.NewResults(fmt.Sprintf("%s/", directory))
 
 	for _, p := range loaded {
 		if len(p.Errors) > 0 {

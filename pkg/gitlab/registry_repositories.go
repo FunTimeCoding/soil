@@ -20,7 +20,7 @@ func (c *Client) RegistryRepositories(
 		page, r, e := c.client.ContainerRegistry.ListProjectRegistryRepositories(
 			project,
 			&gitlab.ListProjectRegistryRepositoriesOptions{
-				PerPage: constant.PerPage100,
+				PerPage: constant.PageLimit,
 				Page:    number,
 			},
 			gitlab.WithContext(x),
@@ -38,7 +38,7 @@ func (c *Client) RegistryRepositories(
 
 		result = append(result, page...)
 
-		if int64(len(page)) < constant.PerPage100 {
+		if int64(len(page)) < constant.PageLimit {
 			break
 		}
 

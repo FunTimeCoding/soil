@@ -1,12 +1,20 @@
 package message
 
-import "github.com/go-telegram-bot-api/telegram-bot-api/v5"
+import (
+	"github.com/go-telegram/bot/models"
+	"time"
+)
 
-func New(m *tgbotapi.Message) *Message {
-	return &Message{
-		Sender: m.From.UserName,
+func New(m *models.Message) *Message {
+	result := &Message{
 		Text:   m.Text,
-		Create: new(m.Time()),
+		Create: new(time.Unix(int64(m.Date), 0)),
 		Raw:    m,
 	}
+
+	if m.From != nil {
+		result.Sender = m.From.Username
+	}
+
+	return result
 }

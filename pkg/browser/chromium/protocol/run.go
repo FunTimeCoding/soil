@@ -10,5 +10,5 @@ func run[T any](
 	p *Protocol,
 	a chromedp.Action[T],
 ) (T, error) {
-	return runWithin(x, p, p.timeout, a)
+	return runBounded(x, p, p.timeout, a)
 }

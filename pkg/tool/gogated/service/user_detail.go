@@ -34,7 +34,7 @@ func (s *Service) UserDetail(
 	}
 
 	subject := q.GetSession().GetSubject()
-	u, f := s.store.User(user_query.New().Identifier(subject))
+	u, f := s.store.User(x, user_query.New().Identifier(subject))
 
 	if f != nil {
 		return nil, f

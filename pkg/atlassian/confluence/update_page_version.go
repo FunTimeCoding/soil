@@ -18,7 +18,7 @@ func (c *Client) UpdatePageVersion(
 		x,
 		identifier,
 		title,
-		page.ToStorage(markdown),
+		page.Storage(markdown),
 		version,
 		message,
 		constant.ConfluenceCurrentStatus,

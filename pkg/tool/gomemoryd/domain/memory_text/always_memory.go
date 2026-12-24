@@ -13,7 +13,7 @@ func AlwaysMemory(m *memory_record.Memory) string {
 		constant.MemoryHeadingPrefix,
 		m.Name,
 		constant.IdentifierOpen,
-		integers64.ToString(m.Identifier),
+		integers64.Format(m.Identifier),
 		constant.IdentifierClose,
 		tagSuffix(m.Tags),
 		stringsConstant.Unix,

@@ -13,11 +13,15 @@ func TestEntryWindowKeepsStartAndExcludesEnd(t *testing.T) {
 	s := service_tester.New(t).Service
 	v := service_tester.Sample()
 	v.Timestamp = at
-	assert.NoError(t, s.Add(v))
-	ending, e := s.Entries(entry_filter.New().Start(at.Add(-time.Hour)).End(at))
+	assert.NoError(t, s.Add(t.Context(), v))
+	ending, e := s.Entries(
+		t.Context(),
+		entry_filter.New().Start(at.Add(-time.Hour)).End(at),
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, ending)
 	starting, f := s.Entries(
+		t.Context(),
 		entry_filter.New().Start(at).End(at.Add(time.Hour)),
 	)
 	assert.NoError(t, f)

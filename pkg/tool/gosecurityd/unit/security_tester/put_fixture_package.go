@@ -16,6 +16,7 @@ func (o *Tester) PutFixturePackage(
 	assert.NoError(
 		o.t,
 		o.System().Put(
+			o.t.Context(),
 			system.New(name, release, 0),
 			[]installed_package.Package{
 				*installed_package.New(

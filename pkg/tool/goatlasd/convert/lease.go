@@ -15,6 +15,6 @@ func Lease(v *lease.Lease) *server.Lease {
 		HostKind:        &v.HostKind,
 		HostIdentifier:  &v.HostIdentifier,
 		HostName:        &v.HostName,
-		Seen:            v.SeenAt,
+		ObserveTime:     v.ObserveTime,
 	}
 }

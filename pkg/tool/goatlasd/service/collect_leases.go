@@ -19,7 +19,7 @@ func (s *Service) collectLeases(
 		return outcome.Failed(constant.SourceLease, time.Since(started), e)
 	}
 
-	swept, f := s.saveLeases(constant.SourceLease, v)
+	swept, f := s.saveLeases(x, constant.SourceLease, v)
 
 	if f != nil {
 		return outcome.Failed(constant.SourceLease, time.Since(started), f)

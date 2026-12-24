@@ -13,7 +13,7 @@ func (s *Server) ListMutedEvents(
 	_ mcp.CallToolRequest,
 	_ argument.ListMutedEvents,
 ) (*mcp.CallToolResult, error) {
-	rules, e := s.service.MuteRules()
+	rules, e := s.service.MuteRules(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "list mute rules")

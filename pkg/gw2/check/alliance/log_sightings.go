@@ -26,7 +26,7 @@ func logSightings(s *allianceLog) {
 		}
 	}
 
-	seen := log.LastSeenPerMemberSlice(s.members, s.logs, &s.matchUpStart)
+	seen := log.LastSeenMembers(s.members, s.logs, &s.matchupStart)
 	console.Format("Last seen since relink count: %d\n", len(seen))
 
 	for _, v := range seen {
@@ -39,7 +39,7 @@ func logSightings(s *allianceLog) {
 
 	var neverSeen []string
 	var foundExceptions []string
-	seenMap := log.LastSeenPerMemberMap(s.members, s.logs, &s.matchUpStart)
+	seenMap := log.MemberLastSeen(s.members, s.logs, &s.matchupStart)
 
 	for _, member := range s.members {
 		if _, okay := seenMap[member]; !okay {
@@ -82,11 +82,11 @@ func logSightings(s *allianceLog) {
 			labels = append(labels, "no-guild")
 		}
 
-		if slices.Contains(s.onTeam, name) {
+		if slices.Contains(s.teamMembers, name) {
 			labels = append(labels, "on-current-team")
 		}
 
-		if slices.Contains(s.onDiscord, name) {
+		if slices.Contains(s.discordMembers, name) {
 			labels = append(labels, "on-discord")
 		}
 

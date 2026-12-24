@@ -48,7 +48,7 @@ func finishStack(
 		return
 	}
 
-	r := output.NewResultsWithDirectory(o.Root)
+	r := output.NewResults(o.Root)
 	r.Header = lint.HeaderLine(constant.Identity.Name(), o.Root, "")
 
 	for _, path := range refused {

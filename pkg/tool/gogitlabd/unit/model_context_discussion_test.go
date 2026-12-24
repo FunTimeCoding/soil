@@ -14,7 +14,7 @@ func TestReplyToDiscussionLandsInThread(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SeedProject(7, "group", "app")
 	result := s.Tools().MustCallTool(
-		constant.ReplyToDiscussion,
+		constant.Reply,
 		map[string]any{
 			"project":       "group/app",
 			"merge_request": 3,
@@ -35,7 +35,7 @@ func TestReplyToDiscussionResolves(t *testing.T) {
 	s := base.New(t)
 	s.Alfa().SeedProject(7, "group", "app")
 	s.Tools().MustCallTool(
-		constant.ReplyToDiscussion,
+		constant.Reply,
 		map[string]any{
 			"project":       "group/app",
 			"merge_request": 3,
@@ -54,7 +54,7 @@ func TestReplyToDiscussionRejectsMalformedIdentifier(t *testing.T) {
 		t,
 		"discussion must be 40 lowercase hex characters",
 		s.Tools().MustCallToolError(
-			constant.ReplyToDiscussion,
+			constant.Reply,
 			map[string]any{
 				"project":       "group/app",
 				"merge_request": 3,
@@ -84,7 +84,7 @@ func TestReplyToDiscussionCallsignLeftOutOfOwnWatch(t *testing.T) {
 	}
 
 	c.MustCallTool(
-		constant.ReplyToDiscussion,
+		constant.Reply,
 		map[string]any{
 			"project":       "group/app",
 			"merge_request": 3,

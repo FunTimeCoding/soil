@@ -10,5 +10,5 @@ func (v *Result) Missed() bool {
 
 	return v.Status != constant.StatusKilled &&
 		v.Status != constant.StatusPanic &&
-		v.Status != constant.StatusTimedOut
+		v.Status != constant.StatusTimeout
 }

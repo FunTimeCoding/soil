@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"time"
 )
 
-func (s *Store) Prune(cutoff time.Time) (int, error) {
-	r := s.database.
+func (s *Store) Prune(x context.Context, cutoff time.Time) (int, error) {
+	r := s.database.WithContext(x).
 		Where("started_at < ?", cutoff).
 		Delete(record.Stub())
 

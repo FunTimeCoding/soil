@@ -13,7 +13,7 @@ import (
 
 func TestConstantAliasSuggestion(t *testing.T) {
 	directory := module_tester.New(t).ConstantAlias()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunImportAliasFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"OwnIsPlainForeignCarriesItsDomain",
@@ -112,7 +112,7 @@ func TestConstantAliasSuggestion(t *testing.T) {
 
 func TestConstantAliasFix(t *testing.T) {
 	directory := module_tester.New(t).ConstantAlias()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunConstantAliasFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"OwnIsPlainForeignCarriesItsDomain",

@@ -2,6 +2,7 @@ package apply_runner
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -35,7 +36,7 @@ func (r *Runner) apply(
 	inventoryDirectory, e := r.renderInventory(x)
 
 	if e != nil {
-		return r.failInventory(e, triggerSource, head)
+		return r.failInventory(x, e, triggerSource, head)
 	}
 
 	if inventoryDirectory != "" {
@@ -50,10 +51,23 @@ func (r *Runner) apply(
 		record.TriggerSource = triggerSource
 		record.Status = provisionConstant.StoreStatusRunning
 		record.GitHead = head
-		r.store.Create(record)
+
+		if f := r.store.Create(x, record); f != nil {
+			if classify.Reportable(f) {
+				r.reporter.CaptureException(f)
+			}
+
+			return nil
+		}
+
 		r.logger.Structured("playbook_start", constant.Playbook, p)
 		start := time.Now()
-		w := event_writer.New(r.events, r.reporter, record.Identifier)
+		w := event_writer.New(
+			context.WithoutCancel(x),
+			r.events,
+			r.reporter,
+			record.Identifier,
+		)
 		c := r.newRun().NoPanic()
 		c.Directory = directory
 		c.Environment(constant.CallbackEnvironment, constant.EventCallback)
@@ -78,7 +92,11 @@ func (r *Runner) apply(
 			r.logger.Structured("playbook_done", constant.Playbook, p)
 		}
 
-		r.store.Update(record)
+		if g := r.store.Update(context.WithoutCancel(x), record); g != nil &&
+			classify.Reportable(g) {
+			r.reporter.CaptureException(g)
+		}
+
 		results = append(results, record)
 	}
 

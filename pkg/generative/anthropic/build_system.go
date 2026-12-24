@@ -15,6 +15,6 @@ func buildSystem(
 	}
 
 	return []anthropic.TextBlockParam{
-		{Text: system, CacheControl: cache.ToParameter(m)},
+		{Text: system, CacheControl: cache.Parameter(m)},
 	}
 }

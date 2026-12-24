@@ -21,8 +21,8 @@ func (v *Result) Classify(
 		return
 	}
 
-	if timed := r.TimedOut(); len(timed) > 0 {
-		v.Status = constant.StatusTimedOut
+	if timed := r.Timeouts(); len(timed) > 0 {
+		v.Status = constant.StatusTimeout
 		v.Tests = timed
 
 		return

@@ -45,7 +45,7 @@ func (s *Server) ListMergeRequests(
 	}
 
 	f.Offset = a.Offset
-	f.UpdatedAfter = since
+	f.UpdateStart = since
 	f.Author = a.Author
 	f.Reviewer = a.Reviewer
 	f.Assignee = a.Assignee

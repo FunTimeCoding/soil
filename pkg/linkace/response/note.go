@@ -5,6 +5,6 @@ type Note struct {
 	LinkIdentifier int    `json:"link_id"`
 	Text           string `json:"note"`
 	Visibility     int    `json:"visibility"`
-	CreatedAt      string `json:"created_at"`
-	UpdatedAt      string `json:"updated_at"`
+	CreateTime     string `json:"created_at"`
+	UpdateTime     string `json:"updated_at"`
 }

@@ -16,13 +16,17 @@ func TestInactivitySweepSkipsActiveLog(t *testing.T) {
 	assert.True(t, r.Callsign != "")
 	s.Update("session-1", r.Callsign, "working", "", "")
 	s.Store.Advance(2 * time.Hour)
-	s.Store.Store.UpdateFields(
-		"session-1",
-		map[string]any{"last_activity_time": s.Store.Clock()()},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"session-1",
+			map[string]any{"last_activity_time": s.Store.Clock()()},
+		),
 	)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	e := s.Store.GetSession("session-1")
-	assert.String(t, "", e.TimedOut)
+	assert.String(t, "", e.TimeoutKind)
 }
 
 func TestInactivitySweepFiresOnStaleLog(t *testing.T) {
@@ -30,14 +34,18 @@ func TestInactivitySweepFiresOnStaleLog(t *testing.T) {
 	r := s.Register("session-1")
 	assert.True(t, r.Callsign != "")
 	s.Update("session-1", r.Callsign, "working", "", "")
-	s.Store.Store.UpdateFields(
-		"session-1",
-		map[string]any{"last_activity_time": s.Store.Clock()()},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"session-1",
+			map[string]any{"last_activity_time": s.Store.Clock()()},
+		),
 	)
 	s.Store.Advance(2 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	e := s.Store.GetSession("session-1")
-	assert.True(t, e.TimedOut != "")
+	assert.True(t, e.TimeoutKind != "")
 }
 
 func TestHalfHourQuietIsNoTimeout(t *testing.T) {

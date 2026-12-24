@@ -43,7 +43,7 @@ func (s *Server) listCertificates(
 		f.ExpiryCutoff(before)
 	}
 
-	result, e := s.service.Certificates(f)
+	result, e := s.service.Certificates(x, f)
 
 	if e != nil {
 		return s.answer(x, e)

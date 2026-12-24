@@ -1,20 +1,19 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
 )
 
-func (s *Store) AbandonRunning() {
-	errors.Panic(
-		s.mapper.
-			Table(s.tableName).
-			Where("status = ?", constant.StoreStatusRunning).
-			Updates(
-				map[string]any{
-					"status":       constant.StoreStatusError,
-					"error_output": constant.StoreAbandoned,
-				},
-			).Error,
-	)
+func (s *Store) AbandonRunning(x context.Context) error {
+	return s.mapper.
+		WithContext(x).
+		Table(s.tableName).
+		Where("status = ?", constant.StoreStatusRunning).
+		Updates(
+			map[string]any{
+				"status":       constant.StoreStatusError,
+				"error_output": constant.StoreAbandoned,
+			},
+		).Error
 }

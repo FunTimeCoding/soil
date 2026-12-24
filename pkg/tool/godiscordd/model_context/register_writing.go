@@ -28,7 +28,7 @@ func (s *Server) registerWriting() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ReplyToMessage,
+			constant.Reply,
 			mcp.WithDescription(
 				"Reply to a message as the bot, referencing it.",
 			),
@@ -48,7 +48,7 @@ func (s *Server) registerWriting() {
 				mcp.Description("Reply text"),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ReplyToMessage),
+		mcp.NewTypedToolHandler(s.Reply),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

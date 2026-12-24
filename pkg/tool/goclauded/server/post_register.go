@@ -15,7 +15,7 @@ func (s *Server) PostRegister(
 		reserved = *r.Body.Callsign
 	}
 
-	result, e := s.roster.RegisterReserved(r.Body.Session, reserved)
+	result, e := s.roster.RegisterReserved(x, r.Body.Session, reserved)
 
 	if e != nil {
 		return server.PostRegister500JSONResponse(*s.answer(x, e)), nil

@@ -5,7 +5,7 @@ import "context"
 func (p *Process) Spawn(
 	x context.Context,
 	environment []string,
-	onExit func(supervisorStopped bool),
+	exitHook func(supervisorStopped bool),
 ) bool {
 	p.mutex.Lock()
 
@@ -19,8 +19,8 @@ func (p *Process) Spawn(
 		supervisorStopped := p.run(x, environment)
 		p.mutex.Unlock()
 
-		if onExit != nil {
-			onExit(supervisorStopped)
+		if exitHook != nil {
+			exitHook(supervisorStopped)
 		}
 	}()
 

@@ -11,5 +11,10 @@ func (r *run) indexSnapshot(o *option.Fix) *index.Snapshot {
 		return o.Snapshot
 	}
 
-	return index.New(o.Index, r.workspace.Layer().Trees(), o.Root, face.Kind())
+	return index.New(
+		o.Index,
+		r.workspace.Layer().Trees(),
+		o.Root,
+		index.WithKinds(face.Kind()),
+	)
 }

@@ -42,12 +42,16 @@ given back from now is an age: `MaximumAge` for "since 24h", `MinimumAge` for
 `go:pkg/argument/constant.MaximumAge`. An age past which something reads stale
 is its maximum age, HTTP's max-age, named for its subject:
 `SnapshotMaximumAge`. A conditional request's time is its `ConditionalTime`,
-and a time kept per key is named for what it marks.
+and a time kept per key is named for what it marks. A moment held as a number
+names its unit: epoch seconds are an epoch (`ResetEpoch` beside a string
+`ResetTime`, `go:pkg/tool/goclaude.StatusLineRateWindow`).
 
 ## Feeds
 
 Browsing and following are two read models, never one method with a mode. A
-listing pages by limit and offset, newest first. A consumer tailing an
+listing pages by limit and offset, newest first, and a page's start is its
+`Offset` whatever the wire calls it (Jira's `startAt`,
+`go:pkg/atlassian/jira/basic/response.Comments`). A consumer tailing an
 append-only log reads past a cursor in identifier order, which neither misses
 nor repeats a row as new ones land - keyset pagination, named for what it is:
 `go:pkg/prometheus/alertmanager/history/store.Store.Feed`, its parameter `after`

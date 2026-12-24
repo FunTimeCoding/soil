@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
@@ -15,7 +14,7 @@ func TestTurnEndRecordsBoundary(t *testing.T) {
 	a := s.NewSession()
 	assert.Nil(t, s.Store.GetSession(a.UUID).LastTurnEndTime)
 	response, e := s.RESTClient().PostTurnEndWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
 	assert.NoError(t, e)
@@ -29,7 +28,7 @@ func TestTurnEndAfterPromptReadsIdle(t *testing.T) {
 	a.CheckLive()
 	s.Store.Advance(time.Minute)
 	response, e := s.RESTClient().PostTurnEndWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
 	assert.NoError(t, e)
@@ -42,7 +41,7 @@ func TestPromptAfterTurnEndReadsWorking(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	response, e := s.RESTClient().PostTurnEndWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PostTurnEndJSONRequestBody{Session: a.UUID},
 	)
 	assert.NoError(t, e)
@@ -57,7 +56,7 @@ func TestTurnEndForUnknownSessionSucceeds(t *testing.T) {
 	s := base.New(t)
 	s.NewSession()
 	response, e := s.RESTClient().PostTurnEndWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PostTurnEndJSONRequestBody{Session: uuid.New().String()},
 	)
 	assert.NoError(t, e)

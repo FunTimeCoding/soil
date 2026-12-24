@@ -26,7 +26,7 @@ func (s *Server) ListRemediation(
 		return s.answer(x, e)
 	}
 
-	result, f := s.remediation.List(selected)
+	result, f := s.remediation.List(x, selected)
 
 	if f != nil {
 		return s.answer(x, f)

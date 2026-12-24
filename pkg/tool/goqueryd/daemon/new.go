@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
@@ -8,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/metric"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/server"
@@ -18,6 +20,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Query,
 	l *logger.Logger,
 	r face.Reporter,
@@ -25,6 +28,7 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := connection.New(l, o.LitePath)
+	migrate.AutoMigrate(x, d)
 	m := o.Embedder()
 	result := &Daemon{
 		database: d,

@@ -34,6 +34,7 @@ func TestOneWakeDeliversEverythingWaiting(t *testing.T) {
 	s.Send(r2.Callsign, r1.Callsign, "named")
 	s.Send(r2.Callsign, "", "to everyone")
 	_, e := s.Message.SendNotification(
+		t.Context(),
 		r1.Callsign,
 		"mattermost",
 		"notice",
@@ -43,7 +44,7 @@ func TestOneWakeDeliversEverythingWaiting(t *testing.T) {
 	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release(t.Context()))
 	assert.Integer(t, 4, s.Channel("session-1"))
-	setting, f := s.Cruise.Setting("session-1")
+	setting, f := s.Cruise.Setting(t.Context(), "session-1")
 	assert.NoError(t, f)
 	assert.Integer(t, 1, setting.Woken)
 }
@@ -161,7 +162,7 @@ func TestCruiseIsOffByDefaultWithoutChannelPromise(t *testing.T) {
 	s.Store.Advance(30 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release(t.Context()))
 	assert.Integer(t, 0, s.Channel("session-1"))
-	setting, e := s.Cruise.Setting("session-1")
+	setting, e := s.Cruise.Setting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Nil(t, setting.Grace)
 	assert.Duration(t, 0, s.Cruise.Grace(setting))
@@ -176,7 +177,7 @@ func TestDefaultGraceWakesSessionWithoutItsOwn(t *testing.T) {
 	s.Store.Advance(15 * time.Minute)
 	assert.Count(t, 0, s.Cruise.Release(t.Context()))
 	assert.Integer(t, 1, s.Channel("session-1"))
-	setting, e := s.Cruise.Setting("session-1")
+	setting, e := s.Cruise.Setting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Nil(t, setting.Grace)
 	assert.Integer(t, 1, setting.Woken)
@@ -199,7 +200,7 @@ func TestOnWakesWithoutDefault(t *testing.T) {
 	s.Check("session-1")
 	s.EndTurn("session-1")
 	s.Arm("session-1", constant.CruiseEnabled)
-	setting, e := s.Cruise.Setting("session-1")
+	setting, e := s.Cruise.Setting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Duration(t, 15*time.Minute, s.Cruise.Grace(setting))
 }
@@ -207,10 +208,19 @@ func TestOnWakesWithoutDefault(t *testing.T) {
 func TestCruiseTakesOnOrOff(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	assert.NoError(t, s.Cruise.Set("session-1", constant.CruiseEnabled))
-	assert.NoError(t, s.Cruise.Set("session-1", constant.CruiseDisabled))
+	assert.NoError(
+		t,
+		s.Cruise.Set(t.Context(), "session-1", constant.CruiseEnabled),
+	)
+	assert.NoError(
+		t,
+		s.Cruise.Set(t.Context(), "session-1", constant.CruiseDisabled),
+	)
 
 	for _, refused := range []string{"15", "default", "On", "sometimes", ""} {
-		assert.True(t, refusal.Is(s.Cruise.Set("session-1", refused)))
+		assert.True(
+			t,
+			refusal.Is(s.Cruise.Set(t.Context(), "session-1", refused)),
+		)
 	}
 }

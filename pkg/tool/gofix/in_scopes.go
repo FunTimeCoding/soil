@@ -7,5 +7,5 @@ func inScopes(
 	scopes []string,
 	path string,
 ) bool {
-	return lint.WithinScopes(rootRelative(root, path), scopes)
+	return lint.Covers(scopes, rootRelative(root, path))
 }

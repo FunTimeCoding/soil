@@ -1,14 +1,17 @@
 package store
 
+import "context"
+
 func (s *Store) ActiveDocumentHash(
+	x context.Context,
 	collection string,
 	path string,
-) string {
-	d := s.findActiveDocument(collection, path)
+) (string, error) {
+	d, e := s.findActiveDocument(x, collection, path)
 
-	if d == nil {
-		return ""
+	if e != nil || d == nil {
+		return "", e
 	}
 
-	return d.Hash
+	return d.Hash, nil
 }

@@ -55,12 +55,12 @@ func failure(
 			"",
 			errorsConstant.NoRoute,
 		)
-	case said(constant.DumpTimedOut):
+	case said(constant.DumpExpired):
 		return connection.New(
 			errorsConstant.Timeout,
 			host,
 			"",
-			errorsConstant.TimedOut,
+			errorsConstant.DeadlineExceeded,
 		)
 	case said(constant.DumpClosed, constant.DumpReset):
 		return connection.New(

@@ -20,7 +20,12 @@ func (s *Service) SyncLogCache(x context.Context) []error {
 	}
 
 	logs := log.NewSlice(gw2.ParseLogs(b, false))
-	added := s.store.SaveLogEntries(logs)
+	added, f := s.store.SaveLogEntries(x, logs)
+
+	if f != nil {
+		return []error{f}
+	}
+
 	s.logger.Structured("log_cache_synced", "total", len(logs), "new", added)
 
 	return nil

@@ -15,7 +15,7 @@ func TestGoquerydEmbedsWholeManual(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		v.MustPushDocument(
+		v.PushDocument(
 			t.Context(),
 			"manual",
 			"manual.txt",
@@ -23,19 +23,19 @@ func TestGoquerydEmbedsWholeManual(t *testing.T) {
 			nil,
 		),
 	)
-	assert.Integer(t, 3, v.MustStatus().TotalEmbeddings)
+	assert.Integer(t, 3, v.Status().TotalEmbeddings)
 }
 
 func TestGoquerydRefusesDenseChunkItself(t *testing.T) {
 	v := embedder_tester.New(t).Service()
-	v.MustPushDocument(
+	v.PushDocument(
 		t.Context(),
 		"dense",
 		"dense.md",
 		fixture.Read(systemConstant.LimitPath, "dense.md"),
 		nil,
 	)
-	failed, e := v.Failed("")
+	failed, e := v.Service().Failed(t.Context(), "")
 	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.StringContains(t, "over the embedder's window", failed[0].Reason)

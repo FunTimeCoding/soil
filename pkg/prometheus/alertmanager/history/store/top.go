@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/top"
@@ -10,11 +11,12 @@ import (
 )
 
 func (s *Store) Top(
+	x context.Context,
 	n int,
 	w *window.Window,
 ) ([]top.Record, error) {
 	var rows []top.Row
-	q := s.database.
+	q := s.database.WithContext(x).
 		Model(record.Stub()).
 		Select(
 			fmt.Sprintf(
@@ -24,7 +26,7 @@ func (s *Store) Top(
 					AS currently_firing,
 				COALESCE(AVG(%s), 0) AS average_seconds,
 				MAX(severity) AS severity`,
-				averageSecondsExpression(s.database),
+				averageSecondsExpression(s.database.WithContext(x)),
 			),
 		)
 

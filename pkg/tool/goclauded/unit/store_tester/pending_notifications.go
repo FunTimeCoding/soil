@@ -8,7 +8,7 @@ import (
 func (o *Tester) PendingNotifications(
 	sessionIdentifier string,
 ) []notification.Notification {
-	result, e := o.Store.PendingNotifications(sessionIdentifier)
+	result, e := o.Store.PendingNotifications(o.t.Context(), sessionIdentifier)
 	assert.NoError(o.t, e)
 
 	return result

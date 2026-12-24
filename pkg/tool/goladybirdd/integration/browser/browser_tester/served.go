@@ -39,7 +39,13 @@ func (b *Tester) Served(
 		}
 		o.Credential = func() credentialFace.Client { return k }
 		b.served = model_context_server.New(b.t, &o.Web)
-		d := daemon.New(o, logger.New(b.t.Context()), r, mock_recorder.New())
+		d := daemon.New(
+			b.t.Context(),
+			o,
+			logger.New(b.t.Context()),
+			r,
+			mock_recorder.New(),
+		)
 
 		for _, w := range d.Workers() {
 			w.Start(b.t.Context())

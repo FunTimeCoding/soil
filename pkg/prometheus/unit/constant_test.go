@@ -7,7 +7,7 @@ import (
 )
 
 func TestConstant(t *testing.T) {
-	assert.String(t, "up", constant.Up)
+	assert.String(t, "up", constant.TargetHealth)
 	assert.String(t, "daemonset", constant.DaemonSetLabel)
 	assert.String(t, "deployment", constant.DeploymentLabel)
 	assert.String(t, "endpoint", constant.EndpointLabel)

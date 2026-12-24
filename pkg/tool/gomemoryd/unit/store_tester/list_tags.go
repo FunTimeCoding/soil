@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) ListTags() []memory_record.TagCount {
 	o.t.Helper()
-	result, e := o.Store.ListTags()
+	result, e := o.Store.ListTags(o.t.Context())
 	assert.NoError(o.t, e)
 
 	return result

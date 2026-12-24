@@ -10,9 +10,9 @@ import (
 func (p *Packager) ConcatenateTars() {
 	controlPath := filepath.Join(p.WorkDirectory, constant.AlpineControlFile)
 	archivePath := filepath.Join(p.WorkDirectory, constant.AlpineArchiveFile)
-	outFile, e := os.Create(p.OutputFile)
+	output, e := os.Create(p.OutputFile)
 	errors.Panic(e)
-	defer errors.PanicClose(outFile)
-	appendFile(outFile, controlPath)
-	appendFile(outFile, archivePath)
+	defer errors.PanicClose(output)
+	appendFile(output, controlPath)
+	appendFile(output, archivePath)
 }

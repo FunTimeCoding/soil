@@ -1,13 +1,13 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/summary"
 )
 
-func (s *Store) ListSummaries() []summary.Summary {
+func (s *Store) ListSummaries(x context.Context) ([]summary.Summary, error) {
 	var result []summary.Summary
-	errors.Panic(s.database.Find(&result).Error)
+	e := s.database.WithContext(x).Find(&result).Error
 
-	return result
+	return result, e
 }

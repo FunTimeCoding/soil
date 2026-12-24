@@ -19,7 +19,7 @@ func TestWriteSavesWhileGoquerydIsAway(t *testing.T) {
 		save_tester.Scoped("retry policy", ""),
 	)
 	assert.NoError(t, e)
-	stored, f := o.Service().GetMemory(m.Identifier)
+	stored, f := o.Service().GetMemory(t.Context(), m.Identifier)
 	assert.NoError(t, f)
 	assert.String(t, "retry policy", stored.Name)
 	assert.Count(t, 0, o.Reporter.Events())

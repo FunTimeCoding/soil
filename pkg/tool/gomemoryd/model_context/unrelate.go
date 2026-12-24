@@ -19,7 +19,11 @@ func (s *Server) unrelate(
 		return response.Fail("source_id and target_id are required")
 	}
 
-	removed, e := s.service.DeleteRelation(sourceIdentifier, targetIdentifier)
+	removed, e := s.service.DeleteRelation(
+		x,
+		sourceIdentifier,
+		targetIdentifier,
+	)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -13,7 +13,7 @@ func (s *Server) sessions(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	rows, e := s.service.AuthenticationSessions()
+	rows, e := s.service.AuthenticationSessions(r.Context())
 	errors.Panic(e)
 	current := currentSessionIdentifier(r)
 	s.view.RenderPage(

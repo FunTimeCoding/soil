@@ -43,6 +43,7 @@ func New(
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }
 	g := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		r,

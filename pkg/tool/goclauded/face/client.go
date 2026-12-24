@@ -107,6 +107,10 @@ type Client interface {
 		x context.Context,
 		params *client.GetSessionsFindParams,
 	) (*client.FindResponse, error)
+	GetSessionsCalls(
+		x context.Context,
+		params *client.GetSessionsCallsParams,
+	) (*client.CallsResponse, error)
 	GetSessionsHeatmap(
 		x context.Context,
 		params *client.GetSessionsHeatmapParams,

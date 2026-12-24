@@ -12,8 +12,8 @@ func New(
 	server string,
 ) *hub.Client {
 	t.Helper()
-	result := hub.NewWithBase(
-		locator.NewOrigin(server).Base(constant.BasePath),
+	result := hub.New(
+		hub.WithBase(locator.NewOrigin(server).Base(constant.BasePath)),
 	).WithBackoff(0)
 	t.Cleanup(result.Close)
 

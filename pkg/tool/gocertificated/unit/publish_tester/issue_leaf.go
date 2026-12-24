@@ -10,6 +10,7 @@ func (o *Tester) IssueLeaf() {
 	o.t.Helper()
 	host := []string{constant.FixtureHost}
 	_, _, e := o.Service.IssueCertificate(
+		o.t.Context(),
 		&server.CertificateBody{
 			Authority:  constant.FixtureClusterAuthority,
 			Kind:       server.LeafKind(constant.KindServer),

@@ -18,6 +18,7 @@ func (o *Tester) DaemonClient(
 	}
 
 	result, e := o.server.Service().RegisterClient(
+		o.t.Context(),
 		register_client.NewFleetRequest(name, redirectLocators, audiences, nil),
 	)
 	assert.NoError(o.t, e)

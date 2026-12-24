@@ -29,7 +29,7 @@ func printPreviewChunk(
 	}
 
 	over := k.Tokens > tokenLimit
-	embedOver := k.EmbedTokens > embedTokenLimit
+	embedOversize := k.EmbedTokens > embedTokenLimit
 
 	if over {
 		line = join.Empty(
@@ -40,11 +40,11 @@ func printPreviewChunk(
 
 	t.Line(line)
 
-	if !over && !embedOver {
+	if !over && !embedOversize {
 		return 0
 	}
 
-	if embedOver {
+	if embedOversize {
 		t.Line(
 			fmt.Sprintf(
 				"      embedder: over its %d tokens by %d, refused when embedded",

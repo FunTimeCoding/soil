@@ -1,19 +1,18 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/fable_snapshot"
 	"time"
 )
 
 func (s *Store) SaveFableSnapshot(
+	x context.Context,
 	percent int,
 	reset string,
 	resetTime *time.Time,
-) {
-	errors.Panic(
-		s.database.Create(
-			fable_snapshot.New(percent, reset, resetTime, s.clock()),
-		).Error,
-	)
+) error {
+	return s.database.WithContext(x).Create(
+		fable_snapshot.New(percent, reset, resetTime, s.clock()),
+	).Error
 }

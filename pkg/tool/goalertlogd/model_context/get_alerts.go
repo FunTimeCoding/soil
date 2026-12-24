@@ -19,7 +19,7 @@ func (s *Server) getAlerts(
 		return response.Fail("name is required: %v", f)
 	}
 
-	records, g := s.service.Alerts(record_query.New().Name(name))
+	records, g := s.service.Alerts(x, record_query.New().Name(name))
 
 	if g != nil {
 		return s.answer(x, g)

@@ -66,7 +66,7 @@ func SymbolEntries(
 		name := targetFile
 
 		if name == "" {
-			name = fmt.Sprintf("%s.go", camel.ToSnake(symbol))
+			name = fmt.Sprintf("%s.go", camel.Snake(symbol))
 		}
 
 		entry := relocation.NewEntry()

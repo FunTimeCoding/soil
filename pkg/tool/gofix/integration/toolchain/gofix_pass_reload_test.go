@@ -14,7 +14,7 @@ func TestPassAfterRenameSeesRenamedSource(t *testing.T) {
 	directory := m.RenamedParameter()
 	m.RunDefault(
 		m.Options(directory, false, false, "./..."),
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

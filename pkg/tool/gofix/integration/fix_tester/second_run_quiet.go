@@ -10,7 +10,7 @@ import (
 func (o *Tester) SecondRunQuiet(directory string) {
 	o.t.Helper()
 	before := o.GoFiles(directory)
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunFormatFix([]string{goModConstant.AllPackages}, directory, false, r)
 	assert.Count(o.t, 0, Applied(r.Entries))
 	assert.Any(o.t, before, o.GoFiles(directory))

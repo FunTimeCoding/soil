@@ -14,7 +14,7 @@ func (s *Service) SampleWireless(x context.Context) []error {
 		return nil
 	}
 
-	if f := s.recordChanges(constant.WirelessKind, readings); f != nil {
+	if f := s.recordChanges(x, constant.WirelessKind, readings); f != nil {
 		return []error{f}
 	}
 

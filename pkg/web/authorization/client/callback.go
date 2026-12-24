@@ -111,7 +111,7 @@ func (c *Client) Callback(
 	}
 
 	if c.authenticated != nil {
-		if f := c.authenticated(u); f != nil {
+		if f := c.authenticated(r.Context(), u); f != nil {
 			c.refuseAuthentication(w, f)
 
 			return

@@ -10,5 +10,8 @@ func (o *Tester) ForgetMemory(
 	source string,
 ) {
 	o.t.Helper()
-	assert.NoError(o.t, o.Store.ForgetMemory(identifier, source, time.Now()))
+	assert.NoError(
+		o.t,
+		o.Store.ForgetMemory(o.t.Context(), identifier, source, time.Now()),
+	)
 }

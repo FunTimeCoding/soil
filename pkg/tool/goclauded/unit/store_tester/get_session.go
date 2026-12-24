@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) GetSession(sessionIdentifier string) *session.Session {
-	result, _, e := o.Store.FindSession(sessionIdentifier)
+	result, _, e := o.Store.FindSession(o.t.Context(), sessionIdentifier)
 	assert.NoError(o.t, e)
 
 	return result

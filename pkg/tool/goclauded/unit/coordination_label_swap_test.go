@@ -165,7 +165,7 @@ func TestApplyAdoptsBesideCompatibleValue(t *testing.T) {
 	holder, e := label_holder.Apply(
 		t.Context(),
 		c,
-		label_holder_tester.ChooseBeside(
+		label_holder_tester.ChooseCompatible(
 			constant.FixtureCompatible,
 			label_holder_tester.Active(a.UUID, constant.FixtureCompatible),
 		),

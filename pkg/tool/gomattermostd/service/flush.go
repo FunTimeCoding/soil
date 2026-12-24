@@ -15,6 +15,7 @@ func (s *Service) flush(
 	now time.Time,
 ) []error {
 	subscriptions, e := s.store.Subscriptions(
+		x,
 		subscription_query.New().Root(root),
 	)
 
@@ -67,7 +68,7 @@ func (s *Service) flush(
 		return result
 	}
 
-	if g := s.store.TouchRoot(root, now); g != nil {
+	if g := s.store.TouchRoot(context.WithoutCancel(x), root, now); g != nil {
 		result = append(result, g)
 	}
 

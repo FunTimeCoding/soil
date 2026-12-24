@@ -22,15 +22,15 @@ func TestKernelStatePerHost(t *testing.T) {
 		"oscar":    constant.KernelStuck,
 		"papa":     constant.KernelUnknown,
 	} {
-		d, e := s.Detail(name)
+		d, e := s.Detail(t.Context(), name)
 		assert.NoError(t, e)
 		assert.String(t, state, d.Summary.KernelState)
 	}
 
-	oscar, f := s.Detail("oscar")
+	oscar, f := s.Detail(t.Context(), "oscar")
 	assert.NoError(t, f)
 	assert.String(t, "sources not reported yet", oscar.Summary.KernelReason)
-	kilo, g := s.Detail("kilo")
+	kilo, g := s.Detail(t.Context(), "kilo")
 	assert.NoError(t, g)
 	assert.String(t, "", kilo.Summary.KernelReason)
 }
@@ -57,6 +57,7 @@ func TestStuckKernelNamesItsReason(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Put(
+				t.Context(),
 				v,
 				[]installed_package.Package{
 					*installed_package.New(
@@ -69,7 +70,7 @@ func TestStuckKernelNamesItsReason(t *testing.T) {
 				},
 			),
 		)
-		d, e := s.Detail(name)
+		d, e := s.Detail(t.Context(), name)
 		assert.NoError(t, e)
 		assert.String(t, "no upgrade path", d.Summary.KernelState)
 

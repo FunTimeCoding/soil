@@ -21,6 +21,7 @@ const (
 	RemediableClass    = "remediable"
 	SuspendedClass     = "suspended"
 	AbsentClass        = "absent"
+	CallerLeftClass    = "caller_left"
 )
 
 const ClassField = "class"
@@ -50,6 +51,7 @@ var Answers = map[string]*answer.Answer{
 	RemediableClass:    answer.NewUncaptured(http.StatusConflict),
 	SuspendedClass:     answer.NewUncaptured(http.StatusServiceUnavailable),
 	AbsentClass:        answer.NewUncaptured(http.StatusServiceUnavailable),
+	CallerLeftClass:    answer.NewUncaptured(ClientClosedStatus),
 }
 
 var UnclassifiedAnswer = answer.NewCaptured(http.StatusInternalServerError)

@@ -17,7 +17,7 @@ func TestFinishedCompactionWakesWatcher(t *testing.T) {
 	compacting := s.Check("compacting").Callsign
 	s.Announce("compacting", compacting, "renaming the store", "")
 	s.Compact("compacting", constant.CompactionFinished, "auto")
-	drained, e := s.Message.DrainImmediateQueue("watcher", "")
+	drained, e := s.Message.DrainImmediateQueue(t.Context(), "watcher", "")
 	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(
@@ -110,7 +110,7 @@ func TestUnknownCompactionPhaseIsRefused(t *testing.T) {
 	s := service_tester.New(t)
 	s.Watch("watcher")
 	s.Check("compacting")
-	e := s.Roster.RecordCompaction("compacting", "halfway", "auto")
+	e := s.Roster.RecordCompaction(t.Context(), "compacting", "halfway", "auto")
 	assert.True(t, validation.Is(e))
 	assert.Integer(t, 0, s.Channel("watcher"))
 }

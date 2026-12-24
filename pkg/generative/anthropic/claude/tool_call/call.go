@@ -8,6 +8,7 @@ type Call struct {
 	Detail             string
 	Input              string
 	Result             string
+	Failed             bool
 	PermissionDecision string
 	PermissionSource   string
 	PermissionReason   string

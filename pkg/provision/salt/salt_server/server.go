@@ -16,6 +16,7 @@ type Server struct {
 	pending  []string
 	accepted []string
 	held     string
+	function string
 	hold     chan struct{}
 	holding  chan struct{}
 	gateway  int

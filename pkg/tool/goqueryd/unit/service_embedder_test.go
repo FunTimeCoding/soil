@@ -10,11 +10,11 @@ import (
 )
 
 func TestPushIsEmbeddedWhileEmbedderAnswers(t *testing.T) {
-	v := service_tester.New(t).Service()
+	q := service_tester.New(t)
 	assert.String(
 		t,
 		"",
-		v.MustPushDocument(
+		q.PushDocument(
 			t.Context(),
 			"notes",
 			"alfa.md",
@@ -22,7 +22,7 @@ func TestPushIsEmbeddedWhileEmbedderAnswers(t *testing.T) {
 			nil,
 		),
 	)
-	assert.Integer(t, 0, v.MustStatus().PendingEmbeddings)
+	assert.Integer(t, 0, q.Status().PendingEmbeddings)
 }
 
 func TestPushWhileEmbedderIsDownIsStoredWithItsMetadata(t *testing.T) {
@@ -30,7 +30,7 @@ func TestPushWhileEmbedderIsDownIsStoredWithItsMetadata(t *testing.T) {
 	m := q.Embedder
 	m.Fail(outage_tester.RefusedDial())
 	v := q.Service()
-	warning := v.MustPushDocument(
+	warning := q.PushDocument(
 		t.Context(),
 		"notes",
 		"alfa.md",
@@ -39,8 +39,9 @@ func TestPushWhileEmbedderIsDownIsStoredWithItsMetadata(t *testing.T) {
 	)
 	assert.StringContains(t, "stored; embedding pending", warning)
 	assert.StringContains(t, "embedder unreachable since", warning)
-	assert.Integer(t, 1, v.MustStatus().PendingEmbeddings)
+	assert.Integer(t, 1, q.Status().PendingEmbeddings)
 	listed, e := v.ListDocuments(
+		t.Context(),
 		"notes",
 		map[string]string{"scope": "alfa"},
 		0,
@@ -69,13 +70,7 @@ func TestKeywordSearchNeedsNoEmbedder(t *testing.T) {
 	m := q.Embedder
 	m.Fail(outage_tester.RefusedDial())
 	v := q.Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	o := search_option.New("zulu", 10)
 	o.Mode = "keyword"
 	found, e := v.Search(t.Context(), o)
@@ -88,14 +83,8 @@ func TestPendingDocumentsWaitWhileEmbedderIsDown(t *testing.T) {
 	m := q.Embedder
 	m.Fail(outage_tester.RefusedDial())
 	v := q.Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	_, e := v.Embed(t.Context())
 	assert.True(t, unavailable.Is(e))
-	assert.Integer(t, 1, v.MustStatus().PendingEmbeddings)
+	assert.Integer(t, 1, q.Status().PendingEmbeddings)
 }

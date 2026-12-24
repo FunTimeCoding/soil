@@ -16,10 +16,14 @@ import (
 
 func TestOnlySuperUserIsAdministrator(t *testing.T) {
 	b := base.New(t)
-	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
+	row, e := b.Store().User(
+		t.Context(),
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.NoError(t, e)
 	assert.True(t, b.Administrator(row.Identifier))
 	other, f := b.Store().CreateDirectoryUser(
+		t.Context(),
 		"unique-9",
 		"other",
 		"other@example.test",
@@ -35,15 +39,15 @@ func TestFailingStoreIsNotAnswerAboutAdministrator(t *testing.T) {
 	b := base.New(t)
 	v := b.Service()
 	relational.CloseMapper(b.Database())
-	_, e := v.IsAdministrator("anyone")
+	_, e := v.IsAdministrator(t.Context(), "anyone")
 	assert.Error(t, e)
 }
 
 func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 	b := base.New(t)
-	stale, e := b.Service().CreateLoginSession("stale")
+	stale, e := b.Service().CreateLoginSession(t.Context(), "stale")
 	assert.NoError(t, e)
-	fresh, f := b.Service().CreateLoginSession("fresh")
+	fresh, f := b.Service().CreateLoginSession(t.Context(), "fresh")
 	assert.NoError(t, f)
 	assert.NoError(
 		t,
@@ -51,7 +55,7 @@ func TestCleanDropsOnlyExpiredLoginSessions(t *testing.T) {
 			Where("identifier = ?", stale).
 			Update(
 				constant.CreateTimeColumn,
-				time.Now().Add(-2*constant.LoginSessionTimeToLive),
+				time.Now().Add(-2*constant.LoginSessionLifetime),
 			).Error,
 	)
 	assert.Count(t, 0, b.Service().Clean(t.Context()))

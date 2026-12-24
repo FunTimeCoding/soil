@@ -19,7 +19,7 @@ func addImportBody(
 	alias string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	fullPath := filePath
 
 	if !filepath.IsAbs(fullPath) {

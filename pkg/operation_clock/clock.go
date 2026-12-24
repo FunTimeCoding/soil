@@ -18,7 +18,7 @@ type Clock struct {
 	recovery   *recovery.Recovery
 	interval   time.Duration
 	pace       func() time.Duration
-	at         *daily_time.Time
+	tickTime   *daily_time.Time
 	once       bool
 	delayed    bool
 	scope      *cancel_scope.Scope

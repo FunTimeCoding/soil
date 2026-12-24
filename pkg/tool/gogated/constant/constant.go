@@ -46,7 +46,7 @@ const (
 	DirectoryRejectedMessage = "The directory rejected those credentials"
 	DirectoryAwayMessage     = "The directory can't be reached right now. Try again shortly, or log in with a local account."
 
-	LoginSessionTimeToLive     = 5 * time.Minute
+	LoginSessionLifetime       = 5 * time.Minute
 	CleanInterval              = time.Minute
 	DirectoryPeer              = "directory"
 	RedirectOrAudienceRequired = "a client needs a redirect locator or a daemon to call"
@@ -55,8 +55,8 @@ const (
 	ClientTaken                = "client %s already exists"
 	CleanFailed                = "clean deferred: %v"
 
-	AuthenticationIdleTimeToLive     = 7 * 24 * time.Hour
-	AuthenticationAbsoluteTimeToLive = 30 * 24 * time.Hour
+	AuthenticationIdleLifetime     = 7 * 24 * time.Hour
+	AuthenticationAbsoluteLifetime = 30 * 24 * time.Hour
 
 	ClientsTitle             = "Clients"
 	ClientsPath              = "/"
@@ -148,8 +148,8 @@ const (
 	PasskeyNameField                  = "passkey_name"
 	PasskeyDefaultName                = "Passkey"
 	PasskeyEnrolmentCookie            = "gogated_enrolment"
-	PasskeyEnrolmentTimeToLive        = 5 * time.Minute
-	PasskeyFreshWithin                = 5 * time.Minute
+	PasskeyEnrolmentLifetime          = 5 * time.Minute
+	PasskeyMaximumAge                 = 5 * time.Minute
 	PasskeyEnrolmentGone              = "the enrolment expired - add the passkey again"
 	PasskeyEnrolmentRejected          = "the authenticator's answer was not accepted"
 	PasskeyEnrolmentFormIdentifier    = "passkey-enrol"

@@ -43,12 +43,12 @@ func TestRunTimedOut(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"TestHang"},
-		test_event_tester.Run(constant.FixtureTimeoutStream).TimedOut(),
+		test_event_tester.Run(constant.FixtureTimeoutStream).Timeouts(),
 	)
 	assert.Count(
 		t,
 		0,
-		test_event_tester.Run(constant.FixtureMixedStream).TimedOut(),
+		test_event_tester.Run(constant.FixtureMixedStream).Timeouts(),
 	)
 }
 

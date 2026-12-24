@@ -25,7 +25,7 @@ func TestRestRosterWindow(t *testing.T) {
 	assert.Count(t, 1, current.JSON200.Entries)
 	assert.String(t, b.Name(), current.JSON200.Entries[0].Callsign)
 	assert.String(t, b.UUID, current.JSON200.Entries[0].Identifier)
-	assert.True(t, current.JSON200.Entries[0].OnRoster)
+	assert.True(t, current.JSON200.Entries[0].Listed)
 	day := "24h"
 	wide, f := c.GetRosterWithResponse(
 		t.Context(),
@@ -36,7 +36,7 @@ func TestRestRosterWindow(t *testing.T) {
 	state := map[string]bool{}
 
 	for _, v := range wide.JSON200.Entries {
-		state[v.Callsign] = v.OnRoster
+		state[v.Callsign] = v.Listed
 	}
 
 	assert.False(t, state[a.Name()])

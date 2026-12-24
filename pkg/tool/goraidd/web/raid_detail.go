@@ -16,8 +16,22 @@ func (s *Server) raidDetail(
 ) {
 	identifier, e := strconv.Atoi(r.PathValue(constant.IdentifierParameter))
 	errors.Panic(e)
-	fights := s.service.RaidFights(identifier)
-	players := s.service.RaidPlayerStats(identifier)
+	fights, f := s.service.RaidFights(r.Context(), identifier)
+
+	if f != nil {
+		s.view.Answer(w, r, s.reporter, f)
+
+		return
+	}
+
+	players, g := s.service.RaidPlayerStats(r.Context(), identifier)
+
+	if g != nil {
+		s.view.Answer(w, r, s.reporter, g)
+
+		return
+	}
+
 	s.view.RenderPage(
 		w,
 		"Raid",

@@ -33,5 +33,5 @@ func (c *Client) UpdatePage(
 	e.Page.Version.Number++
 	e.Page.Version.Message = message
 
-	return toPage(e.Page), nil
+	return importPage(e.Page), nil
 }

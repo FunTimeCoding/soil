@@ -1,7 +1,10 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+)
 
-func (s *Store) PushEntry(e *queue.Entry) error {
-	return s.database.Create(e).Error
+func (s *Store) PushEntry(x context.Context, e *queue.Entry) error {
+	return s.database.WithContext(x).Create(e).Error
 }

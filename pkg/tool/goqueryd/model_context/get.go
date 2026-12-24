@@ -21,7 +21,7 @@ func (s *Server) get(
 		return response.Fail("path is required: %v", e)
 	}
 
-	document, similar, f := s.service.GetDocument(path)
+	document, similar, f := s.service.GetDocument(x, path)
 
 	if not_found.Is(f) && len(similar) > 0 {
 		return response.Fail(

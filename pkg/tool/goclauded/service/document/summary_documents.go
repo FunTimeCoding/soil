@@ -1,16 +1,25 @@
 package document
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stored_document"
 )
 
-func (s *Service) summaryDocuments() []*stored_document.Document {
+func (s *Service) summaryDocuments(x context.Context) ([]*stored_document.Document, error) {
+	summaries, e := s.store.ListSummaries(x)
+
+	if e != nil {
+		return nil, e
+	}
+
 	var result []*stored_document.Document
 
-	for _, m := range s.store.ListSummaries() {
-		name, metadata, e := s.SessionMetadata(m.SessionIdentifier)
-		errors.Panic(e)
+	for _, m := range summaries {
+		name, metadata, f := s.SessionMetadata(x, m.SessionIdentifier)
+
+		if f != nil {
+			return nil, f
+		}
 
 		if name == "" {
 			continue
@@ -22,5 +31,5 @@ func (s *Service) summaryDocuments() []*stored_document.Document {
 		)
 	}
 
-	return result
+	return result, nil
 }

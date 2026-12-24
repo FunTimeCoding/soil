@@ -29,7 +29,7 @@ func (s *Server) cruiseSession(
 	}
 
 	if grace := q.GetString(constant.Grace, ""); grace != "" {
-		if g := s.cruise.Set(sessionIdentifier, grace); g != nil {
+		if g := s.cruise.Set(x, sessionIdentifier, grace); g != nil {
 			if refusal.Is(g) {
 				return response.Fail(g.Error())
 			}
@@ -38,7 +38,7 @@ func (s *Server) cruiseSession(
 		}
 	}
 
-	setting, h := s.cruise.Setting(sessionIdentifier)
+	setting, h := s.cruise.Setting(x, sessionIdentifier)
 
 	if h != nil {
 		return s.answer(x, h)

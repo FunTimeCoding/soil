@@ -27,7 +27,7 @@ func TestLayerTreeSpeaksFileSystem(t *testing.T) {
 		filepath.Join(root, "delta"),
 		filepath.Join(root, "juliet"),
 	)
-	top := layer.Over(base)
+	top := layer.Child(base)
 	top.Write(filepath.Join(root, "kilo.go"), []byte("package example\n"))
 	tree := layer_tree.New(top, root)
 	assert.NoError(

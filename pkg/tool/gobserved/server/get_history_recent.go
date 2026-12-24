@@ -10,7 +10,7 @@ func (s *Server) GetHistoryRecent(
 	x context.Context,
 	r server.GetHistoryRecentRequestObject,
 ) (server.GetHistoryRecentResponseObject, error) {
-	v, e := s.history.Recent(historyWindow(r.Params.Start, r.Params.End))
+	v, e := s.history.Recent(x, historyWindow(r.Params.Start, r.Params.End))
 
 	if e != nil {
 		return server.GetHistoryRecent500JSONResponse(*s.answer(x, e)), nil

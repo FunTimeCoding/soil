@@ -1,18 +1,19 @@
 package roster
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"time"
 )
 
-func (s *Service) sweepEmptySessions() []error {
-	closed, e := s.store.ClosedEmptyCandidates()
+func (s *Service) sweepEmptySessions(x context.Context) []error {
+	closed, e := s.store.ClosedEmptyCandidates(x)
 
 	if e != nil {
 		return []error{e}
 	}
 
-	stale, f := s.store.StaleEmptyCandidates(s.clock().Add(-24 * time.Hour))
+	stale, f := s.store.StaleEmptyCandidates(x, s.clock().Add(-24*time.Hour))
 
 	if f != nil {
 		return []error{f}
@@ -22,7 +23,7 @@ func (s *Service) sweepEmptySessions() []error {
 	swept := 0
 
 	for _, i := range append(closed, stale...) {
-		refused, g := s.session.EmptyRefusal(&i)
+		refused, g := s.session.EmptyRefusal(x, &i)
 
 		if g != nil {
 			result = append(result, g)
@@ -34,7 +35,7 @@ func (s *Service) sweepEmptySessions() []error {
 			continue
 		}
 
-		if _, h := s.session.DeleteSession(i.Identifier, ""); h != nil {
+		if _, h := s.session.DeleteSession(x, i.Identifier, ""); h != nil {
 			s.logger.Structured(
 				"sweep_empty_refused",
 				constant.Identifier,

@@ -1,14 +1,15 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/rate_snapshot"
 )
 
-func (s *Store) TrimRateSnapshots() {
-	errors.Panic(
-		s.database.Where("create_time < ?", s.clock().AddDate(0, 0, -7)).Delete(
-			rate_snapshot.Stub(),
-		).Error,
-	)
+func (s *Store) TrimRateSnapshots(x context.Context) error {
+	return s.database.WithContext(x).Where(
+		"create_time < ?",
+		s.clock().AddDate(0, 0, -7),
+	).Delete(
+		rate_snapshot.Stub(),
+	).Error
 }

@@ -16,5 +16,5 @@ func (s *Server) Seed(
 	e.Surface = surface
 	e.Actor = actor
 	e.Outcome = constant.OutcomeSuccess
-	errors.Panic(s.Store().Create(e))
+	errors.Panic(s.Store().Create(s.t.Context(), e))
 }

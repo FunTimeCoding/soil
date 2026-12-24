@@ -2,27 +2,28 @@ package whitelist
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/types/profile_domain"
 	"slices"
 )
 
-func (s *Service) ProfileDomains() ([]*profile_domain.Domain, error) {
-	entries, e := s.store.Entries()
+func (s *Service) ProfileDomains(x context.Context) ([]*profile_domain.Domain, error) {
+	entries, e := s.store.Entries(x)
 
 	if e != nil {
 		return nil, e
 	}
 
-	d, found, f := s.openProfile()
+	d, found, f := s.openProfile(x)
 
 	if f != nil || !found {
 		return nil, f
 	}
 
 	defer errors.LogClose(d)
-	r, f := d.Query(constant.CookieCountsQuery)
+	r, f := d.QueryContext(x, constant.CookieCountsQuery)
 
 	if f != nil {
 		return nil, f

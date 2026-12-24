@@ -30,7 +30,7 @@ func TestCleanerWaitsForDelay(t *testing.T) {
 
 func TestCleanerSparesKeptAndOpenSites(t *testing.T) {
 	o := cleaner_tester.New(t)
-	assert.NoError(t, o.Whitelist.Service().Keep("kept.example"))
+	assert.NoError(t, o.Whitelist.Service().Keep(t.Context(), "kept.example"))
 	o.Opened("bravo", "https://b.example/")
 	o.Closed(
 		"alfa",

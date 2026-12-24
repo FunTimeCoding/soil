@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
@@ -12,6 +13,7 @@ import (
 )
 
 func (s *Service) RegisterClient(
+	x context.Context,
 	r *register_client.Request,
 ) (*register_client.Response, error) {
 	if len(r.RedirectLocators) == 0 && len(r.Audiences) == 0 {
@@ -26,8 +28,16 @@ func (s *Service) RegisterClient(
 
 	if clientIdentifier == "" {
 		clientIdentifier = uuid.New().String()
-	} else if s.store.ClientExists(clientIdentifier) {
-		return nil, conflict.Format(constant.ClientTaken, clientIdentifier)
+	} else {
+		taken, e := s.store.ClientExists(x, clientIdentifier)
+
+		if e != nil {
+			return nil, e
+		}
+
+		if taken {
+			return nil, conflict.Format(constant.ClientTaken, clientIdentifier)
+		}
 	}
 
 	authMethod := r.TokenEndpointAuthMethod
@@ -63,7 +73,7 @@ func (s *Service) RegisterClient(
 	)
 	c.Audiences = strings.Join(r.Audiences, " ")
 
-	if f := s.store.CreateClient(c); f != nil {
+	if f := s.store.CreateClient(x, c); f != nil {
 		return nil, f
 	}
 

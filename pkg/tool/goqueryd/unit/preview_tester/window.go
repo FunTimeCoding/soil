@@ -15,5 +15,5 @@ func Window(
 	q := service_tester.New(t)
 	q.Reranker.SetTokenLimit(tokenLimit)
 
-	return q.Service().Preview("lines.md", body).Chunks[0]
+	return q.Service().Preview(t.Context(), "lines.md", body).Chunks[0]
 }

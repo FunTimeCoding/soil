@@ -17,7 +17,7 @@ func (c *Client) CreateTab(
 		return "", e
 	}
 
-	y, done := scope.Within(x, c.context)
+	y, done := scope.Link(x, c.context)
 	defer done()
 	result, e := cdp.Call(
 		y,

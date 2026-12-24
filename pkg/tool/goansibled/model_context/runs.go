@@ -13,6 +13,7 @@ func (s *Server) runs(
 	r mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.Recent(
+		x,
 		r.GetInt(constant.Limit, 20),
 		r.GetString(constant.Status, ""),
 	)

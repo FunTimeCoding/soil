@@ -11,7 +11,7 @@ func (s *Service) EditEvent(
 	identifier uint,
 	message string,
 ) (*event.Event, error) {
-	edited, e := s.store.EditEvent(identifier, message)
+	edited, e := s.store.EditEvent(x, identifier, message)
 
 	if e != nil {
 		return nil, e
@@ -19,8 +19,12 @@ func (s *Service) EditEvent(
 
 	switch edited.Kind {
 	case constant.Summarize:
-		s.store.UpdateSummaryBody(edited.SessionIdentifier, message)
+		if f := s.store.UpdateSummaryBody(x, edited.SessionIdentifier, message); f != nil {
+			return edited, f
+		}
+
 		slug, metadata, f := s.document.SessionMetadata(
+			x,
 			edited.SessionIdentifier,
 		)
 
@@ -40,12 +44,18 @@ func (s *Service) EditEvent(
 		}
 	case constant.Complete:
 		topic := edited.Metadata[constant.Topic]
-		s.store.UpdateCompletionSummary(
+
+		if f := s.store.UpdateCompletionSummary(
+			x,
 			edited.SessionIdentifier,
 			topic,
 			message,
-		)
+		); f != nil {
+			return edited, f
+		}
+
 		slug, metadata, f := s.document.SessionMetadata(
+			x,
 			edited.SessionIdentifier,
 		)
 
@@ -54,7 +64,7 @@ func (s *Service) EditEvent(
 		}
 
 		if slug != "" {
-			c, f := s.store.TopicCompletion(edited.SessionIdentifier, topic)
+			c, f := s.store.TopicCompletion(x, edited.SessionIdentifier, topic)
 
 			if f == nil && c != nil {
 				s.report(

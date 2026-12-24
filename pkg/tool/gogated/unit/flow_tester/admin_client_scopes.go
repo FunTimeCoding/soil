@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) AdminClientScopes() string {
 	o.t.Helper()
-	rows, e := o.server.Store().ListClients()
+	rows, e := o.server.Store().ListClients(o.t.Context())
 	assert.NoError(o.t, e)
 
 	for _, row := range rows {

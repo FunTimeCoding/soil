@@ -46,7 +46,7 @@ func (s *Server) memoryEditSubmit(
 		return
 	}
 
-	saved, f := s.service.MemoryView(v.Memory.Identifier)
+	saved, f := s.service.MemoryView(q.Context(), v.Memory.Identifier)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

@@ -1,13 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/workload"
 	"gorm.io/gorm/clause"
 )
 
-func (s *Store) SaveWorkload(p *workload.Workload) error {
-	return s.mapper.Clauses(
+func (s *Store) SaveWorkload(x context.Context, p *workload.Workload) error {
+	return s.mapper.WithContext(x).Clauses(
 		clause.OnConflict{
 			Columns: []clause.Column{
 				{Name: constant.SourceColumn},
@@ -22,7 +23,7 @@ func (s *Store) SaveWorkload(p *workload.Workload) error {
 					constant.HostNameColumn,
 					constant.PackageColumn,
 					constant.VersionColumn,
-					constant.SeenColumn,
+					constant.ObserveTimeColumn,
 				},
 			),
 		},

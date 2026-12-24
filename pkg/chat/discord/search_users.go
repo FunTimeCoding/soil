@@ -14,8 +14,8 @@ func (c *Client) SearchUsers(
 	query string,
 	limit int,
 ) ([]discord.Member, error) {
-	if limit <= 0 || limit > constant.DiscordMemberMaxPerPage {
-		limit = constant.DiscordMemberMaxPerPage
+	if limit <= 0 || limit > constant.DiscordMemberPageLimit {
+		limit = constant.DiscordMemberPageLimit
 	}
 
 	result, e := c.client.SearchMembers(guild, query, limit, rest.WithCtx(x))

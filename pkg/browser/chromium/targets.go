@@ -12,7 +12,7 @@ func (c *Client) Targets(x context.Context) ([]*target.Info, error) {
 		return nil, e
 	}
 
-	y, done := scope.Within(x, c.context)
+	y, done := scope.Link(x, c.context)
 	defer done()
 
 	return chromedp.Targets(y)

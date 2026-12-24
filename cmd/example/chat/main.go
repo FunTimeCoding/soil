@@ -26,7 +26,6 @@ func main() {
 				mattermost.Support(x)
 				mattermost.Post(x)
 				telegram.OllamaSession(x)
-				telegram.OllamaReply(x)
 				telegram.Update(x)
 				telegram.Echo(x)
 				telegram.User(x)

@@ -1,14 +1,16 @@
 package daemon
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/metric/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/metric/success_collector"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	provisionStore "github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
@@ -23,6 +25,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Ansible,
 	l *logger.Logger,
 	r face.Reporter,
@@ -30,9 +33,9 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	s := provisionStore.New(d, constant.RunsTable)
-	s.AbandonRunning()
+	errors.Panic(s.AbandonRunning(x))
 	p := reaper.New(r, y)
 	v := store.New(d)
 	pauses := pause_store.New(d, constant.PauseTable)
@@ -41,10 +44,8 @@ func New(
 		reaper:   p,
 		runner:   apply_runner.New(o, s, pauses, v, l, r, p),
 	}
-	y.MustRegister(
-		pause_collector.New(result.runner),
-		success_collector.New(s, result.runner.Scopes),
-	)
+	result.success = success_collector.New(s, result.runner.Scopes)
+	y.MustRegister(pause_collector.New(result.runner), result.success)
 
 	if o.Inventory != nil {
 		c := o.Inventory()

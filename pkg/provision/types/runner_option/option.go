@@ -22,7 +22,7 @@ type Option struct {
 	) any
 	InitFunction        func(context.Context)
 	SetupFunction       func(context.Context) bool
-	CleanupFunction     func()
+	CleanupFunction     func(context.Context) error
 	ChangeFunction      func(value any) *change.Change
 	HostCommandFunction func(
 		x context.Context,

@@ -9,7 +9,7 @@ func (s *Server) GetStatus(
 	x context.Context,
 	_ server.GetStatusRequestObject,
 ) (server.GetStatusResponseObject, error) {
-	status, e := s.service.Status()
+	status, e := s.service.Status(x)
 
 	if e != nil {
 		return server.GetStatus500JSONResponse(*s.answer(x, e)), nil

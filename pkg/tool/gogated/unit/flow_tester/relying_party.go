@@ -18,6 +18,7 @@ func (o *Tester) relyingParty() *relying_server.Server {
 		o.server.Issuer(),
 		func(callback string) (string, string) {
 			r, e := o.server.Service().RegisterClient(
+				o.t.Context(),
 				register_client.NewFleetRequest(
 					"",
 					[]string{callback},

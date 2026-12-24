@@ -20,7 +20,7 @@ func (s *Server) UpdateEntry(
 	c.Service = r.Body.Service
 	c.Description = r.Body.Description
 	c.Timestamp = r.Body.Timestamp
-	result, e := s.service.Update(uint(r.Id), c)
+	result, e := s.service.Update(x, uint(r.Id), c)
 
 	if validation.Is(e) {
 		return server.UpdateEntry400JSONResponse(*error_response.New(e)), nil
@@ -35,6 +35,6 @@ func (s *Server) UpdateEntry(
 	}
 
 	return server.UpdateEntry200JSONResponse(
-		toResponse([]entry.Entry{*result})[0],
+		entryResponses([]entry.Entry{*result})[0],
 	), nil
 }

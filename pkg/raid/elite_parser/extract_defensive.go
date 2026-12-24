@@ -11,7 +11,7 @@ func extractDefensive(p *elite.Player) *Defensive {
 
 	return &Defensive{
 		DamageTaken:      d.DamageTaken,
-		DownCount:        d.DownCount,
+		DownstateCount:   d.DownstateCount,
 		DeadCount:        d.DeadCount,
 		DodgeCount:       d.DodgeCount,
 		EvadedCount:      d.EvadedCount,

@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authentication_session"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Store) CreateAuthenticationSession(
+	x context.Context,
 	userIdentifier string,
 	userAgent string,
 	address string,
@@ -16,7 +18,7 @@ func (s *Store) CreateAuthenticationSession(
 	b := make([]byte, 32)
 	_, _ = rand.Read(b)
 	identifier := hex.EncodeToString(b)
-	e := s.mapper.Create(
+	e := s.database(x).Create(
 		authentication_session.New(
 			identifier,
 			userIdentifier,

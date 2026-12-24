@@ -15,7 +15,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/kubernetes/markup"
 	"github.com/funtimecoding/soil/pkg/project"
 	"github.com/funtimecoding/soil/pkg/prometheus/push"
-	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/secure_shell"
@@ -29,7 +28,7 @@ func main() {
 
 	build.DebianPackages(system.WorkDirectory())
 	unexpected.Float(0)
-	markup.ToNotation("")
+	markup.Notation("")
 	system.TransmissionSocket("")
 	system.OpenHome("", "")
 	system.ReadLink("")
@@ -45,7 +44,6 @@ func main() {
 
 	web.DefaultServer(nil)
 	push.Send(nil)
-	relational.NewEnvironment()
 	gitlab.NewGitLabCom("")
 	git.MustModifiedFiles("")
 	secure_shell.Listen(nil, "")

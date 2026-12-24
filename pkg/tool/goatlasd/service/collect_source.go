@@ -20,7 +20,7 @@ func (s *Service) collectSource(
 		return outcome.Failed(c.Source(), time.Since(started), e)
 	}
 
-	swept, f := s.saveWorkloads(c.Source(), v)
+	swept, f := s.saveWorkloads(x, c.Source(), v)
 
 	if f != nil {
 		return outcome.Failed(c.Source(), time.Since(started), f)

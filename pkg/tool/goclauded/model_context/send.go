@@ -31,6 +31,7 @@ func (s *Server) send(
 
 	to := q.GetStringSlice(constant.Recipients, nil)
 	result, f := s.message.Send(
+		x,
 		c.Callsign,
 		to,
 		body,

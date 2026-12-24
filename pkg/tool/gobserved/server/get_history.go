@@ -14,7 +14,7 @@ func (s *Server) GetHistory(
 	x context.Context,
 	r server.GetHistoryRequestObject,
 ) (server.GetHistoryResponseObject, error) {
-	page, e := s.historyRecords(r.Params)
+	page, e := s.historyRecords(x, r.Params)
 
 	if validation.Is(e) {
 		return server.GetHistory400JSONResponse(*error_response.New(e)), nil

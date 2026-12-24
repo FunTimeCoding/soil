@@ -23,7 +23,10 @@ func TestCloseFlushesEventStillBeingDispatched(t *testing.T) {
 	)
 	t.Cleanup(func() { releasing.Do(func() { close(release) }) })
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	r.Start()
 	r.Upstream.Push(
 		event_tester.Posted(

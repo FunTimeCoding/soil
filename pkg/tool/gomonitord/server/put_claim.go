@@ -12,7 +12,7 @@ func (s *Server) PutClaim(
 	x context.Context,
 	r server.PutClaimRequestObject,
 ) (server.PutClaimResponseObject, error) {
-	c, e := s.service.ClaimItem(r.Body.Item, r.Body.Owner)
+	c, e := s.service.ClaimItem(x, r.Body.Item, r.Body.Owner)
 
 	if validation.Is(e) {
 		return server.PutClaim400JSONResponse(*error_response.New(e)), nil

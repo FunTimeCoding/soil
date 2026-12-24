@@ -29,11 +29,27 @@ const (
 	ReportCommand      = "report"
 	AuditCommand       = "audit"
 	PrepositionCommand = "preposition"
+	UnreachedCommand   = "unreached"
+	InspectionCommand  = "inspection"
 )
 
 const (
-	ListFlag  = "list"
-	KindFlag  = "kind"
-	WordFlag  = "word"
-	ScopeFlag = "scope"
+	ListFlag   = "list"
+	KindFlag   = "kind"
+	WordFlag   = "word"
+	ScopeFlag  = "scope"
+	CallerFlag = "caller"
+)
+
+const (
+	UnreachedWhole  = "whole   %s"
+	UnreachedPartly = "partly  %s: %s"
+	UnreachedKept   = "kept    %s: %s"
+	UnreachedTotal  = "%d files, %d whole; %d functions unreached, %d kept"
+)
+
+const (
+	InspectionTally   = "%6d open  %6d declined  %6d generated  %6d gone  %s"
+	InspectionFinding = "%-9s %s:%d  %s"
+	InspectionTotal   = "%d findings: %d open, %d declined, %d generated, %d gone"
 )

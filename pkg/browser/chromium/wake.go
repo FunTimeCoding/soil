@@ -17,7 +17,7 @@ func (c *Client) Wake(
 		return e
 	}
 
-	y, done := scope.Within(x, c.context)
+	y, done := scope.Link(x, c.context)
 	defer done()
 	_, e = cdp.Call(
 		y,

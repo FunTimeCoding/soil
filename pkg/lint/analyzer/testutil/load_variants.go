@@ -32,5 +32,5 @@ func loadVariants(
 		}
 	}
 
-	return result, output.NewResultsWithDirectory(fmt.Sprintf("%s/", directory))
+	return result, output.NewResults(fmt.Sprintf("%s/", directory))
 }

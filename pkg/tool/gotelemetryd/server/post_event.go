@@ -30,7 +30,7 @@ func (s *Server) PostEvent(
 		}
 	}
 
-	if f := s.service.Create(e); f != nil {
+	if f := s.service.Create(context.WithoutCancel(x), e); f != nil {
 		return server.PostEvent500JSONResponse(*s.answer(x, f)), nil
 	}
 

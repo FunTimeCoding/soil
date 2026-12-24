@@ -61,6 +61,7 @@ The error's class answers the first two:
 | `forbidden` | 403 `Error` | no |
 | `unavailable` | 503 `Error` | no - the guard reported it |
 | `reported` | 502 `Error` | no - the peer reported it |
+| `caller_left` | 499 `Error` | no - nobody is left to read it |
 | `unreachable`, `timeout`, `dropped` | 503 `ErrorResponse` | yes |
 | `not_configured` | 500 `ErrorResponse` | yes |
 | anything else | 500 `ErrorResponse` | yes |

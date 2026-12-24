@@ -14,7 +14,7 @@ func (c *Collector) Collect(m chan<- prometheus.Metric) {
 		}
 
 		m <- prometheus.MustNewConstMetric(
-			c.up,
+			c.reachable,
 			prometheus.GaugeValue,
 			up,
 			p.Name(),

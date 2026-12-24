@@ -14,7 +14,7 @@ func keepGiven(
 		var kept []*concern.Concern
 
 		for _, c := range s.Entries {
-			if lint.WithinScopes(c.Path, paths) {
+			if lint.Covers(paths, c.Path) {
 				kept = append(kept, c)
 			}
 		}

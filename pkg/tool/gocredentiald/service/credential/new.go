@@ -8,7 +8,7 @@ func New(
 	title string,
 	user string,
 	locator string,
-	modifiedAt time.Time,
+	modifyTime time.Time,
 ) *Credential {
 	return &Credential{
 		Identifier: identifier,
@@ -16,6 +16,6 @@ func New(
 		Title:      title,
 		User:       user,
 		Locator:    locator,
-		ModifiedAt: modifiedAt,
+		ModifyTime: modifyTime,
 	}
 }

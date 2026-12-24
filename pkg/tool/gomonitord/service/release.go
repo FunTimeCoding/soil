@@ -1,6 +1,9 @@
 package service
 
+import "context"
+
 func (s *Service) Release(
+	x context.Context,
 	item string,
 	owner string,
 ) error {
@@ -8,5 +11,5 @@ func (s *Service) Release(
 		return e
 	}
 
-	return s.store.Release(item, owner)
+	return s.store.Release(x, item, owner)
 }

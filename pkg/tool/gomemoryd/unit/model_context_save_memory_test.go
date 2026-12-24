@@ -19,7 +19,7 @@ func TestCreateMemory(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "Created memory", result)
-	memories, e := s.Store().ListMemories("", "", "", true)
+	memories, e := s.Store().ListMemories(t.Context(), "", "", "", true)
 	assert.NoError(t, e)
 	assert.Count(t, 1, memories)
 }
@@ -37,7 +37,7 @@ func TestCreateMemoryWithTags(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "Created memory", result)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"build", "groom"}, m.Tags)
 }
@@ -55,7 +55,7 @@ func TestCreateMemoryStripsTagCruft(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "Stripped", result)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"build", "groom"}, m.Tags)
 }
@@ -81,7 +81,7 @@ func TestUpdateMemory(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "Updated memory", result)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "updated", m.Content)
 }
@@ -98,7 +98,7 @@ func TestCreateMemoryWithBase(t *testing.T) {
 			constant.Base:        "doc/ai/runbook",
 		},
 	)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "doc/ai/runbook", m.Metadata[constant.BaseKey])
 }
@@ -124,7 +124,7 @@ func TestUpdateMemoryKeepsBaseWhenOmitted(t *testing.T) {
 			constant.Description:      "a test",
 		},
 	)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "doc/ai/runbook", m.Metadata[constant.BaseKey])
 }
@@ -149,7 +149,7 @@ func TestUpdateMemoryKeepsBaseWhenEmpty(t *testing.T) {
 			constant.Base:             "",
 		},
 	)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "doc/ai/runbook", m.Metadata[constant.BaseKey])
 }
@@ -173,7 +173,7 @@ func TestUpdateMemoryClearsBaseWithClearBase(t *testing.T) {
 			constant.ClearBase:        true,
 		},
 	)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	_, found := m.Metadata[constant.BaseKey]
 	assert.Boolean(t, false, found)
@@ -199,7 +199,7 @@ func TestUpdateMemoryWithDescriptionOnly(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "Updated memory", result)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "test memory", m.Name)
 	assert.String(t, "original", m.Content)
@@ -273,7 +273,7 @@ func TestUpdateMemoryWithWrongParameterName(t *testing.T) {
 	assert.StringContains(t, "input schema validation failed", result)
 	assert.StringContains(t, "missing property 'memory_id'", result)
 	assert.StringContains(t, "additional properties 'id' not allowed", result)
-	m, e := s.Store().GetMemory(1)
+	m, e := s.Store().GetMemory(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.String(t, "original", m.Content)
 }

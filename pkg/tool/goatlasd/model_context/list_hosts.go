@@ -12,7 +12,7 @@ func (s *Server) ListHosts(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.Hosts()
+	v, e := s.service.Hosts(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "hosts not listed")

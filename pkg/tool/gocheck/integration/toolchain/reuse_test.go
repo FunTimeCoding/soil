@@ -39,7 +39,8 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 		directory,
 		warm_forest.New(),
 		root,
-		goanalyze.Kinds()...)
+		index.WithKinds(goanalyze.Kinds()...),
+	)
 	fix := gofixOption.New()
 	fix.Root = root
 	fix.Patterns = patterns
@@ -47,7 +48,7 @@ func TestAnalysisOverCleanFixLoadMatchesFreshAnalysis(t *testing.T) {
 	fix.Index = directory
 	fix.Reported = reported
 	fix.Snapshot = handle
-	w, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
+	w, failed := gofix.RunDefault(fix, output.NewResults(root))
 	assert.NoError(t, failed)
 	loaded, source, okay := gofix.RememberedLoad(w, root, patterns)
 	assert.True(t, okay)
@@ -84,7 +85,7 @@ func TestFixThatRewritesLeavesNoLoadToReuse(t *testing.T) {
 	var f error
 	testutil.CaptureStdout(
 		func() {
-			w, f = gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
+			w, f = gofix.RunDefault(fix, output.NewResults(root))
 		},
 	)
 	assert.NoError(t, f)

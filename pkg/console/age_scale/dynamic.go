@@ -17,7 +17,7 @@ func Dynamic[T face.AgeColorable](
 	assignments := make([]*color_assignment.Assignment, count)
 
 	for i := range count {
-		assignments[i] = color_assignment.New(integers.ToString(i), c[i])
+		assignments[i] = color_assignment.New(integers.Format(i), c[i])
 	}
 
 	return New(assignments, v...)

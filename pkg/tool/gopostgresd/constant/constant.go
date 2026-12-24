@@ -76,8 +76,8 @@ const (
 )
 
 const (
-	RestoreBesideLabel    = "Restore beside"
-	RestoreBesideConfirm  = "Restore %s from backup %s into a new database beside it? The live database is left alone."
+	RestoreCopyLabel      = "Restore beside"
+	RestoreCopyConfirm    = "Restore %s from backup %s into a new database beside it? The live database is left alone."
 	RestoreReplaceLabel   = "Restore in place"
 	RestoreReplaceConfirm = "Restore %s from backup %s in place? This replaces the live database; it is refused while other sessions are connected."
 )

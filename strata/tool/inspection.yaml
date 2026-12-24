@@ -1,0 +1,7 @@
+---
+declined:
+  SpellCheckingInspection: prose spelling is golint's dictionary, and most flagged words are names
+  GoUnsortedImport: one sorted import block, not GoLand's grouping
+  GoCommentStart: doc comments are not written; a comment explains why, not what
+  HttpUrlsUsage: plain http to local and test hosts is deliberate
+  GoPreferNilSlice: a slice is never nil - it starts as []T{} or make, so JSON says []

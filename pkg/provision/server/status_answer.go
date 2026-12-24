@@ -16,7 +16,7 @@ func statusAnswer(s *status.Status) server.Status {
 	if s.Last != nil {
 		result.Last = &server.LastRun{
 			Identifier:    int(s.Last.Identifier),
-			CreatedAt:     s.Last.CreatedAt,
+			CreateTime:    s.Last.CreateTime,
 			Scope:         s.Last.Scope,
 			TriggerSource: s.Last.TriggerSource,
 			Status:        s.Last.Status,

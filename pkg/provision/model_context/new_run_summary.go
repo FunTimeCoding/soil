@@ -8,7 +8,7 @@ import (
 func NewRunSummary(v *run.Run) *RunSummary {
 	return &RunSummary{
 		Identifier:          v.Identifier,
-		CreatedAt:           v.CreatedAt.Format(timeConstant.DateSecond),
+		CreateTime:          v.CreateTime.Format(timeConstant.DateSecond),
 		Scope:               v.Scope,
 		TriggerSource:       v.TriggerSource,
 		DurationMillisecond: v.DurationMillisecond,

@@ -13,7 +13,7 @@ import (
 
 func TestCompositeFormatFix(t *testing.T) {
 	directory := module_tester.New(t).CompositeFormat()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunCompositeFormatFix([]string{"./..."}, directory, r)
 	t.Run(
 		"SharedLine",

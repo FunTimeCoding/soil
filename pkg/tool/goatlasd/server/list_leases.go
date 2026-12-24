@@ -21,7 +21,7 @@ func (s *Server) ListLeases(
 		f.Unclaimed()
 	}
 
-	v, e := s.service.Leases(f)
+	v, e := s.service.Leases(x, f)
 
 	if e != nil {
 		return server.ListLeases500JSONResponse(*s.answer(x, e)), nil

@@ -21,7 +21,7 @@ func (c *Client) GroupProjects(
 			page, _, e := c.client.Groups.ListGroupProjects(
 				i,
 				&gitlab.ListGroupProjectsOptions{
-					PerPage:  constant.PerPage100,
+					PerPage:  constant.PageLimit,
 					Page:     number,
 					Archived: ptr.Bool(false),
 				},
@@ -34,7 +34,7 @@ func (c *Client) GroupProjects(
 
 			result = append(result, page...)
 
-			if int64(len(page)) < constant.PerPage100 {
+			if int64(len(page)) < constant.PageLimit {
 				break
 			}
 

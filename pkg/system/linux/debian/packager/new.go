@@ -9,13 +9,13 @@ import (
 
 func New(
 	directory string,
-	pathToExecutable string,
+	executablePath string,
 	version string,
 	name string,
 	mail string,
 ) *Packager {
 	architecture := constant.AMD64
-	executableName := filepath.Base(pathToExecutable)
+	executableName := filepath.Base(executablePath)
 	packageName := debian.PackageVersion(
 		executableName,
 		version,
@@ -28,7 +28,7 @@ func New(
 	return &Packager{
 		Directory:         directory,
 		Architecture:      architecture,
-		ExecutablePath:    pathToExecutable,
+		ExecutablePath:    executablePath,
 		ExecutableName:    executableName,
 		PackageName:       packageName,
 		PackageVersion:    version,

@@ -12,7 +12,7 @@ func (s *Server) GetSystemFindings(
 	x context.Context,
 	r server.GetSystemFindingsRequestObject,
 ) (server.GetSystemFindingsResponseObject, error) {
-	result, e := s.system.Detail(r.Name)
+	result, e := s.system.Detail(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.GetSystemFindings404JSONResponse(*error_response.New(e)), nil

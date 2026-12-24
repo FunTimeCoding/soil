@@ -21,14 +21,14 @@ func renameModuleBody(
 	dryRun bool,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 
 	if modulePath == newModulePath {
 		return commit.FailValidation(r, "source and target module are the same")
 	}
 
-	if belongsToModule(newModulePath, modulePath) ||
-		belongsToModule(modulePath, newModulePath) {
+	if moduleContains(modulePath, newModulePath) ||
+		moduleContains(newModulePath, modulePath) {
 		return commit.FailValidation(
 			r,
 			fmt.Sprintf(

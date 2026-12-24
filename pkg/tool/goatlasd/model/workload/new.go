@@ -12,13 +12,13 @@ func New(
 	scope string,
 	name string,
 	h host.Host,
-	seenAt time.Time,
+	observeTime time.Time,
 ) *Workload {
 	return &Workload{
 		Source:      source,
 		Kind:        kind,
 		Scope:       scope,
 		Name:        name,
-		Attribution: *attribution.New(&h, seenAt),
+		Attribution: *attribution.New(&h, observeTime),
 	}
 }

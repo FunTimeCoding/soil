@@ -19,7 +19,7 @@ func Table(entries []*whitelist_entry.Entry) gomponents.Node {
 			rows,
 			html.Tr(
 				html.Td(gomponents.Text(v.Domain)),
-				layout.TimeCell(v.CreatedAt),
+				layout.TimeCell(v.CreateTime),
 				html.Td(
 					action.New(constant.ReleasePath, "Remove").
 						Hidden(constant.DomainField, v.Domain).

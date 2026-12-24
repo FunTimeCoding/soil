@@ -17,6 +17,7 @@ import (
 func serve(
 	t *testing.T,
 	hold time.Duration,
+	seedDirectory string,
 	d *peer_tester.Peers,
 ) *Server {
 	t.Helper()
@@ -24,12 +25,15 @@ func serve(
 	s := store_tester.New(t, store_tester.WithFile(path))
 	o := d.Option(path, s.Clock())
 	o.ChannelHold = hold
+	o.SeedDirectory = seedDirectory
+	y := prometheus.NewRegistry()
 	g := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		d.Reporter,
 		mock_recorder.New(),
-		prometheus.NewRegistry(),
+		y,
 	)
 	t.Cleanup(g.Close)
 	c := model_context_server.New(t, option.New(""))
@@ -39,6 +43,7 @@ func serve(
 		Peers:         d,
 		t:             t,
 		daemon:        g,
+		registry:      y,
 		option:        o,
 		Store:         s,
 		ContextServer: c,

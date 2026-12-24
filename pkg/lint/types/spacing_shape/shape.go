@@ -14,7 +14,7 @@ type Shape struct {
 	Constant            bool
 	ClosingBrace        bool
 	ElseContinuation    bool
-	EndsWithBrace       bool
-	PastTrimmed         string
-	PastOpensBlock      bool
+	OpensBlock          bool
+	PreviousTrimmed     string
+	PreviousOpensBlock  bool
 }

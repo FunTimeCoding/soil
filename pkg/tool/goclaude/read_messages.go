@@ -27,8 +27,8 @@ func ReadMessages(
 			fmt.Sprintf(
 				"[Message %d from %s to %s at %s]",
 				m.Identifier,
-				m.From,
-				m.To,
+				m.Sender,
+				m.Recipient,
 				m.Timestamp,
 			),
 			m.Body,

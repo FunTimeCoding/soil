@@ -14,6 +14,7 @@ func (o *Tester) Record(
 	assert.NoError(
 		o.t,
 		o.Store().Record(
+			o.t.Context(),
 			signed_user.New(subject, name, "", "", time.Now().Add(time.Hour)),
 		),
 	)

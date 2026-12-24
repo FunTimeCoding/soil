@@ -1,9 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) memoryTags(identifier int64) []string {
-	rows, e := s.database.Query(
+func (s *Store) memoryTags(x context.Context, identifier int64) []string {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT tag FROM memory_tag WHERE memory_identifier = ? ORDER BY tag`,
 		identifier,
 	)

@@ -4,10 +4,13 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/chat/telegram"
 	"github.com/funtimecoding/soil/pkg/console"
+	"github.com/funtimecoding/soil/pkg/errors"
 )
 
 func User(x context.Context) {
-	c := telegram.NewEnvironment(x)
+	c := telegram.NewEnvironment(x, nil)
 	defer c.Close()
-	console.Format("User: %s\n", c.Self().UserName)
+	self, e := c.Self(x)
+	errors.Panic(e)
+	console.Format("User: %s\n", self.Username)
 }

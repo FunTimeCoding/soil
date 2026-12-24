@@ -1,12 +1,13 @@
 package session
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 )
 
-func (s *Service) deleteCounts(r *session.Session) (*deletion_result.Result, error) {
+func (s *Service) deleteCounts(x context.Context, r *session.Session) (*deletion_result.Result, error) {
 	result := deletion_result.New(r.Identifier, r.Name)
 
 	for _, c := range []deletion.CountTarget{
@@ -24,7 +25,7 @@ func (s *Service) deleteCounts(r *session.Session) (*deletion_result.Result, err
 			Target: &result.ContextLoads,
 		},
 	} {
-		count, e := c.Read(r.Identifier)
+		count, e := c.Read(x, r.Identifier)
 
 		if e != nil {
 			return nil, e
@@ -33,7 +34,13 @@ func (s *Service) deleteCounts(r *session.Session) (*deletion_result.Result, err
 		*c.Target = count
 	}
 
-	if _, tracked := s.store.TrackerStates()[r.Identifier]; tracked {
+	states, f := s.store.TrackerStates(x)
+
+	if f != nil {
+		return nil, f
+	}
+
+	if _, tracked := states[r.Identifier]; tracked {
 		result.TrackerStates = 1
 	}
 

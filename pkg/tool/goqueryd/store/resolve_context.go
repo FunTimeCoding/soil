@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -8,30 +9,41 @@ import (
 )
 
 func (s *Store) ResolveContext(
+	x context.Context,
 	collection string,
 	filePath string,
-) string {
+) (string, error) {
 	normalized := join.Empty(stringsConstant.Slash, filePath)
 	prefixes := pathPrefixes(normalized)
-	rows, e := s.database.Query(
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT path_prefix, description FROM context
 		WHERE collection = ? ORDER BY length(path_prefix)`,
 		collection,
 	)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+
+	if e != nil {
+		return "", e
+	}
+
+	defer errors.LogClose(rows)
 	var descriptions []string
 
 	for rows.Next() {
 		var prefix, description string
-		errors.Panic(rows.Scan(&prefix, &description))
+
+		if f := rows.Scan(&prefix, &description); f != nil {
+			return "", f
+		}
 
 		if prefixes[prefix] {
 			descriptions = append(descriptions, description)
 		}
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return "", g
+	}
 
-	return strings.Join(descriptions, "\n\n")
+	return strings.Join(descriptions, "\n\n"), nil
 }

@@ -13,11 +13,11 @@ func (b *Block) Validate() error {
 
 	switch b.Opening {
 	case constant.SpanMarker:
-		if b.Closing == constant.ToEndMarker && b.End != "" {
-			return fmt.Errorf(constant.ToEndTrailingText, b.Number)
+		if b.Closing == constant.OpenEndMarker && b.End != "" {
+			return fmt.Errorf(constant.OpenEndTrailingText, b.Number)
 		}
 
-		if b.Closing != constant.ToEndMarker && b.End == "" {
+		if b.Closing != constant.OpenEndMarker && b.End == "" {
 			return fmt.Errorf(constant.EmptyEnd, b.Number, b.Closing)
 		}
 	case constant.AppendMarker, constant.PrependMarker:

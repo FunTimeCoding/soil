@@ -8,4 +8,7 @@ func (s *Server) register() {
 	s.registerMessaging()
 	s.registerConversations()
 	s.registerStatus()
+	s.registerDecisions()
+	s.registerDecisionFollowUps()
+	s.registerSeeds()
 }

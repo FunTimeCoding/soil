@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) RecentCompletions() []completion.Completion {
-	result, e := o.Store.RecentCompletions()
+	result, e := o.Store.RecentCompletions(o.t.Context())
 	assert.NoError(o.t, e)
 
 	return result

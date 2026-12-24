@@ -13,7 +13,7 @@ import (
 
 func TestCollisionAliasFixAppliesEveryFirstPartyCollision(t *testing.T) {
 	directory := module_tester.New(t).CollisionKinds()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunCollisionAliasFix([]string{"./..."}, directory, nil, false, r)
 	t.Run(
 		"KeeperTakesThePlainName",

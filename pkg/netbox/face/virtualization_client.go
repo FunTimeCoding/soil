@@ -129,7 +129,7 @@ type VirtualizationClient interface {
 		m *virtual_machine.Machine,
 	) (interface_list.List, error)
 	VirtualMachines(x context.Context) ([]*virtual_machine.Machine, error)
-	AssignPhysicalToVirtualInterface(
+	AssignVirtualInterfacePhysical(
 		x context.Context,
 		p *physical_address.Address,
 		identifier int64,

@@ -36,7 +36,7 @@ func (s *Server) getRecentAlerts(
 		w.WithEnd(t)
 	}
 
-	records, f := s.service.RecentAlerts(w)
+	records, f := s.service.RecentAlerts(x, w)
 
 	if f != nil {
 		return s.answer(x, f)

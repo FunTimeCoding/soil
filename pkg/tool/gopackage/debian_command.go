@@ -46,10 +46,10 @@ func debianCommand(
 				)
 			}
 
-			if !o.SystemdUnit && c.Flags().Changed(argumentConstant.OnUpgrade) {
+			if !o.SystemdUnit && c.Flags().Changed(argumentConstant.UpgradeMode) {
 				t.Exitf(
 					"--%s requires --%s\n",
-					argumentConstant.OnUpgrade,
+					argumentConstant.UpgradeMode,
 					argumentConstant.Unit,
 				)
 			}
@@ -78,7 +78,7 @@ func debianCommand(
 	)
 	f.StringVar(
 		&o.UpgradeMode,
-		argumentConstant.OnUpgrade,
+		argumentConstant.UpgradeMode,
 		systemConstant.DebianUpgradeRestart,
 		"Systemd service handling on package upgrade: restart or keep",
 	)

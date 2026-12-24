@@ -22,7 +22,7 @@ const (
 	GetChatHistory    = "get_chat_history"
 	SendChatMessage   = "send_chat_message"
 	PostMessage       = "post_message"
-	ReplyToThread     = "reply_to_thread"
+	Reply             = "reply"
 	SendDirectMessage = "send_direct_message"
 	CreateChat        = "create_chat"
 	SearchUsers       = "search_users"

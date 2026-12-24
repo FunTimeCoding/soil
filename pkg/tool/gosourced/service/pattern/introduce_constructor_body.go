@@ -28,7 +28,7 @@ func (s *Service) introduceConstructorBody(
 	assignRest bool,
 	out *sink.Sink,
 ) (*output.Results, *result.Constructor, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	refuse := func(message string) (*output.Results, *result.Constructor, error) {
 		r.AddConcern(
 			concern.NewFile(constant.ConcernValidation, message, "", false),

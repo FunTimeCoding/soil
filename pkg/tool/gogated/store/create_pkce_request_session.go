@@ -7,16 +7,20 @@ import (
 )
 
 func (s *Store) CreatePKCERequestSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
 		q,
 	)
 
-	return s.mapper.Create(
+	if e != nil {
+		return e
+	}
+
+	return s.database(x).Create(
 		proof_key.New(
 			signature,
 			requestIdentifier,

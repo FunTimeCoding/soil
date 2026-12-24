@@ -18,7 +18,7 @@ func (s *Server) processRestartAll(
 	}
 
 	return response.Success(
-		"restarting %d processes in the background; watch started_at via process_status",
+		"restarting %d processes in the background; watch start_time via process_status",
 		count,
 	)
 }

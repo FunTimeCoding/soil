@@ -22,6 +22,7 @@ func (s *Server) MitigateFlag(
 	}
 
 	result, e := s.flag.Mitigate(
+		x,
 		remediation_subject.Subject(r.Identifier),
 		mitigation,
 	)

@@ -14,7 +14,7 @@ func (s *Server) cookiePage(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	table := s.cookieTable()
+	table := s.cookieTable(r.Context())
 	s.view.RenderPage(
 		w,
 		constant.CookiesTitle,

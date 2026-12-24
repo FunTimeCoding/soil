@@ -38,7 +38,7 @@ func (s *Service) PollMemory(x context.Context) []error {
 			body = fmt.Sprintf("%s %s", v.Name, v.ChangeType)
 		}
 
-		if e := s.message.PushQueueBroadcast(kind, body); e != nil {
+		if e := s.message.PushQueueBroadcast(x, kind, body); e != nil {
 			result = append(result, e)
 		}
 	}

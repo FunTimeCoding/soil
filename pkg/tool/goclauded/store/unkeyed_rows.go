@@ -8,15 +8,15 @@ import (
 func unkeyedRows(
 	d *gorm.DB,
 	table string,
-) int64 {
+) (int64, error) {
 	var result int64
-	d.Raw(
+	e := d.Raw(
 		fmt.Sprintf(
 			`SELECT COUNT(*) FROM %s
 			WHERE session_identifier IS NULL OR session_identifier = ''`,
 			table,
 		),
-	).Scan(&result)
+	).Scan(&result).Error
 
-	return result
+	return result, e
 }

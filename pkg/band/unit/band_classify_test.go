@@ -51,7 +51,7 @@ func TestTimedOutFaultIsUnavailable(t *testing.T) {
 		band_server.New(
 			t,
 			http.StatusInternalServerError,
-			constant.FixtureTimedOutFault,
+			constant.FixtureTimeoutFault,
 		),
 		constant.DefaultUser,
 		"secret",

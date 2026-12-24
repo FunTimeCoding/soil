@@ -7,13 +7,13 @@ import (
 )
 
 func TestListDocuments(t *testing.T) {
-	s := store_tester.New(t).IndexedTestStore()
-	entries := s.MustListDocuments("test")
+	s := store_tester.New(t, store_tester.WithSearchFixture())
+	entries := s.Documents("test")
 	assert.Count(t, 5, entries)
 }
 
 func TestListDocumentsEmptyCollection(t *testing.T) {
-	s := store_tester.New(t).OpenTestStore()
-	entries := s.MustListDocuments("nonexistent")
+	s := store_tester.New(t)
+	entries := s.Documents("nonexistent")
 	assert.Count(t, 0, entries)
 }

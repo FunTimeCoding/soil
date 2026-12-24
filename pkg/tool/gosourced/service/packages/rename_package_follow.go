@@ -18,7 +18,7 @@ func (s *Service) renamePackageFollow(
 	newName string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	all, set, e := v.ImportersLoad(directory, packagePath, true)
 
 	if e != nil {

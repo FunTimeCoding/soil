@@ -126,7 +126,7 @@ func TestOversizeEmitsReportWithItsSummary(t *testing.T) {
 	assert.FatalNotNil(t, r.Summary)
 	assert.Integer(t, 1, r.Summary.Files)
 	assert.Integer(t, 2, r.Summary.Chunks)
-	assert.Integer(t, 1, r.Summary.OverEmbedder)
+	assert.Integer(t, 1, r.Summary.EmbedOversize)
 }
 
 func TestNothingOversizeExitsZero(t *testing.T) {

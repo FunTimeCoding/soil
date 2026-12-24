@@ -10,7 +10,7 @@ func (s *Service) SessionView(
 	x context.Context,
 	query string,
 ) (*session_view.View, error) {
-	d, e := s.SessionDetail(query)
+	d, e := s.SessionDetail(x, query)
 
 	if e != nil {
 		return nil, e
@@ -18,7 +18,7 @@ func (s *Service) SessionView(
 
 	result := session_view.New(d)
 
-	if result.Labels, e = s.label.Labels(d.Identifier); e != nil {
+	if result.Labels, e = s.label.Labels(x, d.Identifier); e != nil {
 		return nil, e
 	}
 
@@ -32,16 +32,16 @@ func (s *Service) SessionView(
 
 	result.Loads = loads
 
-	if result.Pulses, e = s.message.SessionPulses(d.Identifier); e != nil {
+	if result.Pulses, e = s.message.SessionPulses(x, d.Identifier); e != nil {
 		return nil, e
 	}
 
-	if result.Cruise, e = s.cruise.Setting(d.Identifier); e != nil {
+	if result.Cruise, e = s.cruise.Setting(x, d.Identifier); e != nil {
 		return nil, e
 	}
 
 	result.CruiseGrace = s.cruise.Grace(result.Cruise)
-	result.DeleteHash = s.DeleteHash(d.Identifier)
+	result.DeleteHash = s.DeleteHash(x, d.Identifier)
 
 	return result, nil
 }

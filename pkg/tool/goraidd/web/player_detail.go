@@ -13,7 +13,14 @@ func (s *Server) playerDetail(
 	r *http.Request,
 ) {
 	account := r.PathValue(constant.AccountParameter)
-	rows := s.service.PlayerDetail(account)
+	rows, e := s.service.PlayerDetail(r.Context(), account)
+
+	if e != nil {
+		s.view.Answer(w, r, s.reporter, e)
+
+		return
+	}
+
 	s.view.RenderPage(
 		w,
 		account,

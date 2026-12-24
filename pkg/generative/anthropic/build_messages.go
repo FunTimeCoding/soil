@@ -11,12 +11,10 @@ func buildMessages(
 	v []*message.Message,
 	m constant.AnthropicMode,
 ) []anthropic.MessageParam {
-	result := message.ToParameterSlice(v)
+	result := message.Parameters(v)
 
 	if m != constant.AnthropicModeNone && len(result) >= 2 {
-		result[len(result)-2] = v[len(v)-2].ToParameterCached(
-			cache.ToParameter(m),
-		)
+		result[len(result)-2] = v[len(v)-2].CachedParameter(cache.Parameter(m))
 	}
 
 	return result

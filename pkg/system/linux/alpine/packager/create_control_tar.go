@@ -13,7 +13,7 @@ import (
 func (p *Packager) CreateControlTar() {
 	segment := system.TarSegment(
 		func(t *tar.Writer) {
-			addFileToTar(
+			addTarFile(
 				t,
 				filepath.Join(p.ControlDirectory, constant.AlpineMetadataFile),
 				constant.AlpineMetadataFile,

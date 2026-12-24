@@ -12,7 +12,7 @@ func (s *Server) GetDocument(
 	x context.Context,
 	r server.GetDocumentRequestObject,
 ) (server.GetDocumentResponseObject, error) {
-	document, _, e := s.service.GetDocument(r.Params.Path)
+	document, _, e := s.service.GetDocument(x, r.Params.Path)
 
 	if validation.Is(e) {
 		return server.GetDocument400JSONResponse(*error_response.New(e)), nil

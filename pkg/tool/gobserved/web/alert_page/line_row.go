@@ -9,7 +9,7 @@ import (
 
 func lineRow(l *alert_log.Line) gomponents.Node {
 	return html.Tr(
-		html.Td(gomponents.Text(time.FormatCompact(l.At))),
+		html.Td(gomponents.Text(time.FormatCompact(l.Time))),
 		html.Td(levelBadge(l.Level)),
 		html.Td(html.Code(gomponents.Text(l.Text))),
 	)

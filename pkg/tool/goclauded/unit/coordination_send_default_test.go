@@ -12,8 +12,8 @@ func TestRestSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	r, e := a.GeneratedClient.PostSendWithResponse(
 		a.Context,
 		client.SendRequest{
@@ -61,8 +61,8 @@ func TestModelContextSendWithoutDeliveryWakesNamedSession(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	b.CheckLive()
 	a.Client.MustCallTool(
 		constant.Send,
@@ -83,8 +83,8 @@ func TestModelContextBroadcastWithoutDeliverySaysItWasQueued(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	answer := a.Client.MustCallTool(
 		constant.Send,
 		map[string]any{constant.Body: "oscar"},
@@ -96,8 +96,8 @@ func TestModelContextSendRefusesCruise(t *testing.T) {
 	s := base.New(t)
 	a := s.NewSession()
 	b := s.NewSession()
-	a.Announce("sender")
-	b.Announce("receiver")
+	a.Announce(constant.FixtureSenderTopic)
+	b.Announce(constant.FixtureReceiverTopic)
 	answer := a.Client.MustCallToolError(
 		constant.Send,
 		map[string]any{

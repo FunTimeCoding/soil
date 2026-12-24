@@ -14,13 +14,6 @@ func New(r *prometheus.Registry) *Metric {
 			},
 			[]string{constant.Collection, constant.Outcome},
 		),
-		indexed: prometheus.NewGaugeVec(
-			prometheus.GaugeOpts{
-				Name: "goclauded_indexed_documents",
-				Help: "Documents current in goqueryd after the last complete reconcile, by collection",
-			},
-			[]string{constant.Collection},
-		),
 		delivered: prometheus.NewHistogram(
 			prometheus.HistogramOpts{
 				Name:    "goclauded_delivery_characters",
@@ -28,14 +21,14 @@ func New(r *prometheus.Registry) *Metric {
 				Buckets: []float64{500, 1000, 1500, 2000, 2500, 3000, 4000},
 			},
 		),
-		overLimit: prometheus.NewCounter(
+		oversize: prometheus.NewCounter(
 			prometheus.CounterOpts{
-				Name: "goclauded_delivery_over_limit_total",
+				Name: "goclauded_delivery_oversize_total",
 				Help: "Hook delivery contexts rendered over the delivery character limit",
 			},
 		),
 	}
-	r.MustRegister(m.reconciled, m.indexed, m.delivered, m.overLimit)
+	r.MustRegister(m.reconciled, m.delivered, m.oversize)
 
 	return m
 }

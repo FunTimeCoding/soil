@@ -16,7 +16,7 @@ func (s *Server) resolveCaller(
 	c := caller.New()
 
 	if a := guard.Actor(x, ""); a.Kind == webConstant.ActorKindSession {
-		found, e := s.roster.ResolveCallsign(a.Identifier)
+		found, e := s.roster.ResolveCallsign(x, a.Identifier)
 
 		if e != nil {
 			return nil, e

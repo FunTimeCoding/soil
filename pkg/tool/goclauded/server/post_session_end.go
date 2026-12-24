@@ -15,7 +15,7 @@ func (s *Server) PostSessionEnd(
 		reason = *r.Body.Reason
 	}
 
-	if e := s.roster.CloseSession(r.Body.Session, reason); e != nil {
+	if e := s.roster.CloseSession(x, r.Body.Session, reason); e != nil {
 		return server.PostSessionEnd500JSONResponse(*s.answer(x, e)), nil
 	}
 

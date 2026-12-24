@@ -12,6 +12,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 
 	if s.daemon == nil {
 		s.daemon = daemon.New(
+			s.t.Context(),
 			s.option,
 			logger.New(s.t.Context()),
 			memory.New(),

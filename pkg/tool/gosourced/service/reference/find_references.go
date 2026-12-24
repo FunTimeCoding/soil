@@ -17,7 +17,7 @@ func (s *Service) FindReferences(
 	receiver string,
 ) (*output.Results, *references.References, error) {
 	v := s.workspace.Refresh()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	pattern := packagePath
 
 	if s.workspace.Full() {

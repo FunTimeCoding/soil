@@ -11,7 +11,7 @@ func (s *Server) PostSessionCruise(
 	x context.Context,
 	r server.PostSessionCruiseRequestObject,
 ) (server.PostSessionCruiseResponseObject, error) {
-	if e := s.cruise.Set(r.Identifier, r.Body.Grace); e != nil {
+	if e := s.cruise.Set(x, r.Identifier, r.Body.Grace); e != nil {
 		if refusal.Is(e) {
 			return server.PostSessionCruise400JSONResponse(
 				*error_response.New(e),
@@ -21,13 +21,13 @@ func (s *Server) PostSessionCruise(
 		return server.PostSessionCruise500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	c, f := s.cruise.Setting(r.Identifier)
+	c, f := s.cruise.Setting(x, r.Identifier)
 
 	if f != nil {
 		return server.PostSessionCruise500JSONResponse(*s.answer(x, f)), nil
 	}
 
 	return server.PostSessionCruise200JSONResponse(
-		toCruiseResponse(c, s.cruise.Grace(c)),
+		cruiseResponse(c, s.cruise.Grace(c)),
 	), nil
 }

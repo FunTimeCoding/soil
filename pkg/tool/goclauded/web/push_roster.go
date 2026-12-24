@@ -1,14 +1,15 @@
 package web
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"net/http"
 )
 
-func (s *Server) pushRoster(w http.ResponseWriter) {
-	cards, e := s.rosterCards()
+func (s *Server) pushRoster(x context.Context, w http.ResponseWriter) {
+	cards, e := s.rosterCards(x)
 
 	if e != nil {
 		s.reporter.CaptureException(e)

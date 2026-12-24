@@ -21,5 +21,5 @@ func (s *Service) baseline(
 		v.LastNote = max(v.LastNote, n.Identifier)
 	}
 
-	return s.store.SaveSnapshot(v)
+	return s.store.SaveSnapshot(x, v)
 }

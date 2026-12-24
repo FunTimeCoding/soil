@@ -12,7 +12,7 @@ func (c *Client) AlertOption(x context.Context) *option.Alert {
 		c.webHost,
 		c.shortAlert,
 		c.shortUser,
-		c.descriptionToName,
+		c.nameAlias,
 		c.parseDescription,
 	)
 }

@@ -93,7 +93,7 @@ func (s *Server) extra(
 			extended.Target(selector(constant.QuietMark)),
 			extended.Swap(constant.SwapNone),
 			gomponents.Attr(
-				join.Empty(constant.ExtendedOnPrefix, constant.FiredEvent),
+				join.Empty(constant.ExtendedEventPrefix, constant.FiredEvent),
 				"document.getElementById('fire').textContent = 'heard'",
 			),
 			gomponents.Text("Fire"),

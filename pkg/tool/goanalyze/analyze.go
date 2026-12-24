@@ -14,10 +14,15 @@ func Analyze(o *option.Analyze) (*output.Results, error) {
 	loadedPatterns := patterns
 
 	if whole(o, patterns) {
-		loadedPatterns = resolve.WithMainModule(patterns)
+		loadedPatterns = resolve.IncludeMainModule(patterns)
 	}
 
-	snapshot := index.New(o.Index, warm_forest.New(), o.Root, Kinds()...)
+	snapshot := index.New(
+		o.Index,
+		warm_forest.New(),
+		o.Root,
+		index.WithKinds(Kinds()...),
+	)
 	source := load_source.New(nil)
 	raw, reported, e := load(
 		o.Root,

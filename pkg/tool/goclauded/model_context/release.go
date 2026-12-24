@@ -21,7 +21,7 @@ func (s *Server) release(
 		return response.Fail(constant.SessionUnknown)
 	}
 
-	if e := s.roster.Release(c.SessionIdentifier, c.Callsign); e != nil {
+	if e := s.roster.Release(x, c.SessionIdentifier, c.Callsign); e != nil {
 		return s.answer(x, e)
 	}
 

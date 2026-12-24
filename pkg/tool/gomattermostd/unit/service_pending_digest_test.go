@@ -80,7 +80,7 @@ func TestPendingDigestOfUnsubscribedThreadIsDropped(t *testing.T) {
 	o.Roster.Fail(not_found.New(constant.ParameterCallsign, "kilo"))
 	o.Reply("bravo", "alfa", "first message")
 	o.Service.FlushDue(t.Context())
-	_, e := o.Service.Unsubscribe("kilo", "alfa")
+	_, e := o.Service.Unsubscribe(t.Context(), "kilo", "alfa")
 	assert.NoError(t, e)
 	o.Roster.Fail(nil)
 	assert.Count(t, 0, o.Service.FlushDue(t.Context()))

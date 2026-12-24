@@ -72,12 +72,12 @@ func TestIngestOperationNotRecorded(t *testing.T) {
 	assert.Integer(t, http.StatusOK, summary.StatusCode())
 	ingest := query_option.New()
 	ingest.Tool = constant.IngestOperation
-	ingested, f := o.Store().Recent(ingest)
+	ingested, f := o.Store().Recent(x, ingest)
 	assert.NoError(t, f)
 	assert.Count(t, 0, ingested)
 	summaries := query_option.New()
 	summaries.Tool = "GetSummary"
-	recorded, g := o.Store().Recent(summaries)
+	recorded, g := o.Store().Recent(x, summaries)
 	assert.NoError(t, g)
 	assert.Count(t, 1, recorded)
 }

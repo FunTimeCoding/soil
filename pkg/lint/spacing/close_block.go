@@ -9,8 +9,8 @@ func (s *Spacing) closeBlock(h *spacing_shape.Shape) {
 	if !strings.HasPrefix(
 		h.Trimmed,
 		"}",
-	) || h.ElseContinuation || h.EndsWithBrace {
-		s.needBlankAfterClosingBrace = false
+	) || h.ElseContinuation || h.OpensBlock {
+		s.pendingBraceBlank = false
 
 		return
 	}
@@ -22,5 +22,5 @@ func (s *Spacing) closeBlock(h *spacing_shape.Shape) {
 		s.blockStack = s.blockStack[:len(s.blockStack)-1]
 	}
 
-	s.needBlankAfterClosingBrace = h.Trimmed == "}" && isControl
+	s.pendingBraceBlank = h.Trimmed == "}" && isControl
 }

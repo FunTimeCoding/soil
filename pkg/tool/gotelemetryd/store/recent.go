@@ -1,13 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/model/usage_event"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/types/query_option"
 	"time"
 )
 
-func (s *Store) Recent(o *query_option.Option) ([]usage_event.Event, error) {
-	query := s.mapper.Order("create_time DESC")
+func (s *Store) Recent(x context.Context, o *query_option.Option) ([]usage_event.Event, error) {
+	query := s.mapper.WithContext(x).Order("create_time DESC")
 
 	if o.Tool != "" {
 		query = query.Where("tool = ?", o.Tool)

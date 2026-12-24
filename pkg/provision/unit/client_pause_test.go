@@ -16,7 +16,7 @@ func TestClientPausesReadsAndResumes(t *testing.T) {
 	p, e := c.PostPause(t.Context(), "provider jump", &end)
 	assert.NoError(t, e)
 	assert.String(t, "provider jump", p.Reason)
-	assert.True(t, p.Until.Equal(end))
+	assert.True(t, p.End.Equal(end))
 	s, f := c.GetStatus(t.Context())
 	assert.NoError(t, f)
 	assert.String(t, "provider jump", s.Pause.Reason)

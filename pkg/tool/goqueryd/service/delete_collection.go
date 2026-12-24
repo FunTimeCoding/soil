@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) DeleteCollection(name string) bool {
-	return s.store.DeleteCollection(name)
+import "context"
+
+func (s *Service) DeleteCollection(x context.Context, name string) (bool, error) {
+	return s.store.DeleteCollection(x, name)
 }

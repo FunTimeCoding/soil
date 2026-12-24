@@ -1,13 +1,17 @@
 package roster
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+)
 
 func (s *Service) RecordContext(
+	x context.Context,
 	identifier string,
 	percent int,
 	window int,
 	model string,
-) {
+) error {
 	updates := map[string]any{constant.ContextPercentColumn: percent}
 
 	if window > 0 {
@@ -18,5 +22,5 @@ func (s *Service) RecordContext(
 		updates[constant.ModelColumn] = model
 	}
 
-	s.store.UpdateFields(identifier, updates)
+	return s.store.UpdateFields(x, identifier, updates)
 }

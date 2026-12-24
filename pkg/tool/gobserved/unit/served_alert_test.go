@@ -11,7 +11,7 @@ import (
 )
 
 func TestServedAlertsRoundTrip(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	v, e := s.DaemonClient().GetAlerts(t.Context(), &client.GetAlertsParams{})
 	assert.NoError(t, e)
 	assert.Integer(t, 0, v.Total)
@@ -21,7 +21,7 @@ func TestServedAlertsRoundTrip(t *testing.T) {
 func TestServedAlertsNeedInstanceWhereSeveral(t *testing.T) {
 	s := base.New(
 		t,
-		base.SkipGrafana(),
+		base.WithSkipGrafana(),
 		base.WithAlert(alert_tester.WithInstances("alfa", "bravo")),
 	)
 	_, e := s.DaemonClient().GetAlerts(t.Context(), &client.GetAlertsParams{})
@@ -36,7 +36,7 @@ func TestServedAlertsNeedInstanceWhereSeveral(t *testing.T) {
 }
 
 func TestServedSilencesRoundTrip(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	v, e := s.DaemonClient().GetSilences(
 		t.Context(),
 		&client.GetSilencesParams{},
@@ -47,7 +47,7 @@ func TestServedSilencesRoundTrip(t *testing.T) {
 }
 
 func TestServedSilencePosted(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	_, e := s.DaemonClient().PostSilence(
 		t.Context(),
 		"",
@@ -57,7 +57,7 @@ func TestServedSilencePosted(t *testing.T) {
 }
 
 func TestServedSilenceInvalidMatchersRefused(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	_, e := s.DaemonClient().PostSilence(
 		t.Context(),
 		"",
@@ -71,12 +71,12 @@ func TestServedSilenceInvalidMatchersRefused(t *testing.T) {
 }
 
 func TestServedSilenceDeleted(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	assert.NoError(t, s.DaemonClient().DeleteSilence(t.Context(), "", "lima"))
 }
 
 func TestServedRulesRoundTrip(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	s.Metric.SeedDirectory()
 	alerting, e := s.DaemonClient().GetRules(
 		t.Context(),
@@ -94,7 +94,7 @@ func TestServedRulesRoundTrip(t *testing.T) {
 }
 
 func TestServedRulesWithoutRulesAnswerEmptyList(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	v, e := s.DaemonClient().GetRules(t.Context(), &client.GetRulesParams{})
 	assert.NoError(t, e)
 	assert.Integer(t, 0, v.Total)
@@ -110,7 +110,7 @@ func TestServedRulesSkipInstancesWithoutPrometheus(t *testing.T) {
 }
 
 func TestServedRulesInvalidTypeRefused(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	_, e := s.DaemonClient().GetRules(
 		t.Context(),
 		&client.GetRulesParams{Type: new("mike")},
@@ -120,7 +120,7 @@ func TestServedRulesInvalidTypeRefused(t *testing.T) {
 }
 
 func TestServedDashboardsWithoutGrafanaNotFound(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	_, e := s.DaemonClient().GetDashboards(t.Context(), "")
 	assert.True(t, not_found.Is(e))
 }

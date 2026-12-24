@@ -44,7 +44,7 @@ require (
 	github.com/go-ldap/ldap/v3 v3.4.15
 	github.com/go-openapi/runtime v0.34.1
 	github.com/go-openapi/strfmt v0.28.1
-	github.com/go-telegram-bot-api/telegram-bot-api/v5 v5.5.1
+	github.com/go-telegram/bot v1.32.0
 	github.com/go-test/deep v1.2.0
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/gogpu/systray v0.4.3

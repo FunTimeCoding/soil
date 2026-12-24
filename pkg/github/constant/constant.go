@@ -21,7 +21,7 @@ const (
 
 	ContainerPackageType = "container"
 
-	MaximumPerPage = 100
+	PageLimit = 100
 )
 
 const (

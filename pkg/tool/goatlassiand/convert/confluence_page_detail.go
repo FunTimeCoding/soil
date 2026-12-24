@@ -20,7 +20,7 @@ func ConfluencePageDetail(p *page.Page) *server.ConfluencePageDetail {
 	}
 
 	if p.Raw.Body.Storage.Value != "" {
-		result.Body = new(page.ToMarkdown(p.Raw.Body.Storage.Value))
+		result.Body = new(page.Markdown(p.Raw.Body.Storage.Value))
 	}
 
 	return result

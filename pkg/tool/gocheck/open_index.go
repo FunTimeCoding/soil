@@ -15,14 +15,11 @@ func openIndex(
 		return o.Snapshot(o.Root)
 	}
 
-	if graph == nil {
-		graph = module_graph.Build(o.Trees, o.Root)
+	options := []index.Option{index.WithKinds(goanalyze.Kinds()...)}
+
+	if graph != nil {
+		options = append(options, index.WithGraph(graph))
 	}
 
-	return index.NewWithGraph(
-		o.Index,
-		o.Root,
-		graph,
-		goanalyze.Kinds()...,
-	)
+	return index.New(o.Index, o.Trees, o.Root, options...)
 }

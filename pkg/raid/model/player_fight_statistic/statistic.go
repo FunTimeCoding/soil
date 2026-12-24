@@ -11,7 +11,7 @@ type Statistic struct {
 	ActiveTimeMS      int
 	Damage            int
 	DamageTaken       int
-	DownCount         int
+	DownstateCount    int
 	DeadCount         int
 	Kills             int
 	Downs             int
@@ -29,5 +29,5 @@ type Statistic struct {
 	QuicknessUptime   float64
 	ProtectionUptime  float64
 	ResistanceUptime  float64
-	DistToCom         float64
+	CommanderDistance float64
 }

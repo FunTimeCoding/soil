@@ -130,6 +130,7 @@ func TestKeySignsAfterArmorRoundTrip(t *testing.T) {
 
 func TestIntermediateInheritsRootUnderService(t *testing.T) {
 	cluster, e := service_tester.New(t).Chain().Authority(
+		t.Context(),
 		constant.FixtureClusterAuthority,
 	)
 	assert.NoError(t, e)
@@ -141,14 +142,15 @@ func TestIntermediateWithoutPermittedDomainRefused(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	b := server_tester.CodeBody()
 	b.PermittedDomain = nil
-	_, e := v.CreateAuthority(b)
+	_, e := v.CreateAuthority(t.Context(), b)
 	assert.True(t, validation.Is(e))
-	_, f := v.Authority(constant.FixtureCodeAuthority)
+	_, f := v.Authority(t.Context(), constant.FixtureCodeAuthority)
 	assert.True(t, not_found.Is(f))
 }
 
 func TestSecondRootConflicts(t *testing.T) {
 	_, e := service_tester.New(t).Chain().CreateAuthority(
+		t.Context(),
 		server_tester.RootBody(),
 	)
 	assert.True(t, conflict.Is(e))
@@ -157,6 +159,7 @@ func TestSecondRootConflicts(t *testing.T) {
 func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, key, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
@@ -164,7 +167,7 @@ func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.StringContains(t, "PRIVATE KEY", key)
-	root, cluster := service_tester.ChainAuthorities(v)
+	root, cluster := service_tester.ChainAuthorities(t.Context(), v)
 	assert.NoError(
 		t,
 		authority_tester.Verify(
@@ -178,13 +181,14 @@ func TestIssuedLeafVerifiesAgainstChain(t *testing.T) {
 func TestIssuedLeafKeyIsNotStored(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
 		),
 	)
 	assert.NoError(t, e)
-	stored, f := v.Certificate(r.Serial)
+	stored, f := v.Certificate(t.Context(), r.Serial)
 	assert.NoError(t, f)
 	assert.String(t, "", stored.Key)
 }
@@ -192,13 +196,14 @@ func TestIssuedLeafKeyIsNotStored(t *testing.T) {
 func TestForeignNameStillFailsThroughService(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureImpostor,
 			[]string{constant.FixtureForeignDomain},
 		),
 	)
 	assert.NoError(t, e)
-	root, cluster := service_tester.ChainAuthorities(v)
+	root, cluster := service_tester.ChainAuthorities(t.Context(), v)
 	assert.Error(
 		t,
 		authority_tester.Verify(
@@ -212,6 +217,7 @@ func TestForeignNameStillFailsThroughService(t *testing.T) {
 func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, e := v.SignRequest(
+		t.Context(),
 		&server.SigningRequestBody{
 			Authority: constant.FixtureClusterAuthority,
 			Kind:      server.LeafKind(constant.KindServer),
@@ -222,7 +228,7 @@ func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.String(t, "", r.Key)
-	root, cluster := service_tester.ChainAuthorities(v)
+	root, cluster := service_tester.ChainAuthorities(t.Context(), v)
 	assert.NoError(
 		t,
 		authority_tester.Verify(
@@ -236,16 +242,17 @@ func TestSignedRequestVerifiesAndStoresNoKey(t *testing.T) {
 func TestRevocationListCarriesRevokedSerial(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
 		),
 	)
 	assert.NoError(t, e)
-	revoked, h := v.Revoke(r.Serial)
+	revoked, h := v.Revoke(t.Context(), r.Serial)
 	assert.NoError(t, h)
 	assert.NotNil(t, revoked)
-	b, f := v.RevocationList(constant.FixtureClusterAuthority)
+	b, f := v.RevocationList(t.Context(), constant.FixtureClusterAuthority)
 	assert.NoError(t, f)
 	block, _ := pem.Decode(b)
 	list, g := x509.ParseRevocationList(block.Bytes)
@@ -262,10 +269,11 @@ func TestAuthorityRoundTripKeepsSigningKey(t *testing.T) {
 	s := store_tester.NewStore(t)
 	root := authority_tester.NewRoot()
 	s.MustCreate(
+		t.Context(),
 		*record.New(constant.KindRoot, constant.RootAuthority, root.Material()),
 	)
 	restored := certificate_authority.New(
-		s.MustAuthority(constant.RootAuthority).Material(),
+		s.MustAuthority(t.Context(), constant.RootAuthority).Material(),
 	)
 	cluster := authority_tester.NewCluster(restored)
 	leaf := authority_tester.NewLeaf(
@@ -281,7 +289,7 @@ func TestAuthorityRoundTripKeepsSigningKey(t *testing.T) {
 
 func TestMissingAuthorityIsNotFound(t *testing.T) {
 	s := store_tester.NewStore(t)
-	_, e := s.Authority(constant.RootAuthority)
+	_, e := s.Authority(t.Context(), constant.RootAuthority)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -312,9 +320,9 @@ func TestRevokedAuthorityStopsResolving(t *testing.T) {
 		constant.RootAuthority,
 		authority_tester.NewRoot().Material(),
 	)
-	s.MustCreate(*r)
-	errors.Panic(s.Revoke(r.Serial, time.Now()))
-	_, e := s.Authority(constant.RootAuthority)
+	s.MustCreate(t.Context(), *r)
+	errors.Panic(s.Revoke(t.Context(), r.Serial, time.Now()))
+	_, e := s.Authority(t.Context(), constant.RootAuthority)
 	assert.True(t, not_found.Is(e))
 }
 
@@ -326,11 +334,11 @@ func TestExpiringFindsOnlyPastHorizon(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	s.MustCreate(*record.New(constant.KindServer, "", leaf))
-	near, e := s.Expiring(time.Now().AddDate(0, 1, 0))
+	s.MustCreate(t.Context(), *record.New(constant.KindServer, "", leaf))
+	near, e := s.Expiring(t.Context(), time.Now().AddDate(0, 1, 0))
 	errors.Panic(e)
 	assert.Integer(t, 0, len(near))
-	far, f := s.Expiring(time.Now().AddDate(2, 0, 0))
+	far, f := s.Expiring(t.Context(), time.Now().AddDate(2, 0, 0))
 	errors.Panic(f)
 	assert.Integer(t, 1, len(far))
 }

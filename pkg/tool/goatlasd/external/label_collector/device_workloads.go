@@ -11,7 +11,7 @@ import (
 
 func deviceWorkloads(
 	devices []*client.Device,
-	seenAt time.Time,
+	observeTime time.Time,
 ) []*workload.Workload {
 	var result []*workload.Workload
 
@@ -29,7 +29,7 @@ func deviceWorkloads(
 						d.Identifier,
 						d.Name,
 					),
-					seenAt,
+					observeTime,
 				),
 			)
 		}

@@ -15,7 +15,7 @@ func (s *Server) PostReservation(
 		resumed = *r.Body.Session
 	}
 
-	callsign, e := s.roster.ReserveCallsign(resumed)
+	callsign, e := s.roster.ReserveCallsign(x, resumed)
 
 	if e != nil {
 		return server.PostReservation500JSONResponse(*s.answer(x, e)), nil

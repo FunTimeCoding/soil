@@ -12,6 +12,6 @@ func NewSession(
 	return &Event{
 		Kind:              kind,
 		SessionIdentifier: sessionIdentifier,
-		At:                time.Now(),
+		Time:              time.Now(),
 	}
 }

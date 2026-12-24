@@ -19,7 +19,7 @@ func Run(
 ) error {
 	d := o.Directory
 
-	if r := system.FindDirectoryUp(
+	if r := system.MarkerDirectory(
 		d,
 		gitConstant.Directory,
 	); r != "" && system.ModuleRoot(d, r) != r {

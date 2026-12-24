@@ -17,6 +17,7 @@ func (s *Service) Search(
 
 	if o.Mode == constant.KeywordMode {
 		results, e := s.store.SearchKeyword(
+			x,
 			o.Query,
 			o.Limit+len(o.Exclude),
 			o.Collection,
@@ -29,10 +30,15 @@ func (s *Service) Search(
 		}
 
 		filtered := store.ExcludePaths(results, o.Exclude)
-		found = s.store.EnrichResults(
+		found, e = s.store.EnrichResults(
+			x,
 			filtered[:min(o.Limit, len(filtered))],
 			o.Metadata,
 		)
+
+		if e != nil {
+			return nil, e
+		}
 	} else {
 		vectors, e := s.embedTexts(x, []string{s.asQuery(o.Query)})
 
@@ -40,7 +46,7 @@ func (s *Service) Search(
 			return nil, e
 		}
 
-		found, e = s.store.SearchHybrid(o, vectors[0])
+		found, e = s.store.SearchHybrid(x, o, vectors[0])
 
 		if e != nil {
 			return nil, e

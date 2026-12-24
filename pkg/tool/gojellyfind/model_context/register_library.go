@@ -29,7 +29,7 @@ func (s *Server) registerLibrary() {
 			),
 			mcp.WithNumber("page", mcp.Description("Page number (default: 1)")),
 			mcp.WithNumber(
-				"per_page",
+				"page_size",
 				mcp.Description("Results per page (default: 25)"),
 			),
 		),

@@ -29,7 +29,7 @@ func TestDeletionResultListsRemovedSources(t *testing.T) {
 		),
 	)
 	s.Store.EnsureSession(identifier)
-	result, e := s.Session.DeleteSession(identifier, "")
+	result, e := s.Session.DeleteSession(t.Context(), identifier, "")
 	assert.NoError(t, e)
 	assert.Count(t, 2, result.Sources)
 	assert.StringContains(t, transcript, result.Sources[0])
@@ -43,7 +43,7 @@ func TestDeletionResultListsRemovedSources(t *testing.T) {
 func TestDeleteReportsNoSourcesWhenNoneExist(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("absent")
-	result, e := s.Session.DeleteSession("absent", "")
+	result, e := s.Session.DeleteSession(t.Context(), "absent", "")
 	assert.NoError(t, e)
 	assert.Count(t, 0, result.Sources)
 }

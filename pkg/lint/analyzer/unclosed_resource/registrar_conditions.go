@@ -15,7 +15,7 @@ func registrarConditions(
 	flows := func(e ast.Expr) bool {
 		o := rootIdentifier(p, e)
 
-		return o != nil && flowsToResult(p, body, o)
+		return o != nil && returns(p, body, o)
 	}
 	var result []fact.Condition
 	ast.Inspect(

@@ -1,21 +1,22 @@
 package roster
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
-func (s *Service) Findings() ([]*finding.Finding, error) {
+func (s *Service) Findings(x context.Context) ([]*finding.Finding, error) {
 	var result []*finding.Finding
-	available, availableError := s.store.AvailableNames()
+	available, availableError := s.store.AvailableNames(x)
 
 	if availableError != nil {
 		return nil, availableError
 	}
 
 	if len(available) == 0 {
-		total, e := s.store.CountPoolNames()
+		total, e := s.store.CountPoolNames(x)
 
 		if e != nil {
 			return nil, e
@@ -35,14 +36,14 @@ func (s *Service) Findings() ([]*finding.Finding, error) {
 		)
 	}
 
-	missing, missingError := s.missingTranscriptFindings()
+	missing, missingError := s.missingTranscriptFindings(x)
 
 	if missingError != nil {
 		return nil, missingError
 	}
 
 	result = append(result, missing...)
-	orphans, orphanError := s.store.OrphanTrackerStates()
+	orphans, orphanError := s.store.OrphanTrackerStates(x)
 
 	if orphanError != nil {
 		return nil, orphanError
@@ -60,13 +61,13 @@ func (s *Service) Findings() ([]*finding.Finding, error) {
 		)
 	}
 
-	queued, queueError := s.store.UnownedQueueCallsigns()
+	queued, queueError := s.store.UnownedQueueCallsigns(x)
 
 	if queueError != nil {
 		return nil, queueError
 	}
 
-	queuedRows, queuedCountError := s.store.CountUnownedQueue()
+	queuedRows, queuedCountError := s.store.CountUnownedQueue(x)
 
 	if queuedCountError != nil {
 		return nil, queuedCountError
@@ -81,13 +82,13 @@ func (s *Service) Findings() ([]*finding.Finding, error) {
 		result = append(result, f)
 	}
 
-	notified, notificationError := s.store.UnownedNotificationCallsigns()
+	notified, notificationError := s.store.UnownedNotificationCallsigns(x)
 
 	if notificationError != nil {
 		return nil, notificationError
 	}
 
-	notifiedRows, notifiedCountError := s.store.CountUnownedNotification()
+	notifiedRows, notifiedCountError := s.store.CountUnownedNotification(x)
 
 	if notifiedCountError != nil {
 		return nil, notifiedCountError
@@ -102,8 +103,15 @@ func (s *Service) Findings() ([]*finding.Finding, error) {
 		result = append(result, f)
 	}
 
-	result = append(result, s.migrationFindings()...)
+	migration, migrationError := s.migrationFindings(x)
+
+	if migrationError != nil {
+		return nil, migrationError
+	}
+
+	result = append(result, migration...)
 	stale, staleError := s.store.StaleCallsignSessions(
+		x,
 		s.clock().Add(-constant.CallsignReleaseWindow),
 	)
 

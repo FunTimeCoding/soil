@@ -15,6 +15,7 @@ func TestEventFeedWalksForward(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.LogEvent(
+				t.Context(),
 				"session-1",
 				constant.Announce,
 				"Ash",
@@ -23,7 +24,7 @@ func TestEventFeedWalksForward(t *testing.T) {
 		)
 	}
 
-	page, e := s.Store.EventFeed(0, nil, 10)
+	page, e := s.Store.EventFeed(t.Context(), 0, nil, 10)
 	assert.NoError(t, e)
 	assert.Count(t, 3, page.Records)
 	assert.String(t, "first", page.Records[0].Metadata[constant.Topic])
@@ -39,6 +40,7 @@ func TestEventFeedRespectsCursor(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.LogEvent(
+				t.Context(),
 				"session-1",
 				constant.Announce,
 				"Ash",
@@ -47,9 +49,14 @@ func TestEventFeedRespectsCursor(t *testing.T) {
 		)
 	}
 
-	all, e := s.Store.EventFeed(0, nil, 10)
+	all, e := s.Store.EventFeed(t.Context(), 0, nil, 10)
 	assert.NoError(t, e)
-	page, e := s.Store.EventFeed(all.Records[0].Identifier, nil, 10)
+	page, e := s.Store.EventFeed(
+		t.Context(),
+		all.Records[0].Identifier,
+		nil,
+		10,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 2, page.Records)
 	assert.String(t, "second", page.Records[0].Metadata[constant.Topic])
@@ -61,6 +68,7 @@ func TestEventFeedFiltersKinds(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-1",
 			constant.Announce,
 			"Ash",
@@ -70,13 +78,14 @@ func TestEventFeedFiltersKinds(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-1",
 			constant.Label,
 			"Ash",
 			map[string]string{constant.Key: "character"},
 		),
 	)
-	page, e := s.Store.EventFeed(0, []string{constant.Label}, 10)
+	page, e := s.Store.EventFeed(t.Context(), 0, []string{constant.Label}, 10)
 	assert.NoError(t, e)
 	assert.Count(t, 1, page.Records)
 	assert.String(t, "character", page.Records[0].Metadata[constant.Key])
@@ -90,6 +99,7 @@ func TestEventFeedHonoursLimit(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.LogEvent(
+				t.Context(),
 				"session-1",
 				constant.Announce,
 				"Ash",
@@ -98,7 +108,7 @@ func TestEventFeedHonoursLimit(t *testing.T) {
 		)
 	}
 
-	page, e := s.Store.EventFeed(0, nil, 2)
+	page, e := s.Store.EventFeed(t.Context(), 0, nil, 2)
 	assert.NoError(t, e)
 	assert.Count(t, 2, page.Records)
 	assert.String(t, "first", page.Records[0].Metadata[constant.Topic])
@@ -112,13 +122,14 @@ func TestEventFeedEmptyBeyondEnd(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.LogEvent(
+			t.Context(),
 			"session-1",
 			constant.Announce,
 			"Ash",
 			map[string]string{constant.Topic: "only"},
 		),
 	)
-	page, e := s.Store.EventFeed(9000, nil, 10)
+	page, e := s.Store.EventFeed(t.Context(), 9000, nil, 10)
 	assert.NoError(t, e)
 	assert.Count(t, 0, page.Records)
 	assert.Integer(t, 9000, int(page.Next))

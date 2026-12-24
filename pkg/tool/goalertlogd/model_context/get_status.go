@@ -11,7 +11,7 @@ func (s *Server) getStatus(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	status, e := s.service.Status()
+	status, e := s.service.Status(x)
 
 	if e != nil {
 		return s.answer(x, e)

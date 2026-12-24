@@ -1,13 +1,17 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+)
 
 func (s *Store) UnnamedSessions(
+	x context.Context,
 	limit int,
 	offset int,
 ) ([]session.Session, error) {
 	var result []session.Session
-	q := s.database.
+	q := s.database.WithContext(x).
 		Where("alias IS NULL OR alias = ''").
 		Order("session_timestamp")
 

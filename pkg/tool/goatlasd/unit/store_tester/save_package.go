@@ -12,12 +12,13 @@ func (o *Tester) SavePackage(
 	name string,
 	packageName string,
 	version string,
-	seenAt time.Time,
+	observeTime time.Time,
 ) {
 	o.t.Helper()
 	assert.NoError(
 		o.t,
 		o.Store.SaveWorkload(
+			o.t.Context(),
 			workload.NewPackage(
 				constant.SourceOutpost,
 				constant.KindService,
@@ -30,7 +31,7 @@ func (o *Tester) SavePackage(
 					1,
 					constant.FixtureDeviceNode,
 				),
-				seenAt,
+				observeTime,
 			),
 		),
 	)

@@ -12,7 +12,7 @@ import (
 )
 
 func Run(x context.Context, file string) ([]*break_result.Result, int, error) {
-	root := system.FindDirectoryUp(filepath.Dir(file), gitConstant.Directory)
+	root := system.MarkerDirectory(filepath.Dir(file), gitConstant.Directory)
 
 	if root == "" {
 		return nil, 0, fmt.Errorf(constant.NoRepository, file)

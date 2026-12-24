@@ -17,10 +17,10 @@ func New(
 	}
 
 	return &Pending{
-		Rule:     r.Name,
-		Severity: r.Severity,
-		Labels:   labels,
-		Since:    a.ActiveAt,
-		Fires:    a.ActiveAt.Add(time.Duration(r.Duration) * time.Second),
+		Rule:      r.Name,
+		Severity:  r.Severity,
+		Labels:    labels,
+		StartTime: a.ActiveAt,
+		Fires:     a.ActiveAt.Add(time.Duration(r.Duration) * time.Second),
 	}
 }

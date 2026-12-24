@@ -18,6 +18,7 @@ import (
 func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 	v := service_tester.New(t).CodeChain()
 	r, e := v.SignRequest(
+		t.Context(),
 		&server.SigningRequestBody{
 			Authority: constant.FixtureCodeAuthority,
 			Kind:      server.LeafKindCodeSigning,
@@ -27,9 +28,9 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 		},
 	)
 	assert.NoError(t, e)
-	root, f := v.Authority(constant.RootAuthority)
+	root, f := v.Authority(t.Context(), constant.RootAuthority)
 	assert.NoError(t, f)
-	code, g := v.Authority(constant.FixtureCodeAuthority)
+	code, g := v.Authority(t.Context(), constant.FixtureCodeAuthority)
 	assert.NoError(t, g)
 	leaf := text_armor.DecodeCertificate([]byte(r.Certificate))
 	assert.NoError(
@@ -45,6 +46,7 @@ func TestCodeSigningRequestVerifiesForCodeSigning(t *testing.T) {
 
 func TestServerRequestUnderCodeAuthorityRefused(t *testing.T) {
 	_, e := service_tester.New(t).CodeChain().SignRequest(
+		t.Context(),
 		&server.SigningRequestBody{
 			Authority: constant.FixtureCodeAuthority,
 			Kind:      server.LeafKindServer,
@@ -58,6 +60,7 @@ func TestServerRequestUnderCodeAuthorityRefused(t *testing.T) {
 
 func TestCodeSigningRequestNamingHostRefused(t *testing.T) {
 	_, e := service_tester.New(t).CodeChain().SignRequest(
+		t.Context(),
 		&server.SigningRequestBody{
 			Authority: constant.FixtureCodeAuthority,
 			Kind:      server.LeafKindCodeSigning,
@@ -71,7 +74,7 @@ func TestCodeSigningRequestNamingHostRefused(t *testing.T) {
 
 func TestCodeAuthorityPermittedKindRoundTrip(t *testing.T) {
 	v := service_tester.New(t).CodeChain()
-	r, e := v.Authority(constant.FixtureCodeAuthority)
+	r, e := v.Authority(t.Context(), constant.FixtureCodeAuthority)
 	assert.NoError(t, e)
 	k := convert.Authority(r).PermittedKind
 	assert.FatalNotNil(t, k)
@@ -93,7 +96,7 @@ func TestServerLeafUnderCodeAuthorityFailsVerification(t *testing.T) {
 func TestPermittedKindOnRootRefused(t *testing.T) {
 	b := server_tester.RootBody()
 	b.PermittedKind = &[]server.LeafKind{server.LeafKindServer}
-	_, e := service_tester.New(t).Service().CreateAuthority(b)
+	_, e := service_tester.New(t).Service().CreateAuthority(t.Context(), b)
 	assert.True(t, validation.Is(e))
 }
 
@@ -103,6 +106,6 @@ func TestIssuingAuthorityKindRefused(t *testing.T) {
 		[]string{constant.FixtureHost},
 	)
 	b.Kind = server.LeafKind(constant.KindRoot)
-	_, _, e := service_tester.New(t).Chain().IssueCertificate(b)
+	_, _, e := service_tester.New(t).Chain().IssueCertificate(t.Context(), b)
 	assert.True(t, validation.Is(e))
 }

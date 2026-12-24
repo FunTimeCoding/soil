@@ -48,7 +48,7 @@ func (s *Service) SearchRelevant(
 			continue
 		}
 
-		m, g := s.store.GetMemory(identifier)
+		m, g := s.store.GetMemory(x, identifier)
 
 		if g != nil {
 			continue

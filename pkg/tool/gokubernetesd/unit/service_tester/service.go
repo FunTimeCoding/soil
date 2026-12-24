@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/worker/forward_supervisor"
@@ -21,6 +22,7 @@ func (t *Tester) Service() *service.Service {
 	l := logger.New(t.t.Context())
 	d := relational.Open(l, "", t.litePath)
 	t.t.Cleanup(func() { relational.CloseMapper(d) })
+	migrate.AutoMigrate(d.WithContext(t.t.Context()))
 	guards := map[string]*peer.Guard{}
 
 	for name, c := range t.clusters {

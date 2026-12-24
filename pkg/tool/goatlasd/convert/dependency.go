@@ -7,11 +7,11 @@ import (
 
 func Dependency(v *dependency.Dependency) *server.Dependency {
 	result := &server.Dependency{
-		Job:     v.Job,
-		Peer:    v.Peer,
-		Target:  v.Target,
-		Resting: v.Resting,
-		Seen:    v.SeenAt,
+		Job:         v.Job,
+		Peer:        v.Peer,
+		Target:      v.Target,
+		Resting:     v.Resting,
+		ObserveTime: v.ObserveTime,
 	}
 
 	if v.HostName != "" {

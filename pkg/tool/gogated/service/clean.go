@@ -2,26 +2,26 @@ package service
 
 import "context"
 
-func (s *Service) Clean(context.Context) []error {
+func (s *Service) Clean(x context.Context) []error {
 	var result []error
 
-	if e := s.store.CleanExpiredLoginSessions(); e != nil {
+	if e := s.store.CleanExpiredLoginSessions(x); e != nil {
 		result = append(result, e)
 	}
 
-	if e := s.store.CleanExpiredAuthenticationSessions(); e != nil {
+	if e := s.store.CleanExpiredAuthenticationSessions(x); e != nil {
 		result = append(result, e)
 	}
 
-	if e := s.store.CleanExpiredPasskeyEnrolments(); e != nil {
+	if e := s.store.CleanExpiredPasskeyEnrolments(x); e != nil {
 		result = append(result, e)
 	}
 
-	if e := s.store.CleanExpiredUsedChallenges(); e != nil {
+	if e := s.store.CleanExpiredUsedChallenges(x); e != nil {
 		result = append(result, e)
 	}
 
-	if e := s.store.CleanExpiredUsedNonces(); e != nil {
+	if e := s.store.CleanExpiredUsedNonces(x); e != nil {
 		result = append(result, e)
 	}
 

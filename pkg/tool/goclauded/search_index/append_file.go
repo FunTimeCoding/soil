@@ -2,69 +2,98 @@ package search_index
 
 import (
 	"bufio"
+	"context"
 	"errors"
 	soilErrors "github.com/funtimecoding/soil/pkg/errors"
 	"io"
 	"os"
 )
 
-func (x *Index) appendFile(
+func (i *Index) appendFile(
+	x context.Context,
 	session string,
 	path string,
-) {
+) error {
 	f, e := os.Open(path)
 
 	if errors.Is(e, os.ErrNotExist) {
-		return
+		return nil
 	}
 
-	soilErrors.Panic(e)
-	defer soilErrors.PanicClose(f)
-	i, e := f.Stat()
-	soilErrors.Panic(e)
-	consumed, turn := x.position(session)
-
-	if consumed == i.Size() {
-		return
+	if e != nil {
+		return e
 	}
 
-	if consumed > i.Size() {
-		_, e = x.remove(session)
-		soilErrors.Panic(e)
+	defer soilErrors.LogClose(f)
+	n, g := f.Stat()
+
+	if g != nil {
+		return g
+	}
+
+	consumed, turn, h := i.position(x, session)
+
+	if h != nil {
+		return h
+	}
+
+	if consumed == n.Size() {
+		return nil
+	}
+
+	if consumed > n.Size() {
+		if _, j := i.remove(x, session); j != nil {
+			return j
+		}
+
 		consumed, turn = 0, ""
 	}
 
-	_, e = f.Seek(consumed, io.SeekStart)
-	soilErrors.Panic(e)
-	t, e := x.database.Begin()
-	soilErrors.Panic(e)
+	if _, k := f.Seek(consumed, io.SeekStart); k != nil {
+		return k
+	}
+
+	t, l := i.database.BeginTx(x, nil)
+
+	if l != nil {
+		return l
+	}
+
 	defer rollback(t)
 	r := bufio.NewReader(f)
 
 	for {
-		line, g := r.ReadBytes('\n')
+		line, m := r.ReadBytes('\n')
 
-		if errors.Is(g, io.EOF) {
+		if errors.Is(m, io.EOF) {
 			break
 		}
 
-		soilErrors.Panic(g)
+		if m != nil {
+			return m
+		}
+
 		consumed += int64(len(line))
 		entries, next := extract(line, session, turn)
 		turn = next
 
-		for _, n := range entries {
-			insert(t, n)
+		for _, v := range entries {
+			if o := insert(x, t, v); o != nil {
+				return o
+			}
 		}
 	}
 
-	_, e = t.Exec(
+	if _, p := t.ExecContext(
+		x,
 		`INSERT INTO harbor_file (session, consumed, turn) VALUES (?, ?, ?)
 		ON CONFLICT(session) DO UPDATE SET consumed = excluded.consumed, turn = excluded.turn`,
 		session,
 		consumed,
 		turn,
-	)
-	soilErrors.Panic(e)
-	soilErrors.Panic(t.Commit())
+	); p != nil {
+		return p
+	}
+
+	return t.Commit()
 }

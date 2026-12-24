@@ -24,7 +24,7 @@ func (s *Server) getEntry(
 			"path":        detail.Path,
 			"title":       detail.Title,
 			"fields":      detail.Fields,
-			"modified_at": detail.ModifiedAt,
+			"modify_time": detail.ModifyTime,
 		},
 	)
 }

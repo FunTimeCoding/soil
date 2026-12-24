@@ -35,7 +35,7 @@ func TestOverviewUnreachableAlertmanagerShownDown(t *testing.T) {
 	a := alert_tester.New(t, alert_tester.WithRefusingBravo())
 	s := a.Overview(mock_notifier.New(), "alfa", "bravo")
 	assert.Count(t, 1, s.Refresh(t.Context()))
-	assert.Strings(t, []string{"bravo"}, s.Current().Down)
+	assert.Strings(t, []string{"bravo"}, s.Current().UnreachableInstances)
 }
 
 func TestOverviewReadsAlertsWithPrometheusDown(t *testing.T) {
@@ -47,8 +47,8 @@ func TestOverviewReadsAlertsWithPrometheusDown(t *testing.T) {
 	s := a.Overview(mock_notifier.New(), "alfa")
 	assert.Count(t, 1, s.Refresh(t.Context()))
 	assert.Count(t, 1, s.Current().Alerts)
-	assert.Strings(t, []string{"alfa"}, s.Current().RulesDown)
-	assert.Count(t, 0, s.Current().Down)
+	assert.Strings(t, []string{"alfa"}, s.Current().UnreachableRuleInstances)
+	assert.Count(t, 0, s.Current().UnreachableInstances)
 }
 
 func TestOverviewOrdersCriticalFirst(t *testing.T) {

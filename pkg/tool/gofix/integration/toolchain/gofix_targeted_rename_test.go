@@ -16,7 +16,7 @@ func TestScopedExportedRenameLeavesNamesake(t *testing.T) {
 		directory := m.NamesakeExported()
 		m.RunDefault(
 			m.Options(directory, false, full, "./alfa/..."),
-			output.NewResultsWithDirectory(directory),
+			output.NewResults(directory),
 		)
 		assert.String(
 			t,

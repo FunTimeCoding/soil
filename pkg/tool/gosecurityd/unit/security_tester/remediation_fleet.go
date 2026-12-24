@@ -81,6 +81,7 @@ func (o *Tester) RemediationFleet() *Tester {
 	assert.NoError(
 		o.t,
 		o.System().Put(
+			o.t.Context(),
 			hotel,
 			[]installed_package.Package{
 				*installed_package.New(
@@ -100,10 +101,14 @@ func (o *Tester) RemediationFleet() *Tester {
 			},
 		),
 	)
-	assert.NoError(o.t, o.System().Put(system.New("golf", "kilo", 0), nil))
+	assert.NoError(
+		o.t,
+		o.System().Put(o.t.Context(), system.New("golf", "kilo", 0), nil),
+	)
 	assert.NoError(
 		o.t,
 		o.System().Put(
+			o.t.Context(),
 			system.New("delta", "trixie", 0),
 			[]installed_package.Package{
 				*installed_package.New(

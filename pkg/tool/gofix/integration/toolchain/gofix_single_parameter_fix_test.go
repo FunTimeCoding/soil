@@ -13,7 +13,7 @@ import (
 
 func TestSingleParameterFix(t *testing.T) {
 	directory := module_tester.New(t).SingleParameter()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunSingleParameterFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"MethodCollapsed",
@@ -156,16 +156,16 @@ func TestSingleParameterFixSettles(t *testing.T) {
 		[]string{"./..."},
 		directory,
 		false,
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunSingleParameterFix([]string{"./..."}, directory, false, r)
 	assert.Integer(t, 0, len(fix_tester.Applied(r.Entries)))
 }
 
 func TestSingleParameterFixWithTestFiles(t *testing.T) {
 	directory := module_tester.New(t).TestedSingleParameter()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunSingleParameterFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"NotCorrupted",

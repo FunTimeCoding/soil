@@ -6,9 +6,9 @@ import (
 )
 
 func (s *Store) DeleteOpenIDConnectSession(
-	_ context.Context,
+	x context.Context,
 	authorizeCode string,
 ) error {
-	return s.mapper.Where("signature = ?", authorizeCode).
+	return s.database(x).Where("signature = ?", authorizeCode).
 		Delete(open_identity_session.Stub()).Error
 }

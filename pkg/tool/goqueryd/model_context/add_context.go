@@ -29,7 +29,9 @@ func (s *Server) addContext(
 		return response.Fail("description is required: %v", g)
 	}
 
-	s.service.AddContext(collection, pathPrefix, description)
+	if h := s.service.AddContext(x, collection, pathPrefix, description); h != nil {
+		return s.answer(x, h)
+	}
 
 	return response.Success("context added: %s %s", collection, pathPrefix)
 }

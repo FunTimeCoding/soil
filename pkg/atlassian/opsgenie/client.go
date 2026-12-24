@@ -10,17 +10,17 @@ import (
 )
 
 type Client struct {
-	webHost           string
-	teamMap           *team_map.Map
-	teamKeys          map[string]string
-	userMap           *user_map.Map
-	userClient        *client.Client
-	teamClient        *client.Client
-	shortUser         face.StringAlias
-	shortAlert        face.StringAlias
-	descriptionToName face.StringAlias
-	tagToTeam         face.SliceAlias
-	parseDescription  detail.Parser
-	enricher          *alert_enricher.Enricher
-	Verbose           bool
+	webHost          string
+	teamMap          *team_map.Map
+	teamKeys         map[string]string
+	userMap          *user_map.Map
+	userClient       *client.Client
+	teamClient       *client.Client
+	shortUser        face.StringAlias
+	shortAlert       face.StringAlias
+	nameAlias        face.StringAlias
+	teamAlias        face.SliceAlias
+	parseDescription detail.Parser
+	enricher         *alert_enricher.Enricher
+	Verbose          bool
 }

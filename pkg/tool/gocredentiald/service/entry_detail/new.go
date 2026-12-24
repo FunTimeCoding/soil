@@ -7,13 +7,13 @@ func New(
 	path string,
 	title string,
 	fields map[string]string,
-	modifiedAt time.Time,
+	modifyTime time.Time,
 ) *Detail {
 	return &Detail{
 		Identifier: identifier,
 		Path:       path,
 		Title:      title,
 		Fields:     fields,
-		ModifiedAt: modifiedAt,
+		ModifyTime: modifyTime,
 	}
 }

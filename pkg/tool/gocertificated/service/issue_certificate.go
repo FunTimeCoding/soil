@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
@@ -10,9 +11,10 @@ import (
 )
 
 func (s *Service) IssueCertificate(
+	x context.Context,
 	b *server.CertificateBody,
 ) (*record.Record, string, error) {
-	a, e := s.signingAuthority(b.Authority)
+	a, e := s.signingAuthority(x, b.Authority)
 
 	if e != nil {
 		return nil, "", e
@@ -33,7 +35,7 @@ func (s *Service) IssueCertificate(
 
 	replaces := text(b.Replaces)
 
-	if f := s.checkPredecessor(replaces); f != nil {
+	if f := s.checkPredecessor(x, replaces); f != nil {
 		return nil, "", f
 	}
 
@@ -43,7 +45,7 @@ func (s *Service) IssueCertificate(
 		return nil, "", h
 	}
 
-	result, g := s.save(m, r.Kind, "", b.Authority, replaces)
+	result, g := s.save(x, m, r.Kind, "", b.Authority, replaces)
 
 	if g != nil {
 		return nil, "", g

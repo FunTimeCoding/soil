@@ -13,7 +13,7 @@ func (s *Server) getAuthority(
 	_ mcp.CallToolRequest,
 	a argument.Name,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Authority(a.Name)
+	result, e := s.service.Authority(x, a.Name)
 
 	if e != nil {
 		return s.answer(x, e)

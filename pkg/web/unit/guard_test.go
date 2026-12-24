@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/constant"
@@ -119,7 +120,7 @@ func TestSignedInHookWithoutSignOnPanics(t *testing.T) {
 		t,
 		func() {
 			guard.New(http.NewServeMux(), []string{"alfa"}).Authenticated(
-				func(*signed_user.User) error { return nil },
+				func(context.Context, *signed_user.User) error { return nil },
 			)
 		},
 	)

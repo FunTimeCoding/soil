@@ -1,6 +1,8 @@
 package score
 
-func (s *Service) load() error {
+import "context"
+
+func (s *Service) load(x context.Context) error {
 	s.mutex.RLock()
 	loaded := s.loaded
 	s.mutex.RUnlock()
@@ -9,13 +11,13 @@ func (s *Service) load() error {
 		return nil
 	}
 
-	rows, e := s.store.Scores()
+	rows, e := s.store.Scores(x)
 
 	if e != nil {
 		return e
 	}
 
-	state, f := s.store.MirrorState()
+	state, f := s.store.MirrorState(x)
 
 	if f != nil {
 		return f

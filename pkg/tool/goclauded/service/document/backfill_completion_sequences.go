@@ -1,7 +1,14 @@
 package document
 
-func (s *Service) backfillCompletionSequences() {
-	completions := s.store.ListCompletions()
+import "context"
+
+func (s *Service) backfillCompletionSequences(x context.Context) error {
+	completions, e := s.store.ListCompletions(x)
+
+	if e != nil {
+		return e
+	}
+
 	sessions := map[string]int{}
 
 	for _, c := range completions {
@@ -14,9 +21,15 @@ func (s *Service) backfillCompletionSequences() {
 		}
 
 		sessions[c.SessionIdentifier]++
-		s.store.UpdateCompletionSequence(
+
+		if f := s.store.UpdateCompletionSequence(
+			x,
 			c.Identifier,
 			sessions[c.SessionIdentifier],
-		)
+		); f != nil {
+			return f
+		}
 	}
+
+	return nil
 }

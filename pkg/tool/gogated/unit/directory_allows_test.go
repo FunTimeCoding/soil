@@ -18,7 +18,10 @@ func TestAllowsWithoutDirectory(t *testing.T) {
 func TestAllowsLocalUser(t *testing.T) {
 	d := mock_client.New("")
 	b := base.New(t, base.WithDirectory(d))
-	row, e := b.Store().User(user_query.New().Mail(constant.FixtureMail))
+	row, e := b.Store().User(
+		t.Context(),
+		user_query.New().Mail(constant.FixtureMail),
+	)
 	assert.NoError(t, e)
 	assert.True(t, b.Allows(row.Identifier))
 }
@@ -63,7 +66,7 @@ func TestUnreachableDirectoryCannotConfirmMembership(t *testing.T) {
 		constant.SourceDirectory,
 	)
 	assert.NoError(t, e)
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	allowed, f := b.Service().DirectoryAllows(t.Context(), row.Identifier)
 	assert.False(t, allowed)
 	assert.True(t, unavailable.Is(f))

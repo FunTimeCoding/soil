@@ -22,7 +22,7 @@ func (s *Server) Setup(g *guard.Mux) {
 		),
 	)
 	sse := server.NewSSEServer(s.server)
-	s.register(g, webConstant.ModelContextPath, streamOnGet(h))
+	s.register(g, webConstant.ModelContextPath, streamGets(h))
 	s.register(g, webConstant.EventPath, stopping.Cancel(sse.SSEHandler()))
 	s.register(g, webConstant.EventMessagePath, sse.MessageHandler())
 

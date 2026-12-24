@@ -9,15 +9,15 @@ import (
 )
 
 type Service struct {
-	path       string
-	password   string
-	client     *keepass.Client
-	mutex      sync.Mutex
-	backedUp   bool
-	reported   bool
-	reportedAt time.Time
-	revealed   map[string]bool
-	clock      func() time.Time
-	logger     *logger.Logger
-	reporter   face.Reporter
+	path        string
+	password    string
+	client      *keepass.Client
+	mutex       sync.Mutex
+	backupTaken bool
+	reported    bool
+	reportTime  time.Time
+	revealed    map[string]bool
+	clock       func() time.Time
+	logger      *logger.Logger
+	reporter    face.Reporter
 }

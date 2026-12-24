@@ -232,7 +232,7 @@ func TestRenameSymbolNotFound(t *testing.T) {
 	assert.StringContains(t, "not found", e.Error())
 }
 
-func TestExtractToFile(t *testing.T) {
+func TestSplitFile(t *testing.T) {
 	s := base.New(
 		t,
 		base.WithFixture("../../service/testdata/extract-function/src"),
@@ -240,7 +240,7 @@ func TestExtractToFile(t *testing.T) {
 	c := s.Served().Connect(t)
 	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
 	result := c.MustCallTool(
-		constant.ExtractToFile,
+		constant.SplitFile,
 		map[string]any{
 			"file":   "pkg/target/combined.go",
 			"symbol": "FormatName",
@@ -249,7 +249,7 @@ func TestExtractToFile(t *testing.T) {
 	assert.StringContains(t, "format_name.go", result)
 }
 
-func TestExtractToFileNotFound(t *testing.T) {
+func TestSplitFileNotFound(t *testing.T) {
 	s := base.New(
 		t,
 		base.WithFixture("../../service/testdata/extract-function/src"),
@@ -257,20 +257,20 @@ func TestExtractToFileNotFound(t *testing.T) {
 	c := s.Served().Connect(t)
 	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
 	_, e := c.CallTool(
-		constant.ExtractToFile,
+		constant.SplitFile,
 		map[string]any{"file": "pkg/target/combined.go", "symbol": "Missing"},
 	)
 	assert.StringContains(t, "not found", e.Error())
 }
 
-func TestExtractToFileNoModule(t *testing.T) {
+func TestSplitFileNoModule(t *testing.T) {
 	s := base.New(
 		t,
 		base.WithFixture("../../service/testdata/extract-function/src"),
 	)
 	c := s.Served().Connect(t)
 	_, e := c.CallTool(
-		constant.ExtractToFile,
+		constant.SplitFile,
 		map[string]any{
 			"file":   "pkg/target/combined.go",
 			"symbol": "FormatName",
@@ -279,7 +279,7 @@ func TestExtractToFileNoModule(t *testing.T) {
 	assert.StringContains(t, "use_module", e.Error())
 }
 
-func TestExtractToFileRenamesSource(t *testing.T) {
+func TestSplitFileRenamesSource(t *testing.T) {
 	s := base.New(
 		t,
 		base.WithFixture("../../service/testdata/extract-last-pair/src"),
@@ -287,7 +287,7 @@ func TestExtractToFileRenamesSource(t *testing.T) {
 	c := s.Served().Connect(t)
 	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
 	result := c.MustCallTool(
-		constant.ExtractToFile,
+		constant.SplitFile,
 		map[string]any{
 			"file":   "pkg/target/combined.go",
 			"symbol": "FormatName",

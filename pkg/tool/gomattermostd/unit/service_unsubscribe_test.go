@@ -15,10 +15,10 @@ func TestUnsubscribeForgetsRootOnlyWhenItsLastSubscriberLeaves(t *testing.T) {
 	o.Subscribe("alfa", "kilo", "")
 	o.Subscribe("alfa", "lima", "")
 	assert.True(t, s.Watching("alfa"))
-	_, e := s.Unsubscribe("kilo", "alfa")
+	_, e := s.Unsubscribe(t.Context(), "kilo", "alfa")
 	assert.NoError(t, e)
 	assert.True(t, s.Watching("alfa"))
-	_, f := s.Unsubscribe("lima", "alfa")
+	_, f := s.Unsubscribe(t.Context(), "lima", "alfa")
 	assert.NoError(t, f)
 	assert.False(t, s.Watching("alfa"))
 }

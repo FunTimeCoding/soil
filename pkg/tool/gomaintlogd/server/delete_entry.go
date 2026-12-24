@@ -11,7 +11,7 @@ func (s *Server) DeleteEntry(
 	x context.Context,
 	r server.DeleteEntryRequestObject,
 ) (server.DeleteEntryResponseObject, error) {
-	e := s.service.Delete(uint(r.Id))
+	e := s.service.Delete(x, uint(r.Id))
 
 	if not_found.Is(e) {
 		return server.DeleteEntry404JSONResponse(*error_response.New(e)), nil

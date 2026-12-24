@@ -7,6 +7,8 @@ import (
 
 func AutoMigrate(d *gorm.DB) {
 	renameMomentColumns(d)
+	renameTimeoutKindColumn(d)
+	renameMessageColumns(d)
 	migrateCruiseSetting(d)
 	errors.Panic(d.AutoMigrate(Models()...))
 	migrateCompletionTime(d)

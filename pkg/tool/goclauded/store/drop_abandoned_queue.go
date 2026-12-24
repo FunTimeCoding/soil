@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"time"
 )
 
-func (s *Store) DropAbandonedQueue(before time.Time) int64 {
-	result := s.database.Where(
+func (s *Store) DropAbandonedQueue(x context.Context, before time.Time) (int64, error) {
+	result := s.database.WithContext(x).Where(
 		`consume_time IS NULL
 		AND COALESCE(session_identifier, '') != ''
 		AND (
@@ -23,5 +24,5 @@ func (s *Store) DropAbandonedQueue(before time.Time) int64 {
 		queue.Stub(),
 	)
 
-	return result.RowsAffected
+	return result.RowsAffected, result.Error
 }

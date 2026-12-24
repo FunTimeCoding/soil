@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/service"
@@ -21,7 +22,7 @@ func New(
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemeSentinel, favicon).
 				WithCommands(
-					func() []*palette.Command {
+					func(context.Context) []*palette.Command {
 						return []*palette.Command{
 							palette.NewCommand(
 								constant.CreateAuthorityTitle,

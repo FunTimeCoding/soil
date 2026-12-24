@@ -35,7 +35,7 @@ func TestBluetoothSampleRecordsOnlyChanges(t *testing.T) {
 	s.System.Answer(constant.SystemProfiler, constant.BluetoothSample)
 	assert.Count(t, 0, s.Service().SampleBluetooth(t.Context()))
 	assert.Count(t, 0, s.Service().SampleBluetooth(t.Context()))
-	v, e := s.Service().Status()
+	v, e := s.Service().Status(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 2, v.Snapshots)
 }
@@ -46,7 +46,7 @@ func TestWirelessSampleRecordsOnlyChanges(t *testing.T) {
 	assert.True(t, s.Service().WirelessAvailable(t.Context()))
 	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
 	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
-	v, e := s.Service().Status()
+	v, e := s.Service().Status(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 6, v.Snapshots)
 }
@@ -88,18 +88,27 @@ func TestPruneDropsWhatIsPastRetention(t *testing.T) {
 	old := time.Now().Add(-constant.Retention - time.Hour)
 	assert.NoError(
 		t,
-		s.Store.CreateEvent(event.Event{Time: old, Process: "rapportd"}),
+		s.Store.CreateEvent(
+			t.Context(),
+			event.Event{Time: old, Process: "rapportd"},
+		),
 	)
 	assert.NoError(
 		t,
-		s.Store.CreateEvent(event.Event{Time: time.Now(), Process: "sharingd"}),
+		s.Store.CreateEvent(
+			t.Context(),
+			event.Event{Time: time.Now(), Process: "sharingd"},
+		),
 	)
 	assert.NoError(
 		t,
-		s.Store.CreateSnapshot(snapshot.Snapshot{Time: old, Kind: "wireless"}),
+		s.Store.CreateSnapshot(
+			t.Context(),
+			snapshot.Snapshot{Time: old, Kind: "wireless"},
+		),
 	)
 	assert.Count(t, 0, s.Service().Prune(t.Context()))
-	v, e := s.Service().Status()
+	v, e := s.Service().Status(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 1, v.Events)
 	assert.Integer(t, 0, v.Snapshots)

@@ -20,7 +20,7 @@ func (s *Server) authorizePost(
 		return
 	}
 
-	session, e := s.service.GetLoginSession(cookie.Value)
+	session, e := s.service.GetLoginSession(r.Context(), cookie.Value)
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

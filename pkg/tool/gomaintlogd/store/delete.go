@@ -1,13 +1,14 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 )
 
-func (s *Store) Delete(identifier uint) error {
-	result := s.database.Delete(entry.Stub(), identifier)
+func (s *Store) Delete(x context.Context, identifier uint) error {
+	result := s.database.WithContext(x).Delete(entry.Stub(), identifier)
 
 	if result.Error != nil {
 		return fmt.Errorf("delete entry: %w", result.Error)

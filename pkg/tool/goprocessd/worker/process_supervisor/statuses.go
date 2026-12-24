@@ -12,7 +12,7 @@ func (s *Supervisor) Statuses() []*status.Status {
 	for i, p := range processes {
 		started := ""
 
-		if at := p.StartedAt(); !at.IsZero() {
+		if at := p.StartTime(); !at.IsZero() {
 			started = at.Format(time.RFC3339)
 		}
 

@@ -21,7 +21,11 @@ func (s *Server) PostSessionExport(
 		), nil
 	}
 
-	return server.PostSessionExport200JSONResponse{
-		Paths: []string{s.transcript.ExportSession(e)},
-	}, nil
+	path, f := s.transcript.ExportSession(x, e)
+
+	if f != nil {
+		return server.PostSessionExport500JSONResponse(*s.answer(x, f)), nil
+	}
+
+	return server.PostSessionExport200JSONResponse{Paths: []string{path}}, nil
 }

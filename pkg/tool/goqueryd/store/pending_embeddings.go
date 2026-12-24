@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
-func (s *Store) PendingEmbeddings() []record.PendingDocument {
-	rows, e := s.database.Query(
+func (s *Store) PendingEmbeddings(x context.Context) ([]record.PendingDocument, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`
 		SELECT d.hash, c.body, MIN(d.path) AS path
 		FROM document d
@@ -16,17 +18,27 @@ func (s *Store) PendingEmbeddings() []record.PendingDocument {
 		GROUP BY d.hash
 	`,
 	)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+
+	if e != nil {
+		return nil, e
+	}
+
+	defer errors.LogClose(rows)
 	var result []record.PendingDocument
 
 	for rows.Next() {
 		var p record.PendingDocument
-		errors.Panic(rows.Scan(&p.Hash, &p.Body, &p.Path))
+
+		if f := rows.Scan(&p.Hash, &p.Body, &p.Path); f != nil {
+			return nil, f
+		}
+
 		result = append(result, p)
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return nil, g
+	}
 
-	return result
+	return result, nil
 }

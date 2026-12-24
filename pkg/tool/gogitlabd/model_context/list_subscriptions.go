@@ -17,7 +17,7 @@ func (s *Server) ListSubscriptions(
 		return response.Fail("callsign is required")
 	}
 
-	result, e := s.service.MergeRequestSubscriptions(a.Callsign)
+	result, e := s.service.MergeRequestSubscriptions(x, a.Callsign)
 
 	if e != nil {
 		return s.answerMessage(x, e, "")

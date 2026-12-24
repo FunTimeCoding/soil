@@ -1,13 +1,13 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
 )
 
-func (s *Store) ListCompletions() []completion.Completion {
+func (s *Store) ListCompletions(x context.Context) ([]completion.Completion, error) {
 	var result []completion.Completion
-	errors.Panic(s.database.Order("create_time ASC").Find(&result).Error)
+	e := s.database.WithContext(x).Order("create_time ASC").Find(&result).Error
 
-	return result
+	return result, e
 }

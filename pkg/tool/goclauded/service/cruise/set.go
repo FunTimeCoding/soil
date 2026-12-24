@@ -1,6 +1,9 @@
 package cruise
 
+import "context"
+
 func (s *Service) Set(
+	x context.Context,
 	sessionIdentifier string,
 	text string,
 ) error {
@@ -10,7 +13,7 @@ func (s *Service) Set(
 		return e
 	}
 
-	if f := s.store.SetCruise(sessionIdentifier, grace); f != nil {
+	if f := s.store.SetCruise(x, sessionIdentifier, grace); f != nil {
 		return f
 	}
 

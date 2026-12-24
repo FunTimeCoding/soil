@@ -1,11 +1,13 @@
 package search_index
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/conversation"
 	"strings"
 )
 
-func (x *Index) Search(
+func (i *Index) Search(
+	x context.Context,
 	query string,
 	kinds []string,
 	limit int,
@@ -16,5 +18,5 @@ func (x *Index) Search(
 		return nil, nil
 	}
 
-	return x.matches(terms, kindsOrDefault(kinds), limit)
+	return i.matches(x, terms, kindsOrDefault(kinds), limit)
 }

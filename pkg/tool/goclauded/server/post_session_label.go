@@ -36,6 +36,7 @@ func (s *Server) PostSessionLabel(
 	switch {
 	case r.Body.Expect != nil:
 		change, e = s.label.SwapLabel(
+			x,
 			r.Identifier,
 			from,
 			r.Body.Key,
@@ -43,9 +44,17 @@ func (s *Server) PostSessionLabel(
 			value,
 		)
 	case action == server.Add:
-		change, e = s.label.AddLabel(r.Identifier, from, "", r.Body.Key, value)
+		change, e = s.label.AddLabel(
+			x,
+			r.Identifier,
+			from,
+			"",
+			r.Body.Key,
+			value,
+		)
 	case action == server.Remove:
 		change, e = s.label.RemoveLabel(
+			x,
 			r.Identifier,
 			from,
 			"",
@@ -53,7 +62,14 @@ func (s *Server) PostSessionLabel(
 			value,
 		)
 	default:
-		change, e = s.label.SetLabel(r.Identifier, from, "", r.Body.Key, value)
+		change, e = s.label.SetLabel(
+			x,
+			r.Identifier,
+			from,
+			"",
+			r.Body.Key,
+			value,
+		)
 	}
 
 	if e != nil {

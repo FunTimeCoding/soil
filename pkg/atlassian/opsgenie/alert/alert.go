@@ -23,7 +23,7 @@ type Alert struct {
 	Owner             string
 	Source            string
 	Create            time.Time
-	SnoozeUntil       time.Time
+	SnoozeEndTime     time.Time
 	Update            time.Time
 	Report            alert.Report
 	Responders        []alert.Responder
@@ -39,7 +39,7 @@ type Alert struct {
 	Prometheus        *detail.Prometheus
 	shortUser         face.StringAlias
 	shortAlert        face.StringAlias
-	descriptionToName face.StringAlias
+	nameAlias         face.StringAlias
 	parseDescription  detail.Parser
 	MonitorIdentifier string
 	RawList           *alert.Alert

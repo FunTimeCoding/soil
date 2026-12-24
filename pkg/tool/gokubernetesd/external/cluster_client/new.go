@@ -11,11 +11,18 @@ func New(
 	clientset kubernetes.Interface,
 	dynamic dynamic.Interface,
 	configuration *rest.Config,
+	o ...Option,
 ) *Client {
-	return &Client{
+	result := &Client{
 		name:          name,
 		clientset:     clientset,
 		dynamic:       dynamic,
 		configuration: configuration,
 	}
+
+	for _, p := range o {
+		p(result)
+	}
+
+	return result
 }

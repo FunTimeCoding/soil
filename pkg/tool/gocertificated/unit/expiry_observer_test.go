@@ -29,7 +29,7 @@ func TestExpiryObserverFollowsRenewal(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	predecessor, _, e := v.IssueCertificate(b)
+	predecessor, _, e := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, e)
 	g.Poll(t.Context())
 	m := metric_tester.New(t)
@@ -47,7 +47,7 @@ func TestExpiryObserverFollowsRenewal(t *testing.T) {
 		m.Sample(y, constant.IssuedMetric, label(predecessor.Serial)),
 	)
 	b.Replaces = &predecessor.Serial
-	successor, _, f := v.IssueCertificate(b)
+	successor, _, f := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, f)
 	g.Poll(t.Context())
 	assert.Float(

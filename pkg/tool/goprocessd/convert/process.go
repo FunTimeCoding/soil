@@ -13,11 +13,11 @@ func Process(v *status.Status) *server.Process {
 		Running: v.Running,
 	}
 
-	if v.StartedAt == "" {
+	if v.StartTime == "" {
 		return result
 	}
 
-	if started, e := time.Parse(time.RFC3339, v.StartedAt); e == nil {
+	if started, e := time.Parse(time.RFC3339, v.StartTime); e == nil {
 		result.Started = &started
 	}
 

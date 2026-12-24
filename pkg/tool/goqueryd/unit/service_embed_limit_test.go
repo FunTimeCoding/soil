@@ -20,9 +20,8 @@ func TestRefusedChunkLeavesRestOfItsDocumentEmbedded(t *testing.T) {
 	q := service_tester.New(t)
 	m := q.Embedder
 	m.Refuse("SYNOPSIS")
-	v := q.Service()
-	v.MustPushDocument(t.Context(), "manual", "manual.txt", body, nil)
-	assert.Integer(t, 2, v.MustStatus().TotalEmbeddings)
+	q.PushDocument(t.Context(), "manual", "manual.txt", body, nil)
+	assert.Integer(t, 2, q.Status().TotalEmbeddings)
 }
 
 func TestRefusedDocumentDoesNotHoldBackPendingOnes(t *testing.T) {
@@ -30,13 +29,13 @@ func TestRefusedDocumentDoesNotHoldBackPendingOnes(t *testing.T) {
 	m := q.Embedder
 	m.Refuse("Bravo archive header")
 	v := q.Service()
-	v.AddCollection("limit", fixture.Path(systemConstant.LimitPath), "**/*")
-	_, e := v.IndexCollections("limit")
+	q.AddCollection("limit", fixture.Path(systemConstant.LimitPath), "**/*")
+	_, e := v.IndexCollections(t.Context(), "limit")
 	assert.NoError(t, e)
-	assert.Integer(t, 2, v.MustStatus().PendingEmbeddings)
+	assert.Integer(t, 2, q.Status().PendingEmbeddings)
 	_, f := v.Embed(t.Context())
 	assert.True(t, validation.Is(f))
-	s := v.MustStatus()
+	s := q.Status()
 	assert.Integer(t, 0, s.PendingEmbeddings)
 	assert.Integer(t, 1, s.FailedEmbeddings)
 	assert.Integer(t, 3, s.TotalEmbeddings)
@@ -47,7 +46,7 @@ func TestChunkOverEmbedderWindowNeverReachesEmbedder(t *testing.T) {
 	m := q.Embedder
 	q.Counter.SetTokenLimit(300)
 	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"manual",
 		"manual.txt",
@@ -55,10 +54,10 @@ func TestChunkOverEmbedderWindowNeverReachesEmbedder(t *testing.T) {
 		nil,
 	)
 	assert.Integer(t, 1, m.Calls())
-	s := v.MustStatus()
+	s := q.Status()
 	assert.Integer(t, 1, s.TotalEmbeddings)
 	assert.Integer(t, 2, s.FailedEmbeddings)
-	failed, e := v.Failed("")
+	failed, e := v.Failed(t.Context(), "")
 	assert.NoError(t, e)
 	assert.StringContains(t, "over the embedder's window", failed[0].Reason)
 	assert.StringContains(t, "tokens against 300", failed[0].Reason)
@@ -69,7 +68,7 @@ func TestRecordedRefusalIsNotRetried(t *testing.T) {
 	m := q.Embedder
 	m.Refuse("Bravo archive header")
 	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"dense",
 		"dense.md",
@@ -80,7 +79,7 @@ func TestRecordedRefusalIsNotRetried(t *testing.T) {
 	_, e := v.Embed(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, calls, m.Calls())
-	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
+	assert.Integer(t, 1, q.Status().FailedEmbeddings)
 }
 
 func TestRechunkLeavesRefusedDocumentAlone(t *testing.T) {
@@ -88,17 +87,17 @@ func TestRechunkLeavesRefusedDocumentAlone(t *testing.T) {
 	m := q.Embedder
 	m.Refuse("SYNOPSIS")
 	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"manual",
 		"manual.txt",
 		fixture.Read(systemConstant.LimitPath, "manual.txt"),
 		nil,
 	)
-	changed, e := v.Rechunk()
+	changed, e := v.Rechunk(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, changed)
-	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
+	assert.Integer(t, 1, q.Status().FailedEmbeddings)
 }
 
 func TestFailedListsRefusedChunk(t *testing.T) {
@@ -106,14 +105,14 @@ func TestFailedListsRefusedChunk(t *testing.T) {
 	m := q.Embedder
 	m.Refuse("SYNOPSIS")
 	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"manual",
 		"manual.txt",
 		fixture.Read(systemConstant.LimitPath, "manual.txt"),
 		nil,
 	)
-	failed, e := v.Failed("")
+	failed, e := v.Failed(t.Context(), "")
 	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.String(t, "manual", failed[0].Collection)
@@ -122,32 +121,21 @@ func TestFailedListsRefusedChunk(t *testing.T) {
 	assert.Integer(t, 1, failed[0].FirstLine)
 	assert.Integer(t, 99, failed[0].LastLine)
 	assert.StringContains(t, "context length", failed[0].Reason)
-	other, f := v.Failed("other")
+	other, f := v.Failed(t.Context(), "other")
 	assert.NoError(t, f)
 	assert.Count(t, 0, other)
 }
 
 func TestPruneRemovesOldVersionOfPushedDocument(t *testing.T) {
-	v := service_tester.New(t).Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nyankee.\n",
-		nil,
-	)
-	assert.Integer(t, 1, v.MustStatus().TotalEmbeddings)
-	assert.Integer(t, 1, int(v.Prune()))
-	assert.Integer(t, 0, int(v.Prune()))
-	assert.Integer(t, 1, v.MustStatus().TotalEmbeddings)
-	found, _, e := v.GetDocument("notes/alfa.md")
+	q := service_tester.New(t)
+	v := q.Service()
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nyankee.\n", nil)
+	assert.Integer(t, 1, q.Status().TotalEmbeddings)
+	assert.Integer(t, 1, int(q.Prune()))
+	assert.Integer(t, 0, int(q.Prune()))
+	assert.Integer(t, 1, q.Status().TotalEmbeddings)
+	found, _, e := v.GetDocument(t.Context(), "notes/alfa.md")
 	assert.NoError(t, e)
 	assert.StringContains(t, "yankee", found.Body)
 }
@@ -156,16 +144,15 @@ func TestPruneKeepsContentOfRefusedDocument(t *testing.T) {
 	q := service_tester.New(t)
 	m := q.Embedder
 	m.Refuse("Bravo archive header")
-	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"dense",
 		"dense.md",
 		fixture.Read(systemConstant.LimitPath, "dense.md"),
 		nil,
 	)
-	assert.Integer(t, 0, int(v.Prune()))
-	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
+	assert.Integer(t, 0, int(q.Prune()))
+	assert.Integer(t, 1, q.Status().FailedEmbeddings)
 }
 
 func TestDeletingDocumentClearsItsFailures(t *testing.T) {
@@ -173,16 +160,16 @@ func TestDeletingDocumentClearsItsFailures(t *testing.T) {
 	m := q.Embedder
 	m.Refuse("SYNOPSIS")
 	v := q.Service()
-	v.MustPushDocument(
+	q.PushDocument(
 		t.Context(),
 		"manual",
 		"manual.txt",
 		fixture.Read(systemConstant.LimitPath, "manual.txt"),
 		nil,
 	)
-	assert.Integer(t, 1, v.MustStatus().FailedEmbeddings)
-	deleted, e := v.DeleteDocument("manual", "manual.txt")
+	assert.Integer(t, 1, q.Status().FailedEmbeddings)
+	deleted, e := v.DeleteDocument(t.Context(), "manual", "manual.txt")
 	assert.NoError(t, e)
 	assert.True(t, deleted)
-	assert.Integer(t, 0, v.MustStatus().FailedEmbeddings)
+	assert.Integer(t, 0, q.Status().FailedEmbeddings)
 }

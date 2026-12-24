@@ -11,7 +11,7 @@ func (s *Server) listTags(
 	x context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
-	tags, e := s.service.ListTags()
+	tags, e := s.service.ListTags(x)
 
 	if e != nil {
 		return s.answer(x, e)

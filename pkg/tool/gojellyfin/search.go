@@ -8,7 +8,7 @@ import (
 func search(x *Context) *cobra.Command {
 	var types string
 	var page int
-	var perPage int
+	var pageSize int
 	result := &cobra.Command{
 		Use:   "search <term>",
 		Short: "Search items",
@@ -27,8 +27,8 @@ func search(x *Context) *cobra.Command {
 				p.Page = &page
 			}
 
-			if perPage > 0 {
-				p.PerPage = &perPage
+			if pageSize > 0 {
+				p.PageSize = &pageSize
 			}
 
 			x.Terminal.EmitValue(x.Client.SearchItems(c.Context(), p))
@@ -36,7 +36,7 @@ func search(x *Context) *cobra.Command {
 	}
 	result.Flags().StringVar(&types, "types", "", "comma-separated item types")
 	result.Flags().IntVar(&page, "page", 0, "result page")
-	result.Flags().IntVar(&perPage, "per-page", 0, "results per page")
+	result.Flags().IntVar(&pageSize, "page-size", 0, "results per page")
 
 	return result
 }

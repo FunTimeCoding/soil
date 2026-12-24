@@ -37,7 +37,7 @@ func Translate(
 			errorsConstant.Timeout,
 			host,
 			"",
-			errorsConstant.TimedOut,
+			errorsConstant.DeadlineExceeded,
 		)
 	}
 

@@ -29,7 +29,16 @@ func TestClientAnswersNoUsageAsAbsent(t *testing.T) {
 func TestClientReadsRecordedUsage(t *testing.T) {
 	s := base.New(t)
 	now := s.Store.Clock()()
-	s.Store.Store.SaveRateSnapshot(0, 20, time.Time{}, now.Add(24*time.Hour))
+	assert.NoError(
+		t,
+		s.Store.Store.SaveRateSnapshot(
+			t.Context(),
+			0,
+			20,
+			time.Time{},
+			now.Add(24*time.Hour),
+		),
+	)
 	r, found, e := s.Client().GetUsage(t.Context())
 	assert.NoError(t, e)
 	assert.True(t, found)

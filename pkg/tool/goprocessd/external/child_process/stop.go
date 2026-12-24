@@ -13,7 +13,7 @@ func (p *Process) Stop() error {
 		return nil
 	}
 
-	p.stoppedBySupervisor = true
+	p.supervisorStopped = true
 	e := terminateGroup(p.handle.Pid())
 
 	if e != nil && !Exited(e) {

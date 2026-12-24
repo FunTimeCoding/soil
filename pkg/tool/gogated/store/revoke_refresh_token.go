@@ -6,10 +6,10 @@ import (
 )
 
 func (s *Store) RevokeRefreshToken(
-	_ context.Context,
+	x context.Context,
 	requestIdentifier string,
 ) error {
-	return s.mapper.Model(refresh_token.Stub()).Where(
+	return s.database(x).Model(refresh_token.Stub()).Where(
 		"request_identifier = ?",
 		requestIdentifier,
 	).Update("active", false).Error

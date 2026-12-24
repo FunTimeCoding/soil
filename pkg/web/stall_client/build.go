@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/basic_transport"
 	"github.com/funtimecoding/soil/pkg/web/bearer_transport"
 	"github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/header_transport"
 	"github.com/funtimecoding/soil/pkg/web/observe_transport"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"github.com/funtimecoding/soil/pkg/web/trace_transport"
@@ -65,6 +66,10 @@ func (b *Builder) Build() *pool.Pool {
 
 	if b.bearer {
 		r = bearer_transport.New(b.token, r)
+	}
+
+	if len(b.headers) > 0 {
+		r = header_transport.New(b.headers, r)
 	}
 
 	if b.observer != nil {

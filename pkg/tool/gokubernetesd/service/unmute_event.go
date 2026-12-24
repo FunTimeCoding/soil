@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) UnmuteEvent(identifier uint) error {
-	return s.store.DeleteMuteRule(identifier)
+import "context"
+
+func (s *Service) UnmuteEvent(x context.Context, identifier uint) error {
+	return s.store.DeleteMuteRule(x, identifier)
 }

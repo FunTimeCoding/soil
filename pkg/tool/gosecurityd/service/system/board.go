@@ -2,6 +2,7 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/board_result"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
@@ -10,9 +11,10 @@ import (
 )
 
 func (s *Service) Board(
+	x context.Context,
 	selection *system_selection.Selection,
 ) (*board_result.Result, error) {
-	details, e := s.Selected(selection)
+	details, e := s.Selected(x, selection)
 
 	if e != nil {
 		return nil, e
@@ -46,8 +48,8 @@ func (s *Service) Board(
 		}
 
 		result.Kernels[v.KernelState]++
-		result.WithFix += v.Findings - v.NoFix
-		result.NoFix += v.NoFix
+		result.Fixable += v.Findings - v.NoFix
+		result.Unfixable += v.NoFix
 		result.Rows = append(result.Rows, v)
 	}
 

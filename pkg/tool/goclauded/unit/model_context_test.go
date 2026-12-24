@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -215,7 +214,7 @@ func TestTimelinePagination(t *testing.T) {
 		a.Announce(fmt.Sprintf("topic-%02d", i))
 	}
 
-	x := context.Background()
+	x := t.Context()
 	first, e := a.GeneratedClient.GetTimelineWithResponse(
 		x,
 		&client.GetTimelineParams{Limit: new(5), Offset: new(0)},

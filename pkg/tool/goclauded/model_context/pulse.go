@@ -28,6 +28,7 @@ func (s *Server) pulse(
 	}
 
 	if _, f := s.message.SendPulse(
+		x,
 		c.SessionIdentifier,
 		c.Callsign,
 		line,

@@ -7,7 +7,7 @@ func NewNode() *Node {
 		Status: description(
 			"proxmox_node_status",
 			"Node status, one series per observed status with value 1",
-			withStatus(constant.NodeLabels),
+			appendStatus(constant.NodeLabels),
 		),
 		Processor: description(
 			"proxmox_node_processor_ratio",
@@ -47,7 +47,7 @@ func NewNode() *Node {
 		Version: description(
 			"proxmox_node_version_info",
 			"Proxmox version of the node, always 1",
-			withLabel(
+			appendLabel(
 				constant.NodeLabels,
 				constant.ReleaseLabel,
 				constant.RepositoryLabel,

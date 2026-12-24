@@ -13,7 +13,7 @@ func (s *Server) GetCheck(
 		return s.checkPreview(x, r.Params.Session)
 	}
 
-	result, checkError := s.message.Check(r.Params.Session)
+	result, checkError := s.message.Check(x, r.Params.Session)
 
 	if checkError != nil {
 		return server.GetCheck500JSONResponse(*s.answer(x, checkError)), nil

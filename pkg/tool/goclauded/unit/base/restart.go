@@ -10,6 +10,7 @@ import (
 func (s *Server) Restart() {
 	s.t.Helper()
 	daemon.New(
+		s.t.Context(),
 		s.option,
 		logger.New(s.t.Context()),
 		s.Reporter,

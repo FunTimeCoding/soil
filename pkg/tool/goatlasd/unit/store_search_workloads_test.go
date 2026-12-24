@@ -15,7 +15,7 @@ func TestSearchWorkloadsMatchesPartOfName(t *testing.T) {
 	o.Save(constant.SourceKubernetes, "gitlab-runner", now)
 	o.Save(constant.SourceKubernetes, "gitlab", now)
 	o.Save(constant.SourceProcess, "goqueryd", now)
-	v, e := o.Store.SearchWorkloads("gitlab")
+	v, e := o.Store.SearchWorkloads(t.Context(), "gitlab")
 	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 	assert.String(t, "gitlab", v[0].Name)
@@ -27,7 +27,7 @@ func TestWorkloadsWithoutFilterCarriesEverything(t *testing.T) {
 	now := time.Now()
 	o.Save(constant.SourceKubernetes, "gitlab", now)
 	o.Save(constant.SourceProcess, "goqueryd", now)
-	v, e := o.Store.Workloads(workload_filter.New())
+	v, e := o.Store.Workloads(t.Context(), workload_filter.New())
 	assert.NoError(t, e)
 	assert.Count(t, 2, v)
 }
@@ -35,7 +35,7 @@ func TestWorkloadsWithoutFilterCarriesEverything(t *testing.T) {
 func TestSearchWorkloadsRefusesAbsentName(t *testing.T) {
 	o := store_tester.New(t)
 	o.Save(constant.SourceKubernetes, "gitlab", time.Now())
-	v, e := o.Store.SearchWorkloads("nowhere")
+	v, e := o.Store.SearchWorkloads(t.Context(), "nowhere")
 	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }

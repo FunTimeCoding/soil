@@ -30,6 +30,7 @@ func (s *Server) createSubmit(
 	}
 
 	result, e := s.service.RegisterClient(
+		r.Context(),
 		register_client.NewFleetRequest(
 			name,
 			redirectLocators,

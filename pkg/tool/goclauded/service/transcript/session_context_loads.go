@@ -9,7 +9,7 @@ func (s *Service) SessionContextLoads(
 	x context.Context,
 	sessionIdentifier string,
 ) ([]context_load.Load, error) {
-	loads, e := s.store.SessionContextLoads(sessionIdentifier)
+	loads, e := s.store.SessionContextLoads(x, sessionIdentifier)
 
 	if e != nil {
 		return nil, e

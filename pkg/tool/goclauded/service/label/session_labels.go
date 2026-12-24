@@ -1,11 +1,15 @@
 package label
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
+)
 
 func (s *Service) SessionLabels(
+	x context.Context,
 	sessionIdentifiers []string,
 ) (map[string][]label.Label, error) {
-	rows, e := s.store.SessionLabels(sessionIdentifiers)
+	rows, e := s.store.SessionLabels(x, sessionIdentifiers)
 
 	if e != nil {
 		return nil, e

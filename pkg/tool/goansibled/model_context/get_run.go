@@ -17,7 +17,7 @@ func (s *Server) getRun(
 		return response.Fail("id is required")
 	}
 
-	result, e := s.service.Find(identifier)
+	result, e := s.service.Find(x, identifier)
 
 	if e != nil {
 		return s.answer(x, e)

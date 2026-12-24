@@ -11,12 +11,12 @@ func (s *Spacing) trackBlocks(h *spacing_shape.Shape) {
 			s.blockStack = s.blockStack[:len(s.blockStack)-1]
 		}
 
-		if h.EndsWithBrace {
+		if h.OpensBlock {
 			s.blockStack = append(s.blockStack, true)
 		}
 
 		s.pendingControl = false
-	} else if strings.HasPrefix(h.Trimmed, "}") && h.EndsWithBrace {
+	} else if strings.HasPrefix(h.Trimmed, "}") && h.OpensBlock {
 		control := s.pendingControl
 
 		if len(s.blockStack) > 0 {
@@ -26,16 +26,16 @@ func (s *Spacing) trackBlocks(h *spacing_shape.Shape) {
 
 		s.blockStack = append(s.blockStack, control)
 		s.pendingControl = false
-	} else if h.EndsWithBrace {
+	} else if h.OpensBlock {
 		s.blockStack = append(s.blockStack, h.ControlStart || s.pendingControl)
 		s.pendingControl = false
 	} else if h.ControlStart {
 		s.pendingControl = true
 	} else if !h.Blank && !h.ClosingBrace && s.parenDepth == 0 {
-		pastContinues := strings.HasSuffix(h.PastTrimmed, "&&") ||
-			strings.HasSuffix(h.PastTrimmed, "||")
+		previousContinues := strings.HasSuffix(h.PreviousTrimmed, "&&") ||
+			strings.HasSuffix(h.PreviousTrimmed, "||")
 
-		if !s.pendingControl || !pastContinues {
+		if !s.pendingControl || !previousContinues {
 			s.pendingControl = false
 		}
 	}

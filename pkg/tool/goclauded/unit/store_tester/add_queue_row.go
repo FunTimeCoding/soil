@@ -10,7 +10,7 @@ func (o *Tester) AddQueueRow(
 	o.t.Helper()
 	assert.NoError(
 		o.t,
-		o.Store.Database().Exec(
+		o.Store.Database(o.t.Context()).Exec(
 			`INSERT INTO queue (callsign, kind, body, consumed, create_time)
 			VALUES (?, 'message', ?, 0, ?)`,
 			callsign,

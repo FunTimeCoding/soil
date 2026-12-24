@@ -9,7 +9,7 @@ import (
 func OpenIssue(key string) *issue.Issue {
 	r := issue.Raw(key)
 	r.Fields.Status = &jira.Status{
-		Name:           atlassianConstant.JiraToDo,
+		Name:           atlassianConstant.JiraNew,
 		StatusCategory: jira.StatusCategory{Key: "new"},
 	}
 

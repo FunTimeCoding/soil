@@ -45,14 +45,14 @@ func TestRetargetReferencesRewritesAfterMove(t *testing.T) {
 	)
 	assert.NoError(t, g)
 	assert.Count(t, 2, reports)
-	movedPlain, h := o.Service().GetMemory(p.Identifier)
+	movedPlain, h := o.Service().GetMemory(t.Context(), p.Identifier)
 	assert.NoError(t, h)
 	assert.String(
 		t,
 		"Read `pkg/bravo/service/run.go` first.",
 		movedPlain.Content,
 	)
-	movedBased, i := o.Service().GetMemory(b.Identifier)
+	movedBased, i := o.Service().GetMemory(t.Context(), b.Identifier)
 	assert.NoError(t, i)
 	assert.String(t, "See `service/run.go`.", movedBased.Content)
 	assert.String(t, "pkg/bravo", movedBased.Metadata[constant.BaseKey])
@@ -78,7 +78,7 @@ func TestRetargetReferencesDryRunWritesNothing(t *testing.T) {
 	assert.NoError(t, f)
 	assert.Count(t, 1, reports)
 	assert.String(t, "pkg/bravo/run.go", reports[0].Changes[0].New)
-	unchanged, g := o.Service().GetMemory(m.Identifier)
+	unchanged, g := o.Service().GetMemory(t.Context(), m.Identifier)
 	assert.NoError(t, g)
 	assert.String(t, "Read `pkg/alfa/run.go` first.", unchanged.Content)
 }

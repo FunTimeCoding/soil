@@ -15,13 +15,13 @@ func (s *Service) Refresh(x context.Context) []error {
 		v, e := s.readAlertmanager(x, i, result)
 
 		if e != nil {
-			result.Down = append(result.Down, i)
+			result.UnreachableInstances = append(result.UnreachableInstances, i)
 			errs = append(errs, e)
 
 			continue
 		}
 
-		if _, f := s.recorder.Observe(i, v, s.clock()); f != nil {
+		if _, f := s.recorder.Observe(x, i, v, s.clock()); f != nil {
 			errs = append(errs, f)
 		}
 	}
@@ -30,7 +30,10 @@ func (s *Service) Refresh(x context.Context) []error {
 		v, e := s.metric.Rules(x, i)
 
 		if e != nil {
-			result.RulesDown = append(result.RulesDown, i)
+			result.UnreachableRuleInstances = append(
+				result.UnreachableRuleInstances,
+				i,
+			)
 			errs = append(errs, e)
 
 			continue
@@ -50,8 +53,14 @@ func (s *Service) Refresh(x context.Context) []error {
 	s.mutex.Unlock()
 
 	if !previous.Read ||
-		!slices.Equal(previous.Down, result.Down) ||
-		!slices.Equal(previous.RulesDown, result.RulesDown) ||
+		!slices.Equal(
+			previous.UnreachableInstances,
+			result.UnreachableInstances,
+		) ||
+		!slices.Equal(
+			previous.UnreachableRuleInstances,
+			result.UnreachableRuleInstances,
+		) ||
 		!slices.EqualFunc(previous.Alerts, result.Alerts, sameAlert) ||
 		!slices.EqualFunc(previous.Pending, result.Pending, samePending) ||
 		!slices.EqualFunc(previous.Silences, result.Silences, sameSilence) {

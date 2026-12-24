@@ -1,16 +1,18 @@
 package session
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
 func (s *Service) deleteGate(
+	x context.Context,
 	identifier string,
 	confirm string,
 ) (*session.Session, error) {
-	r, found, e := s.store.FindSession(identifier)
+	r, found, e := s.store.FindSession(x, identifier)
 
 	if e != nil {
 		return nil, e
@@ -22,7 +24,7 @@ func (s *Service) deleteGate(
 		)
 	}
 
-	empty, f := s.EmptyRefusal(r)
+	empty, f := s.EmptyRefusal(x, r)
 
 	if f != nil {
 		return nil, f
@@ -38,7 +40,7 @@ func (s *Service) deleteGate(
 		)
 	}
 
-	if confirm != s.DeleteHash(identifier) {
+	if confirm != s.DeleteHash(x, identifier) {
 		return nil, refusal.New("confirmation does not match this session")
 	}
 

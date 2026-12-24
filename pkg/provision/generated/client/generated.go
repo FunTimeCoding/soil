@@ -94,7 +94,7 @@ type HostEventAction string
 
 // LastRun defines model for LastRun.
 type LastRun struct {
-	CreatedAt     time.Time `json:"created_at"`
+	CreateTime    time.Time `json:"create_time"`
 	Identifier    int       `json:"identifier"`
 	Scope         string    `json:"scope"`
 	Status        string    `json:"status"`
@@ -103,17 +103,16 @@ type LastRun struct {
 
 // Pause defines model for Pause.
 type Pause struct {
+	End    *time.Time `json:"end,omitempty"`
 	Reason string     `json:"reason"`
-	Since  time.Time  `json:"since"`
-	Until  *time.Time `json:"until,omitempty"`
+	Start  time.Time  `json:"start"`
 }
 
 // PauseRequest defines model for PauseRequest.
 type PauseRequest struct {
-	Reason string `json:"reason"`
-
-	// Until When the pause lifts itself, at most a day away; absent holds until resumed.
-	Until *time.Time `json:"until,omitempty"`
+	// End When the pause lifts itself, at most a day away; absent holds until resumed.
+	End    *time.Time `json:"end,omitempty"`
+	Reason string     `json:"reason"`
 }
 
 // Status defines model for Status.

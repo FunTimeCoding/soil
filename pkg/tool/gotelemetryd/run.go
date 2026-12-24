@@ -18,7 +18,7 @@ func Run(
 ) {
 	r := i.Reporter()
 	l := i.Logger()
-	d := daemon.New(o, l, r)
+	d := daemon.New(x, o, l, r)
 	defer d.Close()
 	lifecycle.New(l).WithServer(
 		server.New(

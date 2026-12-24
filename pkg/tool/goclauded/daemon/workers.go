@@ -11,5 +11,9 @@ func (d *Daemon) Workers() []face.Worker {
 
 	result = append(result, d.clocks...)
 
+	if d.seedWatcher != nil {
+		result = append(result, d.seedWatcher)
+	}
+
 	return append(result, d.observer, d.watcher)
 }

@@ -22,7 +22,7 @@ func (v *View) SubtreeLoad(
 	)
 
 	if v.full {
-		return load.Around(
+		return load.Reached(
 			directory,
 			v.Tags(directory),
 			reached,
@@ -52,7 +52,7 @@ func (v *View) SubtreeLoad(
 	}
 
 	if !own {
-		return load.Around(
+		return load.Reached(
 			directory,
 			v.Tags(directory),
 			reached,

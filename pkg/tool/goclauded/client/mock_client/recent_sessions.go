@@ -6,15 +6,28 @@ import (
 )
 
 func (c *Client) RecentSessions(
-	_ context.Context,
+	x context.Context,
 	limit int,
 ) ([]*target.Target, error) {
+	if e := x.Err(); e != nil {
+		return nil, e
+	}
+
 	c.mutex.Lock()
-	defer c.mutex.Unlock()
 
 	if c.Failure != nil {
+		c.mutex.Unlock()
+
 		return nil, c.Failure
 	}
 
-	return c.sessions[:min(limit, len(c.sessions))], nil
+	result := c.sessions[:min(limit, len(c.sessions))]
+	hook := c.readHook
+	c.mutex.Unlock()
+
+	if hook != nil {
+		hook()
+	}
+
+	return result, nil
 }

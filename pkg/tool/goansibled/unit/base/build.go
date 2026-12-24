@@ -11,6 +11,7 @@ func (s *Server) build() *daemon.Daemon {
 	s.t.Helper()
 	s.Registry = prometheus.NewRegistry()
 	result := daemon.New(
+		s.t.Context(),
 		s.Option,
 		logger.New(s.t.Context()),
 		s.Reporter,

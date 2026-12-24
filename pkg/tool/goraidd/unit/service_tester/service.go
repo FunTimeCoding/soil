@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	goraidparsedConstant "github.com/funtimecoding/soil/pkg/tool/goraidparsed/constant"
@@ -18,6 +19,7 @@ func (o *Tester) Service() *service.Service {
 
 	l := logger.New(o.t.Context())
 	d := relational.Open(l, "", o.litePath)
+	migrate.AutoMigrate(d)
 	o.t.Cleanup(func() { relational.CloseMapper(d) })
 	g := peer.New(
 		goraidparsedConstant.Identity.Name(),

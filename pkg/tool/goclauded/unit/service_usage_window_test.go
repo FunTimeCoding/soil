@@ -17,13 +17,14 @@ func TestUsageWindowNowRunsOnServiceClock(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Usage.RecordRateLimits(
+			t.Context(),
 			0,
 			20,
 			time.Time{},
 			usage_tester.Now().Add(24*time.Hour),
 		),
 	)
-	w := s.Usage.UsageWindow()
+	w := s.Usage.UsageWindow(t.Context())
 	assert.FatalNotNil(t, w)
 	assert.String(t, "2026-11-09T12:00:00Z", w.Now.UTC().Format(time.RFC3339))
 }

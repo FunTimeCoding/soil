@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"time"
 )
 
 func (s *Store) countImmediateQueue(
+	x context.Context,
 	sessionIdentifier string,
 	callsign string,
 	since time.Time,
@@ -14,7 +16,7 @@ func (s *Store) countImmediateQueue(
 	condition, arguments := sessionKeyMatch(sessionIdentifier, callsign)
 	var pushed int64
 
-	if e := s.database.Model(queue.Stub()).Where(
+	if e := s.database.WithContext(x).Model(queue.Stub()).Where(
 		condition,
 		arguments...,
 	).Where(
@@ -30,7 +32,7 @@ func (s *Store) countImmediateQueue(
 
 	var released int64
 
-	if e := s.database.Model(queue.Stub()).Where(
+	if e := s.database.WithContext(x).Model(queue.Stub()).Where(
 		condition,
 		arguments...,
 	).Where(

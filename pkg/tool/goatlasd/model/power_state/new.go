@@ -9,12 +9,12 @@ import (
 func New(
 	p *host.Host,
 	state string,
-	since time.Time,
-	seenAt time.Time,
+	startTime time.Time,
+	observeTime time.Time,
 ) *PowerState {
 	return &PowerState{
 		State:       state,
-		Since:       since,
-		Attribution: *attribution.New(p, seenAt),
+		StartTime:   startTime,
+		Attribution: *attribution.New(p, observeTime),
 	}
 }

@@ -5,6 +5,6 @@ type List struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Visibility  int    `json:"visibility"`
-	CreatedAt   string `json:"created_at"`
-	UpdatedAt   string `json:"updated_at"`
+	CreateTime  string `json:"created_at"`
+	UpdateTime  string `json:"updated_at"`
 }

@@ -1,8 +1,11 @@
 package relying_server
 
-import "github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
+)
 
-func (s *Server) record(u *signed_user.User) error {
+func (s *Server) record(_ context.Context, u *signed_user.User) error {
 	s.lock.Lock()
 	defer s.lock.Unlock()
 

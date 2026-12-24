@@ -22,7 +22,7 @@ func (s *Server) PostMark(
 		}
 	}
 
-	v, e := s.service.CreateMark(label, note)
+	v, e := s.service.CreateMark(x, label, note)
 
 	if validation.Is(e) {
 		return server.PostMark400JSONResponse(*error_response.New(e)), nil
@@ -32,5 +32,5 @@ func (s *Server) PostMark(
 		return server.PostMark500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.PostMark201JSONResponse(*toMark(*v)), nil
+	return server.PostMark201JSONResponse(*markResponse(*v)), nil
 }

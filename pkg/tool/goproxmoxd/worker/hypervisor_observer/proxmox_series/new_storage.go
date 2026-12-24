@@ -7,7 +7,7 @@ func NewStorage() *Storage {
 		Status: description(
 			"proxmox_storage_status",
 			"Storage status, one series per observed status with value 1",
-			withStatus(constant.StorageLabels),
+			appendStatus(constant.StorageLabels),
 		),
 		Used: description(
 			"proxmox_storage_used_bytes",

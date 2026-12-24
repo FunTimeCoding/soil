@@ -31,7 +31,7 @@ const (
 	RunnerPauseReason       = "a pause needs a reason"
 	RunnerPauseLongest      = 24 * time.Hour
 	RunnerPauseTooLong      = "a pause with an end lasts at most %s - leave the end out for a longer one"
-	RunnerPausePast         = "a pause cannot end in the past"
+	RunnerPauseExpired      = "a pause cannot end in the past"
 
 	RunnerStatus = "status"
 	RunnerLocal  = "local"
@@ -132,6 +132,7 @@ const (
 const (
 	LastSuccessMetric = "provision_last_success_timestamp_seconds"
 	LastSuccessHelp   = "Unix time a scope the loop runs last applied successfully, 0 when no success is kept"
+	LastSuccessWait   = 5 * time.Second
 	ScopeLabel        = "scope"
 	ScopeColumn       = "scope"
 )

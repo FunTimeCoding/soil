@@ -17,7 +17,7 @@ func (s *Service) FindLiterals(
 	name string,
 ) (*output.Results, *result.Literals, error) {
 	v := s.workspace.Refresh()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	all, set, e := v.DependentPackages(directory, packagePath)
 
 	if e != nil {

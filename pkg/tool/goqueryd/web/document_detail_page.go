@@ -13,7 +13,7 @@ func (s *Server) documentDetailPage(
 	q *http.Request,
 ) {
 	path := q.PathValue(constant.Path)
-	document, suggestions, e := s.service.GetDocument(path)
+	document, suggestions, e := s.service.GetDocument(q.Context(), path)
 
 	if not_found.Is(e) {
 		s.view.RenderStatusPage(

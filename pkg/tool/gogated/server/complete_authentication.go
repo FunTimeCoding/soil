@@ -34,6 +34,7 @@ func (s *Server) completeAuthentication(
 
 	authenticationTime := time.Now()
 	authenticationIdentifier, e := s.service.CreateAuthenticationSession(
+		r.Context(),
 		u.Identifier,
 		r.UserAgent(),
 		web.ClientAddress(r),
@@ -46,7 +47,7 @@ func (s *Server) completeAuthentication(
 		return
 	}
 
-	errors.Panic(s.service.DeleteLoginSession(session.Identifier))
+	errors.Panic(s.service.DeleteLoginSession(r.Context(), session.Identifier))
 	http.SetCookie(
 		w,
 		&http.Cookie{

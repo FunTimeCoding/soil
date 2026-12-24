@@ -20,7 +20,13 @@ func New(
 	l.LitePath = filepath.Join(t.TempDir(), "maintenance.db")
 	s := model_context_server.New(t, &l.Web, o...)
 	r := memory.New()
-	d := daemon.New(l, logger.New(t.Context()), r, mock_recorder.New())
+	d := daemon.New(
+		t.Context(),
+		l,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+	)
 	s.Mount(d)
 
 	return &Server{

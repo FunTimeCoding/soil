@@ -15,9 +15,7 @@ func (c *Client) Images(
 	result, _, e := c.client.ContainerRegistry.ListRegistryRepositoryTags(
 		project,
 		repository,
-		&gitlab.ListRegistryRepositoryTagsOptions{
-			PerPage: constant.PerPage1000,
-		},
+		&gitlab.ListRegistryRepositoryTagsOptions{PerPage: constant.PageLimit},
 		gitlab.WithContext(x),
 	)
 

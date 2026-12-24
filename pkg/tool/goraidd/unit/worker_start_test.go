@@ -19,11 +19,11 @@ func TestWorkerStartedBeforeLogCacheSyncsItOnArrival(t *testing.T) {
 	service_tester.WriteLogCache(o.LogCache, "20261024-201500.zevtc")
 	deadline := time.Now().Add(2 * time.Second)
 
-	for time.Now().Before(deadline) && len(s.Fights()) == 0 {
+	for time.Now().Before(deadline) && len(o.Fights()) == 0 {
 		time.Sleep(5 * time.Millisecond)
 	}
 
-	assert.Count(t, 1, s.Fights())
+	assert.Count(t, 1, o.Fights())
 }
 
 func TestWorkerClosesSafelyTwice(t *testing.T) {

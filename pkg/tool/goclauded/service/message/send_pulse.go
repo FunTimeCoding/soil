@@ -1,11 +1,13 @@
 package message
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 )
 
 func (s *Service) SendPulse(
+	x context.Context,
 	sessionIdentifier string,
 	fromName string,
 	body string,
@@ -23,35 +25,47 @@ func (s *Service) SendPulse(
 		}
 	}
 
-	if e := s.requireSession(sessionIdentifier); e != nil {
+	if e := s.requireSession(x, sessionIdentifier); e != nil {
 		return false, e
 	}
 
-	if e := s.store.SendPulse(sessionIdentifier, fromName, body); e != nil {
-		return false, e
-	}
+	var entry *queue.Entry
+	delivered := false
 
 	if fromName == "" {
-		callsign, e := s.store.SessionCallsign(sessionIdentifier)
+		callsign, g := s.store.SessionCallsign(x, sessionIdentifier)
 
-		if e != nil {
-			return false, e
+		if g != nil {
+			return false, g
 		}
 
 		if callsign != "" {
-			return s.pushDelivery(
-				queue.New(
-					sessionIdentifier,
-					callsign,
-					constant.QueuePulse,
-					body,
-				),
-				d,
+			entry = queue.New(
+				sessionIdentifier,
+				callsign,
+				constant.QueuePulse,
+				body,
 			)
+			var h error
+			delivered, h = s.prepare(x, entry, d)
+
+			if h != nil {
+				return false, h
+			}
 		}
+	}
+
+	if i := s.store.SendPulse(
+		x,
+		sessionIdentifier,
+		fromName,
+		body,
+		entry,
+	); i != nil {
+		return false, i
 	}
 
 	s.notify()
 
-	return false, nil
+	return delivered, nil
 }

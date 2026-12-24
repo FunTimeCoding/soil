@@ -9,9 +9,9 @@ import (
 func (o *Tester) Chain() *service.Service {
 	o.t.Helper()
 	v := o.Service()
-	_, e := v.CreateAuthority(server_tester.RootBody())
+	_, e := v.CreateAuthority(o.t.Context(), server_tester.RootBody())
 	assert.NoError(o.t, e)
-	_, f := v.CreateAuthority(server_tester.ClusterBody())
+	_, f := v.CreateAuthority(o.t.Context(), server_tester.ClusterBody())
 	assert.NoError(o.t, f)
 
 	return v

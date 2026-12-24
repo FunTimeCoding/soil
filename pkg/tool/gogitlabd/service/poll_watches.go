@@ -13,7 +13,7 @@ func (s *Service) PollWatches(x context.Context) []error {
 		return nil
 	}
 
-	all, e := s.store.All()
+	all, e := s.store.All(x)
 
 	if e != nil {
 		return []error{e}

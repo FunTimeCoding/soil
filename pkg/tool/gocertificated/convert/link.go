@@ -15,8 +15,8 @@ func Link(
 	result.Subject = c.Subject.String()
 	result.Issuer = c.Issuer.String()
 	result.Serial = c.SerialNumber.Text(constant.SerialBase)
-	result.NotBefore = c.NotBefore
-	result.NotAfter = c.NotAfter
+	result.Start = c.NotBefore
+	result.End = c.NotAfter
 	result.DaysLeft = int(c.NotAfter.Sub(now).Hours() / 24)
 	result.Host = host(c)
 	result.Fingerprint = fingerprint(c)

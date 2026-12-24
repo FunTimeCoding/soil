@@ -14,7 +14,7 @@ func (p *Protocol) NeedReload(
 ) bool {
 	var reached atomic.Bool
 	content := resourceContent(locator)
-	_, e := runWithin(
+	_, e := runBounded(
 		x,
 		p,
 		constant.ChromiumReloadCheck,

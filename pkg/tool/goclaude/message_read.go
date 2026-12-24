@@ -1,8 +1,8 @@
 package goclaude
 
 import (
-	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/tool/goclaude/command_context"
+	"github.com/funtimecoding/soil/pkg/unsigned_integers"
 	"github.com/spf13/cobra"
 )
 
@@ -20,7 +20,7 @@ func messageRead(c *command_context.Context) *cobra.Command {
 			for _, a := range arguments {
 				identifiers = append(
 					identifiers,
-					int(strings.MustToUnsignedInteger(a)),
+					int(unsigned_integers.MustParse(a)),
 				)
 			}
 

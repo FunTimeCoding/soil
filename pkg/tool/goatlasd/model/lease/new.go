@@ -13,7 +13,7 @@ func New(
 	hostname string,
 	reserved bool,
 	p *host.Host,
-	seenAt time.Time,
+	observeTime time.Time,
 ) *Lease {
 	return &Lease{
 		Source:          source,
@@ -21,6 +21,6 @@ func New(
 		Address:         address,
 		Hostname:        hostname,
 		Reserved:        reserved,
-		Attribution:     *attribution.New(p, seenAt),
+		Attribution:     *attribution.New(p, observeTime),
 	}
 }

@@ -1,6 +1,7 @@
 package expiry_observer
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/prometheus/client_golang/prometheus"
@@ -8,7 +9,7 @@ import (
 )
 
 type Observer struct {
-	live    func() ([]record.Record, error)
+	live    func(context.Context) ([]record.Record, error)
 	expiry  *prometheus.Desc
 	clock   *operation_clock.Clock
 	mutex   sync.Mutex

@@ -14,24 +14,24 @@ import (
 func TestEnrichSessionIndexesSearch(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("alfa", "alfa-slug")
-	s.Transcript.EnrichSession("alfa")
-	r, e := s.Index.Search("login bug", nil, 20)
+	s.Transcript.EnrichSession(t.Context(), "alfa")
+	r, e := s.Index.Search(t.Context(), "login bug", nil, 20)
 	assert.NoError(t, e)
 	assert.Integer(t, 1, len(r))
 	assert.String(t, "alfa", r[0].Session)
 }
 
-func TestCatchUpSearchIndexesAndDropsVanished(t *testing.T) {
+func TestBackfillIndexesAndDropsVanished(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("alfa", "alfa-slug")
 	s.WriteSessionFile("bravo", "bravo-slug")
-	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
-	r, e := s.Index.Search("login bug", nil, 20)
+	assert.Count(t, 0, s.Search.Backfill(t.Context()))
+	r, e := s.Index.Search(t.Context(), "login bug", nil, 20)
 	assert.NoError(t, e)
 	assert.Integer(t, 2, len(r))
 	system.Remove(filepath.Join(s.Harbor, "bravo.jsonl"))
-	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
-	r, e = s.Index.Search("login bug", nil, 20)
+	assert.Count(t, 0, s.Search.Backfill(t.Context()))
+	r, e = s.Index.Search(t.Context(), "login bug", nil, 20)
 	assert.NoError(t, e)
 	assert.Integer(t, 1, len(r))
 	assert.String(t, "alfa", r[0].Session)
@@ -50,8 +50,8 @@ func TestReadConversationTruncatesLongBlocks(t *testing.T) {
 		),
 		0644,
 	)
-	assert.Count(t, 0, s.Search.CatchUpSearch(t.Context()))
-	blocks, e := s.Search.ReadConversation("long", "w1", 0)
+	assert.Count(t, 0, s.Search.Backfill(t.Context()))
+	blocks, e := s.Search.ReadConversation(t.Context(), "long", "w1", 0)
 	assert.NoError(t, e)
 	assert.Integer(t, 1, len(blocks))
 	assert.String(
@@ -64,13 +64,17 @@ func TestReadConversationTruncatesLongBlocks(t *testing.T) {
 func TestDeletionResultCountsSearchEntries(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("doomed", "doomed-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	s.Transcript.EnrichSession("doomed")
-	r, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("doomed"))
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	s.Transcript.EnrichSession(t.Context(), "doomed")
+	r, e := s.Session.DeleteSession(
+		t.Context(),
+		"doomed",
+		s.Session.DeleteHash(t.Context(), "doomed"),
+	)
 	assert.NoError(t, e)
 	assert.Integer(t, 2, int(r.SearchEntries))
-	found, e := s.Index.Search("login bug", nil, 20)
+	found, e := s.Index.Search(t.Context(), "login bug", nil, 20)
 	assert.NoError(t, e)
 	assert.Integer(t, 0, len(found))
 }

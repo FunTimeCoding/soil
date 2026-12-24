@@ -12,10 +12,14 @@ import (
 func TestHybridSearchReturnsResults(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(t.Context(), s, o)
+	e := store_tester.EmbedPending(t.Context(), s.Store, o)
 	assert.NoError(t, e)
 	option := search_option.New("search pipeline", 10)
-	results, e := s.SearchHybrid(option, w.QueryVector(o, option.Query))
+	results, e := s.SearchHybrid(
+		t.Context(),
+		option,
+		w.QueryVector(o, option.Query),
+	)
 	assert.NoError(t, e)
 	assert.Greater(t, 0, len(results))
 }
@@ -23,11 +27,15 @@ func TestHybridSearchReturnsResults(t *testing.T) {
 func TestHybridSearchDiffersFromKeyword(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(t.Context(), s, o)
+	e := store_tester.EmbedPending(t.Context(), s.Store, o)
 	assert.NoError(t, e)
-	keyword := s.MustSearchKeyword("context resolution", 5, "", false, nil)
+	keyword := s.SearchKeyword("context resolution", 5, "", false, nil)
 	option := search_option.New("context resolution", 5)
-	hybrid, e := s.SearchHybrid(option, w.QueryVector(o, option.Query))
+	hybrid, e := s.SearchHybrid(
+		t.Context(),
+		option,
+		w.QueryVector(o, option.Query),
+	)
 	assert.NoError(t, e)
 
 	if len(keyword) > 1 && len(hybrid) > 1 {
@@ -45,19 +53,16 @@ func TestHybridSearchDiffersFromKeyword(t *testing.T) {
 func TestHybridSearchMetadataFilter(t *testing.T) {
 	w := store_tester.New(t)
 	s, o := w.Indexed()
-	e := store_tester.EmbedPending(t.Context(), s, o)
+	e := store_tester.EmbedPending(t.Context(), s.Store, o)
 	assert.NoError(t, e)
-	assert.NoError(
-		t,
-		s.SetMetadata(
-			"test",
-			"alfa.md",
-			map[string][]string{"scope": {"alfa"}},
-		),
-	)
+	s.SetMetadata("test", "alfa.md", map[string][]string{"scope": {"alfa"}})
 	option := search_option.New("search pipeline", 10)
 	option.Metadata = map[string]string{"scope": "alfa"}
-	results, f := s.SearchHybrid(option, w.QueryVector(o, option.Query))
+	results, f := s.SearchHybrid(
+		t.Context(),
+		option,
+		w.QueryVector(o, option.Query),
+	)
 	assert.NoError(t, f)
 	assert.Greater(t, 0, len(results))
 

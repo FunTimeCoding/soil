@@ -11,7 +11,7 @@ func (s *Strip) tickNodes() []gomponents.Node {
 	var result []gomponents.Node
 
 	for _, t := range time_tick.Ticks(s.start, s.end) {
-		x := fmt.Sprintf("%.1f", s.horizontal(t.At))
+		x := fmt.Sprintf("%.1f", s.horizontal(t.Time))
 		result = append(
 			result,
 			gomponents.El(

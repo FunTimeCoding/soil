@@ -17,7 +17,7 @@ func report(
 	faces *face.Set,
 	summaries *unclosed_resource.Summaries,
 ) *output.Results {
-	result := output.NewResultsWithDirectory(o.Root)
+	result := output.NewResults(o.Root)
 
 	for _, p := range loaded {
 		if reported[p.PkgPath] {

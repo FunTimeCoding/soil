@@ -14,7 +14,7 @@ func TestQueryFilter(t *testing.T) {
 		t,
 		`up{container="Charlie",namespace="Bravo",node="Alfa"}`,
 		query.Filter(
-			constant.Up,
+			constant.TargetHealth,
 			filter.New().Node(stringsConstant.UpperAlfa).Namespace(
 				stringsConstant.UpperBravo,
 			).Container(
@@ -25,7 +25,7 @@ func TestQueryFilter(t *testing.T) {
 }
 
 func TestNullFilter(t *testing.T) {
-	assert.String(t, "up", query.Filter(constant.Up, nil))
+	assert.String(t, "up", query.Filter(constant.TargetHealth, nil))
 }
 
 func TestSum(t *testing.T) {
@@ -59,7 +59,7 @@ func TestFilterLike(t *testing.T) {
 	assert.String(
 		t,
 		`up{instance=~"10.*"}`,
-		query.Filter(constant.Up, filter.New().InstanceLike("10.*")),
+		query.Filter(constant.TargetHealth, filter.New().InstanceLike("10.*")),
 	)
 }
 
@@ -81,7 +81,7 @@ func TestSumLabelReplace(t *testing.T) {
 		`sum by (owner) (label_replace(up{instance="Alfa"}, "owner", "$1", "namespace", "([^-]*)-.*"))`,
 		query.SumLabelReplace(
 			query.Filter(
-				constant.Up,
+				constant.TargetHealth,
 				filter.New().Instance(stringsConstant.UpperAlfa),
 			),
 			constant.NamespaceLabel,

@@ -15,7 +15,7 @@ func (s *Server) GetOversize(
 		collection = *r.Params.Collection
 	}
 
-	report, e := s.service.Oversize(collection)
+	report, e := s.service.Oversize(x, collection)
 
 	if e != nil {
 		return server.GetOversize500JSONResponse(*s.answer(x, e)), nil

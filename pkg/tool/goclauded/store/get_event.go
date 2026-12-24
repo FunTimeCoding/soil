@@ -1,20 +1,29 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 )
 
-func (s *Store) GetEvent(identifier uint) *event.Event {
-	var e event.Event
-	result := s.database.Where("identifier = ?", identifier).Limit(1).Find(&e)
-	errors.Panic(result.Error)
+func (s *Store) GetEvent(x context.Context, identifier uint) (*event.Event, error) {
+	var v event.Event
+	result := s.database.WithContext(x).Where("identifier = ?", identifier).Limit(
+		1,
+	).Find(
+		&v,
+	)
 
-	if result.RowsAffected == 0 {
-		return nil
+	if result.Error != nil || result.RowsAffected == 0 {
+		return nil, result.Error
 	}
 
-	e.Metadata = s.EventMetadata([]uint{identifier})[identifier]
+	metadata, e := s.EventMetadata(x, []uint{identifier})
 
-	return &e
+	if e != nil {
+		return nil, e
+	}
+
+	v.Metadata = metadata[identifier]
+
+	return &v, nil
 }

@@ -1,13 +1,15 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
 	"math"
 )
 
 func (s *Service) CollectionKeyFacets(
+	x context.Context,
 	collection string,
 	key string,
-) []result.Facet {
-	return s.store.CollectionFacets(collection, nil, math.MaxInt, key)
+) ([]result.Facet, error) {
+	return s.store.CollectionFacets(x, collection, nil, math.MaxInt, key)
 }

@@ -20,7 +20,7 @@ func (s *Server) UnsubscribeThread(
 		return response.Fail("callsign is required")
 	}
 
-	removed, e := s.service.Unsubscribe(a.Callsign, a.Root)
+	removed, e := s.service.Unsubscribe(x, a.Callsign, a.Root)
 
 	if e != nil {
 		return s.answer(x, e)

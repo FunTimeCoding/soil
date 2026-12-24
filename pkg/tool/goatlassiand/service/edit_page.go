@@ -22,7 +22,7 @@ func (s *Service) EditPage(
 		return nil, e
 	}
 
-	markdown := page.ToMarkdown(current.Raw.Body.Storage.Value)
+	markdown := page.Markdown(current.Raw.Body.Storage.Value)
 	newMarkdown, f := ReplaceUnique(markdown, oldText, newText)
 
 	if f != nil {
@@ -47,7 +47,7 @@ func (s *Service) EditPage(
 				y,
 				identifier,
 				title,
-				page.ToStorage(newMarkdown),
+				page.Storage(newMarkdown),
 				current.Raw.Version.Number+1,
 				message,
 				status,

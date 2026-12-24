@@ -6,7 +6,7 @@ type Player struct {
 	Profession      string         `json:"profession"`
 	Group           int            `json:"group"`
 	HasCommanderTag bool           `json:"hasCommanderTag"`
-	NotInSquad      bool           `json:"notInSquad"`
+	NonSquad        bool           `json:"notInSquad"`
 	TeamIdentifier  int            `json:"teamID"`
 	ActiveTimes     []int          `json:"activeTimes"`
 	DPSTargets      [][]Damage     `json:"dpsTargets"`

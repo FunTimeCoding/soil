@@ -20,7 +20,7 @@ func (s *Service) addParametersBody(
 	imports []string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	var paths []string
 
 	for _, a := range additions {
@@ -33,7 +33,7 @@ func (s *Service) addParametersBody(
 		return nil, e
 	}
 
-	if addsToFamily(all, additions) {
+	if widensInterface(all, additions) {
 		all, set, e = v.Whole(directory, paths...)
 
 		if e != nil {

@@ -1,6 +1,7 @@
 package whitelist
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
@@ -9,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 )
 
-func (s *Service) openProfile() (*sql.DB, bool, error) {
+func (s *Service) openProfile(x context.Context) (*sql.DB, bool, error) {
 	if s.profileDatabase == "" || !system.FileExists(s.profileDatabase) {
 		return nil, false, nil
 	}
@@ -17,7 +18,8 @@ func (s *Service) openProfile() (*sql.DB, bool, error) {
 	d := connection.NewForeign(s.profileDatabase)
 	var tables int
 
-	if e := d.QueryRow(
+	if e := d.QueryRowContext(
+		x,
 		relationalConstant.LiteTableExistsQuery,
 		constant.CookieTable,
 	).Scan(&tables); e != nil || tables == 0 {

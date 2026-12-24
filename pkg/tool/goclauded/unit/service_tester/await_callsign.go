@@ -3,7 +3,6 @@ package service_tester
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"time"
 )
 
@@ -11,13 +10,9 @@ func (o *Tester) AwaitCallsign(
 	x context.Context,
 	sessionIdentifier string,
 	since time.Time,
+	hold time.Duration,
 ) string {
-	callsign, e := o.Message.AwaitCallsign(
-		x,
-		sessionIdentifier,
-		since,
-		constant.ChannelHold,
-	)
+	callsign, e := o.Message.AwaitCallsign(x, sessionIdentifier, since, hold)
 	assert.NoError(o.t, e)
 
 	return callsign

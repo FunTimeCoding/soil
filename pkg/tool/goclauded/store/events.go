@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/event_query"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 )
 
-func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
-	g := s.database.Model(event.Stub())
+func (s *Store) Events(x context.Context, q *event_query.Query) ([]event.Event, error) {
+	g := s.database.WithContext(x).Model(event.Stub())
 
 	if start, started := q.Window().Start(); started {
 		g = g.Where("create_time >= ?", start)
@@ -40,7 +41,11 @@ func (s *Store) Events(q *event_query.Query) ([]event.Event, error) {
 		identifiers = append(identifiers, v.Identifier)
 	}
 
-	metadata := s.EventMetadata(identifiers)
+	metadata, f := s.EventMetadata(x, identifiers)
+
+	if f != nil {
+		return nil, f
+	}
 
 	for i := range result {
 		result[i].Metadata = metadata[result[i].Identifier]

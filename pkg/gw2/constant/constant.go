@@ -20,5 +20,5 @@ const (
 	ExceptionFile = "exception.json"
 	GuildFile     = "guild.json"
 
-	MatchUpStartHour = 20
+	MatchupStartHour = 20
 )

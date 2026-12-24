@@ -26,10 +26,15 @@ func (c *Client) PostHostCommand(
 	}
 
 	c.hostCommands = append(c.hostCommands, request)
-
-	return client.HostCommandRun{
+	result := client.HostCommandRun{
 		Identifier: len(c.hostCommands),
 		Status:     c.hostCommandStatus,
 		Hosts:      append([]client.HostCommandResult{}, c.hostResults...),
-	}, nil
+	}
+
+	if c.answered != nil {
+		c.answered()
+	}
+
+	return result, nil
 }

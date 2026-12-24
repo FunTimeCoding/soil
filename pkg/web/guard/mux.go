@@ -1,6 +1,7 @@
 package guard
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/face"
 	"net/http"
@@ -13,5 +14,5 @@ type Mux struct {
 	verifier      face.TokenVerifier
 	session       func(http.HandlerFunc) http.HandlerFunc
 	fresh         func(time.Duration, http.HandlerFunc) http.HandlerFunc
-	authenticated func(func(*signed_user.User) error)
+	authenticated func(func(context.Context, *signed_user.User) error)
 }

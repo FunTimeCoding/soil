@@ -22,7 +22,7 @@ func (p *Page) Editor(alert string) gomponents.Node {
 			Text(constant.Description, "Description", m.Description).
 			TextArea(constant.Content, "Content", m.Content).
 			Lines("16").
-			Beside(
+			Control(
 				load.New(
 					actionPath(m.Identifier, constant.OpenAction),
 					"Cancel",

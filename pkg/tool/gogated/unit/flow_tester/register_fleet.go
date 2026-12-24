@@ -8,6 +8,7 @@ import (
 func (o *Tester) RegisterFleet(redirectLocator string) *register_client.Response {
 	o.t.Helper()
 	result, e := o.server.Service().RegisterClient(
+		o.t.Context(),
 		register_client.NewFleetRequest("", []string{redirectLocator}, nil, nil),
 	)
 	assert.NoError(o.t, e)

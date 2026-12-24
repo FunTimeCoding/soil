@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
@@ -8,13 +9,15 @@ import (
 )
 
 func rewriteCitations(
+	x context.Context,
 	t *sql.Tx,
 	from string,
 	to string,
 	source string,
 	now string,
 ) ([]int64, error) {
-	rows, e := t.Query(
+	rows, e := t.QueryContext(
+		x,
 		`SELECT identifier, name, content, description FROM memory
 		WHERE is_active = 1 AND provenance_file = '' AND instr(content, ?) > 0`,
 		from,
@@ -49,7 +52,7 @@ func rewriteCitations(
 	for _, v := range citing {
 		v.Content = strings.ReplaceAll(v.Content, from, to)
 
-		if f := rewriteCitation(t, v, source, now); f != nil {
+		if f := rewriteCitation(x, t, v, source, now); f != nil {
 			return nil, f
 		}
 

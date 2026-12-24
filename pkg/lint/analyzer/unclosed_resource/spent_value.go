@@ -18,7 +18,7 @@ func spentValue(
 		var s *Summaries
 
 		return okay && assignedOnce(p, body, o) &&
-			s.closedBefore(p, body, r, o)
+			s.releasedEarlier(p, body, r, o)
 	case *ast.CallExpr:
 		return callee(p, v) != nil
 	}

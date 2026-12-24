@@ -38,7 +38,7 @@ func (s *Server) GetEntries(
 		f.Limit(*r.Params.Limit)
 	}
 
-	entries, e := s.service.Entries(f)
+	entries, e := s.service.Entries(x, f)
 
 	if validation.Is(e) {
 		return server.GetEntries400JSONResponse(*error_response.New(e)), nil
@@ -48,5 +48,5 @@ func (s *Server) GetEntries(
 		return server.GetEntries500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.GetEntries200JSONResponse(toResponse(entries)), nil
+	return server.GetEntries200JSONResponse(entryResponses(entries)), nil
 }

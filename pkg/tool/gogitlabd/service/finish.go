@@ -31,7 +31,7 @@ func (s *Service) finish(
 
 	s.pending.Retain(k.String(), nil)
 
-	if e := s.store.DeleteRequest(k); e != nil {
+	if e := s.store.DeleteRequest(context.WithoutCancel(x), k); e != nil {
 		result = append(result, e)
 	}
 

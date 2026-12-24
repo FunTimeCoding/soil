@@ -11,6 +11,7 @@ func (s *Server) passkeyDelete(
 	r *http.Request,
 ) {
 	if e := s.service.DeletePasskey(
+		r.Context(),
 		guard.Subject(r),
 		r.PathValue(constant.IdentifierParameter),
 	); e != nil {

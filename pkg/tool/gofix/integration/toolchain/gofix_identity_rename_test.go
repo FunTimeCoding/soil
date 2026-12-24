@@ -16,7 +16,7 @@ import (
 func TestRenameMovesFileNamedForIdentity(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.RenamedIdentity()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./..."), r)
 	fix_tester.New(t).Result(
 		fix_tester.Applied(r.Entries),
@@ -43,7 +43,7 @@ func TestRenameRealignsDeclarationBlock(t *testing.T) {
 	directory := m.RenamedIdentity()
 	m.RunDefault(
 		m.Options(directory, false, false, "./..."),
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,
@@ -55,7 +55,7 @@ func TestRenameRealignsDeclarationBlock(t *testing.T) {
 func TestRenameKeepsFileWhoseNameIsTaken(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.RenamedIdentityTaken()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./..."), r)
 	fix_tester.New(t).Result(
 		fix_tester.Blocked(r.Entries),
@@ -86,7 +86,7 @@ func TestRenameDiffShowsMoveWithoutWriting(t *testing.T) {
 		func() {
 			m.RunDefault(
 				m.Options(directory, true, false, "./..."),
-				output.NewResultsWithDirectory(directory),
+				output.NewResults(directory),
 			)
 		},
 	)

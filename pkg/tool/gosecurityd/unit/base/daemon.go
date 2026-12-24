@@ -14,6 +14,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 	}
 
 	s.daemon = daemon.New(
+		s.t.Context(),
 		s.option,
 		logger.New(s.t.Context()),
 		s.Reporter,

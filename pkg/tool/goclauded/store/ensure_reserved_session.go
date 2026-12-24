@@ -1,18 +1,25 @@
 package store
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/ensure_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
 func (s *Store) EnsureReservedSession(
+	x context.Context,
 	identifier string,
 	reserved string,
 ) (*ensure_result.Result, error) {
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 	var i session.Session
-	result := s.database.Where("identifier = ?", identifier).Limit(1).Find(&i)
+	result := s.database.WithContext(x).Where("identifier = ?", identifier).Limit(
+		1,
+	).Find(
+		&i,
+	)
 
 	if result.Error != nil {
 		return nil, result.Error
@@ -21,13 +28,13 @@ func (s *Store) EnsureReservedSession(
 	if result.RowsAffected > 0 {
 		previousLastSeen := i.LastSeen
 
-		if e := s.database.Model(&i).Updates(
+		if e := s.database.WithContext(x).Model(&i).Updates(
 			map[string]any{
-				"last_seen":     s.clock(),
-				"turn_count":    i.TurnCount + 1,
-				"timed_out":     "",
-				"close_time":    nil,
-				"closed_reason": "",
+				"last_seen":                s.clock(),
+				"turn_count":               i.TurnCount + 1,
+				constant.TimeoutKindColumn: "",
+				"close_time":               nil,
+				"closed_reason":            "",
 			},
 		).Error; e != nil {
 			return nil, e
@@ -39,7 +46,7 @@ func (s *Store) EnsureReservedSession(
 		), nil
 	}
 
-	name, e := s.newSessionName(reserved)
+	name, e := s.newSessionName(x, reserved)
 
 	if e != nil {
 		return nil, e
@@ -49,7 +56,7 @@ func (s *Store) EnsureReservedSession(
 		return ensure_result.Stub(), nil
 	}
 
-	if f := s.database.Create(
+	if f := s.database.WithContext(x).Create(
 		session.NewRegistered(identifier, name, s.clock()),
 	).Error; f != nil {
 		return nil, f

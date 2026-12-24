@@ -15,7 +15,7 @@ func TestUnkeyedRowStillReachesItsCallsignHolder(t *testing.T) {
 		"written before the backfill",
 		"2026-09-02 10:00:00+00:00",
 	)
-	drained, e := s.Store.DrainQueue("holder", "Jade")
+	drained, e := s.Store.DrainQueue(t.Context(), "holder", "Jade")
 	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.String(t, "written before the backfill", drained[0].Body)
@@ -29,7 +29,7 @@ func TestUnkeyedRowIsNotReachedWithoutCallsign(t *testing.T) {
 		"written before the backfill",
 		"2026-09-02 10:00:00+00:00",
 	)
-	drained, e := s.Store.DrainQueue("holder", "")
+	drained, e := s.Store.DrainQueue(t.Context(), "holder", "")
 	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 }
@@ -40,6 +40,7 @@ func TestKeyedRowIsNeverReachedByFallback(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.PushQueue(
+			t.Context(),
 			"first",
 			"Frost",
 			constant.QueueMessage,
@@ -47,7 +48,7 @@ func TestKeyedRowIsNeverReachedByFallback(t *testing.T) {
 		),
 	)
 	s.AddSession("second", "Frost", "Frost", "2026-09-08 10:00:00+00:00")
-	drained, e := s.Store.DrainQueue("second", "Frost")
+	drained, e := s.Store.DrainQueue(t.Context(), "second", "Frost")
 	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 }
@@ -58,9 +59,14 @@ func TestUnkeyedPendingEntryIsRetractedByCallsign(t *testing.T) {
 	s.AddQueueRow("Jade", "a stale prompt", "2026-09-02 10:00:00+00:00")
 	assert.NoError(
 		t,
-		s.Store.DeletePendingQueue("holder", "Jade", constant.QueueMessage),
+		s.Store.DeletePendingQueue(
+			t.Context(),
+			"holder",
+			"Jade",
+			constant.QueueMessage,
+		),
 	)
-	drained, e := s.Store.DrainQueue("holder", "Jade")
+	drained, e := s.Store.DrainQueue(t.Context(), "holder", "Jade")
 	assert.NoError(t, e)
 	assert.Count(t, 0, drained)
 }

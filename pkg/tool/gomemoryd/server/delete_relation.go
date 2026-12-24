@@ -12,6 +12,7 @@ func (s *Server) DeleteRelation(
 	r server.DeleteRelationRequestObject,
 ) (server.DeleteRelationResponseObject, error) {
 	removed, e := s.service.DeleteRelation(
+		x,
 		r.Params.SourceIdentifier,
 		r.Params.TargetIdentifier,
 	)

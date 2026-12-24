@@ -25,7 +25,7 @@ func Decide(
 
 	name := band.PowerStateName(state)
 
-	if state == bandConstant.PowerOffSoftGraceful ||
+	if state == bandConstant.PowerStopGraceful ||
 		state == bandConstant.PowerResetGraceful {
 		hard, f := requestedState(operation, true)
 

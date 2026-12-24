@@ -24,7 +24,7 @@ func TestAlertmanagerLinkFollowsConnection(t *testing.T) {
 		t,
 		join.Empty(
 			"http://127.0.0.1:",
-			integers.ToString(port),
+			integers.Format(port),
 			"/#/silences/Alfa",
 		),
 		silence_tester.Link(t.Context(), t, alertmanager_tester.New(t, s.URL)),
@@ -58,7 +58,7 @@ func TestPrometheusGraphLinkFollowsConnection(t *testing.T) {
 	assert.String(
 		t,
 		"http://127.0.0.1:9090/graph?g0.expr=up",
-		p.GraphLink(constant.Up),
+		p.GraphLink(constant.TargetHealth),
 	)
 }
 
@@ -75,6 +75,6 @@ func TestPrometheusGraphLinkUsesLinkEndpoint(t *testing.T) {
 	assert.String(
 		t,
 		"https://prometheus.example/graph?g0.expr=up",
-		p.GraphLink(constant.Up),
+		p.GraphLink(constant.TargetHealth),
 	)
 }

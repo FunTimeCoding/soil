@@ -1,17 +1,18 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 )
 
-func (s *Service) checkPredecessor(serial string) error {
+func (s *Service) checkPredecessor(x context.Context, serial string) error {
 	if serial == "" {
 		return nil
 	}
 
-	predecessor, e := s.store.Certificate(serial)
+	predecessor, e := s.store.Certificate(x, serial)
 
 	if not_found.Is(e) {
 		return validation.New(constant.ReplacesUnknown, serial)
@@ -25,7 +26,7 @@ func (s *Service) checkPredecessor(serial string) error {
 		return validation.New(constant.ReplacesAuthority, serial)
 	}
 
-	successor, f := s.store.Successor(serial)
+	successor, f := s.store.Successor(x, serial)
 
 	if f != nil {
 		return f

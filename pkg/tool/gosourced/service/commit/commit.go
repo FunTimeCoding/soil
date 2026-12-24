@@ -56,7 +56,7 @@ func (s *Service) commit(
 		return r, nil
 	}
 
-	refused := output.NewResultsWithDirectory(directory)
+	refused := output.NewResults(directory)
 
 	for _, path := range changed {
 		refused.AddConcern(

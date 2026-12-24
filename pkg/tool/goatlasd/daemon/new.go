@@ -1,7 +1,7 @@
 package daemon
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
@@ -11,12 +11,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric/dependency_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric/power_state_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/dependency"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/store"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/types/dependency_filter"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/worker/source_observer"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
@@ -24,6 +28,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Atlas,
 	l *logger.Logger,
 	r face.Reporter,
@@ -31,7 +36,7 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	n := o.Netbox()
 	ng := peer.New(gonetboxdConstant.Identity.Name(), n.Address(), n, l, r)
 	k := o.Kubernetes()
@@ -71,8 +76,13 @@ func New(
 		o.Retention,
 		m,
 	)
-	errors.Panic(result.service.RestorePowerStates())
-	errors.Panic(result.service.RestoreDependencies())
+	result.powerStates = power_state_collector.New(result.service.PowerStates)
+	result.dependencies = dependency_collector.New(
+		func(y context.Context) ([]*dependency.Dependency, error) {
+			return result.service.Dependencies(y, dependency_filter.New())
+		},
+	)
+	y.MustRegister(result.powerStates, result.dependencies)
 
 	if o.Dependency != nil {
 		result.addDependency(o)

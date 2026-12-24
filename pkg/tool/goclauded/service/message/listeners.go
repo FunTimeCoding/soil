@@ -1,13 +1,14 @@
 package message
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"slices"
 )
 
-func (s *Service) listeners(name string) ([]*session.Session, error) {
-	sessions, e := s.store.ListSessions()
+func (s *Service) listeners(x context.Context, name string) ([]*session.Session, error) {
+	sessions, e := s.store.ListSessions(x)
 
 	if e != nil {
 		return nil, e
@@ -22,13 +23,13 @@ func (s *Service) listeners(name string) ([]*session.Session, error) {
 			continue
 		}
 
-		values, f := s.store.GetLabel(v.Identifier, constant.BroadcastLabel)
+		values, f := s.store.GetLabel(x, v.Identifier, constant.BroadcastLabel)
 
 		if f != nil {
 			return nil, f
 		}
 
-		if slices.Contains(values, constant.BroadcastOff) {
+		if slices.Contains(values, constant.BroadcastDisabled) {
 			continue
 		}
 

@@ -15,7 +15,7 @@ func (s *Server) renderConversations(
 ) {
 	query := q.URL.Query().Get(constant.QueryField)
 	kinds := searchKinds(q)
-	sidebar, e := s.conversationSidebarNode(query, kinds, current)
+	sidebar, e := s.conversationSidebarNode(q.Context(), query, kinds, current)
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

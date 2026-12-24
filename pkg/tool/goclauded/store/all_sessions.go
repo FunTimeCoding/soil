@@ -1,13 +1,17 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+)
 
 func (s *Store) AllSessions(
+	x context.Context,
 	limit int,
 	offset int,
 ) ([]session.Session, error) {
 	var result []session.Session
-	q := s.database.Order("last_seen DESC")
+	q := s.database.WithContext(x).Order("last_seen DESC")
 
 	if limit > 0 {
 		q = q.Limit(limit)

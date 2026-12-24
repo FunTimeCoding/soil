@@ -21,7 +21,7 @@ func recordedResolver(
 		d.AddPath(clean)
 
 		if escapes(clean, siblings) {
-			d.Outside = true
+			d.Escaped = true
 		}
 	}
 	under := func(directory string) {

@@ -9,7 +9,13 @@ func (o *Tester) Pulse(
 	sessionIdentifier string,
 	d constant.Delivery,
 ) bool {
-	delivered, e := o.Message.SendPulse(sessionIdentifier, "", "news", d)
+	delivered, e := o.Message.SendPulse(
+		o.t.Context(),
+		sessionIdentifier,
+		"",
+		"news",
+		d,
+	)
 	assert.NoError(o.t, e)
 
 	return delivered

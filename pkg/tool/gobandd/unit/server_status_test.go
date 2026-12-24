@@ -13,8 +13,8 @@ func TestStatusReportsPowerAndOperationsOffered(t *testing.T) {
 	s.Alfa().SetPower(
 		bandConstant.PowerRunning,
 		bandConstant.PowerCycle,
-		bandConstant.PowerOffSoft,
-		bandConstant.PowerOffSoftGraceful,
+		bandConstant.PowerStop,
+		bandConstant.PowerStopGraceful,
 	)
 	r, e := s.GeneratedClient().GetStatusWithResponse(
 		t.Context(),

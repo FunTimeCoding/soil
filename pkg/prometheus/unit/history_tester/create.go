@@ -14,6 +14,7 @@ func (o *Tester) Create(count int) {
 		assert.NoError(
 			o.t,
 			o.Store.Create(
+				o.t.Context(),
 				record.Record{
 					Fingerprint: fmt.Sprintf("fingerprint-%d", i),
 					Name:        "HypervisorUnreachable",

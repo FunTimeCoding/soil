@@ -1,9 +1,12 @@
 package system
 
-import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
+)
 
-func (s *Service) Details() ([]*system_result.Detail, error) {
-	systems, e := s.store.Systems()
+func (s *Service) Details(x context.Context) ([]*system_result.Detail, error) {
+	systems, e := s.store.Systems(x)
 
 	if e != nil {
 		return nil, e
@@ -12,7 +15,7 @@ func (s *Service) Details() ([]*system_result.Detail, error) {
 	result := make([]*system_result.Detail, 0, len(systems))
 
 	for i := range systems {
-		d, f := s.assess(&systems[i])
+		d, f := s.assess(x, &systems[i])
 
 		if f != nil {
 			return nil, f

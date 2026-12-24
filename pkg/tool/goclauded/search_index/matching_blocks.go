@@ -1,12 +1,14 @@
 package search_index
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"strings"
 )
 
-func (x *Index) MatchingBlocks(
+func (i *Index) MatchingBlocks(
+	x context.Context,
 	session string,
 	query string,
 	kinds []string,
@@ -22,7 +24,8 @@ func (x *Index) MatchingBlocks(
 			arguments = append(arguments, kind)
 		}
 
-		rows, e := x.database.Query(
+		rows, e := i.database.QueryContext(
+			x,
 			fmt.Sprintf(
 				`SELECT b.identifier
 				FROM block_text JOIN block b ON b.rowid = block_text.rowid
@@ -41,7 +44,7 @@ func (x *Index) MatchingBlocks(
 			var identifier string
 
 			if f := rows.Scan(&identifier); f != nil {
-				errors.PanicClose(rows)
+				errors.LogClose(rows)
 
 				return nil, f
 			}
@@ -49,7 +52,7 @@ func (x *Index) MatchingBlocks(
 			result[identifier] = true
 		}
 
-		errors.PanicClose(rows)
+		errors.LogClose(rows)
 
 		if f := rows.Err(); f != nil {
 			return nil, f

@@ -2,8 +2,8 @@ package finding_observer
 
 import "context"
 
-func (o *Observer) tick(context.Context) []error {
-	findings, e := o.findings()
+func (o *Observer) tick(x context.Context) []error {
+	findings, e := o.findings(x)
 
 	if e != nil {
 		return []error{e}

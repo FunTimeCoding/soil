@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/chunk"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/types/chunk_preview"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Service) Preview(
+	x context.Context,
 	path string,
 	body string,
 ) *chunk_preview.Preview {

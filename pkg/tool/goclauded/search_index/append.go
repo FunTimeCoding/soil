@@ -1,10 +1,14 @@
 package search_index
 
-func (x *Index) Append(
+import "context"
+
+func (i *Index) Append(
+	x context.Context,
 	session string,
 	path string,
-) {
-	x.mutex.Lock()
-	defer x.mutex.Unlock()
-	x.appendFile(session, path)
+) error {
+	i.mutex.Lock()
+	defer i.mutex.Unlock()
+
+	return i.appendFile(x, session, path)
 }

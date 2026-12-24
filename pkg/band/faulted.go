@@ -25,7 +25,7 @@ func faulted(
 		return conflict.Format("%s", text)
 	case constant.FaultQuotaLimit,
 		constant.FaultEndpointUnavailable,
-		constant.FaultTimedOut:
+		constant.FaultTimeout:
 
 		return unavailable.Format("%s", text)
 	}

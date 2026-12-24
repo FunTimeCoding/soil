@@ -10,6 +10,8 @@ const (
 	FixtureToolUseIdentifier = "alfa"
 )
 
+const FixtureInspectionRepository = "repository"
+
 var FixtureRestrictions = []restriction.Restriction{
 	{
 		Package:         "example/fakegorm",

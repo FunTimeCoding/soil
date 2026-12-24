@@ -13,7 +13,7 @@ func (s *Server) delete(
 	identifier, e := queryIdentifier(r)
 
 	if e == nil {
-		e = s.service.Delete(identifier)
+		e = s.service.Delete(r.Context(), identifier)
 	}
 
 	if e != nil {

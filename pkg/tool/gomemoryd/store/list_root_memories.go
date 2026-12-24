@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+)
 
 func (s *Store) ListRootMemories(
+	x context.Context,
 	memoryType string,
 	tag string,
 	scope string,
@@ -10,5 +14,5 @@ func (s *Store) ListRootMemories(
 ) ([]memory_record.MemorySummary, error) {
 	roots := true
 
-	return s.queryMemories(memoryType, tag, scope, activeOnly, &roots)
+	return s.queryMemories(x, memoryType, tag, scope, activeOnly, &roots)
 }

@@ -46,7 +46,7 @@ func TestSignInAsksForProfileWithNonceAndChallenge(t *testing.T) {
 }
 
 func TestClientRefusesTokenWithoutItsNonce(t *testing.T) {
-	back := authentication_tester.New(t, identity_server.SkipNonce()).Authenticate(
+	back := authentication_tester.New(t, identity_server.WithSkipNonce()).Authenticate(
 		"",
 	)
 	assert.Integer(t, http.StatusUnauthorized, back.Status)

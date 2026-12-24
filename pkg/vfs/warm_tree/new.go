@@ -5,7 +5,10 @@ import (
 	"path/filepath"
 )
 
-func New(root string) *Tree {
+func New(
+	root string,
+	o ...Option,
+) *Tree {
 	result := &Tree{
 		root:     filepath.Clean(root),
 		entries:  make(map[string]*tree_entry.Entry),
@@ -13,6 +16,10 @@ func New(root string) *Tree {
 		content:  make(map[string][]byte),
 	}
 	result.Refresh()
+
+	for _, p := range o {
+		p(result)
+	}
 
 	return result
 }

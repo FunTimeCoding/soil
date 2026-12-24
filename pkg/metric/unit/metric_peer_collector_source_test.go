@@ -40,7 +40,7 @@ func TestPeerCollectorReadsAndClaimsSourcedPeer(t *testing.T) {
 		1,
 		metric_tester.New(t).Sample(
 			r,
-			constant.PeerUpMetric,
+			constant.PeerReachableMetric,
 			map[string]string{"peer": "charlie"},
 		),
 	)

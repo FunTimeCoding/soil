@@ -14,7 +14,7 @@ func (s *Service) SampleBluetooth(x context.Context) []error {
 		return nil
 	}
 
-	if f := s.recordChanges(constant.BluetoothKind, devices); f != nil {
+	if f := s.recordChanges(x, constant.BluetoothKind, devices); f != nil {
 		return []error{f}
 	}
 

@@ -23,7 +23,7 @@ func (s *Server) sessionStatus(
 		return response.Fail(constant.SessionUnknown)
 	}
 
-	d, f := s.roster.CallsignSession(c.Callsign)
+	d, f := s.roster.CallsignSession(x, c.Callsign)
 
 	if f != nil {
 		return s.answer(x, f)

@@ -14,7 +14,7 @@ func LogPath(
 	home string,
 	directory string,
 ) string {
-	if !soilRuntime.RunningFromBinary() {
+	if soilRuntime.TemporaryBuild() {
 		return filepath.Join(
 			directory,
 			systemConstant.Temporary,

@@ -6,6 +6,10 @@ const (
 	ModelContextGreetTool     = "greet"
 	ModelContextNameParameter = "name"
 	ModelContextTestToken     = "alfa"
+
+	ModelContextConfigurationFile = ".mcp.json"
+	ExpansionDefault              = ":-"
+
 	ModelContextToolPrefix    = "mcp__"
 	ModelContextToolSeparator = "__"
 )

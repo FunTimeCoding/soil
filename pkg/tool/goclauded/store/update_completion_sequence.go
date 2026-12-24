@@ -1,16 +1,20 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+)
 
 func (s *Store) UpdateCompletionSequence(
+	x context.Context,
 	identifier uint,
 	sequence int,
-) {
-	s.database.Model(completion.Stub()).Where(
+) error {
+	return s.database.WithContext(x).Model(completion.Stub()).Where(
 		"identifier = ?",
 		identifier,
 	).Update(
 		"sequence",
 		sequence,
-	)
+	).Error
 }

@@ -44,7 +44,7 @@ func (s *Server) entries(
 		f.End(t)
 	}
 
-	entries, e := s.service.Entries(f)
+	entries, e := s.service.Entries(r.Context(), f)
 	errors.Panic(e)
 	table := entry_page.Table(entries)
 

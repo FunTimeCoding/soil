@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/console"
 	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester"
@@ -17,7 +17,7 @@ func printNotation(x context.Context) {
 	console.Line("=== raw /json ===")
 	r := requester.New(
 		locator.New(environment.Required(constant.ChromiumHostEnvironment)).Port(
-			strings.MustToInteger(
+			integers.MustParse(
 				environment.Required(constant.ChromiumPortEnvironment),
 			),
 		).Insecure(),

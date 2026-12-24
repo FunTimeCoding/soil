@@ -12,14 +12,14 @@ func (c *Client) AnnouncePowerState(
 	x context.Context,
 	host string,
 	state string,
-	since time.Time,
+	startTime time.Time,
 ) error {
 	r, e := c.client.AnnouncePowerStateWithResponse(
 		x,
 		host,
 		client.AnnouncePowerStateJSONRequestBody{
-			State: client.PowerStateAnnouncementState(state),
-			Since: since,
+			State:     client.PowerStateAnnouncementState(state),
+			StartTime: startTime,
 		},
 	)
 

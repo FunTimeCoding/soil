@@ -6,9 +6,9 @@ import (
 )
 
 func (s *Store) DeleteRefreshTokenSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 ) error {
-	return s.mapper.Where("signature = ?", signature).
+	return s.database(x).Where("signature = ?", signature).
 		Delete(refresh_token.Stub()).Error
 }

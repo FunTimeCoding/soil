@@ -9,7 +9,7 @@ func New(v *github.WorkflowJob) *Job {
 		Status:     v.GetStatus(),
 		Conclusion: v.GetConclusion(),
 		Hash:       v.GetHeadSHA(),
-		CreatedAt:  v.CreatedAt.Time,
+		CreateTime: v.CreatedAt.Time,
 		Raw:        v,
 	}
 }

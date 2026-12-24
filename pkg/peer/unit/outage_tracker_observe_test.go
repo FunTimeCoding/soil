@@ -16,22 +16,22 @@ func TestObserveClassifiesTransportFailure(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	e := r.Observe("sentry", syscall.ECONNREFUSED)
 	assert.FatalNotNil(t, e)
-	assert.True(t, e.Down)
+	assert.True(t, e.Unreachable)
 	assert.String(t, "connection refused", e.Reason)
 	assert.Nil(t, r.Observe("sentry", syscall.ECONNREFUSED))
 	up := r.Observe("sentry", nil)
 	assert.FatalNotNil(t, up)
-	assert.False(t, up.Down)
+	assert.False(t, up.Unreachable)
 }
 
 func TestObserveIgnoresNonTransportErrors(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	assert.Nil(t, r.Observe("sentry", not_found.New("issue", "GO-1")))
-	down, _ := r.Down("sentry")
+	down, _ := r.Unreachable("sentry")
 	assert.False(t, down)
 	r.Fail("sentry", errorsConstant.Refused)
 	assert.Nil(t, r.Observe("sentry", not_found.New("issue", "GO-1")))
-	down, _ = r.Down("sentry")
+	down, _ = r.Unreachable("sentry")
 	assert.True(t, down)
 }
 
@@ -49,7 +49,7 @@ func TestTriageHandsBackWhatIsNotOutage(t *testing.T) {
 	assert.True(t, back == refused)
 	up, clean := r.Triage("sentry", nil)
 	assert.FatalNotNil(t, up)
-	assert.False(t, up.Down)
+	assert.False(t, up.Unreachable)
 	assert.NoError(t, clean)
 }
 
@@ -63,7 +63,7 @@ func TestTriageHandsBackRemediableOverItsConnectionCause(t *testing.T) {
 	none, back := r.Triage("sentry", e)
 	assert.Nil(t, none)
 	assert.True(t, back == error(e))
-	down, _ := r.Down("sentry")
+	down, _ := r.Unreachable("sentry")
 	assert.False(t, down)
 }
 
@@ -86,8 +86,8 @@ func TestHandleLogsOutageOnceAndEachRefusalOncePerReason(t *testing.T) {
 	handle(not_found.New("issue", "GO-2"))
 	handle(nil)
 	assert.Count(t, 2, crossed)
-	assert.True(t, crossed[0].Down)
-	assert.False(t, crossed[1].Down)
+	assert.True(t, crossed[0].Unreachable)
+	assert.False(t, crossed[1].Unreachable)
 	assert.Count(t, 2, refused)
 	assert.StringContains(t, "GO-1", refused[0].Error())
 	assert.StringContains(t, "GO-2", refused[1].Error())

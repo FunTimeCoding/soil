@@ -1,7 +1,7 @@
 package environment
 
-import "github.com/funtimecoding/soil/pkg/strings"
+import "github.com/funtimecoding/soil/pkg/integers"
 
 func RequiredInteger(name string) int {
-	return strings.MustToInteger(Required(name))
+	return integers.MustParse(Required(name))
 }

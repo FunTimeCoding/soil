@@ -1,6 +1,7 @@
 package unit
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/web/constant"
@@ -11,6 +12,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/view"
 	"github.com/funtimecoding/soil/pkg/web/web_tester"
 	"net/http"
+	"net/http/httptest"
 	"testing"
 )
 
@@ -31,7 +33,9 @@ func TestPaletteListsCommandAddedAfterStart(t *testing.T) {
 	var commands []*palette.Command
 	v := view.New(
 		layout.New(identity.New("test", "test tool", "test"), "", nil).
-			WithCommands(func() []*palette.Command { return commands }),
+			WithCommands(
+				func(context.Context) []*palette.Command { return commands },
+			),
 	)
 	before := view_tester.PaletteAnswer(t, v, true)
 	assert.StringNotContains(t, "Charlie", before.Body.String())
@@ -61,7 +65,7 @@ func TestLayoutWithNothingToListHasNoPalette(t *testing.T) {
 		`id="palette"`,
 		web_tester.RenderBrand(
 			layout.New(i, "", nil).WithCommands(
-				func() []*palette.Command {
+				func(context.Context) []*palette.Command {
 					return []*palette.Command{
 						palette.NewCommand(
 							"Bravo",
@@ -78,4 +82,23 @@ func TestLayoutWithNothingToListHasNoPalette(t *testing.T) {
 		http.StatusNotFound,
 		view_tester.PaletteAnswer(t, view.New(plain), true).Code,
 	)
+}
+
+func TestPaletteHandsCommandsItsRequest(t *testing.T) {
+	var marked bool
+	v := view.New(
+		layout.New(identity.New("test", "test tool", "test"), "", nil).
+			WithCommands(
+				func(x context.Context) []*palette.Command {
+					marked = x.Value(view_tester.Marker{}) != nil
+
+					return nil
+				},
+			),
+	)
+	q := httptest.NewRequest(http.MethodGet, constant.RootPath, nil).WithContext(
+		context.WithValue(t.Context(), view_tester.Marker{}, "alfa"),
+	)
+	v.Palette(httptest.NewRecorder(), q)
+	assert.True(t, marked)
 }

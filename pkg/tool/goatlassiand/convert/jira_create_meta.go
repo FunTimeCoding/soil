@@ -3,8 +3,8 @@ package convert
 import (
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/custom_field_value"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/notation"
-	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goatlassiand/constant"
 	"sort"
@@ -77,8 +77,8 @@ func JiraCreateMeta(
 			sort.Slice(
 				f.AllowedValues,
 				func(a, b int) bool {
-					return strings.MustToInteger(f.AllowedValues[a].Identifier) >
-						strings.MustToInteger(f.AllowedValues[b].Identifier)
+					return integers.MustParse(f.AllowedValues[a].Identifier) >
+						integers.MustParse(f.AllowedValues[b].Identifier)
 				},
 			)
 			f.AllowedValues = f.AllowedValues[:constant.AllowedValueLimit]

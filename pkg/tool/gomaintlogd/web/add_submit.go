@@ -24,7 +24,7 @@ func (s *Server) addSubmit(
 	e.System = r.FormValue(constant.System)
 	e.Service = r.FormValue(constant.Service)
 	e.Description = r.FormValue(constant.Description)
-	f := s.service.Add(e)
+	f := s.service.Add(r.Context(), e)
 	signed := guard.Subject(r) != ""
 
 	if validation.Is(f) {

@@ -1,16 +1,13 @@
 package postgres
 
-import (
-	"context"
-	"github.com/jackc/pgx/v5/pgxpool"
-)
+import "github.com/jackc/pgx/v5/pgxpool"
 
 func New(locator string) (*Client, error) {
-	p, e := pgxpool.New(context.Background(), locator)
+	c, e := pgxpool.ParseConfig(locator)
 
 	if e != nil {
 		return nil, e
 	}
 
-	return &Client{pool: p}, nil
+	return &Client{configuration: c}, nil
 }

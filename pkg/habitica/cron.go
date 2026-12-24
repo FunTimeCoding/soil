@@ -30,7 +30,7 @@ func (c *Client) Cron(x context.Context) (*cron.Cron, error) {
 	}
 
 	result := cron.New()
-	result.RolledOver = true
+	result.Ran = true
 	result.LastCron = after.LastCron
 	result.Old = before.Stats
 	result.New = after.Stats

@@ -24,7 +24,7 @@ func (s *Server) GetSummary(
 		o.Dimension = string(*r.Params.Dimension)
 	}
 
-	rows, e := s.service.Summary(o)
+	rows, e := s.service.Summary(x, o)
 
 	if e != nil {
 		return server.GetSummary500JSONResponse(*s.answer(x, e)), nil

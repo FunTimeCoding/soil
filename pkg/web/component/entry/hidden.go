@@ -1,6 +1,9 @@
 package entry
 
-import "maragu.dev/gomponents/html"
+import (
+	"github.com/funtimecoding/soil/pkg/web/constant"
+	"maragu.dev/gomponents/html"
+)
 
 func (e *Entry) Hidden(
 	name string,
@@ -8,7 +11,11 @@ func (e *Entry) Hidden(
 ) *Entry {
 	e.hidden = append(
 		e.hidden,
-		html.Input(html.Type("hidden"), html.Name(name), html.Value(value)),
+		html.Input(
+			html.Type(constant.HiddenInputType),
+			html.Name(name),
+			html.Value(value),
+		),
 	)
 
 	return e

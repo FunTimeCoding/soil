@@ -6,10 +6,7 @@ import (
 )
 
 func CronResult(r *cron.Cron) *server.CronResult {
-	result := &server.CronResult{
-		RolledOver: r.RolledOver,
-		LastCron:   r.LastCron,
-	}
+	result := &server.CronResult{Ran: r.Ran, LastCron: r.LastCron}
 
 	if r.Old != nil {
 		result.Old = statsPointer(r.Old)

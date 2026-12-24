@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
@@ -9,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-func (s *Store) User(q *user_query.Query) (*user.User, error) {
+func (s *Store) User(x context.Context, q *user_query.Query) (*user.User, error) {
 	var condition string
 	var value string
 	c := q.Criteria()
@@ -26,7 +27,7 @@ func (s *Store) User(q *user_query.Query) (*user.User, error) {
 	}
 
 	var row user.User
-	e := s.mapper.Where(condition, value).First(&row).Error
+	e := s.database(x).Where(condition, value).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {

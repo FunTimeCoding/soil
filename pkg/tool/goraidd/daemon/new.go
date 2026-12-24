@@ -1,10 +1,12 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
@@ -15,12 +17,14 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Raid,
 	l *logger.Logger,
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
+	migrate.AutoMigrate(d.WithContext(x))
 	p := o.Parser()
 	result := &Daemon{
 		database: d,

@@ -1,16 +1,18 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_filter"
 )
 
 func (s *Store) Certificates(
+	x context.Context,
 	f *certificate_filter.Filter,
 ) ([]record.Record, error) {
 	c := f.Criteria()
 	var result []record.Record
-	d := s.database.Order("not_after")
+	d := s.database.WithContext(x).Order("not_after")
 
 	if c.Authority != nil {
 		d = d.Where("issuer = ?", *c.Authority)

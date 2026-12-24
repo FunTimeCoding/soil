@@ -12,6 +12,7 @@ func (o *Tester) CreateRoot() {
 	province := constant.FixtureProvince
 	organization := constant.FixtureOrganization
 	_, e := o.Service.CreateAuthority(
+		o.t.Context(),
 		&server.AuthorityBody{
 			Name:         constant.RootAuthority,
 			Kind:         server.AuthorityKind(constant.KindRoot),

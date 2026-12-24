@@ -15,7 +15,7 @@ import (
 func TestDependencyRestsWhereItsHostIsAwayOrNotActive(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
-	v.WithDependencies(
+	v.DependencySource(
 		t.Context(),
 		map[string][]string{
 			"host.example": {"198.51.100.8"},
@@ -62,7 +62,7 @@ atlas_peer_resting{host="",job="charlie",peer="cluster"} 0
 func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
-	v.WithDependencies(
+	v.DependencySource(
 		t.Context(),
 		map[string][]string{"host.example": {"198.51.100.8"}},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
@@ -72,7 +72,7 @@ func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 	_, e := v.Service.Collect(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies(dependency_filter.New())
+	d, f := v.Service.Dependencies(t.Context(), dependency_filter.New())
 	assert.NoError(t, f)
 	assert.Count(t, 3, d)
 	assert.String(t, "lost", d[0].Peer)
@@ -86,7 +86,7 @@ func TestDependencyNamesHostItResolvedTo(t *testing.T) {
 func TestDependencyOutlivesItsReport(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
-	s := v.WithDependencies(
+	s := v.DependencySource(
 		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
@@ -105,7 +105,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 		),
 	)
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies(dependency_filter.New())
+	d, f := v.Service.Dependencies(t.Context(), dependency_filter.New())
 	assert.NoError(t, f)
 	assert.Count(t, 1, d)
 	assert.True(t, d[0].Resting)
@@ -114,7 +114,7 @@ func TestDependencyOutlivesItsReport(t *testing.T) {
 func TestDependencySweptPastRetention(t *testing.T) {
 	v := service_tester.New(t)
 	v.SeedDependencyInventory()
-	s := v.WithDependencies(
+	s := v.DependencySource(
 		t.Context(),
 		map[string][]string{},
 		dependency.New("alfa", "romeo", "203.0.113.7"),
@@ -122,23 +122,22 @@ func TestDependencySweptPastRetention(t *testing.T) {
 	_, e := v.Service.Collect(t.Context())
 	assert.NoError(t, e)
 	stale := dependency.New("bravo", "sierra", "203.0.113.7")
-	stale.SeenAt = time.Now().Add(-2 * constant.FixtureRetention)
-	assert.NoError(t, v.Store.SaveDependency(stale))
+	stale.ObserveTime = time.Now().Add(-2 * constant.FixtureRetention)
+	assert.NoError(t, v.Store.SaveDependency(t.Context(), stale))
 	s.List = nil
 	assert.Count(t, 0, v.Service.Rest(t.Context()))
-	d, f := v.Service.Dependencies(dependency_filter.New())
+	d, f := v.Service.Dependencies(t.Context(), dependency_filter.New())
 	assert.NoError(t, f)
 	assert.Count(t, 0, d)
 }
 
-func TestDependencyRestoredAtStart(t *testing.T) {
+func TestDependencySeriesReadStore(t *testing.T) {
 	v := service_tester.New(t)
 	stored := dependency.New("alfa", "romeo", "203.0.113.7")
 	stored.Resting = true
 	stored.HostName = constant.FixtureDeviceNode
-	stored.SeenAt = time.Now()
-	assert.NoError(t, v.Store.SaveDependency(stored))
-	assert.NoError(t, v.Service.RestoreDependencies())
+	stored.ObserveTime = time.Now()
+	assert.NoError(t, v.Store.SaveDependency(t.Context(), stored))
 	assert.NoError(
 		t,
 		testutil.GatherAndCompare(

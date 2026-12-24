@@ -1,31 +1,42 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+	"gorm.io/gorm"
 	"time"
 )
 
-func (s *Store) SweepCompleteTimeout(cutoff time.Time) []session.Session {
+func (s *Store) SweepCompleteTimeout(x context.Context, cutoff time.Time) ([]session.Session, error) {
 	var sessions []session.Session
-	errors.Panic(
-		s.database.
-			Where(
-				"callsign IS NOT NULL AND callsign != '' AND last_seen < ? AND (last_activity_time IS NULL OR last_activity_time < ?) AND topic = '' AND timed_out = ''",
-				cutoff,
-				cutoff,
-			).
-			Find(&sessions).Error,
+	e := s.database.WithContext(x).Transaction(
+		func(t *gorm.DB) error {
+			if f := t.
+				Where(
+					"callsign IS NOT NULL AND callsign != '' AND last_seen < ? AND (last_activity_time IS NULL OR last_activity_time < ?) AND topic = '' AND timeout_kind = ''",
+					cutoff,
+					cutoff,
+				).
+				Find(&sessions).Error; f != nil {
+				return f
+			}
+
+			for _, v := range sessions {
+				if g := t.Model(session.Stub()).
+					Where("callsign = ?", v.CallsignValue()).
+					Update(constant.TimeoutKindColumn, constant.CompleteTimeout).Error; g != nil {
+					return g
+				}
+			}
+
+			return nil
+		},
 	)
 
-	for _, e := range sessions {
-		errors.Panic(
-			s.database.Model(session.Stub()).
-				Where("callsign = ?", e.CallsignValue()).
-				Update("timed_out", constant.CompleteTimeout).Error,
-		)
+	if e != nil {
+		return nil, e
 	}
 
-	return sessions
+	return sessions, nil
 }

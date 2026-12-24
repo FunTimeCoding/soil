@@ -12,7 +12,7 @@ func (r *Renderer) pointer(m *message.Message) string {
 	return fmt.Sprintf(
 		constant.DeliveryPointer,
 		m.Identifier,
-		m.FromName,
+		m.Sender,
 		m.CreateTime.In(r.location).Format(timeConstant.HourMinute),
 		humanize.Comma(int64(length(m.Body))),
 	)

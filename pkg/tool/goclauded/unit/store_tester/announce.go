@@ -7,5 +7,5 @@ func (o *Tester) Announce(
 	topic string,
 	files string,
 ) {
-	assert.NoError(o.t, o.Store.Announce(name, topic, files))
+	assert.NoError(o.t, o.Store.Announce(o.t.Context(), name, topic, files))
 }

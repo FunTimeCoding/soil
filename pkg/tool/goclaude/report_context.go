@@ -31,19 +31,19 @@ func reportContext(
 		body.SevenDayPercent = new(
 			int(input.RateLimits.SevenDay.UsedPercentage),
 		)
-		body.SevenDayReset = resetEpoch(input.RateLimits.SevenDay.ResetsAt)
+		body.SevenDayReset = resetEpoch(input.RateLimits.SevenDay.ResetEpoch)
 	}
 
 	if input.RateLimits != nil && input.RateLimits.FiveHour != nil {
 		body.FiveHourPercent = new(
 			int(input.RateLimits.FiveHour.UsedPercentage),
 		)
-		body.FiveHourReset = resetEpoch(input.RateLimits.FiveHour.ResetsAt)
+		body.FiveHourReset = resetEpoch(input.RateLimits.FiveHour.ResetEpoch)
 	}
 
 	if f := fableScope(input.RateLimits); f != nil && f.Utilization != nil {
 		body.FablePercent = new(int(*f.Utilization))
-		body.FableReset = fableResetEpoch(f.ResetsAt)
+		body.FableReset = fableResetEpoch(f.ResetTime)
 	}
 
 	if e := c.PostSessionContext(x, input.SessionIdentifier, body); e != nil {

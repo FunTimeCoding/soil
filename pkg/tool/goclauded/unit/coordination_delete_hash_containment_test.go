@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -16,9 +15,13 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 	s := base.New(t)
 	identifier := "11111111-2222-3333-4444-555555555555"
 	s.Store.EnsureSession(identifier)
-	s.Store.Store.UpdateFields(
-		identifier,
-		map[string]any{"turn_count": 4, "lines": 20},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			identifier,
+			map[string]any{"turn_count": 4, "lines": 20},
+		),
 	)
 	hash := s.Store.GetSession(identifier).DeleteHash()
 	response, e := s.ContextServer.UnsignedRequester(t).Exchange(
@@ -36,9 +39,13 @@ func TestDeleteHashRendersOnDetailPage(t *testing.T) {
 func TestDeleteHashStaysOutOfMachineSurfaces(t *testing.T) {
 	s := base.New(t)
 	s.Store.EnsureSession("11111111-2222-3333-4444-555555555555")
-	s.Store.Store.UpdateFields(
-		"11111111-2222-3333-4444-555555555555",
-		map[string]any{"turn_count": 4, "lines": 20},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"11111111-2222-3333-4444-555555555555",
+			map[string]any{"turn_count": 4, "lines": 20},
+		),
 	)
 	hash := s.Store.GetSession(
 		"11111111-2222-3333-4444-555555555555",
@@ -46,13 +53,13 @@ func TestDeleteHashStaysOutOfMachineSurfaces(t *testing.T) {
 	assert.Integer(t, 8, len(hash))
 	c := s.RESTClient()
 	detail, e := c.GetSessionDetailWithResponse(
-		context.Background(),
+		t.Context(),
 		"11111111-2222-3333-4444-555555555555",
 	)
 	assert.NoError(t, e)
 	assert.StringNotContains(t, hash, string(detail.Body))
 	list, f := c.GetSessionsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetSessionsParams{},
 	)
 	assert.NoError(t, f)

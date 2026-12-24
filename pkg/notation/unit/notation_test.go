@@ -20,7 +20,7 @@ func TestLoader(t *testing.T) {
 	l := loader.New()
 	l.Load(
 		join.Absolute(
-			system.FindDirectoryUp(
+			system.MarkerDirectory(
 				system.WorkDirectory(),
 				gitConstant.Directory,
 			),
@@ -39,7 +39,7 @@ func TestLoader(t *testing.T) {
 `,
 		l.Contents()["response-1.json"],
 	)
-	actualMap := l.ToMap()
+	actualMap := l.Map()
 	assert.Any(
 		t,
 		map[string]string{
@@ -66,7 +66,7 @@ func TestLoader(t *testing.T) {
 Answer: not-yet-broken
 Classified: AnAlertName
 Reason: A reason why the answer was chosen`,
-		l.ToText(reducedMap),
+		l.Text(reducedMap),
 	)
 }
 
@@ -129,7 +129,7 @@ func TestFormatStringWithVector(t *testing.T) {
 	assert.Any(
 		t,
 		"{\n    \"String\": \"1,<1.0, 1.0, 1.0>,2\"\n}",
-		notation.Format(fixture.WithString{String: "1,<1.0, 1.0, 1.0>,2"}),
+		notation.Format(fixture.StringField{String: "1,<1.0, 1.0, 1.0>,2"}),
 	)
 }
 

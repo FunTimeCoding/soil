@@ -12,7 +12,7 @@ func (s *Server) GetRoot(
 	x context.Context,
 	_ server.GetRootRequestObject,
 ) (server.GetRootResponseObject, error) {
-	result, e := s.service.Authority(constant.RootAuthority)
+	result, e := s.service.Authority(x, constant.RootAuthority)
 
 	if not_found.Is(e) {
 		return server.GetRoot404JSONResponse(*error_response.New(e)), nil

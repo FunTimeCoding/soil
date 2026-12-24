@@ -57,8 +57,8 @@ const (
 
 	LadybirdKeySource      = "key"
 	LadybirdKeyboardSource = "keyboard"
-	LadybirdKeyDown        = "keyDown"
-	LadybirdKeyUp          = "keyUp"
+	LadybirdKeyPress       = "keyDown"
+	LadybirdKeyRelease     = "keyUp"
 	LadybirdStringValue    = "string"
 	LadybirdChannelValue   = "channel"
 	LadybirdArrayValue     = "array"

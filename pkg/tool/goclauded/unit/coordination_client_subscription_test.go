@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -23,7 +22,7 @@ func TestClientSubscriptionDeliversParsedEvents(t *testing.T) {
 	v := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	v.Start(t.Context())
@@ -45,7 +44,7 @@ func TestClientSubscriptionFiltersKinds(t *testing.T) {
 	v := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Label},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	v.Start(t.Context())
@@ -63,7 +62,7 @@ func TestClientSubscriptionResumesAfterClose(t *testing.T) {
 	first := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	first.Start(t.Context())
@@ -73,7 +72,7 @@ func TestClientSubscriptionResumesAfterClose(t *testing.T) {
 	second := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	second.Start(t.Context())
@@ -87,7 +86,7 @@ func TestClientSubscriptionClosesItsChannelOnClose(t *testing.T) {
 	v := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	v.Start(t.Context())
@@ -100,7 +99,7 @@ func TestClientSubscriptionNamesItsLineBeforeStart(t *testing.T) {
 	v := s.Client().Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer v.Close()
@@ -118,7 +117,7 @@ func TestClientSubscriptionReportsRefusedTokenOnce(t *testing.T) {
 	v := c.Subscription(
 		"consumer",
 		[]string{constant.Announce},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	v.Start(t.Context())

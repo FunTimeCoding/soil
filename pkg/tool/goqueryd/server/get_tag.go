@@ -15,7 +15,11 @@ func (s *Server) GetTag(
 		collection = *r.Params.Collection
 	}
 
-	sourceType := s.service.GetSourceType(collection, r.Params.Path)
+	sourceType, e := s.service.GetSourceType(x, collection, r.Params.Path)
+
+	if e != nil {
+		return server.GetTag500JSONResponse(*s.answer(x, e)), nil
+	}
 
 	return server.GetTag200JSONResponse{SourceType: new(sourceType)}, nil
 }

@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
-func (s *Store) Failures(collection string) ([]*record.Failure, error) {
+func (s *Store) Failures(x context.Context, collection string) ([]*record.Failure, error) {
 	sql := `
 		SELECT d.collection, d.path, c.body, f.sequence, f.reason
 		FROM embedding_failure f
@@ -20,13 +21,13 @@ func (s *Store) Failures(collection string) ([]*record.Failure, error) {
 	}
 
 	sql = join.Empty(sql, " ORDER BY d.collection, d.path, f.sequence")
-	rows, e := s.database.Query(sql, arguments...)
+	rows, e := s.database.QueryContext(x, sql, arguments...)
 
 	if e != nil {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []*record.Failure
 
 	for rows.Next() {

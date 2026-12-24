@@ -34,7 +34,7 @@ func (c *Client) Projects(x context.Context) ([]*project.Project, error) {
 	for {
 		page, _, e := c.client.Projects.ListProjects(
 			&gitlab.ListProjectsOptions{
-				PerPage: constant.PerPage100,
+				PerPage: constant.PageLimit,
 				Page:    number,
 			},
 			gitlab.WithContext(x),
@@ -46,7 +46,7 @@ func (c *Client) Projects(x context.Context) ([]*project.Project, error) {
 
 		result = append(result, page...)
 
-		if int64(len(page)) < constant.PerPage100 {
+		if int64(len(page)) < constant.PageLimit {
 			break
 		}
 

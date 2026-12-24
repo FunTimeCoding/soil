@@ -12,7 +12,7 @@ func (c *Client) BoardSprints(
 ) ([]*jira.Sprint, error) {
 	v, r, e := c.client.Board.GetAllSprintsWithContext(
 		x,
-		integers.ToString(identifier),
+		integers.Format(identifier),
 	)
 
 	if e != nil {

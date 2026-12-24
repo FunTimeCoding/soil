@@ -25,7 +25,7 @@ func (s *Service) Subscribe(
 		root = p.RootId
 	}
 
-	existing, e := s.store.Subscriptions(subscription_query.New().Root(root))
+	existing, e := s.store.Subscriptions(x, subscription_query.New().Root(root))
 
 	if e != nil {
 		return nil, false, e
@@ -40,7 +40,7 @@ func (s *Service) Subscribe(
 	result := subscription.New(callsign, root, p.ChannelId, alias)
 	result.Delivery = string(d)
 
-	if f := s.store.Create(result); f != nil {
+	if f := s.store.Create(x, result); f != nil {
 		return nil, false, f
 	}
 

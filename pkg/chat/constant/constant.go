@@ -15,12 +15,12 @@ const (
 	DiscordApiPath   = "/api/v%d"
 	DiscordUserAgent = "DiscordBot (%s, %s)"
 
-	DiscordMessageMaxPerPage int = 100
-	DiscordGuildMaxPerPage   int = 200
-	DiscordClearBatchLimit   int = 20
-	DiscordFeedPageLimit     int = 20
-	DiscordSearchMaxPerPage  int = 25
-	DiscordMemberMaxPerPage  int = 1000
+	DiscordMessagePageLimit int = 100
+	DiscordGuildPageLimit   int = 200
+	DiscordClearBatchLimit  int = 20
+	DiscordFeedPageLimit    int = 20
+	DiscordSearchPageLimit  int = 25
+	DiscordMemberPageLimit  int = 1000
 
 	DiscordSearchWait = 30 * time.Second
 
@@ -32,8 +32,10 @@ const (
 	MattermostChannelEnvironment  = "MATTERMOST_CHANNEL"
 	MattermostInsecureEnvironment = "MATTERMOST_INSECURE"
 
-	MattermostPerPage    int = 1000
-	MattermostMaxPerPage int = 200
+	MattermostCommandTokenField = "token" // #nosec G101
+
+	MattermostPageSize  int = 1000
+	MattermostPageLimit int = 200
 
 	MattermostFeedPageSize     int = 1000
 	MattermostFeedPageLimit    int = 20

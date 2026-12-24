@@ -1,6 +1,7 @@
 package finding_observer
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
@@ -11,7 +12,7 @@ import (
 )
 
 func New(
-	findings func() ([]*finding.Finding, error),
+	findings func(context.Context) ([]*finding.Finding, error),
 	interval time.Duration,
 	l *logger.Logger,
 	r face.Reporter,

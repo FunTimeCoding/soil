@@ -17,7 +17,7 @@ func (s *Service) movePackageFollow(
 	targetPackagePath string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	all, set, e := v.ImportersLoad(directory, packagePath, true)
 
 	if e != nil {

@@ -2,9 +2,9 @@ package prometheus
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/floats"
 	"github.com/funtimecoding/soil/pkg/prometheus/parse"
 	"github.com/funtimecoding/soil/pkg/prometheus/result/generic/float"
-	"github.com/funtimecoding/soil/pkg/strings"
 	"time"
 )
 
@@ -30,7 +30,7 @@ func (c *Client) QueryStructFloat(
 	}
 
 	r.Time = result[0].Time
-	r.Value = strings.ToFloat(result[0].Value, fallback)
+	r.Value = floats.ParseFallback(result[0].Value, fallback)
 	r.Raw = result[0]
 
 	return r, nil

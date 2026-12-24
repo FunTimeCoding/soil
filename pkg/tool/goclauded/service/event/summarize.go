@@ -11,11 +11,12 @@ func (s *Service) Summarize(
 	name string,
 	body string,
 ) error {
-	if e := s.store.UpsertSummary(sessionIdentifier, name, body); e != nil {
+	if e := s.store.UpsertSummary(x, sessionIdentifier, name, body); e != nil {
 		return e
 	}
 
 	if e := s.store.UpsertEvent(
+		x,
 		sessionIdentifier,
 		constant.Summarize,
 		name,
@@ -25,7 +26,7 @@ func (s *Service) Summarize(
 	}
 
 	s.notify()
-	slug, metadata, f := s.document.SessionMetadata(sessionIdentifier)
+	slug, metadata, f := s.document.SessionMetadata(x, sessionIdentifier)
 
 	if f != nil {
 		return f

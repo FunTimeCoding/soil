@@ -16,7 +16,7 @@ import (
 
 func TestSummariesCountCriticalAndNarrowByScore(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
-	all, e := s.Summaries(0)
+	all, e := s.Summaries(t.Context(), 0)
 	assert.NoError(t, e)
 	assert.Count(t, 5, all)
 	critical := map[string]int{}
@@ -32,7 +32,7 @@ func TestSummariesCountCriticalAndNarrowByScore(t *testing.T) {
 	assert.Integer(t, 0, critical["charlie"])
 	assert.Float(t, 7.5, top["charlie"])
 	assert.Float(t, 9.8, top["echo"])
-	narrowed, f := s.Summaries(9)
+	narrowed, f := s.Summaries(t.Context(), 9)
 	assert.NoError(t, f)
 	assert.Count(t, 4, narrowed)
 
@@ -66,6 +66,7 @@ func TestCriticalCountsVulnerabilityOnceAcrossPackages(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Put(
+			t.Context(),
 			system.New("sierra", "trixie", 0),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -79,7 +80,7 @@ func TestCriticalCountsVulnerabilityOnceAcrossPackages(t *testing.T) {
 			},
 		),
 	)
-	d, e := s.Detail("sierra")
+	d, e := s.Detail(t.Context(), "sierra")
 	assert.NoError(t, e)
 	assert.Count(t, 2, d.Findings)
 	assert.Integer(t, 1, d.Summary.Critical)
@@ -87,16 +88,16 @@ func TestCriticalCountsVulnerabilityOnceAcrossPackages(t *testing.T) {
 
 func TestBoardNarrowsByScoreAndRanksCriticalWithinPriority(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
-	b, e := s.Board(system_selection.New().WithMinimum(9))
+	b, e := s.Board(t.Context(), system_selection.New().WithMinimum(9))
 	assert.NoError(t, e)
 	assert.Integer(t, 4, b.Total)
 	assert.Integer(t, 4, b.Critical)
 	assert.Count(t, 4, b.Rows)
-	c, g := s.Facets(system_selection.New().WithMinimum(9))
+	c, g := s.Facets(t.Context(), system_selection.New().WithMinimum(9))
 	assert.NoError(t, g)
 	assert.Integer(t, 5, c.Score[0])
 	assert.Integer(t, 4, c.Score[9])
-	high, f := s.Board(system_selection.New().WithMinimum(7))
+	high, f := s.Board(t.Context(), system_selection.New().WithMinimum(7))
 	assert.NoError(t, f)
 	names := make([]string, 0, len(high.Rows))
 
@@ -113,10 +114,15 @@ func TestBoardNarrowsByScoreAndRanksCriticalWithinPriority(t *testing.T) {
 
 func TestUpgradesNarrowToCriticalFixes(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
-	all, e := s.Upgrades(system_selection.New(), "", false)
+	all, e := s.Upgrades(t.Context(), system_selection.New(), "", false)
 	assert.NoError(t, e)
 	assert.Count(t, 2, all.Groups)
-	r, f := s.Upgrades(system_selection.New().WithMinimum(9), "", false)
+	r, f := s.Upgrades(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+		"",
+		false,
+	)
 	assert.NoError(t, f)
 	assert.Count(t, 1, r.Groups)
 	assert.String(t, "trixie", r.Groups[0].Release)
@@ -162,16 +168,24 @@ func TestUpgradesWithScoreKeepHostsTimesVulnerabilitiesOrder(t *testing.T) {
 			)
 		}
 
-		assert.NoError(t, s.Put(system.New(v, "trixie", 0), packages))
+		assert.NoError(
+			t,
+			s.Put(t.Context(), system.New(v, "trixie", 0), packages),
+		)
 	}
 
 	o.NationalDatabase.SeedScore("CVE-2099-70001", 9.1, "CRITICAL", time.Now())
 	o.NationalDatabase.SeedScore("CVE-2099-70002", 9.9, "CRITICAL", time.Now())
 	assert.Count(t, 0, o.Score().Sync(t.Context()))
-	plain, e := s.Upgrades(system_selection.New(), "", false)
+	plain, e := s.Upgrades(t.Context(), system_selection.New(), "", false)
 	assert.NoError(t, e)
 	assert.String(t, "alpha", plain.Groups[0].Source)
-	ranked, f := s.Upgrades(system_selection.New().WithMinimum(9), "", false)
+	ranked, f := s.Upgrades(
+		t.Context(),
+		system_selection.New().WithMinimum(9),
+		"",
+		false,
+	)
 	assert.NoError(t, f)
 	assert.String(t, "alpha", ranked.Groups[0].Source)
 	assert.String(t, "omega", ranked.Groups[1].Source)
@@ -179,11 +193,11 @@ func TestUpgradesWithScoreKeepHostsTimesVulnerabilitiesOrder(t *testing.T) {
 
 func TestPackagesNarrowToScore(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
-	all, e := s.Packages("alfa", 0)
+	all, e := s.Packages(t.Context(), "alfa", 0)
 	assert.NoError(t, e)
 	assert.Count(t, 2, all.Upgrade[0].Vulnerabilities)
 	assert.Count(t, 1, all.Open)
-	p, f := s.Packages("alfa", 9)
+	p, f := s.Packages(t.Context(), "alfa", 9)
 	assert.NoError(t, f)
 	assert.Strings(t, []string{"CVE-2099-20002"}, p.Upgrade[0].Vulnerabilities)
 	assert.Count(t, 0, p.Open)
@@ -191,7 +205,7 @@ func TestPackagesNarrowToScore(t *testing.T) {
 
 func TestGroupsRankByScoreAndCountWorstKind(t *testing.T) {
 	s := security_tester.New(t).ScoredFleet().System()
-	all, e := s.Groups(0)
+	all, e := s.Groups(t.Context(), 0)
 	assert.NoError(t, e)
 	assert.String(t, "CVE-2099-20002", all[0].Vulnerability)
 	known := all[len(all)-1]
@@ -202,7 +216,7 @@ func TestGroupsRankByScoreAndCountWorstKind(t *testing.T) {
 	assert.Integer(t, 2, known.Count.Upgrade)
 	assert.Integer(t, 2, known.Count.Pending)
 	assert.Integer(t, 1, known.Count.Open)
-	critical, f := s.Groups(9)
+	critical, f := s.Groups(t.Context(), 9)
 	assert.NoError(t, f)
 
 	for _, g := range critical {
@@ -225,18 +239,23 @@ func TestScoreOutsideRangeIsValidation(t *testing.T) {
 		10.5,
 		score_minimum.Minimum(math.NaN()),
 	} {
-		_, e := s.Summaries(v)
+		_, e := s.Summaries(t.Context(), v)
 		assert.True(t, validation.Is(e))
-		_, f := s.Board(system_selection.New().WithMinimum(v))
+		_, f := s.Board(t.Context(), system_selection.New().WithMinimum(v))
 		assert.True(t, validation.Is(f))
-		_, g := s.Upgrades(system_selection.New().WithMinimum(v), "", false)
+		_, g := s.Upgrades(
+			t.Context(),
+			system_selection.New().WithMinimum(v),
+			"",
+			false,
+		)
 		assert.True(t, validation.Is(g))
-		_, h := s.Packages("alfa", v)
+		_, h := s.Packages(t.Context(), "alfa", v)
 		assert.True(t, validation.Is(h))
-		_, i := s.Groups(v)
+		_, i := s.Groups(t.Context(), v)
 		assert.True(t, validation.Is(i))
 	}
 
-	_, e := s.Groups(10)
+	_, e := s.Groups(t.Context(), 10)
 	assert.NoError(t, e)
 }

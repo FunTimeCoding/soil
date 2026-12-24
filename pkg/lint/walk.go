@@ -57,7 +57,7 @@ func Walk(
 			}
 		},
 	)
-	result := repository.NewWithForest(
+	result := repository.New(
 		root,
 		pruned_tree.New(
 			t,
@@ -65,7 +65,7 @@ func Walk(
 				return t.IsFile(path.Join(directory, goModConstant.ModFile))
 			},
 		),
-		o.Trees,
+		repository.WithForest(o.Trees),
 	)
 	result.Scope = scope
 	result.NestedModules = nested

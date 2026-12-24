@@ -36,7 +36,7 @@ func MediaOutcomes(
 	record(
 		f.SearchItems(
 			x,
-			&client.SearchItemsParams{Page: new(2), PerPage: new(1)},
+			&client.SearchItemsParams{Page: new(2), PageSize: new(1)},
 		),
 	)
 	record(

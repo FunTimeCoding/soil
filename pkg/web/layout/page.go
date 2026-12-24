@@ -1,6 +1,7 @@
 package layout
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
 	"github.com/funtimecoding/soil/pkg/web/palette"
@@ -22,7 +23,7 @@ type Page struct {
 	summary      []string
 	liveEndpoint string
 	liveParams   string
-	commands     func() []*palette.Command
+	commands     func(context.Context) []*palette.Command
 	extended     string
 	serverSide   string
 	fullWindow   bool

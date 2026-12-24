@@ -17,7 +17,7 @@ func List(
 	rows := make([]gomponents.Node, 0, len(messages))
 
 	for _, m := range messages {
-		to := m.ToName
+		to := m.Recipient
 
 		if to == "" {
 			to = "all"
@@ -27,7 +27,7 @@ func List(
 			rows,
 			html.Tr(
 				layout.TimeCell(m.CreateTime),
-				html.Td(gomponents.Text(m.FromName)),
+				html.Td(gomponents.Text(m.Sender)),
 				html.Td(gomponents.Text(to)),
 				html.Td(gomponents.Text(m.Body)),
 			),

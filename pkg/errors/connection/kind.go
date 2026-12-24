@@ -22,7 +22,7 @@ func kind(e error) (string, string) {
 	case errors.Is(e, context.DeadlineExceeded),
 		errors.As(e, &network) && network.Timeout():
 
-		return constant.Timeout, constant.TimedOut
+		return constant.Timeout, constant.DeadlineExceeded
 	case errors.As(e, &name):
 		return constant.Unreachable, constant.UnknownHost
 	case errors.As(e, &authority),
@@ -37,7 +37,7 @@ func kind(e error) (string, string) {
 
 		return constant.Unreachable, constant.NoRoute
 	case errors.Is(e, syscall.ENETDOWN):
-		return constant.Unreachable, constant.NetworkDown
+		return constant.Unreachable, constant.NetworkOffline
 	case errors.Is(e, io.ErrUnexpectedEOF),
 		errors.Is(e, io.EOF),
 		errors.Is(e, syscall.ECONNRESET),

@@ -11,7 +11,7 @@ type Dashboard struct {
 	Tags       []string
 	Version    int64
 	Editor     string
-	EditedAt   time.Time
+	EditTime   time.Time
 	Model      map[string]any
 	Raw        *models.Hit
 }

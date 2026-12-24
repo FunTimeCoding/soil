@@ -26,6 +26,6 @@ type Entry struct {
 	buttonClass   string
 	hidden        []gomponents.Node
 	alternatives  []gomponents.Node
-	beside        []gomponents.Node
+	controls      []gomponents.Node
 	fields        []*field.Field
 }

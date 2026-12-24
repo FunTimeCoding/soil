@@ -19,7 +19,7 @@ func Build(
 		return fmt.Sprintf(
 			"[%s] %s · %s",
 			alias,
-			events[0].At.Format(timeConstant.HourMinute),
+			events[0].Time.Format(timeConstant.HourMinute),
 			events[0].Line,
 		)
 	}

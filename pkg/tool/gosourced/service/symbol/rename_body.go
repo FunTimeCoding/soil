@@ -24,7 +24,7 @@ func (s *Service) renameBody(
 	renames []*symbol_rename.Rename,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	all, set, e := v.ReferenceLoad(
 		directory,
 		packagePath,

@@ -30,7 +30,7 @@ func (s *Server) requireAdmin(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 
-		administrator, e := s.service.IsAdministrator(subject)
+		administrator, e := s.service.IsAdministrator(r.Context(), subject)
 
 		if e != nil {
 			s.view.Answer(w, r, s.reporter, e)

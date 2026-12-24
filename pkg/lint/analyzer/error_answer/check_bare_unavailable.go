@@ -25,7 +25,7 @@ func checkBareUnavailable(
 				return true
 			}
 
-			if captures(e) || within(guarded, e) {
+			if captures(e) || encloses(guarded, e) {
 				return false
 			}
 

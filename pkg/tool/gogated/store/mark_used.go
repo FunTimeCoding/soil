@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"gorm.io/gorm/clause"
 	"time"
 )
 
-func (s *Store) markUsed(row any) (bool, error) {
-	r := s.mapper.Clauses(
+func (s *Store) markUsed(x context.Context, row any) (bool, error) {
+	r := s.database(x).Clauses(
 		clause.OnConflict{
 			Columns: []clause.Column{
 				{Name: "client_identifier"},

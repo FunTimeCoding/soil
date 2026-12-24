@@ -1,12 +1,13 @@
 package roster
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 )
 
-func (s *Service) missingTranscriptFindings() ([]*finding.Finding, error) {
-	sessions, e := s.store.AllSessions(0, 0)
+func (s *Service) missingTranscriptFindings(x context.Context) ([]*finding.Finding, error) {
+	sessions, e := s.store.AllSessions(x, 0, 0)
 
 	if e != nil {
 		return nil, e
@@ -24,7 +25,7 @@ func (s *Service) missingTranscriptFindings() ([]*finding.Finding, error) {
 			continue
 		}
 
-		refused, refusalError := s.session.EmptyRefusal(&i)
+		refused, refusalError := s.session.EmptyRefusal(x, &i)
 
 		if refusalError != nil {
 			return nil, refusalError

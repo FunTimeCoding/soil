@@ -1,12 +1,14 @@
 package search_index
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
 )
 
-func (x *Index) ConversationBlocks(
+func (i *Index) ConversationBlocks(
+	x context.Context,
 	session string,
 	kinds []string,
 ) ([]*block.Block, error) {
@@ -17,7 +19,8 @@ func (x *Index) ConversationBlocks(
 		arguments = append(arguments, kind)
 	}
 
-	rows, e := x.database.Query(
+	rows, e := i.database.QueryContext(
+		x,
 		fmt.Sprintf(
 			`SELECT b.identifier, b.role, b.kind, b.turn_time, t.body
 			FROM block b JOIN block_text t ON t.rowid = b.rowid
@@ -32,7 +35,7 @@ func (x *Index) ConversationBlocks(
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []*block.Block
 
 	for rows.Next() {

@@ -7,7 +7,7 @@ import (
 )
 
 func (r *Runner) holding(x context.Context, source string) bool {
-	r.expirePause()
+	r.expirePause(x)
 	p := r.Paused()
 
 	if p == nil {
@@ -20,7 +20,7 @@ func (r *Runner) holding(x context.Context, source string) bool {
 		record.Status = constant.StoreStatusPaused
 		record.Output = fmt.Sprintf(constant.RunnerPausedFormat, p.Reason)
 		record.GitHead = r.CurrentHead(x)
-		r.runs.Create(record)
+		r.capture(r.runs.Create(x, record))
 	}
 
 	r.logger.Structured(

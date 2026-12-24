@@ -13,7 +13,7 @@ func (s *Server) GetSystemFindings(
 	_ mcp.CallToolRequest,
 	a argument.GetSystemFindings,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.system.Detail(a.Name)
+	result, e := s.system.Detail(x, a.Name)
 
 	if e != nil {
 		return s.answer(x, e)

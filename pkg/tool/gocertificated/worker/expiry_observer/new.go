@@ -1,6 +1,7 @@
 package expiry_observer
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
@@ -11,7 +12,7 @@ import (
 )
 
 func New(
-	live func() ([]record.Record, error),
+	live func(context.Context) ([]record.Record, error),
 	interval time.Duration,
 	l *logger.Logger,
 	r face.Reporter,

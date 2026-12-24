@@ -12,7 +12,7 @@ func (s *Server) revocationList(
 	_ mcp.CallToolRequest,
 	a argument.Authority,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.RevocationList(a.Authority)
+	result, e := s.service.RevocationList(x, a.Authority)
 
 	if e != nil {
 		return s.answer(x, e)

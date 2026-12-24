@@ -27,7 +27,7 @@ func QueryResult(
 			result.Vector = append(
 				result.Vector,
 				SlimSample{
-					Metric:    metricToMap(s.Metric),
+					Metric:    metricMap(s.Metric),
 					Value:     s.Value.String(),
 					Timestamp: s.Timestamp.Time().Format(time.RFC3339),
 				},
@@ -37,7 +37,7 @@ func QueryResult(
 		result.Total = len(t)
 
 		for _, s := range paginate.Slice(t, limit, offset) {
-			stream := SlimStream{Metric: metricToMap(s.Metric)}
+			stream := SlimStream{Metric: metricMap(s.Metric)}
 
 			for _, p := range s.Values {
 				stream.Values = append(

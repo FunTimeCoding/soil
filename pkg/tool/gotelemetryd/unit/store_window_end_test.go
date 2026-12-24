@@ -17,6 +17,7 @@ func TestStoreWindowsKeepStartAndExcludeEnd(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Create(
+			t.Context(),
 			&usage_event.Event{
 				Tool:       "alfa",
 				Surface:    constant.SurfaceWebService,
@@ -33,25 +34,25 @@ func TestStoreWindowsKeepStartAndExcludeEnd(t *testing.T) {
 	recentEnding := query_option.New()
 	recentEnding.Start = earlier
 	recentEnding.End = start
-	endingRecent, e := s.Recent(recentEnding)
+	endingRecent, e := s.Recent(t.Context(), recentEnding)
 	assert.NoError(t, e)
 	assert.Count(t, 0, endingRecent)
 	recentStarting := query_option.New()
 	recentStarting.Start = start
 	recentStarting.End = later
-	startingRecent, f := s.Recent(recentStarting)
+	startingRecent, f := s.Recent(t.Context(), recentStarting)
 	assert.NoError(t, f)
 	assert.Count(t, 1, startingRecent)
 	summaryEnding := summary_option.New()
 	summaryEnding.Start = earlier
 	summaryEnding.End = start
-	endingSummary, g := s.Summary(summaryEnding)
+	endingSummary, g := s.Summary(t.Context(), summaryEnding)
 	assert.NoError(t, g)
 	assert.Count(t, 0, endingSummary)
 	summaryStarting := summary_option.New()
 	summaryStarting.Start = start
 	summaryStarting.End = later
-	startingSummary, h := s.Summary(summaryStarting)
+	startingSummary, h := s.Summary(t.Context(), summaryStarting)
 	assert.NoError(t, h)
 	assert.Count(t, 1, startingSummary)
 }

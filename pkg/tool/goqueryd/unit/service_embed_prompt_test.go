@@ -10,14 +10,7 @@ import (
 func TestDocumentIsEmbeddedWithItsModelsDocumentPrompt(t *testing.T) {
 	q := service_tester.New(t)
 	m := q.Embedder
-	v := q.Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	assert.Strings(
 		t,
 		[]string{"search_document: # Alfa\n\nzulu.\n"},

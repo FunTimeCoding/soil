@@ -1,10 +1,15 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+)
 
-func (s *Store) CompleteTask(name string) (string, error) {
+func (s *Store) CompleteTask(x context.Context, name string) (string, error) {
 	var i session.Session
-	result := s.database.Where("callsign = ?", name).Limit(1).Find(&i)
+	result := s.database.WithContext(x).Where("callsign = ?", name).Limit(1).Find(
+		&i,
+	)
 
 	if result.Error != nil {
 		return "", result.Error
@@ -14,7 +19,7 @@ func (s *Store) CompleteTask(name string) (string, error) {
 		return "", nil
 	}
 
-	return i.Topic, s.database.Model(session.Stub()).Where(
+	return i.Topic, s.database.WithContext(x).Model(session.Stub()).Where(
 		"callsign = ?",
 		name,
 	).Updates(

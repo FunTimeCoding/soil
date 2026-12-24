@@ -1,12 +1,14 @@
 package score
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/score_mirror"
 	nvdScore "github.com/funtimecoding/soil/pkg/vulnerability/national_database/score"
 )
 
 func (s *Service) apply(
+	x context.Context,
 	page []*nvdScore.Score,
 	m *score_mirror.Mirror,
 ) error {
@@ -16,7 +18,7 @@ func (s *Service) apply(
 		rows = append(rows, score.New(v))
 	}
 
-	if e := s.store.PutScores(rows, m); e != nil {
+	if e := s.store.PutScores(x, rows, m); e != nil {
 		return e
 	}
 

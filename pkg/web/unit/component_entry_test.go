@@ -203,7 +203,7 @@ func TestSidewaysEntryKeepsItsButtonsSideBySide(t *testing.T) {
 			entry.New("/alfa", "Go").
 				Sideways().
 				Text("bravo", "Bravo", "").
-				Beside(
+				Control(
 					html.A(html.Href("/charlie"), gomponents.Text("Cancel")),
 				).
 				Node(),

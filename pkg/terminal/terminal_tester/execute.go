@@ -19,11 +19,13 @@ func (r *Runner) execute(
 	var failure bytes.Buffer
 	code := 0
 	o := build(
-		terminal.NewWith(
+		terminal.New(
 			command_end_recorder.New(),
-			&output,
-			&failure,
-			func(c int) { panic(exitSignal(c)) },
+			terminal.WithStreams(
+				&output,
+				&failure,
+				func(c int) { panic(exitSignal(c)) },
+			),
 		),
 	)
 	o.SetArgs(arguments)

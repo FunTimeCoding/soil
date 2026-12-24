@@ -1,7 +1,10 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store/mute_rule"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store/mute_rule"
+)
 
-func (s *Store) DeleteMuteRule(identifier uint) error {
-	return s.database.Delete(mute_rule.Stub(), identifier).Error
+func (s *Store) DeleteMuteRule(x context.Context, identifier uint) error {
+	return s.database.WithContext(x).Delete(mute_rule.Stub(), identifier).Error
 }

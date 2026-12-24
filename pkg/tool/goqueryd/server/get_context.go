@@ -9,14 +9,19 @@ func (s *Server) GetContext(
 	x context.Context,
 	_ server.GetContextRequestObject,
 ) (server.GetContextResponseObject, error) {
-	entries := s.service.ListContexts()
+	entries, e := s.service.ListContexts(x)
+
+	if e != nil {
+		return server.GetContext500JSONResponse(*s.answer(x, e)), nil
+	}
+
 	result := make(server.GetContext200JSONResponse, len(entries))
 
-	for i, e := range entries {
+	for i, v := range entries {
 		result[i] = &server.ContextEntry{
-			Collection:  e.Collection,
-			PathPrefix:  e.PathPrefix,
-			Description: e.Description,
+			Collection:  v.Collection,
+			PathPrefix:  v.PathPrefix,
+			Description: v.Description,
 		}
 	}
 

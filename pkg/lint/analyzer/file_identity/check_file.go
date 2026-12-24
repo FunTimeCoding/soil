@@ -94,7 +94,7 @@ func checkFile(
 	}
 
 	stem := trimPlatformSuffix(strings.TrimSuffix(name, soil.GoExtension))
-	expected := camel.ToSnake(sole.name)
+	expected := camel.Snake(sole.name)
 
 	if stem != expected {
 		results.AddConcern(

@@ -9,7 +9,7 @@ import (
 func (o *Tester) CodeChain() *service.Service {
 	o.t.Helper()
 	v := o.Chain()
-	_, e := v.CreateAuthority(server_tester.CodeBody())
+	_, e := v.CreateAuthority(o.t.Context(), server_tester.CodeBody())
 	assert.NoError(o.t, e)
 
 	return v

@@ -1,11 +1,13 @@
 package service
 
-func (s *Service) IsAdministrator(subject string) (bool, error) {
+import "context"
+
+func (s *Service) IsAdministrator(x context.Context, subject string) (bool, error) {
 	if subject == "" {
 		return false, nil
 	}
 
-	mail, e := s.store.UserMail(subject)
+	mail, e := s.store.UserMail(x, subject)
 
 	if e != nil {
 		return false, e

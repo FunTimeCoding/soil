@@ -11,7 +11,7 @@ func (s *Server) PostPause(
 	x context.Context,
 	r server.PostPauseRequestObject,
 ) (server.PostPauseResponseObject, error) {
-	p, e := s.runner.Pause(r.Body.Reason, r.Body.Until)
+	p, e := s.runner.Pause(x, r.Body.Reason, r.Body.End)
 
 	if e != nil {
 		if validation.Is(e) {

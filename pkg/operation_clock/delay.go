@@ -7,9 +7,9 @@ func (c *Clock) Delay(now time.Time) time.Duration {
 		return c.pace()
 	}
 
-	if c.at == nil {
+	if c.tickTime == nil {
 		return c.interval
 	}
 
-	return c.at.Next(now).Sub(now)
+	return c.tickTime.Next(now).Sub(now)
 }

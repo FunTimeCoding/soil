@@ -24,7 +24,7 @@ func Aggregate(v []*PlayerFightStatistic) map[string]*AggregatedPlayer {
 		p.Offensive.Kills += s.Offensive.Kills
 		p.Offensive.Downs += s.Offensive.Downs
 		p.Defensive.DamageTaken += s.Defensive.DamageTaken
-		p.Defensive.DownCount += s.Defensive.DownCount
+		p.Defensive.DownstateCount += s.Defensive.DownstateCount
 		p.Defensive.DeadCount += s.Defensive.DeadCount
 		p.Defensive.DodgeCount += s.Defensive.DodgeCount
 		p.Defensive.EvadedCount += s.Defensive.EvadedCount

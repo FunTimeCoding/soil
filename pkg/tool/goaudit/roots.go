@@ -12,7 +12,7 @@ func Roots(
 	workDirectory string,
 ) ([]string, error) {
 	if len(arguments) == 0 {
-		root := system.FindDirectoryUp(workDirectory, gitConstant.Directory)
+		root := system.MarkerDirectory(workDirectory, gitConstant.Directory)
 
 		if root == "" {
 			return nil, validation.New(

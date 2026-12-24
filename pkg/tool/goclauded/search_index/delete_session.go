@@ -1,8 +1,10 @@
 package search_index
 
-func (x *Index) DeleteSession(session string) (int, error) {
-	x.mutex.Lock()
-	defer x.mutex.Unlock()
+import "context"
 
-	return x.remove(session)
+func (i *Index) DeleteSession(x context.Context, session string) (int, error) {
+	i.mutex.Lock()
+	defer i.mutex.Unlock()
+
+	return i.remove(x, session)
 }

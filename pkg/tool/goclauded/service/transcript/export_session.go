@@ -1,8 +1,8 @@
 package transcript
 
 import (
+	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/session"
 	"github.com/funtimecoding/soil/pkg/strings/shorten"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -13,9 +13,13 @@ import (
 	"strings"
 )
 
-func (s *Service) ExportSession(i *session.Session) string {
-	o, found, f := s.store.FindSession(i.Identifier)
-	errors.Panic(f)
+func (s *Service) ExportSession(x context.Context, i *session.Session) (string, error) {
+	o, found, e := s.store.FindSession(x, i.Identifier)
+
+	if e != nil {
+		return "", e
+	}
+
 	alias := ""
 
 	if found {
@@ -69,11 +73,10 @@ func (s *Service) ExportSession(i *session.Session) string {
 
 	system.MakeDirectory(d)
 	path := filepath.Join(d, name)
-	e := os.WriteFile(path, []byte(b.String()), 0644)
 
-	if e != nil {
-		panic(e)
+	if f := os.WriteFile(path, []byte(b.String()), 0644); f != nil {
+		return "", f
 	}
 
-	return path
+	return path, nil
 }

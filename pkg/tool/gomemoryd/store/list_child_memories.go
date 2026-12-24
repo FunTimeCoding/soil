@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) listChildMemories(parentIdentifier int64) ([]memory_record.MemorySummary, error) {
-	rows, e := s.database.Query(
+func (s *Store) listChildMemories(x context.Context, parentIdentifier int64) ([]memory_record.MemorySummary, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT identifier, name, description, type, scope, update_time, parent_identifier
 		FROM memory
 		WHERE parent_identifier = ? AND is_active = 1
@@ -37,7 +39,7 @@ func (s *Store) listChildMemories(parentIdentifier int64) ([]memory_record.Memor
 			return nil, e
 		}
 
-		m.Tags = s.memoryTags(m.Identifier)
+		m.Tags = s.memoryTags(x, m.Identifier)
 		result = append(result, m)
 	}
 

@@ -88,7 +88,7 @@ func TestSuppressedAlertFoldedNotActive(t *testing.T) {
 func TestUnreachableAlertmanagerNotNothingFiring(t *testing.T) {
 	o := overview.New()
 	o.Read = true
-	o.Down = []string{"tango"}
+	o.UnreachableInstances = []string{"tango"}
 	body := web_tester.New(t).Render(alert_page.Active(o, time.Now()))
 	assert.StringContains(t, "tango is unreachable", body)
 	assert.StringNotContains(t, "Nothing firing", body)
@@ -119,7 +119,7 @@ func TestSummaryCountsBySeverityAndSuppression(t *testing.T) {
 		),
 		quiet,
 	}
-	o.Down = []string{"alfa"}
+	o.UnreachableInstances = []string{"alfa"}
 	assert.Strings(
 		t,
 		[]string{"2 critical", "1 silenced or inhibited", "alfa unreachable"},

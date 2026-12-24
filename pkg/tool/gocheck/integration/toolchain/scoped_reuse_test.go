@@ -49,7 +49,8 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 		directory,
 		warm_forest.New(),
 		root,
-		goanalyze.Kinds()...)
+		index.WithKinds(goanalyze.Kinds()...),
+	)
 	fix := gofixOption.New()
 	fix.Root = root
 	fix.Patterns = patterns
@@ -60,7 +61,7 @@ func TestScopedLoadHandedToFixServesScopedAnalysis(t *testing.T) {
 	fix.Loaded = loaded
 	fix.FileSet = set
 	fix.Source = l.Source
-	w, failed := gofix.RunDefault(fix, output.NewResultsWithDirectory(root))
+	w, failed := gofix.RunDefault(fix, output.NewResults(root))
 	assert.NoError(t, failed)
 	remembered, source, okay := gofix.RememberedLoad(w, root, patterns)
 	assert.True(t, okay)

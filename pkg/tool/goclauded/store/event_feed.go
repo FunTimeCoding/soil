@@ -1,16 +1,21 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/feed"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 )
 
 func (s *Store) EventFeed(
+	x context.Context,
 	after uint,
 	kinds []string,
 	limit int,
 ) (*feed.Page[event.Event], error) {
-	g := s.database.Model(event.Stub()).Where("identifier > ?", after)
+	g := s.database.WithContext(x).Model(event.Stub()).Where(
+		"identifier > ?",
+		after,
+	)
 
 	if len(kinds) == 1 {
 		g = g.Where("kind = ?", kinds[0])
@@ -36,7 +41,11 @@ func (s *Store) EventFeed(
 		identifiers = append(identifiers, v.Identifier)
 	}
 
-	metadata := s.EventMetadata(identifiers)
+	metadata, f := s.EventMetadata(x, identifiers)
+
+	if f != nil {
+		return nil, f
+	}
 
 	for i := range result.Records {
 		result.Records[i].Metadata = metadata[result.Records[i].Identifier]

@@ -88,7 +88,7 @@ func TestRefreshWaitsWhileDirectoryIsAway(t *testing.T) {
 	o := flow_tester.New(t, base.WithDirectory(d))
 	r := o.RegisterFleet("https://localhost/callback")
 	_, token := o.Authenticated(r, "member", "secret", constant.SourceDirectory)
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	status, refusal := o.RefreshAttempt(
 		r.ClientIdentifier,
 		r.ClientSecret,

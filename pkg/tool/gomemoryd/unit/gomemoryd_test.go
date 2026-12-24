@@ -3,8 +3,9 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_text"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_spread"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_summary"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web"
 	"testing"
 )
@@ -166,32 +167,50 @@ func TestRelevantMemoryPrintsItsBase(t *testing.T) {
 }
 
 func TestSpread(t *testing.T) {
-	s := token_summary.NewSpread([]int{10, 20, 30, 40, 50, 60, 70, 80, 90, 100})
+	s := token_spread.New([]int{10, 20, 30, 40, 50, 60, 70, 80, 90, 100})
 	assert.Integer(t, 50, s.Median)
+	assert.Integer(t, 90, s.Ninetieth)
+	assert.Integer(t, 90, s.NinetyNinth)
 	assert.Integer(t, 100, s.Maximum)
 	assert.Integer(t, 550, s.Total)
 }
 
+func TestBlockRankCountsOnlyLighterMemories(t *testing.T) {
+	s := token_summary.New(
+		[]*token_summary.Statistic{
+			token_summary.NewStatistic(1, "alfa", nil, 10, 0, false),
+			token_summary.NewStatistic(2, "bravo", nil, 20, 0, false),
+			token_summary.NewStatistic(3, "charlie", nil, 30, 0, false),
+			token_summary.NewStatistic(4, "delta", nil, 40, 0, false),
+		},
+		token_spread.New(nil),
+		token_spread.New(nil),
+		0,
+	)
+	assert.Integer(t, 50, s.BlockRank(30))
+	assert.Integer(t, 0, token_summary.New(nil, nil, nil, 0).BlockRank(30))
+}
+
 func TestSpreadIgnoresInputOrder(t *testing.T) {
-	s := token_summary.NewSpread([]int{100, 10, 50, 20, 90})
+	s := token_spread.New([]int{100, 10, 50, 20, 90})
 	assert.Integer(t, 100, s.Maximum)
 	assert.Integer(t, 50, s.Median)
 }
 
 func TestSpreadDoesNotMutateInput(t *testing.T) {
 	values := []int{30, 10, 20}
-	token_summary.NewSpread(values)
+	token_spread.New(values)
 	assert.Integers(t, []int{30, 10, 20}, values)
 }
 
 func TestSpreadEmpty(t *testing.T) {
-	s := token_summary.NewSpread(nil)
+	s := token_spread.New(nil)
 	assert.Integer(t, 0, s.Maximum)
 	assert.Integer(t, 0, s.Total)
 }
 
 func TestSpreadSingleValue(t *testing.T) {
-	s := token_summary.NewSpread([]int{42})
+	s := token_spread.New([]int{42})
 	assert.Integer(t, 42, s.Median)
 	assert.Integer(t, 42, s.Maximum)
 	assert.Integer(t, 42, s.Total)

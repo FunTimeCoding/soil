@@ -1,14 +1,18 @@
 package event
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+)
 
 func (s *Service) NextEvents(
+	x context.Context,
 	name string,
 	kinds []string,
 	override *uint,
 	limit int,
 ) ([]event.Event, error) {
-	subscription, e := s.store.Subscribe(name, kinds)
+	subscription, e := s.store.Subscribe(x, name, kinds)
 
 	if e != nil {
 		return nil, e
@@ -20,7 +24,7 @@ func (s *Service) NextEvents(
 		from = *override
 	}
 
-	page, e := s.store.EventFeed(from, subscription.KindList(), limit)
+	page, e := s.store.EventFeed(x, from, subscription.KindList(), limit)
 
 	if e != nil {
 		return nil, e
@@ -30,7 +34,7 @@ func (s *Service) NextEvents(
 		return page.Records, nil
 	}
 
-	if e := s.store.SetSubscriptionPosition(name, page.Next); e != nil {
+	if e := s.store.SetSubscriptionPosition(x, name, page.Next); e != nil {
 		return nil, e
 	}
 

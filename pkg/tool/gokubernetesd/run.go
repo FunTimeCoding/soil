@@ -23,7 +23,7 @@ func Run(
 	t := i.Recorder()
 	l := i.Logger()
 	m := metric.New()
-	d := daemon.New(o, l, r, t)
+	d := daemon.New(x, o, l, r, t)
 
 	if !d.HasClusters() {
 		d.Close()

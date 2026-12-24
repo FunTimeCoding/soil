@@ -2,15 +2,15 @@ package service
 
 import "context"
 
-func (s *Service) Prune(context.Context) []error {
+func (s *Service) Prune(x context.Context) []error {
 	cutoff := s.clock().Add(-s.retention)
-	events, e := s.store.PruneEvents(cutoff)
+	events, e := s.store.PruneEvents(x, cutoff)
 
 	if e != nil {
 		return []error{e}
 	}
 
-	snapshots, f := s.store.PruneSnapshots(cutoff)
+	snapshots, f := s.store.PruneSnapshots(x, cutoff)
 
 	if f != nil {
 		return []error{f}

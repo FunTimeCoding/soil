@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
 	consoleConstant "github.com/funtimecoding/soil/pkg/console/constant"
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/tool/common"
 )
 
@@ -24,7 +24,7 @@ func Customer(x context.Context) {
 
 		for _, e := range desks.Values {
 			console.Format("Desk: %+v\n", e)
-			types := j.MustRequestTypes(x, strings.MustToInteger(e.ID), 0)
+			types := j.MustRequestTypes(x, integers.MustParse(e.ID), 0)
 
 			for _, t := range types.Values {
 				console.Format("  Type: %+v\n", t)

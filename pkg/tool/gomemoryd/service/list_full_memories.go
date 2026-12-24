@@ -1,12 +1,16 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
+)
 
 func (s *Service) ListFullMemories(
+	x context.Context,
 	tag string,
 	scope string,
 ) ([]memory_record.Memory, error) {
-	summaries, e := s.store.ListMemories("", tag, scope, true)
+	summaries, e := s.store.ListMemories(x, "", tag, scope, true)
 
 	if e != nil {
 		return nil, e
@@ -15,7 +19,7 @@ func (s *Service) ListFullMemories(
 	var result []memory_record.Memory
 
 	for _, sum := range summaries {
-		m, e := s.store.GetMemory(sum.Identifier)
+		m, e := s.store.GetMemory(x, sum.Identifier)
 
 		if e != nil {
 			continue

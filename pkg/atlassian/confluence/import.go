@@ -39,7 +39,7 @@ func (c *Client) Import(
 			s.Identifier,
 			p.Identifier,
 			f.Name,
-			page.ToMarkup(f.Body),
+			page.Markup(f.Body),
 		).Encode(),
 		&result,
 	); h != nil {

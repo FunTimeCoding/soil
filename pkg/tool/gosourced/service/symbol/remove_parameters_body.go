@@ -17,7 +17,7 @@ func (s *Service) removeParametersBody(
 	removals []*removal.Parameter,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	var paths []string
 
 	for _, p := range removals {

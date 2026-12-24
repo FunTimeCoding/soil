@@ -66,10 +66,10 @@ func TestJoinLaterPartWins(t *testing.T) {
 	)
 }
 
-func TestToMarkup(t *testing.T) {
+func TestMarkup(t *testing.T) {
 	assert.String(
 		t,
 		"  a: dGVzdA==\n",
-		maps.ToMarkup(map[string]string{"a": "test"}),
+		maps.Markup(map[string]string{"a": "test"}),
 	)
 }

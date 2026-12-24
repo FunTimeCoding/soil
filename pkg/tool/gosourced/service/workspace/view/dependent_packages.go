@@ -14,7 +14,7 @@ func (v *View) DependentPackages(
 	patterns, wide := dependentPatterns(g, packagePaths, v.full)
 
 	if wide {
-		return load.Around(
+		return load.Reached(
 			directory,
 			v.Tags(directory),
 			load.ReachedPaths(g, packagePaths),

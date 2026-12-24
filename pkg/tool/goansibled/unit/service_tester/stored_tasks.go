@@ -12,7 +12,7 @@ func (o *Tester) StoredTasks(run uint) []*task_result.Result {
 	o.t.Helper()
 	d := lite.New(logger.New(o.t.Context()), o.litePath)
 	defer relational.CloseMapper(d)
-	result, e := store.New(d).Tasks(run)
+	result, e := store.New(d).Tasks(o.t.Context(), run)
 
 	if e != nil {
 		o.t.Fatal(e)

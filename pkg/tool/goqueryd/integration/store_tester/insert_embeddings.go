@@ -34,7 +34,16 @@ func insertEmbeddings(
 	}
 
 	for i, embedding := range embeddings {
-		s.InsertEmbedding(hash, i, chunks[i].Position, embedding, now)
+		if f := s.InsertEmbedding(
+			x,
+			hash,
+			i,
+			chunks[i].Position,
+			embedding,
+			now,
+		); f != nil {
+			return f
+		}
 	}
 
 	return nil

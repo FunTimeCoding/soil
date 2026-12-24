@@ -3,7 +3,11 @@ package model_context_client
 import (
 	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
-	"github.com/funtimecoding/soil/pkg/generative/model_context_client/bearer"
+	"github.com/funtimecoding/soil/pkg/generative/constant"
+	"github.com/funtimecoding/soil/pkg/generative/model_context_session"
+	"github.com/funtimecoding/soil/pkg/strings/join/key_value"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
+	"github.com/funtimecoding/soil/pkg/web/header_transport"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"net/http"
 )
@@ -13,18 +17,20 @@ func Session(
 	endpoint string,
 	base http.RoundTripper,
 ) (*mcp.ClientSession, error) {
-	return mcp.NewClient(
-		&mcp.Implementation{
-			Name:    soil.TestClient,
-			Version: soil.DefaultVersion,
-		},
-		nil,
-	).Connect(
+	return model_context_session.Open(
 		x,
-		&mcp.StreamableClientTransport{
-			Endpoint:   endpoint,
-			HTTPClient: &http.Client{Transport: bearer.Transport{Base: base}},
+		soil.TestClient,
+		endpoint,
+		&http.Client{
+			Transport: header_transport.New(
+				map[string]string{
+					webConstant.AuthorizationHeader: key_value.Space(
+						webConstant.Bearer,
+						constant.ModelContextTestToken,
+					),
+				},
+				base,
+			),
 		},
-		nil,
 	)
 }

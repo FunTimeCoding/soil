@@ -1,7 +1,14 @@
 package store_tester
 
-import "testing"
+import (
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
+	"testing"
+)
 
 type Tester struct {
-	t *testing.T
+	*store.Store
+	path          string
+	searchFixture bool
+	taggedFixture bool
+	t             *testing.T
 }

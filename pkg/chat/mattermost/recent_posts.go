@@ -12,8 +12,8 @@ func (c *Client) RecentPosts(
 	h *model.Channel,
 	limit int,
 ) ([]*post.Post, error) {
-	if limit <= 0 || limit > constant.MattermostMaxPerPage {
-		limit = constant.MattermostMaxPerPage
+	if limit <= 0 || limit > constant.MattermostPageLimit {
+		limit = constant.MattermostPageLimit
 	}
 
 	page, r, e := c.client.GetPostsForChannel(

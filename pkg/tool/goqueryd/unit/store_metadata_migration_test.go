@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 	"testing"
 )
@@ -40,6 +41,7 @@ func TestMigrationWidensExistingMetadataTable(t *testing.T) {
 		errors.Panic(e)
 	}
 
+	migrate.AutoMigrate(t.Context(), database)
 	s := store.New(database, constant.FixtureEmbedModel)
 	var key int
 	assert.NoError(
@@ -50,7 +52,8 @@ func TestMigrationWidensExistingMetadataTable(t *testing.T) {
 		).Scan(&key),
 	)
 	assert.True(t, key > 0)
-	metadata := s.GetMetadata(1)
+	metadata, e := s.GetMetadata(t.Context(), 1)
+	assert.NoError(t, e)
 	assert.Count(t, 2, metadata)
 	assert.Count(t, 1, metadata[constant.FixtureTagKey])
 	assert.String(t, "build", metadata[constant.FixtureTagKey][0])

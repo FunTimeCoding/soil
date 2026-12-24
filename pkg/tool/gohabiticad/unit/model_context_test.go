@@ -40,5 +40,5 @@ func TestModelContext(t *testing.T) {
 	gear := c.MustCallTool(constant.GetGear, map[string]any{})
 	assert.StringContains(t, "equipped", gear)
 	cron := c.MustCallTool(constant.Cron, map[string]any{})
-	assert.StringContains(t, "rolled_over", cron)
+	assert.StringContains(t, `"ran"`, cron)
 }

@@ -39,14 +39,12 @@ func (r *run) identityMoves(
 		stem := strings.TrimSuffix(filepath.Base(path), soil.GoExtension)
 		suffix := platformSuffix(stem)
 
-		if strings.TrimSuffix(stem, suffix) != camel.ToSnake(v.ident.Name) {
+		if strings.TrimSuffix(stem, suffix) != camel.Snake(v.ident.Name) {
 			continue
 		}
 
 		name := join.Empty(
-			camel.ToSnake(
-				segment.ReplaceSegment(v.ident.Name, v.segment, v.fix),
-			),
+			camel.Snake(segment.ReplaceSegment(v.ident.Name, v.segment, v.fix)),
 			suffix,
 			soil.GoExtension,
 		)

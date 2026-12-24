@@ -1,13 +1,17 @@
 package usage
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (s *Service) RecordFable(
+	x context.Context,
 	percent int,
 	reset string,
 	resetTime *time.Time,
 ) error {
-	latest, e := s.store.LatestFableSnapshot()
+	latest, e := s.store.LatestFableSnapshot(x)
 
 	if e != nil {
 		return e
@@ -17,8 +21,9 @@ func (s *Service) RecordFable(
 		return nil
 	}
 
-	s.store.SaveFableSnapshot(percent, reset, resetTime)
-	s.store.TrimFableSnapshots()
+	if f := s.store.SaveFableSnapshot(x, percent, reset, resetTime); f != nil {
+		return f
+	}
 
-	return nil
+	return s.store.TrimFableSnapshots(x)
 }

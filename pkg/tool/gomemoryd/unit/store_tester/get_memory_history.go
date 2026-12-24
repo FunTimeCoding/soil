@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) GetMemoryHistory(identifier int64) []memory_record.Version {
 	o.t.Helper()
-	result, e := o.Store.GetMemoryHistory(identifier)
+	result, e := o.Store.GetMemoryHistory(o.t.Context(), identifier)
 	assert.NoError(o.t, e)
 
 	return result

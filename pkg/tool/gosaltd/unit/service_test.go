@@ -55,7 +55,7 @@ func TestKeysAfterLoginAnswerMastersKeys(t *testing.T) {
 
 func TestServiceReadsRunsFromItsOwnDatabase(t *testing.T) {
 	v, _ := service_tester.New(t).Service()
-	runs, e := v.Recent(10)
+	runs, e := v.Recent(t.Context(), 10)
 	assert.NoError(t, e)
 	assert.Count(t, 0, runs)
 }

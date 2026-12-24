@@ -12,14 +12,14 @@ import (
 func TestCertificatesRefuseLimitOfZero(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
-	_, e := v.Certificates(certificate_filter.New().Limit(0))
+	_, e := v.Certificates(t.Context(), certificate_filter.New().Limit(0))
 	assert.True(t, validation.Is(e))
 }
 
 func TestCertificatesCapAtLimit(t *testing.T) {
 	v := service_tester.New(t, service_tester.WithClock(clock_tester.Window)).
 		Chain()
-	result, e := v.Certificates(certificate_filter.New().Limit(1))
+	result, e := v.Certificates(t.Context(), certificate_filter.New().Limit(1))
 	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 }

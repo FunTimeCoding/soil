@@ -7,16 +7,18 @@ import (
 )
 
 type Client struct {
-	Impressions   []impression_call.Call
-	Retargets     []*move_set.Set
-	Redacted      map[int64]bool
-	Stats         *client.Statistics
-	Edges         []client.Relation
-	Profile       *client.ProfileResponse
-	Tokens        *client.TokenSummary
-	ProfileCalls  []*client.GetProfileParams
-	TokenCalls    []*client.GetTokensParams
-	RelationCalls []*client.GetRelationsParams
-	Failure       error
-	Closed        int
+	Impressions    []impression_call.Call
+	Retargets      []*move_set.Set
+	References     []client.PathReference
+	Redacted       map[int64]bool
+	Stats          *client.Statistics
+	Edges          []client.Relation
+	Profile        *client.ProfileResponse
+	Tokens         *client.TokenSummary
+	ProfileCalls   []*client.GetProfileParams
+	TokenCalls     []*client.GetTokensParams
+	RelationCalls  []*client.GetRelationsParams
+	Failure        error
+	ImpressionHook func()
+	Closed         int
 }

@@ -1,11 +1,13 @@
 package label
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 )
 
 func (s *Service) SwapLabel(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	key string,
@@ -16,13 +18,13 @@ func (s *Service) SwapLabel(
 		return "", r
 	}
 
-	old, e := s.store.GetLabel(sessionIdentifier, key)
+	old, e := s.store.GetLabel(x, sessionIdentifier, key)
 
 	if e != nil {
 		return "", e
 	}
 
-	applied, f := s.store.SwapLabel(sessionIdentifier, key, expect, value)
+	applied, f := s.store.SwapLabel(x, sessionIdentifier, key, expect, value)
 
 	if f != nil {
 		return "", f
@@ -36,5 +38,5 @@ func (s *Service) SwapLabel(
 		return "", conflict.Format(constant.LabelNotHeld, key, expect)
 	}
 
-	return s.record(sessionIdentifier, name, "", key, old)
+	return s.record(x, sessionIdentifier, name, "", key, old)
 }

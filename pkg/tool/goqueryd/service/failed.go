@@ -1,12 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/chunk"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/types/failed_chunk"
 )
 
-func (s *Service) Failed(collection string) ([]*failed_chunk.Chunk, error) {
-	failures, e := s.store.Failures(collection)
+func (s *Service) Failed(x context.Context, collection string) ([]*failed_chunk.Chunk, error) {
+	failures, e := s.store.Failures(x, collection)
 
 	if e != nil {
 		return nil, e

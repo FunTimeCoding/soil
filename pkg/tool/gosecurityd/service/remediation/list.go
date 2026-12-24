@@ -2,6 +2,7 @@ package remediation
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/domain/remediation_builder"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/remediation_item"
@@ -12,6 +13,7 @@ import (
 )
 
 func (s *Service) List(
+	x context.Context,
 	selection *system_selection.Selection,
 ) (*remediation_result.Result, error) {
 	m := selection.Minimum
@@ -20,7 +22,7 @@ func (s *Service) List(
 		return nil, e
 	}
 
-	details, f := s.system.Selected(selection.WithMinimum(0))
+	details, f := s.system.Selected(x, selection.WithMinimum(0))
 
 	if f != nil {
 		return nil, f
@@ -47,12 +49,12 @@ func (s *Service) List(
 			if key := classify(d.Summary, v); key != "" {
 				b.Add(key, d.Summary, v)
 			} else {
-				b.LeaveOut(v.Vulnerability)
+				b.Omit(v.Vulnerability)
 			}
 		}
 	}
 
-	flags, g := s.flag.Flags(true)
+	flags, g := s.flag.Flags(x, true)
 
 	if g != nil {
 		return nil, g

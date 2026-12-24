@@ -19,7 +19,7 @@ func TestHiddenDetailReadsLikeMissingOne(t *testing.T) {
 	o.Content = "zulu content"
 	o.Type = "feedback"
 	o.Tags = []string{"private"}
-	identifier, e := s.Store().CreateMemory(o, time.Now())
+	identifier, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	hidden := s.ContextServer.Body(t, memory_page.Path(identifier))
 	missing := s.ContextServer.Body(t, memory_page.Path(identifier+1))

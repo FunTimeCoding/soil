@@ -16,7 +16,7 @@ func (c *Client) PostPause(
 ) (client.Pause, error) {
 	response, e := c.client.PostPauseWithResponse(
 		x,
-		client.PauseRequest{Reason: reason, Until: end},
+		client.PauseRequest{Reason: reason, End: end},
 	)
 
 	if e != nil {

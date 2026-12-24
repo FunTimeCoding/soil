@@ -22,6 +22,7 @@ func Load(
 			Mode:       o.Mode,
 			Fset:       set,
 			Dir:        o.Directory,
+			Env:        workspaceEnvironment(o.Workspace),
 			Tests:      o.Tests,
 			BuildFlags: TagFlags(o.Tags),
 			Overlay:    o.Overlay,

@@ -1,12 +1,20 @@
 package store
 
-import "path/filepath"
+import (
+	"context"
+	"path/filepath"
+)
 
 func (s *Store) ResolveAbsolutePath(
+	x context.Context,
 	collection string,
 	relativePath string,
-) string {
-	base, _ := s.collectionPath(collection)
+) (string, error) {
+	base, _, e := s.collectionPath(x, collection)
 
-	return filepath.Join(base, relativePath)
+	if e != nil {
+		return "", e
+	}
+
+	return filepath.Join(base, relativePath), nil
 }

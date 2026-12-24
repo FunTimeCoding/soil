@@ -13,7 +13,7 @@ func (s *Server) PostCertificate(
 	x context.Context,
 	r server.PostCertificateRequestObject,
 ) (server.PostCertificateResponseObject, error) {
-	result, key, e := s.service.IssueCertificate(r.Body)
+	result, key, e := s.service.IssueCertificate(x, r.Body)
 
 	if validation.Is(e) {
 		return server.PostCertificate400JSONResponse(*error_response.New(e)), nil

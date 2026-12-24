@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) ListRelated(identifier int64) []memory_record.Related {
 	o.t.Helper()
-	result, e := o.Store.ListRelated(identifier)
+	result, e := o.Store.ListRelated(o.t.Context(), identifier)
 	assert.NoError(o.t, e)
 
 	return result

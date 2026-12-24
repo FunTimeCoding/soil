@@ -1,14 +1,18 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
+)
 
 func (s *Store) MarkClosed(
+	x context.Context,
 	identifier string,
 	reason string,
 ) error {
 	closed := s.clock()
 
-	return s.database.Model(session.Stub()).Where(
+	return s.database.WithContext(x).Model(session.Stub()).Where(
 		"identifier = ?",
 		identifier,
 	).Updates(

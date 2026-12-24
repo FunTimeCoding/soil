@@ -16,6 +16,7 @@ func (o *Tester) ScoredFleet() *Tester {
 	assert.NoError(
 		o.t,
 		o.System().Put(
+			o.t.Context(),
 			echo,
 			[]installed_package.Package{
 				*installed_package.New(

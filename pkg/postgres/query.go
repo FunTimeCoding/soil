@@ -12,7 +12,13 @@ func (c *Client) Query(
 	sql string,
 	a ...any,
 ) (*result.Result, error) {
-	rows, e := c.pool.Query(x, sql, a...)
+	p, e := c.open(x)
+
+	if e != nil {
+		return nil, refusal.Classify(fmt.Errorf("query: %w", e))
+	}
+
+	rows, e := p.Query(x, sql, a...)
 
 	if e != nil {
 		return nil, refusal.Classify(fmt.Errorf("query: %w", e))

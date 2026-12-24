@@ -7,7 +7,7 @@ import (
 
 func PruneLines(removed []string) []string {
 	if len(removed) == 0 {
-		return []string{constant.NothingToPrune}
+		return []string{constant.NoPruneCandidates}
 	}
 
 	result := make([]string, 0, len(removed))

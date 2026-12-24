@@ -34,7 +34,7 @@ const (
 	UpperMike    = "Mike"
 
 	Ampersand      = "&"
-	At             = "@"
+	Arobase        = "@"
 	Colon          = ":"
 	Comma          = ","
 	CommaSpace     = ", "

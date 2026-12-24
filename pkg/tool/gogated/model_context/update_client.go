@@ -15,6 +15,7 @@ func (s *Server) updateClient(
 	a argument.UpdateClient,
 ) (*mcp.CallToolResult, error) {
 	result, e := s.service.UpdateClient(
+		x,
 		a.Identifier,
 		strings.Fields(a.RedirectLocator),
 		strings.Fields(a.Scope),

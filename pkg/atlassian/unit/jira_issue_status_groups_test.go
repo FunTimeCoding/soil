@@ -11,15 +11,15 @@ import (
 func TestJiraIssueStatusGroups(t *testing.T) {
 	o := issue.FixtureOption()
 	r1 := issue.Raw("TEST-1")
-	r1.Fields.Status = &jira.Status{Name: constant.JiraToDo}
+	r1.Fields.Status = &jira.Status{Name: constant.JiraNew}
 	r2 := issue.Raw("TEST-2")
 	r2.Fields.Status = &jira.Status{Name: constant.JiraClosed}
 	actual := issue.StatusGroups(
 		[]*issue.Issue{issue.New(r1, o), issue.New(r2, o)},
 	)
 	assert.Count(t, 2, actual)
-	assert.Count(t, 1, actual[constant.JiraToDo])
-	assert.String(t, "TEST-1", actual[constant.JiraToDo][0].Key)
+	assert.Count(t, 1, actual[constant.JiraNew])
+	assert.String(t, "TEST-1", actual[constant.JiraNew][0].Key)
 	assert.Count(t, 1, actual[constant.JiraClosed])
 	assert.String(t, "TEST-2", actual[constant.JiraClosed][0].Key)
 }

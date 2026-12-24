@@ -1,6 +1,7 @@
 package label
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -9,13 +10,14 @@ import (
 )
 
 func (s *Service) record(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	target string,
 	key string,
 	old []string,
 ) (string, error) {
-	now, e := s.store.GetLabel(sessionIdentifier, key)
+	now, e := s.store.GetLabel(x, sessionIdentifier, key)
 
 	if e != nil {
 		return "", e
@@ -33,14 +35,15 @@ func (s *Service) record(
 	}
 
 	if f := s.store.LogEvent(
+		x,
 		sessionIdentifier,
 		constant.Label,
 		name,
 		map[string]string{
-			constant.Target: target,
-			constant.Key:    key,
-			constant.Past:   past,
-			constant.Now:    current,
+			constant.Target:   target,
+			constant.Key:      key,
+			constant.Previous: past,
+			constant.Now:      current,
 		},
 	); f != nil {
 		return "", f

@@ -16,7 +16,7 @@ func TestSearchPartialWordMatches(t *testing.T) {
 	o.Name = "scripted rewrites"
 	o.Content = "scripted rewrites bypass the read guard"
 	o.Type = "feedback"
-	_, e := s.Store().CreateMemory(o, time.Now())
+	_, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	target := "/search?query=scr"
 	assert.StringContains(
@@ -32,14 +32,14 @@ func TestSearchOmitsHiddenMemories(t *testing.T) {
 	visible.Name = "scripted reads"
 	visible.Content = "scripted reads stay visible"
 	visible.Type = "feedback"
-	_, e := s.Store().CreateMemory(visible, time.Now())
+	_, e := s.Store().CreateMemory(t.Context(), visible, time.Now())
 	assert.NoError(t, e)
 	hidden := save_option.New()
 	hidden.Name = "scripted rewrites"
 	hidden.Content = "scripted rewrites stay hidden"
 	hidden.Type = "feedback"
 	hidden.Tags = []string{"private"}
-	_, f := s.Store().CreateMemory(hidden, time.Now())
+	_, f := s.Store().CreateMemory(t.Context(), hidden, time.Now())
 	assert.NoError(t, f)
 	target := "/search?query=scr"
 
@@ -79,7 +79,7 @@ func TestSearchMarksStemmedMatchInSnippet(t *testing.T) {
 	o.Name = "boathouse"
 	o.Content = "the crew kept rowing home before dark"
 	o.Type = "feedback"
-	_, e := s.Store().CreateMemory(o, time.Now())
+	_, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	assert.StringContains(
 		t,

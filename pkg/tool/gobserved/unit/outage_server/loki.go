@@ -10,7 +10,7 @@ import (
 
 func (o *Server) Loki() (*model_context_server.Server, func() error) {
 	o.t.Helper()
-	s := base.New(o.t, base.SkipGrafana(), base.WithLog())
+	s := base.New(o.t, base.WithSkipGrafana(), base.WithLog())
 	s.Reporter = o.r
 	s.Log.Alfa().Failure = outage_tester.RefusedDial()
 

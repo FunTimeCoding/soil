@@ -23,7 +23,13 @@ func (s *Server) removeContext(
 		return response.Fail("path_prefix is required: %v", f)
 	}
 
-	if s.service.RemoveContext(collection, pathPrefix) {
+	removed, g := s.service.RemoveContext(x, collection, pathPrefix)
+
+	if g != nil {
+		return s.answer(x, g)
+	}
+
+	if removed {
 		return response.Success(
 			"context removed: %s %s",
 			collection,

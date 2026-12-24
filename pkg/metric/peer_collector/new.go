@@ -8,9 +8,9 @@ import (
 
 func New(workers []face.Worker) *Collector {
 	result := &Collector{
-		up: prometheus.NewDesc(
-			constant.PeerUpMetric,
-			constant.PeerUpHelp,
+		reachable: prometheus.NewDesc(
+			constant.PeerReachableMetric,
+			constant.PeerReachableHelp,
 			[]string{constant.PeerLabel},
 			nil,
 		),

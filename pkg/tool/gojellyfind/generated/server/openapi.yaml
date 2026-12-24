@@ -51,7 +51,7 @@ paths:
         required: false
         schema:
           type: integer
-      - name: per_page
+      - name: page_size
         in: query
         required: false
         schema:

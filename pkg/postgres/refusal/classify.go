@@ -1,6 +1,7 @@
 package refusal
 
 import (
+	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
@@ -15,7 +16,7 @@ import (
 func Classify(e error) error {
 	var p *pgconn.PgError
 
-	if !errors.As(e, &p) || len(p.Code) < constant.ClassLength {
+	if errors.Is(e, context.Canceled) || !errors.As(e, &p) || len(p.Code) < constant.ClassLength {
 		return e
 	}
 

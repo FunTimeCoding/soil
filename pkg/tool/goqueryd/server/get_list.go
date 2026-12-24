@@ -37,6 +37,7 @@ func (s *Server) GetList(
 	}
 
 	outcome, e := s.service.ListDocuments(
+		x,
 		r.Params.Collection,
 		metadata,
 		limit,

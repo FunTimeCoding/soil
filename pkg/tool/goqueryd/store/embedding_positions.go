@@ -1,9 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) EmbeddingPositions() (map[string]map[int]int, error) {
-	rows, e := s.database.Query(
+func (s *Store) EmbeddingPositions(x context.Context) (map[string]map[int]int, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT hash, sequence, position FROM embedding
 		UNION ALL
 		SELECT hash, sequence, position FROM embedding_failure`,
@@ -13,7 +17,7 @@ func (s *Store) EmbeddingPositions() (map[string]map[int]int, error) {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	result := map[string]map[int]int{}
 
 	for rows.Next() {

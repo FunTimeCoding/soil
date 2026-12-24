@@ -1,7 +1,9 @@
 package roster
 
-func (s *Service) CompleteTask(name string) (string, error) {
-	topic, e := s.store.CompleteTask(name)
+import "context"
+
+func (s *Service) CompleteTask(x context.Context, name string) (string, error) {
+	topic, e := s.store.CompleteTask(x, name)
 
 	if e != nil {
 		return "", e

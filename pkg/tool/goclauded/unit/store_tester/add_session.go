@@ -11,7 +11,7 @@ func (o *Tester) AddSession(
 	o.t.Helper()
 	assert.NoError(
 		o.t,
-		o.Store.Database().Exec(
+		o.Store.Database(o.t.Context()).Exec(
 			`INSERT INTO session (identifier, name, callsign, start_time)
 			VALUES (?, ?, ?, ?)`,
 			identifier,

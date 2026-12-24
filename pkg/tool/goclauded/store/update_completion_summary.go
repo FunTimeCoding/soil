@@ -1,23 +1,22 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
 )
 
 func (s *Store) UpdateCompletionSummary(
+	x context.Context,
 	sessionIdentifier string,
 	topic string,
 	message string,
-) {
-	errors.Panic(
-		s.database.Model(completion.Stub()).
-			Where(
-				"session_identifier = ? AND topic = ?",
-				sessionIdentifier,
-				topic,
-			).
-			Update(constant.SummaryColumn, message).Error,
-	)
+) error {
+	return s.database.WithContext(x).Model(completion.Stub()).
+		Where(
+			"session_identifier = ? AND topic = ?",
+			sessionIdentifier,
+			topic,
+		).
+		Update(constant.SummaryColumn, message).Error
 }

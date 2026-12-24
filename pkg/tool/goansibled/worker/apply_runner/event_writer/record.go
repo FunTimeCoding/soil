@@ -22,6 +22,7 @@ func (w *Writer) record(line []byte) {
 	}
 
 	if e := w.store.Append(
+		w.context,
 		event_line.New(w.run, w.sequence, string(line)),
 		rows,
 	); e != nil {

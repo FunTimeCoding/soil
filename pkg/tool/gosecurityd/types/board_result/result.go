@@ -10,8 +10,8 @@ type Result struct {
 	Stale      int
 	Upgradable int
 	Critical   int
-	WithFix    int
-	NoFix      int
+	Fixable    int
+	Unfixable  int
 	Kernels    map[string]int
 	Rows       []*system_result.Summary
 }

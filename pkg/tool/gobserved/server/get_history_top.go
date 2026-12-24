@@ -12,6 +12,7 @@ func (s *Server) GetHistoryTop(
 	r server.GetHistoryTopRequestObject,
 ) (server.GetHistoryTopResponseObject, error) {
 	v, e := s.history.Top(
+		x,
 		reader.Count(r.Params.N),
 		historyWindow(r.Params.Start, r.Params.End),
 	)

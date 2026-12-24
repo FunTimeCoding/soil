@@ -10,6 +10,7 @@ func (s *Server) GetSnapshots(
 	r server.GetSnapshotsRequestObject,
 ) (server.GetSnapshotsResponseObject, error) {
 	snapshots, e := s.service.Snapshots(
+		x,
 		timeRange(r.Params.Start, r.Params.End),
 		limitOr(r.Params.Limit, 1000),
 	)
@@ -18,5 +19,5 @@ func (s *Server) GetSnapshots(
 		return server.GetSnapshots500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.GetSnapshots200JSONResponse(toSnapshots(snapshots)), nil
+	return server.GetSnapshots200JSONResponse(snapshotResponses(snapshots)), nil
 }

@@ -20,7 +20,7 @@ func Run(
 	r := i.Reporter()
 	l := i.Logger()
 	m := metric.New()
-	d := daemon.New(o, l, r)
+	d := daemon.New(x, o, l, r)
 	defer d.Close()
 	m.Peers(d.Workers())
 	c := lifecycle.New(l)

@@ -21,7 +21,7 @@ func Run(
 	t := i.Recorder()
 	l := i.Logger()
 	e := metric.New()
-	d := daemon.New(o, l, r, t, e.Registry())
+	d := daemon.New(x, o, l, r, t, e.Registry())
 	defer d.Close()
 	e.Peers(d.Workers())
 	c := lifecycle.New(l)

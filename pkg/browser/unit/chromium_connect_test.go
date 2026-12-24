@@ -41,7 +41,7 @@ func TestCancelledCallerNeverReachesChromium(t *testing.T) {
 
 func TestWithinEndsWithCaller(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
-	y, done := scope.Within(x, t.Context())
+	y, done := scope.Link(x, t.Context())
 	defer done()
 	assert.NoError(t, y.Err())
 	cancel()
@@ -53,7 +53,7 @@ func TestWithinEndsWithCaller(t *testing.T) {
 func TestWithinOfCancelledCallerIsDone(t *testing.T) {
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	y, done := scope.Within(x, t.Context())
+	y, done := scope.Link(x, t.Context())
 	defer done()
 	assert.ErrorIs(t, y.Err(), context.Canceled)
 }

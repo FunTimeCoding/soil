@@ -36,13 +36,19 @@ func New(
 	o.FlushInterval = constant.FixtureFlushInterval
 	o.ReconnectMinimum = constant.FixtureReconnectMinimum
 	o.ReconnectMaximum = constant.FixtureReconnectMaximum
-	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
+	d := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+	)
 	t.Cleanup(d.Close)
 
 	return &Tester{
 		t:         t,
 		Upstream:  upstream,
-		Store:     worker_tester.New(t).StoreOnFile(o.LitePath),
+		Store:     worker_tester.New(t).FileStore(o.LitePath),
 		Daemon:    d,
 		Goclauded: claude,
 		Reporter:  r,

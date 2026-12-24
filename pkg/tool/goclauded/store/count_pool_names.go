@@ -1,7 +1,9 @@
 package store
 
-func (s *Store) CountPoolNames() (int, error) {
-	names, e := s.poolNames()
+import "context"
+
+func (s *Store) CountPoolNames(x context.Context) (int, error) {
+	names, e := s.poolNames(x)
 
 	if e != nil {
 		return 0, e

@@ -22,9 +22,11 @@ func New() *Security {
 			return debian.New()
 		},
 		ExtendedTracker: func() face.SecurityTracker {
-			return debian.NewWithBase(
-				locator.New(vulnerabilityConstant.FreexianHost).Base(
-					vulnerabilityConstant.FreexianBase,
+			return debian.New(
+				debian.WithBase(
+					locator.New(vulnerabilityConstant.FreexianHost).Base(
+						vulnerabilityConstant.FreexianBase,
+					),
 				),
 			)
 		},

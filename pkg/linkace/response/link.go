@@ -9,8 +9,8 @@ type Link struct {
 	Status        int            `json:"status"`
 	CheckDisabled bool           `json:"check_disabled"`
 	Visibility    int            `json:"visibility"`
-	CreatedAt     string         `json:"created_at"`
-	UpdatedAt     string         `json:"updated_at"`
+	CreateTime    string         `json:"created_at"`
+	UpdateTime    string         `json:"updated_at"`
 	Lists         []LinkRelation `json:"lists"`
 	Tags          []LinkRelation `json:"tags"`
 }

@@ -11,7 +11,7 @@ func (c *Client) CreatePipeline(
 	x context.Context,
 	project int64,
 	reference string,
-	_ []*gitlab.PipelineVariableOptions,
+	variables []*gitlab.PipelineVariableOptions,
 ) (*pipeline_detail.Detail, error) {
 	if c.Failure != nil {
 		return nil, c.Failure
@@ -22,6 +22,7 @@ func (c *Client) CreatePipeline(
 	}
 
 	c.record("CreatePipeline", strconv.FormatInt(project, 10), reference)
+	c.recordVariables(variables)
 
 	return nil, nil
 }

@@ -7,22 +7,22 @@ import (
 )
 
 type allianceLog struct {
-	path               string
-	temporary          string
-	currentTeam        string
-	matchUpStart       time.Time
-	members            []string
-	endangered         []string
-	aleevaFile         string
-	exceptionNames     []string
-	t                  *table.Table
-	onTeam             []string
-	onDiscord          []string
-	confirmedNotOnTeam []string
-	verifiedAccounts   []string
-	rowCount           int
-	logs               []*log.Log
-	guildReport        map[string][]string
-	seenDays           []*log.SeenDaysMember
-	neverSeenDays      []string
+	path                string
+	temporary           string
+	currentTeam         string
+	matchupStart        time.Time
+	members             []string
+	endangered          []string
+	aleevaFile          string
+	exceptionNames      []string
+	t                   *table.Table
+	teamMembers         []string
+	discordMembers      []string
+	confirmedNonMembers []string
+	verifiedAccounts    []string
+	rowCount            int
+	logs                []*log.Log
+	guildReport         map[string][]string
+	seenDays            []*log.SeenDaysMember
+	neverSeenDays       []string
 }

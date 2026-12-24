@@ -19,7 +19,7 @@ func (s *Server) summary(
 	o.Dimension = r.GetString(constant.Dimension, constant.Tool)
 	o.Tool = r.GetString(constant.Tool, "")
 	o.Actor = r.GetString(constant.Actor, "")
-	rows, e := s.service.Summary(o)
+	rows, e := s.service.Summary(x, o)
 
 	if e != nil {
 		return s.answer(x, e)

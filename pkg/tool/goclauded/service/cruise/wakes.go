@@ -1,15 +1,18 @@
 package cruise
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/cruise_reading"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/cruise_reading"
+)
 
-func (s *Service) wakes(sessionIdentifier string) (bool, error) {
-	v, found, e := s.store.FindSession(sessionIdentifier)
+func (s *Service) wakes(x context.Context, sessionIdentifier string) (bool, error) {
+	v, found, e := s.store.FindSession(x, sessionIdentifier)
 
 	if e != nil || !found {
 		return false, e
 	}
 
-	setting, f := s.store.CruiseSetting(sessionIdentifier)
+	setting, f := s.store.CruiseSetting(x, sessionIdentifier)
 
 	if f != nil {
 		return false, f

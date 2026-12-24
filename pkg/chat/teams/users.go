@@ -46,7 +46,7 @@ func (c *Client) Users(
 	result := make([]*user.User, 0, len(decoded))
 
 	for _, u := range decoded {
-		result = append(result, toUser(&u))
+		result = append(result, importUser(&u))
 	}
 
 	return result, nil

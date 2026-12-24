@@ -38,6 +38,6 @@ const (
 )
 
 const (
-	NothingToPrune = "nothing to prune"
-	RemovedFormat  = "removed %s"
+	NoPruneCandidates = "nothing to prune"
+	RemovedFormat     = "removed %s"
 )

@@ -1,17 +1,19 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/store/mute_rule"
 	"strings"
 )
 
 func (s *Store) IsMuted(
+	x context.Context,
 	reason string,
 	message string,
 	cluster string,
 ) (bool, error) {
 	var rules []mute_rule.MuteRule
-	e := s.database.Find(&rules).Error
+	e := s.database.WithContext(x).Find(&rules).Error
 
 	if e != nil {
 		return false, e

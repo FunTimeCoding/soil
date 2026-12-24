@@ -11,6 +11,6 @@ func (o *Tester) UpdateMemory(
 	option *save_option.Option,
 ) {
 	o.t.Helper()
-	_, e := o.Store.UpdateMemory(identifier, option, time.Now())
+	_, e := o.Store.UpdateMemory(o.t.Context(), identifier, option, time.Now())
 	assert.NoError(o.t, e)
 }

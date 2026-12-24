@@ -1,9 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/tracker_state"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/tracker_state"
+)
 
-func (s *Store) DeleteTrackerState(identifier string) error {
-	return s.database.Where("identifier = ?", identifier).Delete(
+func (s *Store) DeleteTrackerState(x context.Context, identifier string) error {
+	return s.database.WithContext(x).Where("identifier = ?", identifier).Delete(
 		tracker_state.Stub(),
 	).Error
 }

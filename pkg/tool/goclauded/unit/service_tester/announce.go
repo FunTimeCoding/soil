@@ -10,6 +10,6 @@ func (o *Tester) Announce(
 ) {
 	assert.NoError(
 		o.t,
-		o.Roster.Announce(sessionIdentifier, name, topic, files),
+		o.Roster.Announce(o.t.Context(), sessionIdentifier, name, topic, files),
 	)
 }

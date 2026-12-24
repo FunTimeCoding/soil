@@ -1,7 +1,10 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+)
 
-func (s *Store) CreatePasskey(p *passkey.Passkey) error {
-	return s.mapper.Create(p).Error
+func (s *Store) CreatePasskey(x context.Context, p *passkey.Passkey) error {
+	return s.database(x).Create(p).Error
 }

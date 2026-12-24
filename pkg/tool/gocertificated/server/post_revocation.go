@@ -12,7 +12,7 @@ func (s *Server) PostRevocation(
 	x context.Context,
 	r server.PostRevocationRequestObject,
 ) (server.PostRevocationResponseObject, error) {
-	result, e := s.service.Revoke(r.Serial)
+	result, e := s.service.Revoke(x, r.Serial)
 
 	if not_found.Is(e) {
 		return server.PostRevocation404JSONResponse(*error_response.New(e)), nil

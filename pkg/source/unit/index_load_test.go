@@ -24,7 +24,7 @@ func TestFactsKeyedByLoadedBytes(t *testing.T) {
 		bravo,
 		join.Empty(original, "\nfunc Echo() int {\n\treturn 5\n}\n"),
 	)
-	first := index.New(directory, warm_forest.New(), root, k)
+	first := index.New(directory, warm_forest.New(), root, index.WithKinds(k))
 	assert.String(
 		t,
 		"Bravo:func() int Echo:func() int",
@@ -32,7 +32,12 @@ func TestFactsKeyedByLoadedBytes(t *testing.T) {
 	)
 	system_tester.New(t).Write(root, "bravo/bravo.go", original)
 	quiet := kind_tester.Rewriting("rewriting", "", "", "")
-	second := index.New(directory, warm_forest.New(), root, quiet)
+	second := index.New(
+		directory,
+		warm_forest.New(),
+		root,
+		index.WithKinds(quiet),
+	)
 	assert.String(
 		t,
 		"Bravo:func() int",
@@ -49,14 +54,19 @@ func TestFactsNotKeyedByFileRewrittenAfterLoad(t *testing.T) {
 		filepath.Join(root, "delta", "delta.go"),
 		"package delta\n\nfunc Delta() int {\n\treturn 4\n}\n\nfunc Echo() int {\n\treturn 5\n}\n",
 	)
-	first := index.New(directory, warm_forest.New(), root, k)
+	first := index.New(directory, warm_forest.New(), root, index.WithKinds(k))
 	assert.String(
 		t,
 		"Delta:func() int",
 		*index.Facts[*string](first, k)["example/delta"],
 	)
 	quiet := kind_tester.Rewriting("rewriting", "", "", "")
-	second := index.New(directory, warm_forest.New(), root, quiet)
+	second := index.New(
+		directory,
+		warm_forest.New(),
+		root,
+		index.WithKinds(quiet),
+	)
 	assert.String(
 		t,
 		"Delta:func() int Echo:func() int",
@@ -81,7 +91,7 @@ func TestFactsNotKeptWhenImportMovedBeforeLoad(t *testing.T) {
 		filepath.Join(root, "charlie", "charlie.go"),
 		"package charlie\n\nfunc Charlie() string {\n\treturn \"delta\"\n}\n",
 	)
-	first := index.New(directory, warm_forest.New(), root, k)
+	first := index.New(directory, warm_forest.New(), root, index.WithKinds(k))
 	assert.String(
 		t,
 		"Value:string",
@@ -89,7 +99,12 @@ func TestFactsNotKeptWhenImportMovedBeforeLoad(t *testing.T) {
 	)
 	system_tester.New(t).Write(root, "charlie/charlie.go", original)
 	quiet := kind_tester.Rewriting("rewriting", "", "", "")
-	second := index.New(directory, warm_forest.New(), root, quiet)
+	second := index.New(
+		directory,
+		warm_forest.New(),
+		root,
+		index.WithKinds(quiet),
+	)
 	assert.String(
 		t,
 		"Value:int",
@@ -102,14 +117,23 @@ func TestImporterOfStoredPackageKept(t *testing.T) {
 	directory := t.TempDir()
 	var extracted, external int
 	k := kind_tester.Counting("counting", &extracted, &external)
-	index.Facts[*string](index.New(directory, warm_forest.New(), root, k), k)
+	index.Facts[*string](
+		index.New(directory, warm_forest.New(), root, index.WithKinds(k)),
+		k,
+	)
 	system_tester.New(t).Write(
 		root,
 		"bravo/bravo.go",
 		"package bravo\n\nimport \"example/charlie\"\n\nfunc Bravo() int {\n\treturn charlie.Charlie() + 1\n}\n",
 	)
-	index.Facts[*string](index.New(directory, warm_forest.New(), root, k), k)
+	index.Facts[*string](
+		index.New(directory, warm_forest.New(), root, index.WithKinds(k)),
+		k,
+	)
 	before := extracted
-	index.Facts[*string](index.New(directory, warm_forest.New(), root, k), k)
+	index.Facts[*string](
+		index.New(directory, warm_forest.New(), root, index.WithKinds(k)),
+		k,
+	)
 	assert.Integer(t, before, extracted)
 }

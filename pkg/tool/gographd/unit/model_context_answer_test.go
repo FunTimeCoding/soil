@@ -69,7 +69,7 @@ func TestThreadReplyToolAnswersSentMessage(t *testing.T) {
 		t,
 		`"text": "done"`,
 		s.Tools().MustCallTool(
-			constant.ReplyToThread,
+			constant.Reply,
 			map[string]any{
 				"team":    "Kitchen",
 				"channel": "Lunch",

@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
 )
 
-func (s *Store) DocumentBodies(collection string) ([]*record.DocumentBody, error) {
+func (s *Store) DocumentBodies(x context.Context, collection string) ([]*record.DocumentBody, error) {
 	sql := `
 		SELECT d.collection, d.path, d.hash, c.body
 		FROM document d
@@ -18,13 +19,13 @@ func (s *Store) DocumentBodies(collection string) ([]*record.DocumentBody, error
 		arguments = append(arguments, collection)
 	}
 
-	rows, e := s.database.Query(sql, arguments...)
+	rows, e := s.database.QueryContext(x, sql, arguments...)
 
 	if e != nil {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []*record.DocumentBody
 
 	for rows.Next() {

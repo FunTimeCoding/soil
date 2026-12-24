@@ -14,7 +14,7 @@ func (s *Server) dashboard(
 	r *http.Request,
 ) {
 	if s.view.IsExtendedRequest(r) {
-		s.view.RenderFragment(w, s.recentTable())
+		s.view.RenderFragment(w, s.recentTable(r.Context()))
 
 		return
 	}
@@ -24,12 +24,12 @@ func (s *Server) dashboard(
 		constant.DashboardTitle,
 		constant.DashboardPath,
 		subscription.Query(constant.EventSummary, constant.EventRecent),
-		s.summaryItems(),
+		s.summaryItems(r.Context()),
 		html.H2(gomponents.Text("Recent Entries")),
 		html.Div(
 			html.ID(constant.RecentMark),
 			extended.StreamSwap(constant.EventRecent),
-			s.recentTable(),
+			s.recentTable(r.Context()),
 		),
 	)
 }

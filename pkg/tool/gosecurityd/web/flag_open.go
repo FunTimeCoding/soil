@@ -12,6 +12,7 @@ func (s *Server) flagOpen(
 	r *http.Request,
 ) {
 	row, e := s.overview.Flagged(
+		r.Context(),
 		remediation_subject.Subject(
 			r.URL.Query().Get(generativeConstant.ParameterIdentifier),
 		),
@@ -23,7 +24,7 @@ func (s *Server) flagOpen(
 		return
 	}
 
-	c, f := s.flagHits(row)
+	c, f := s.flagHits(r.Context(), row)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)

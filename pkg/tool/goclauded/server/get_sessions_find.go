@@ -13,7 +13,7 @@ func (s *Server) GetSessionsFind(
 
 	for _, m := range s.transcript.ToolSessions(r.Params.Tool) {
 		name := m.Session.Slug
-		e, found, f := s.roster.FindSession(m.Session.Identifier)
+		e, found, f := s.roster.FindSession(x, m.Session.Identifier)
 
 		if f != nil {
 			return server.GetSessionsFind500JSONResponse(*s.answer(x, f)), nil

@@ -27,7 +27,7 @@ func TestTicksDatesThinnedOverMonth(t *testing.T) {
 	assert.True(t, len(ticks) >= 4 && len(ticks) <= 8)
 
 	for _, v := range ticks {
-		assert.Integer(t, 0, v.At.YearDay()%5)
+		assert.Integer(t, 0, v.Time.YearDay()%5)
 	}
 
 	assert.String(t, "Nov 16", ticks[0].Label)

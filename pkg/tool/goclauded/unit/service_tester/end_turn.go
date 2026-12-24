@@ -7,5 +7,5 @@ import (
 
 func (o *Tester) EndTurn(sessionIdentifier string) {
 	o.Store.Advance(time.Minute)
-	assert.NoError(o.t, o.Roster.StampTurnEnd(sessionIdentifier))
+	assert.NoError(o.t, o.Roster.StampTurnEnd(o.t.Context(), sessionIdentifier))
 }

@@ -1,17 +1,29 @@
 package store
 
-func (s *Store) DeleteEmbeddings(hash string) error {
-	if _, e := s.database.Exec(
-		"DELETE FROM embedding WHERE hash = ?",
-		hash,
-	); e != nil {
-		return e
-	}
+import (
+	"context"
+	"database/sql"
+)
 
-	_, e := s.database.Exec(
-		"DELETE FROM embedding_failure WHERE hash = ?",
-		hash,
+func (s *Store) DeleteEmbeddings(x context.Context, hash string) error {
+	return s.transact(
+		x,
+		func(t *sql.Tx) error {
+			if _, e := t.ExecContext(
+				x,
+				"DELETE FROM embedding WHERE hash = ?",
+				hash,
+			); e != nil {
+				return e
+			}
+
+			_, f := t.ExecContext(
+				x,
+				"DELETE FROM embedding_failure WHERE hash = ?",
+				hash,
+			)
+
+			return f
+		},
 	)
-
-	return e
 }

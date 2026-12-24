@@ -10,11 +10,11 @@ func offsetPage(
 		return 1
 	}
 
-	perPage := limit
+	pageSize := limit
 
-	if perPage <= 0 {
-		perPage = linkaceConstant.DefaultPerPage
+	if pageSize <= 0 {
+		pageSize = linkaceConstant.DefaultPageSize
 	}
 
-	return (offset / perPage) + 1
+	return (offset / pageSize) + 1
 }

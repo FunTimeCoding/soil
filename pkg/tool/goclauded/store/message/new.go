@@ -1,9 +1,9 @@
 package message
 
 func New(
-	fromName string,
-	toName string,
+	sender string,
+	recipient string,
 	body string,
 ) *Message {
-	return &Message{FromName: fromName, ToName: toName, Body: body}
+	return &Message{Sender: sender, Recipient: recipient, Body: body}
 }

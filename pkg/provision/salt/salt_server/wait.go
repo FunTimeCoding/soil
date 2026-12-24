@@ -1,20 +1,20 @@
 package salt_server
 
-import (
-	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
-	"net/http"
-	"strings"
-)
+import "github.com/funtimecoding/soil/pkg/provision/types/salt_command_request"
 
-func (s *Server) wait(r *http.Request) {
+func (s *Server) wait(
+	path string,
+	c *salt_command_request.Request,
+) {
 	s.mutex.Lock()
-	held, hold, holding := s.held, s.hold, s.holding
+	held, function, hold, holding := s.held, s.function, s.hold, s.holding
 	s.mutex.Unlock()
 
-	if hold == nil || strings.TrimPrefix(
-		r.URL.Path,
-		webConstant.RootPath,
-	) != held {
+	if hold == nil || path != held {
+		return
+	}
+
+	if function != "" && c.Function != function {
 		return
 	}
 

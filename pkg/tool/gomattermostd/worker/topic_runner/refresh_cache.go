@@ -9,10 +9,10 @@ import (
 func (r *Runner) refreshCache(x context.Context) error {
 	var all []*model.ChannelWithTeamData
 
-	for offset := 0; ; offset += chatConstant.MattermostMaxPerPage {
+	for offset := 0; ; offset += chatConstant.MattermostPageLimit {
 		page, e := r.client.AllChannels(
 			x,
-			chatConstant.MattermostMaxPerPage,
+			chatConstant.MattermostPageLimit,
 			offset,
 		)
 
@@ -22,7 +22,7 @@ func (r *Runner) refreshCache(x context.Context) error {
 
 		all = append(all, page...)
 
-		if len(page) < chatConstant.MattermostMaxPerPage {
+		if len(page) < chatConstant.MattermostPageLimit {
 			break
 		}
 	}

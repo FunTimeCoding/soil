@@ -66,7 +66,7 @@ const (
 	JiraActive = "In Progress"
 	JiraClosed = "Closed"
 
-	JiraToDo            = "To Do"
+	JiraNew             = "To Do"
 	JiraDone            = "Done"
 	ServiceDeskCanceled = "Canceled"
 	ServiceDeskClosed   = "Closed"

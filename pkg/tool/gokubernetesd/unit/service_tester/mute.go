@@ -7,5 +7,5 @@ func (t *Tester) Mute(
 	message string,
 	cluster string,
 ) {
-	errors.Panic(t.Service().MuteEvent(reason, message, cluster))
+	errors.Panic(t.Service().MuteEvent(t.t.Context(), reason, message, cluster))
 }

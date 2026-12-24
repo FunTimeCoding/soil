@@ -24,16 +24,18 @@ func main() {
 			}
 
 			if false {
-				s := ssh.NewWithFile(
+				s := ssh.New(
 					system.User().Username,
 					n,
-					join.Absolute(
-						system.Home(),
-						systemConstant.SecureShellConfigurationDirectory,
-						"ansible",
-					),
-					"id_rsa_insecure",
 					false,
+					ssh.WithKeyFile(
+						join.Absolute(
+							system.Home(),
+							systemConstant.SecureShellConfigurationDirectory,
+							"ansible",
+						),
+						"id_rsa_insecure",
+					),
 				).MustDial(x)
 				defer s.Close()
 				r := s.Run("ls")

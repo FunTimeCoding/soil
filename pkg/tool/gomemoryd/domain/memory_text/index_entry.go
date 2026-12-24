@@ -10,7 +10,7 @@ import (
 
 func IndexEntry(m *memory_record.MemorySummary) string {
 	line := join.Empty(
-		integers64.ToString(m.Identifier),
+		integers64.Format(m.Identifier),
 		stringsConstant.Space,
 		m.Name,
 		tagSuffix(m.Tags),

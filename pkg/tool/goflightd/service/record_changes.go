@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/snapshot"
 )
 
 func (s *Service) recordChanges(
+	x context.Context,
 	kind string,
 	values map[string]string,
 ) error {
@@ -22,6 +24,7 @@ func (s *Service) recordChanges(
 		}
 
 		if e := s.store.CreateSnapshot(
+			x,
 			snapshot.Snapshot{
 				Time:  now,
 				Kind:  kind,

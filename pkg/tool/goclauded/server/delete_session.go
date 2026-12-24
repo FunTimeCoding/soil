@@ -17,7 +17,7 @@ func (s *Server) DeleteSession(
 		confirm = *r.Params.Confirm
 	}
 
-	result, e := s.session.DeleteSession(r.Identifier, confirm)
+	result, e := s.session.DeleteSession(x, r.Identifier, confirm)
 
 	if e != nil {
 		if refusal.Is(e) {

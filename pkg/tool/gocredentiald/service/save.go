@@ -1,7 +1,7 @@
 package service
 
 func (s *Service) save() error {
-	if !s.backedUp {
+	if !s.backupTaken {
 		target, e := s.client.Backup(s.clock())
 
 		if e != nil {
@@ -9,7 +9,7 @@ func (s *Service) save() error {
 		}
 
 		s.logger.Structured("backup written", "target", target)
-		s.backedUp = true
+		s.backupTaken = true
 	}
 
 	return s.client.Save()

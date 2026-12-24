@@ -18,6 +18,7 @@ func (d *Daemon) Close() {
 			}
 
 			d.lock.Close()
+			d.success.Close()
 			d.reaper.Close()
 			relational.CloseMapper(d.database)
 		},

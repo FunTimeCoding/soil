@@ -32,7 +32,7 @@ func (s *Server) Mount(g *guard.Mux) {
 		s.deleteClient,
 	)
 	g.Session(route.Get(constant.SessionsPath), s.sessions)
-	fresh := constant.PasskeyFreshWithin
+	fresh := constant.PasskeyMaximumAge
 	g.FreshSession(route.Get(constant.PasskeysPath), fresh, s.passkeys)
 	g.FreshSession(
 		route.Post(constant.PasskeyEnrolmentBeginPath),

@@ -11,7 +11,10 @@ func (s *Server) revokeOtherSessions(
 	r *http.Request,
 ) {
 	errors.Panic(
-		s.service.DeleteOtherAuthenticationSessions(currentSessionIdentifier(r)),
+		s.service.DeleteOtherAuthenticationSessions(
+			r.Context(),
+			currentSessionIdentifier(r),
+		),
 	)
 	http.Redirect(w, r, constant.SessionsPath, http.StatusFound)
 }

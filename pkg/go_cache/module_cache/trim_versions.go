@@ -32,7 +32,7 @@ func trimVersions(
 			continue
 		}
 
-		k := join.Empty(modulePath, stringsConstant.At, version)
+		k := join.Empty(modulePath, stringsConstant.Arobase, version)
 
 		if code[k] || modules[k] && !archive(suffix) {
 			continue

@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue_count"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Store) QueuedCounts(
+	x context.Context,
 	sessions []session.Session,
 ) (map[string]int64, error) {
 	result := map[string]int64{}
@@ -29,7 +31,7 @@ func (s *Store) QueuedCounts(
 	}
 
 	var rows []queue_count.Count
-	e := s.database.Model(queue.Stub()).Select(
+	e := s.database.WithContext(x).Model(queue.Stub()).Select(
 		"session_identifier, callsign, COUNT(*) AS waiting",
 	).Where(
 		"consume_time IS NULL",

@@ -1,11 +1,15 @@
 package system
 
-import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/affected_count"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/affected_count"
+)
 
 func (s *Service) Hits(
+	x context.Context,
 	names []string,
 ) (map[string]*affected_count.Count, error) {
-	details, e := s.Details()
+	details, e := s.Details(x)
 
 	if e != nil {
 		return nil, e

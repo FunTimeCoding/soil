@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) Domains() []string {
 	o.t.Helper()
-	domains, e := o.Service().ProfileDomains()
+	domains, e := o.Service().ProfileDomains(o.t.Context())
 	assert.NoError(o.t, e)
 	result := []string{}
 

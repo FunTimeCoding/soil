@@ -36,7 +36,7 @@ func TestOverviewCountsAndClassifiesOpenFlags(t *testing.T) {
 		assert.NoError(t, e)
 	}
 
-	r, e := o.Overview().Overview("")
+	r, e := o.Overview().Overview(t.Context(), "")
 	assert.NoError(t, e)
 	assert.Integer(t, 3, r.Open)
 	assert.Integer(t, 1, r.Critical)
@@ -55,9 +55,9 @@ func TestOverviewCountsOnlyOpenFlags(t *testing.T) {
 	f := o.Flag()
 	_, e := f.Flag(t.Context(), vulnerabilityConstant.FixtureIdentifier, "")
 	assert.NoError(t, e)
-	_, g := f.Mitigate(vulnerabilityConstant.FixtureIdentifier, "")
+	_, g := f.Mitigate(t.Context(), vulnerabilityConstant.FixtureIdentifier, "")
 	assert.NoError(t, g)
-	r, h := o.Overview().Overview("all")
+	r, h := o.Overview().Overview(t.Context(), "all")
 	assert.NoError(t, h)
 	assert.Integer(t, 0, r.Open)
 	assert.Count(t, 1, r.Rows)

@@ -10,4 +10,5 @@ type ContentBlock struct {
 	Input             json.RawMessage `json:"input"`
 	ToolUseIdentifier string          `json:"tool_use_id"`
 	Content           json.RawMessage `json:"content"`
+	Failed            bool            `json:"is_error"`
 }

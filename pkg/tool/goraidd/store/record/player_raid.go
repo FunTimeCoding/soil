@@ -17,5 +17,5 @@ type PlayerRaid struct {
 	Downs             int
 	DeadCount         int
 	ActiveTimeMS      int
-	DistToCom         float64
+	CommanderDistance float64
 }

@@ -12,13 +12,13 @@ func (r *Tracker) Succeed(name string) *outage_edge.Edge {
 		h.Reason = ""
 	}
 
-	if !present || !h.Down {
+	if !present || !h.Unreachable {
 		return nil
 	}
 
-	h.Down = false
+	h.Unreachable = false
 	h.Reason = ""
 	h.Reported = false
 
-	return outage_edge.Up(name, r.clock().Sub(h.Since))
+	return outage_edge.End(name, r.clock().Sub(h.StartTime))
 }

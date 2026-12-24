@@ -1,9 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) ListTagIdentifiers(tag string) (map[int64]bool, error) {
-	rows, e := s.database.Query(
+func (s *Store) ListTagIdentifiers(x context.Context, tag string) (map[int64]bool, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT memory_identifier FROM memory_tag WHERE tag = ?`,
 		tag,
 	)

@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/feed"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/reader"
@@ -11,6 +12,7 @@ import (
 )
 
 func (s *Server) historyRecords(
+	x context.Context,
 	p server.GetHistoryParams,
 ) (*feed.Page[record.Record], error) {
 	selectors := 0
@@ -31,14 +33,15 @@ func (s *Server) historyRecords(
 
 	switch {
 	case p.Name != nil:
-		v, e := s.history.Records(record_query.New().Name(*p.Name))
+		v, e := s.history.Records(x, record_query.New().Name(*p.Name))
 
 		return feed.Whole(v), e
 	case p.After != nil:
-		return s.history.Feed(uint(max(*p.After, 0)), reader.Page(p.Limit))
+		return s.history.Feed(x, uint(max(*p.After, 0)), reader.Page(p.Limit))
 	}
 
 	v, e := s.history.Records(
+		x,
 		record_query.New().Identifiers(reader.Identifiers(*p.Identifier)),
 	)
 

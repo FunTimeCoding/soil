@@ -15,7 +15,7 @@ func StrayHelpers(v fs.FS) []*concern.Concern {
 	homes := map[string]bool{}
 
 	for _, p := range vfs.Files(v) {
-		if strings.HasSuffix(p, soil.TestSuffix) && underTestHome(p) {
+		if strings.HasSuffix(p, soil.TestSuffix) && inTestHome(p) {
 			homes[path.Dir(p)] = true
 		}
 	}

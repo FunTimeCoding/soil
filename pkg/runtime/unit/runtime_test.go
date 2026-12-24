@@ -15,6 +15,6 @@ func TestFunctionName(t *testing.T) {
 	)
 }
 
-func TestRunningFromBinary(t *testing.T) {
-	assert.False(t, runtime.RunningFromBinary())
+func TestTemporaryBuild(t *testing.T) {
+	assert.True(t, runtime.TemporaryBuild())
 }

@@ -1,15 +1,19 @@
 package store
 
 import (
+	"context"
 	"encoding/json"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/tracker_state"
 )
 
-func (s *Store) TrackerStates() map[string]*tracker.State {
+func (s *Store) TrackerStates(x context.Context) (map[string]*tracker.State, error) {
 	var records []tracker_state.Record
-	errors.Panic(s.database.Find(&records).Error)
+
+	if e := s.database.WithContext(x).Find(&records).Error; e != nil {
+		return nil, e
+	}
+
 	result := make(map[string]*tracker.State, len(records))
 
 	for _, r := range records {
@@ -22,5 +26,5 @@ func (s *Store) TrackerStates() map[string]*tracker.State {
 		result[r.Identifier] = state
 	}
 
-	return result
+	return result, nil
 }

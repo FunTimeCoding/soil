@@ -12,7 +12,7 @@ func (s *Server) ListPowerStates(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	v, e := s.service.PowerStates()
+	v, e := s.service.PowerStates(x)
 
 	if e != nil {
 		return s.answerMessage(x, e, "power states not listed")

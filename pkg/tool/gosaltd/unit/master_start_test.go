@@ -42,7 +42,7 @@ func TestShutdownDuringOutageWritesNoStartUpRun(t *testing.T) {
 	time.Sleep(1500 * time.Millisecond)
 	r.Close()
 	<-r.Finished()
-	runs, e := v.Recent(10)
+	runs, e := v.Recent(t.Context(), 10)
 	assert.NoError(t, e)
 	assert.Count(t, 0, runs)
 }

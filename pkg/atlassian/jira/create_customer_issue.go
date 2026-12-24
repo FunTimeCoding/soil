@@ -17,8 +17,8 @@ func (c *Client) CreateCustomerIssue(
 	result, _, e := c.service.Request.Create(
 		x,
 		&models.CreateCustomerRequestPayloadScheme{
-			ServiceDeskID: integers.ToString(desk),
-			RequestTypeID: integers.ToString(requestType),
+			ServiceDeskID: integers.Format(desk),
+			RequestTypeID: integers.Format(requestType),
 			RequestFieldValues: map[string]any{
 				constant.JiraSummaryField:     summary,
 				constant.JiraDescriptionField: description,

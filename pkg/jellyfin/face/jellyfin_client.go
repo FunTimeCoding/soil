@@ -14,7 +14,7 @@ type JellyfinClient interface {
 		term string,
 		types []string,
 		page int,
-		perPage int,
+		pageSize int,
 	) ([]*item.Item, int, error)
 	Item(
 		x context.Context,

@@ -18,7 +18,7 @@ func (s *Server) historyCount(
 		return s.answer(x, e)
 	}
 
-	count, e := s.event.CountEvents()
+	count, e := s.event.CountEvents(x)
 
 	if e != nil {
 		return s.answer(x, e)

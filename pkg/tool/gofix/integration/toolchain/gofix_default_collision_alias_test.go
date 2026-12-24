@@ -14,7 +14,7 @@ import (
 func TestDefaultRewritesDecidedCollisionKinds(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.CollisionKinds()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./..."), r)
 	t.Run(
 		"RootPackageTakesModulePlusName",
@@ -97,7 +97,7 @@ func TestLoserWithoutNameHoldsItsGroup(t *testing.T) {
 		[]string{"./..."},
 		directory,
 		false,
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

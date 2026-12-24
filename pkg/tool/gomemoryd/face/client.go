@@ -66,6 +66,10 @@ type Client interface {
 		moves *move_set.Set,
 		dryRun bool,
 	) ([]*retarget_report.Report, error)
+	GetReferences(
+		x context.Context,
+		prefixes []string,
+	) ([]client.PathReference, error)
 	Reachable(x context.Context) error
 	Address() string
 	Close()

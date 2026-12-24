@@ -18,6 +18,7 @@ func (s *Server) paletteMemoriesSearch(
 
 	if query != "" {
 		results, e := s.service.VisibleSearchResults(
+			q.Context(),
 			PrefixQuery(query),
 			10,
 			"",

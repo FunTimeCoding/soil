@@ -12,7 +12,7 @@ func NewPauseSummary(p *pause.Pause) *PauseSummary {
 
 	result := &PauseSummary{
 		Reason: p.Reason,
-		Start:  p.CreatedAt.Format(timeConstant.DateSecond),
+		Start:  p.Start.Format(timeConstant.DateSecond),
 	}
 
 	if p.End != nil {

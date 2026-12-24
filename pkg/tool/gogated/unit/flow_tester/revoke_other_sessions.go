@@ -10,6 +10,7 @@ func (o *Tester) RevokeOtherSessions(authenticationCookie *http.Cookie) {
 	assert.NoError(
 		o.t,
 		o.server.Service().DeleteOtherAuthenticationSessions(
+			o.t.Context(),
 			authenticationCookie.Value,
 		),
 	)

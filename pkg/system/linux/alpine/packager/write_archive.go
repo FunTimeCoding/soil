@@ -32,7 +32,7 @@ func (p *Packager) writeArchive(path string) {
 					return nil
 				}
 
-				p.addFileToArchive(t, path, i)
+				p.addArchiveFile(t, path, i)
 
 				return nil
 			},

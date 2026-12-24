@@ -34,12 +34,18 @@ func serve(
 	}
 
 	s := model_context_server.New(t, &o.Web)
-	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
+	d := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+	)
 	s.Mount(d)
 
 	return &Server{
 		Upstream:      upstream,
-		Store:         worker_tester.New(t).StoreOnFile(o.LitePath),
+		Store:         worker_tester.New(t).FileStore(o.LitePath),
 		Reporter:      r,
 		ContextServer: s,
 		t:             t,

@@ -11,7 +11,10 @@ func (s *Server) deleteClient(
 	r *http.Request,
 ) {
 	errors.Panic(
-		s.service.DeleteClient(r.PathValue(constant.IdentifierParameter)),
+		s.service.DeleteClient(
+			r.Context(),
+			r.PathValue(constant.IdentifierParameter),
+		),
 	)
 	http.Redirect(w, r, constant.ClientsPath, http.StatusFound)
 }

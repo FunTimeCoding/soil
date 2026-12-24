@@ -6,7 +6,7 @@ import (
 )
 
 func LocalPart(address string) string {
-	result, _, _ := strings.Cut(address, stringsConstant.At)
+	result, _, _ := strings.Cut(address, stringsConstant.Arobase)
 
 	return result
 }

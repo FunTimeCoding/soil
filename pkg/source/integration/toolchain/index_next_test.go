@@ -46,7 +46,12 @@ func TestNextCarriesFactsOfUnchangedPackages(t *testing.T) {
 	store := t.TempDir()
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
-	previous := index.New(store, warm_forest.New(), directory, alfa)
+	previous := index.New(
+		store,
+		warm_forest.New(),
+		directory,
+		index.WithKinds(alfa),
+	)
 	index.Facts[*string](previous, alfa)
 	assert.Integer(t, 2, extracted)
 	assert.NoError(t, os.RemoveAll(store))

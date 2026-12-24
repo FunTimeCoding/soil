@@ -44,7 +44,7 @@ func (s *Service) attempt(
 		}
 
 		if HasUnfixed(r) {
-			refused := output.NewResultsWithDirectory(directory)
+			refused := output.NewResults(directory)
 
 			for _, c := range RebaseConcerns(other, r) {
 				refused.AddConcern(c)

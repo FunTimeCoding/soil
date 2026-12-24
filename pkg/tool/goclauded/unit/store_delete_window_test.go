@@ -13,11 +13,18 @@ func TestDeleteQueueWindow(t *testing.T) {
 	s := store_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.PushQueue("held", "Frost", constant.QueueTimeout, "first"),
+		s.Store.PushQueue(
+			t.Context(),
+			"held",
+			"Frost",
+			constant.QueueTimeout,
+			"first",
+		),
 	)
 	assert.NoError(
 		t,
 		s.Store.PushQueue(
+			t.Context(),
 			"held",
 			"Frost",
 			constant.QueueSessionAnnounce,
@@ -27,7 +34,8 @@ func TestDeleteQueueWindow(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.PushQueue(
-			"other",
+			t.Context(),
+			constant.FixtureOtherSession,
 			"Nora",
 			constant.QueueTimeout,
 			"other holder",
@@ -35,16 +43,17 @@ func TestDeleteQueueWindow(t *testing.T) {
 	)
 	before := time.Now().Add(-time.Hour)
 	early, e := s.Store.DeleteQueueWindow(
+		t.Context(),
 		"Frost",
 		window.New(before, before.Add(time.Minute)),
 	)
 	assert.NoError(t, e)
 	assert.Integer(t, 0, early)
 	since := window.Whole().WithStart(before)
-	removed, f := s.Store.DeleteQueueWindow("Frost", since)
+	removed, f := s.Store.DeleteQueueWindow(t.Context(), "Frost", since)
 	assert.NoError(t, f)
 	assert.Integer(t, 2, removed)
-	survivor, g := s.Store.DeleteQueueWindow("Nora", since)
+	survivor, g := s.Store.DeleteQueueWindow(t.Context(), "Nora", since)
 	assert.NoError(t, g)
 	assert.Integer(t, 1, survivor)
 }
@@ -53,24 +62,39 @@ func TestDeleteNotificationWindow(t *testing.T) {
 	s := store_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.SendNotification("held", "Frost", "Dale", "settled"),
+		s.Store.SendNotification(
+			t.Context(),
+			"held",
+			"Frost",
+			"Dale",
+			"settled",
+			nil,
+		),
 	)
 	assert.NoError(
 		t,
-		s.Store.SendNotification("other", "Nora", "Dale", "other holder"),
+		s.Store.SendNotification(
+			t.Context(),
+			constant.FixtureOtherSession,
+			"Nora",
+			"Dale",
+			"other holder",
+			nil,
+		),
 	)
 	before := time.Now().Add(-time.Hour)
 	early, e := s.Store.DeleteNotificationWindow(
+		t.Context(),
 		"Frost",
 		window.New(before, before.Add(time.Minute)),
 	)
 	assert.NoError(t, e)
 	assert.Integer(t, 0, early)
 	since := window.Whole().WithStart(before)
-	removed, f := s.Store.DeleteNotificationWindow("Frost", since)
+	removed, f := s.Store.DeleteNotificationWindow(t.Context(), "Frost", since)
 	assert.NoError(t, f)
 	assert.Integer(t, 1, removed)
-	survivor, g := s.Store.DeleteNotificationWindow("Nora", since)
+	survivor, g := s.Store.DeleteNotificationWindow(t.Context(), "Nora", since)
 	assert.NoError(t, g)
 	assert.Integer(t, 1, survivor)
 }

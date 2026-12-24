@@ -6,8 +6,9 @@ func New(
 	user string,
 	host string,
 	secure bool,
+	o ...Option,
 ) *Client {
-	return &Client{
+	result := &Client{
 		user:         user,
 		host:         host,
 		port:         constant.Port,
@@ -15,4 +16,10 @@ func New(
 		authenticate: agentAuthentication,
 		Panic:        true,
 	}
+
+	for _, p := range o {
+		p(result)
+	}
+
+	return result
 }

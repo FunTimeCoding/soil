@@ -18,10 +18,11 @@ func (s *Server) PostSend(
 	}
 
 	result, e := s.message.Send(
+		x,
 		r.Body.Callsign,
 		to,
 		r.Body.Body,
-		toDelivery(r.Body.Delivery),
+		deliveryMode(r.Body.Delivery),
 	)
 
 	if e != nil {

@@ -23,7 +23,7 @@ func (c *Client) PutPage(
 	if e := c.basic.PutV2Path(
 		x,
 		fmt.Sprintf("%s/%s", constant.ConfluencePage, identifier),
-		page_put.NewWithStatus(
+		page_put.New(
 			identifier,
 			title,
 			body,

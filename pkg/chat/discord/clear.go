@@ -17,7 +17,7 @@ func (c *Client) Clear(x context.Context, channel snowflake.ID) (int, error) {
 			0,
 			0,
 			0,
-			constant.DiscordMessageMaxPerPage,
+			constant.DiscordMessagePageLimit,
 			rest.WithCtx(x),
 		)
 

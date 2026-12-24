@@ -95,7 +95,7 @@ func TestPermanentSilencesFolded(t *testing.T) {
 }
 
 func TestCardSilenceMatchesWholeAlert(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Add(
 		alert_tester.FiringAlert(
 			"alfa",
@@ -126,7 +126,7 @@ func TestCardSilenceMatchesWholeAlert(t *testing.T) {
 }
 
 func TestCardSilenceRefusesOtherSpans(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Add(
 		alert.NewBasic(
 			"foxtrot",
@@ -146,7 +146,7 @@ func TestCardSilenceRefusesOtherSpans(t *testing.T) {
 }
 
 func TestCardSilenceOfUnknownAlertNotFound(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	served := s.Read()
 	status := served.PostStatus(
 		t,
@@ -157,7 +157,7 @@ func TestCardSilenceOfUnknownAlertNotFound(t *testing.T) {
 }
 
 func TestExpireReachesSilencesAlertmanager(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Seeded = []*silence.Silence{
 		alert_tester.ActiveSilence("india", "Juliett"),
 	}
@@ -168,7 +168,7 @@ func TestExpireReachesSilencesAlertmanager(t *testing.T) {
 }
 
 func TestExpireUnknownSilenceNotFound(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	served := s.Read()
 	status := served.PostStatus(t, "/silence/kilo/expire", url.Values{})
 	assert.Integer(t, http.StatusNotFound, status)
@@ -176,7 +176,7 @@ func TestExpireUnknownSilenceNotFound(t *testing.T) {
 }
 
 func TestPageAfterSilenceShowsIt(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Add(
 		alert_tester.FiringAlert("lima", "Quokka", nil),
 	)
@@ -191,7 +191,7 @@ func TestPageAfterSilenceShowsIt(t *testing.T) {
 }
 
 func TestPageAfterExpireDropsIt(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithAlert())
+	s := base.New(t, base.WithSkipGrafana(), base.WithAlert())
 	s.Alert.Alfa().Alertmanager.Seeded = []*silence.Silence{
 		alert_tester.ActiveSilence("uniform", "Oscar"),
 	}

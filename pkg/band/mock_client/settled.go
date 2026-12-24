@@ -6,8 +6,8 @@ func settled(requested int) int {
 	switch requested {
 	case constant.PowerCycle, constant.PowerReset, constant.PowerResetGraceful:
 		return constant.PowerRunning
-	case constant.PowerOffSoftGraceful:
-		return constant.PowerOffSoft
+	case constant.PowerStopGraceful:
+		return constant.PowerStop
 	default:
 		return requested
 	}

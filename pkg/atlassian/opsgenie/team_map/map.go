@@ -9,5 +9,5 @@ type Map struct {
 	Teams     []*team.Team
 	TeamMap   map[string]*team.Team
 	Keys      map[string]string
-	tagToName face.SliceAlias
+	nameAlias face.SliceAlias
 }

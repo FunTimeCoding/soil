@@ -10,7 +10,7 @@ func (p *Page) PrintConsole() {
 	console.Line(
 		consoleConstant.Cyan(
 			"%s",
-			strings.PrefixMultiline(bodyToMarkdown(p.Raw.Body), "> "),
+			strings.PrefixMultiline(bodyMarkdown(p.Raw.Body), "> "),
 		),
 	)
 }

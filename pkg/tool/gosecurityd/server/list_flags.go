@@ -11,7 +11,7 @@ func (s *Server) ListFlags(
 	r server.ListFlagsRequestObject,
 ) (server.ListFlagsResponseObject, error) {
 	all := r.Params.IncludeMitigated != nil && *r.Params.IncludeMitigated
-	result, e := s.flag.Flags(all)
+	result, e := s.flag.Flags(x, all)
 
 	if e != nil {
 		return server.ListFlags500JSONResponse(*s.answer(x, e)), nil

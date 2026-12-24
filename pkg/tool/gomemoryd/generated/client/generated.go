@@ -78,6 +78,13 @@ type PathMove struct {
 	To   string `json:"to"`
 }
 
+// PathReference defines model for PathReference.
+type PathReference struct {
+	Identifier int64  `json:"identifier"`
+	Name       string `json:"name"`
+	Path       string `json:"path"`
+}
+
 // ProfileCompletion defines model for ProfileCompletion.
 type ProfileCompletion struct {
 	Body        string `json:"body"`
@@ -302,6 +309,11 @@ type GetProfileParams struct {
 	Detail *bool   `form:"detail,omitempty" json:"detail,omitempty"`
 }
 
+// GetReferencesParams defines parameters for GetReferences.
+type GetReferencesParams struct {
+	Prefix []string `form:"prefix" json:"prefix"`
+}
+
 // DeleteRelationParams defines parameters for DeleteRelation.
 type DeleteRelationParams struct {
 	SourceIdentifier int64 `form:"source_identifier" json:"source_identifier"`
@@ -457,6 +469,11 @@ type ClientInterface interface {
 
 	// GetProfile performs a GET /api/profile (the `GetProfile` operationId) request.
 	GetProfile(ctx context.Context, params *GetProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReferences performs a GET /api/references (the `GetReferences` operationId) request.
+	//
+	// Every path a visible hand-written memory names in backticks that starts with one of the prefixes, one entry per memory and path. A path is normalized as the memory writes it, joined to the memory's base when it is a bare name, and not checked for existence.
+	GetReferences(ctx context.Context, params *GetReferencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostReferencesRetargetWithBody performs a POST /api/references/retarget (the `PostReferencesRetarget` operationId) request,
 	// with any type of body and a specified content type.
@@ -620,6 +637,21 @@ func (c *Client) PutMemory(ctx context.Context, identifier int64, body PutMemory
 // GetProfile performs a GET /api/profile (the `GetProfile` operationId) request.
 func (c *Client) GetProfile(ctx context.Context, params *GetProfileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProfileRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetReferences performs a GET /api/references (the `GetReferences` operationId) request.
+//
+// Every path a visible hand-written memory names in backticks that starts with one of the prefixes, one entry per memory and path. A path is normalized as the memory writes it, joined to the memory's base when it is a bare name, and not checked for existence.
+func (c *Client) GetReferences(ctx context.Context, params *GetReferencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReferencesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1063,6 +1095,60 @@ func NewGetProfileRequest(server string, params *GetProfileParams) (*http.Reques
 		if params.Detail != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "detail", *params.Detail, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReferencesRequest constructs an http.Request for the GetReferences method
+func NewGetReferencesRequest(server string, params *GetReferencesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/references")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Prefix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "prefix", params.Prefix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -1539,6 +1625,13 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetProfileWithResponse(ctx context.Context, params *GetProfileParams, reqEditors ...RequestEditorFn) (*GetProfileResponse, error)
 
+	// GetReferencesWithResponse performs a GET /api/references (the `GetReferences` operationId) request.
+	//
+	// Every path a visible hand-written memory names in backticks that starts with one of the prefixes, one entry per memory and path. A path is normalized as the memory writes it, joined to the memory's base when it is a bare name, and not checked for existence.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetReferencesWithResponse(ctx context.Context, params *GetReferencesParams, reqEditors ...RequestEditorFn) (*GetReferencesResponse, error)
+
 	// PostReferencesRetargetWithBodyWithResponse performs a POST /api/references/retarget (the `PostReferencesRetarget` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -1947,6 +2040,54 @@ func (r GetProfileResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetReferencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PathReference
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReferencesResponse) GetJSON200() *[]PathReference {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetReferencesResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReferencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReferencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReferencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReferencesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -2406,6 +2547,19 @@ func (c *ClientWithResponses) GetProfileWithResponse(ctx context.Context, params
 	return ParseGetProfileResponse(rsp)
 }
 
+// GetReferencesWithResponse performs a GET /api/references (the `GetReferences` operationId) request.
+//
+// Every path a visible hand-written memory names in backticks that starts with one of the prefixes, one entry per memory and path. A path is normalized as the memory writes it, joined to the memory's base when it is a bare name, and not checked for existence.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetReferencesWithResponse(ctx context.Context, params *GetReferencesParams, reqEditors ...RequestEditorFn) (*GetReferencesResponse, error) {
+	rsp, err := c.GetReferences(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReferencesResponse(rsp)
+}
+
 // PostReferencesRetargetWithBodyWithResponse performs a POST /api/references/retarget (the `PostReferencesRetarget` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -2751,6 +2905,39 @@ func ParseGetProfileResponse(rsp *http.Response) (*GetProfileResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ProfileResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReferencesResponse parses an HTTP response from a GetReferencesWithResponse call
+func ParseGetReferencesResponse(rsp *http.Response) (*GetReferencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReferencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PathReference
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

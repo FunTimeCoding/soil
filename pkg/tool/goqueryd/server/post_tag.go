@@ -15,7 +15,14 @@ func (s *Server) PostTag(
 		collection = *r.Body.Collection
 	}
 
-	s.service.SetSourceType(collection, r.Body.Path, r.Body.SourceType)
+	if e := s.service.SetSourceType(
+		x,
+		collection,
+		r.Body.Path,
+		r.Body.SourceType,
+	); e != nil {
+		return server.PostTag500JSONResponse(*s.answer(x, e)), nil
+	}
 
 	return server.PostTag200Response{}, nil
 }

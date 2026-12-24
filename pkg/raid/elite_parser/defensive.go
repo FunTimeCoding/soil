@@ -2,7 +2,7 @@ package elite_parser
 
 type Defensive struct {
 	DamageTaken      int
-	DownCount        int
+	DownstateCount   int
 	DeadCount        int
 	DodgeCount       int
 	EvadedCount      int

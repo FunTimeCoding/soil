@@ -19,7 +19,7 @@ func (s *Server) conversationSidebar(
 		}
 	}
 
-	sessions, next, e := s.conversationSessions(skip)
+	sessions, next, e := s.conversationSessions(q.Context(), skip)
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

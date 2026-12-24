@@ -13,7 +13,7 @@ func (s *Server) conversationHits(
 	session := q.PathValue(constant.Identifier)
 	query := q.URL.Query().Get(constant.QueryField)
 	kinds := searchKinds(q)
-	blocks, e := s.search.ConversationBlocks(session, kinds)
+	blocks, e := s.search.ConversationBlocks(q.Context(), session, kinds)
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)
@@ -21,7 +21,7 @@ func (s *Server) conversationHits(
 		return
 	}
 
-	matching, f := s.search.MatchingBlocks(session, query, kinds)
+	matching, f := s.search.MatchingBlocks(q.Context(), session, query, kinds)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

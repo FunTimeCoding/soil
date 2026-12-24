@@ -13,7 +13,7 @@ func TestDaemonHandsOutItsInventoryGuardFirst(t *testing.T) {
 	s := base.New(t)
 	s.UnreachableInventory()
 	workers := s.Daemon().Workers()
-	assert.Count(t, 3, workers)
+	assert.Count(t, 4, workers)
 
 	for n, w := range workers {
 		_, guard := w.(*peer.Guard)

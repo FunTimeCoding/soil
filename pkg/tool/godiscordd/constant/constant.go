@@ -18,7 +18,7 @@ const (
 	SearchMessages    = "search_messages"
 	SearchUsers       = "search_users"
 	PostMessage       = "post_message"
-	ReplyToMessage    = "reply_to_message"
+	Reply             = "reply"
 	AddReaction       = "add_reaction"
 	SendDirectMessage = "send_dm"
 

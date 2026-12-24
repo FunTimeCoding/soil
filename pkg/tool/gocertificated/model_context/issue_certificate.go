@@ -22,7 +22,7 @@ func (s *Server) issueCertificate(
 	optionalSlice(&b.Host, a.Host)
 	optionalNumber(&b.ValidDay, a.ValidDay)
 	optionalText(&b.Replaces, a.Replaces)
-	result, key, e := s.service.IssueCertificate(b)
+	result, key, e := s.service.IssueCertificate(x, b)
 
 	if e != nil {
 		return s.answer(x, e)

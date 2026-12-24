@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
 	"slices"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) UpdateClient(
+	x context.Context,
 	identifier string,
 	redirectLocators []string,
 	scopes []string,
@@ -16,7 +18,7 @@ func (s *Service) UpdateClient(
 	tokenEndpointAuthMethod string,
 	audiences []string,
 ) (*client.Client, error) {
-	row, e := s.store.ClientRow(identifier)
+	row, e := s.store.ClientRow(x, identifier)
 
 	if e != nil {
 		return nil, e
@@ -55,7 +57,7 @@ func (s *Service) UpdateClient(
 		}
 	}
 
-	if e = s.store.UpdateClient(row); e != nil {
+	if e = s.store.UpdateClient(x, row); e != nil {
 		return nil, e
 	}
 

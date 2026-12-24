@@ -18,7 +18,7 @@ func TestIndexComputesKindOnlyWhenRequested(t *testing.T) {
 	alfa := kind_tester.Counting("alfa", &alfaExtracted, &alfaExternal)
 	bravo := kind_tester.Counting("bravo", &bravoExtracted, &bravoExternal)
 	first := index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	assert.Strings(
@@ -30,11 +30,16 @@ func TestIndexComputesKindOnlyWhenRequested(t *testing.T) {
 	assert.Integer(t, 2, alfaExtracted)
 	assert.Integer(t, 0, bravoExtracted)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	assert.Integer(t, 2, alfaExtracted)
-	both := index.New(store, warm_forest.New(), directory, alfa, bravo)
+	both := index.New(
+		store,
+		warm_forest.New(),
+		directory,
+		index.WithKinds(alfa, bravo),
+	)
 	assert.Integer(t, 2, len(index.Facts[*string](both, bravo)))
 	assert.Integer(t, 2, alfaExtracted)
 	assert.Integer(t, 2, bravoExtracted)
@@ -45,7 +50,7 @@ func TestIndexKeepsExternalsPerKind(t *testing.T) {
 	store := t.TempDir()
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
-	w := index.New(store, warm_forest.New(), directory, alfa)
+	w := index.New(store, warm_forest.New(), directory, index.WithKinds(alfa))
 	var paths []string
 
 	for _, p := range index.Externals[*string](w, alfa) {
@@ -55,7 +60,7 @@ func TestIndexKeepsExternalsPerKind(t *testing.T) {
 	assert.True(t, slices.Contains(paths, "strings"))
 	stored := external
 	index.Externals[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	assert.Integer(t, stored, external)
@@ -67,7 +72,7 @@ func TestIndexKeepsExternalWholeBehindItsImporter(t *testing.T) {
 	var encoding []string
 
 	for _, p := range index.Externals[*string](
-		index.New(t.TempDir(), warm_forest.New(), directory, names),
+		index.New(t.TempDir(), warm_forest.New(), directory, index.WithKinds(names)),
 		names,
 	) {
 		if fields := strings.Fields(*p); fields[0] == "encoding" {
@@ -93,7 +98,7 @@ func TestIndexExtractsSyntaxExternalsTransitively(t *testing.T) {
 	var bare []string
 
 	for _, p := range index.Externals[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	) {
 		if strings.HasPrefix(*p, "!") {
@@ -108,7 +113,7 @@ func TestIndexExtractsSyntaxExternalsTransitively(t *testing.T) {
 	assert.Strings(t, []string{"!unsafe"}, bare)
 	stored := external
 	index.Externals[*string](
-		index.New(store, warm_forest.New(), directory, alfa),
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	)
 	assert.Integer(t, stored, external)
@@ -120,21 +125,21 @@ func TestIndexRecomputesFactsForAnotherBuild(t *testing.T) {
 	var extracted, external int
 	alfa := kind_tester.Counting("alfa", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)).WithFingerprint(
 			"first",
 		),
 		alfa,
 	)
 	assert.Integer(t, 2, extracted)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)).WithFingerprint(
 			"first",
 		),
 		alfa,
 	)
 	assert.Integer(t, 2, extracted)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, alfa).WithFingerprint(
+		index.New(store, warm_forest.New(), directory, index.WithKinds(alfa)).WithFingerprint(
 			"second",
 		),
 		alfa,
@@ -148,7 +153,7 @@ func TestIndexExtractsExternalsImportedOnlyByTests(t *testing.T) {
 	var paths []string
 
 	for _, p := range index.Externals[*string](
-		index.New(t.TempDir(), warm_forest.New(), directory, alfa),
+		index.New(t.TempDir(), warm_forest.New(), directory, index.WithKinds(alfa)),
 		alfa,
 	) {
 		paths = append(paths, *p)

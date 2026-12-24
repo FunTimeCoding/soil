@@ -6,11 +6,11 @@ import (
 )
 
 func (s *Store) RotateRefreshToken(
-	_ context.Context,
+	x context.Context,
 	requestIdentifier string,
 	signature string,
 ) error {
-	return s.mapper.Transaction(
+	return s.database(x).Transaction(
 		func(t *gorm.DB) error {
 			return rotate(t, requestIdentifier, signature)
 		},

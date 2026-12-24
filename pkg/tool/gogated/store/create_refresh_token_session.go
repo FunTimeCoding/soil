@@ -8,17 +8,21 @@ import (
 )
 
 func (s *Store) CreateRefreshTokenSession(
-	_ context.Context,
+	x context.Context,
 	signature string,
 	_ string,
 	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
 		q,
 	)
 
-	return s.mapper.Create(
+	if e != nil {
+		return e
+	}
+
+	return s.database(x).Create(
 		refresh_token.New(
 			signature,
 			requestIdentifier,

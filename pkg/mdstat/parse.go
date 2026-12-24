@@ -1,9 +1,9 @@
 package mdstat
 
 import (
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/mdstat/array"
 	"github.com/funtimecoding/soil/pkg/mdstat/constant"
-	soilStrings "github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	"strings"
 )
@@ -26,8 +26,8 @@ func Parse(content string) []*array.Array {
 		}
 
 		if m := constant.Members.FindStringSubmatch(line); m != nil {
-			current.Required = soilStrings.MustToInteger(m[1])
-			current.Active = soilStrings.MustToInteger(m[2])
+			current.Required = integers.MustParse(m[1])
+			current.Active = integers.MustParse(m[2])
 		}
 
 		if constant.Rebuild.MatchString(line) {

@@ -20,8 +20,8 @@ func (r *Tracker) detach(
 	}
 
 	h.Detached = true
-	h.Down = false
+	h.Unreachable = false
 	h.Reported = false
-	h.Since = r.clock()
+	h.StartTime = r.clock()
 	h.Reason = reason
 }

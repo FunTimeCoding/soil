@@ -1,15 +1,17 @@
 package daemon
 
 import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/metric/pause_collector"
+	"github.com/funtimecoding/soil/pkg/provision/metric/success_collector"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
-	"github.com/funtimecoding/soil/pkg/provision/pause_collector"
 	"github.com/funtimecoding/soil/pkg/provision/pause_store"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/constant"
@@ -21,6 +23,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Salt,
 	l *logger.Logger,
 	r face.Reporter,
@@ -28,10 +31,10 @@ func New(
 	y *prometheus.Registry,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d, constant.RunsTable)
+	migrate.AutoMigrate(d.WithContext(x), constant.RunsTable)
 	s := store.New(d, constant.RunsTable)
-	s.AbandonRunning()
-	migrate.AutoMigratePause(d, constant.PauseTable)
+	errors.Panic(s.AbandonRunning(x))
+	migrate.AutoMigratePause(d.WithContext(x), constant.PauseTable)
 	pauses := pause_store.New(d, constant.PauseTable)
 	p := reaper.New(r, y)
 	c := o.Master()
@@ -43,13 +46,11 @@ func New(
 		guard:    g,
 		runner:   apply_runner.New(o, s, pauses, l, r, p, c, g),
 	}
-	y.MustRegister(
-		pause_collector.New(result.runner),
-		success_collector.New(
-			s,
-			func() []string { return []string{constant.EveryMinion} },
-		),
+	result.success = success_collector.New(
+		s,
+		func() []string { return []string{constant.EveryMinion} },
 	)
+	y.MustRegister(pause_collector.New(result.runner), result.success)
 	result.service = service.New(s, result.runner, c, g)
 	result.server = server.New(result.service, r, t)
 	result.modelContext = model_context.New(result.service, r, t, l)

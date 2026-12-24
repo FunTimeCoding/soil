@@ -1,0 +1,26 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/pkg/alfa/bravo.go</file>
+  <line>3</line>
+  <module>repository</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pkg/alfa/bravo.go" />
+  <problem_class id="GoUnusedParameter" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Unused parameter &lt;code&gt;charlie&lt;/code&gt;</description>
+  <highlighted_element>charlie</highlighted_element>
+  <language>go</language>
+  <offset>11</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/pkg/alfa/generated.go</file>
+  <line>5</line>
+  <module>repository</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/pkg/alfa/generated.go" />
+  <problem_class id="GoUnusedParameter" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused parameter</problem_class>
+  <description>Unused parameter &lt;code&gt;echo&lt;/code&gt;</description>
+  <highlighted_element>echo</highlighted_element>
+  <language>go</language>
+  <offset>11</offset>
+  <length>4</length>
+</problem>
+</problems>

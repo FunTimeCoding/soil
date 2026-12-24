@@ -13,7 +13,7 @@ func TestPeekQueueDoesNotConsume(t *testing.T) {
 	r := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	s.Send(r2.Callsign, r.Callsign, "hello")
-	peeked, e := s.Message.PeekQueue("session-1", "")
+	peeked, e := s.Message.PeekQueue(t.Context(), "session-1", "")
 	assert.NoError(t, e)
 	messages := delivery_tester.KindEntries(peeked, constant.QueueMessage)
 	assert.Count(t, 1, messages)
@@ -28,7 +28,7 @@ func TestPeekQueueDoesNotConsume(t *testing.T) {
 func TestPeekQueueEmpty(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	peeked, e := s.Message.PeekQueue("session-1", "")
+	peeked, e := s.Message.PeekQueue(t.Context(), "session-1", "")
 	assert.NoError(t, e)
 	assert.Count(t, 0, peeked)
 }

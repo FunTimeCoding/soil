@@ -1,15 +1,17 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/dependency"
 	"time"
 )
 
 func (s *Service) mergeDependencies(
+	x context.Context,
 	fresh []*dependency.Dependency,
 	now time.Time,
 ) ([]*dependency.Dependency, error) {
-	stored, e := s.store.Dependencies()
+	stored, e := s.store.Dependencies(x)
 
 	if e != nil {
 		return nil, e
@@ -24,12 +26,12 @@ func (s *Service) mergeDependencies(
 	for _, d := range fresh {
 		if o, okay := known[d.Key()]; okay {
 			o.Target = d.Target
-			o.SeenAt = now
+			o.ObserveTime = now
 
 			continue
 		}
 
-		d.SeenAt = now
+		d.ObserveTime = now
 		known[d.Key()] = d
 		stored = append(stored, d)
 	}

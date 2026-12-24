@@ -12,7 +12,7 @@ func TestContextLoadsRecordMemoriesAndModes(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("context-session")
 	s.WriteContextLoadFile("context-session")
-	s.Transcript.EnrichSession("context-session")
+	s.Transcript.EnrichSession(t.Context(), "context-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "context-session")
 	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
@@ -49,7 +49,7 @@ func TestContextLoadsSkipIndexTier(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("index-session")
 	s.WriteContextLoadFile("index-session")
-	s.Transcript.EnrichSession("index-session")
+	s.Transcript.EnrichSession(t.Context(), "index-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "index-session")
 	assert.NoError(t, e)
 
@@ -64,14 +64,15 @@ func TestContextLoadsSurviveColdReplay(t *testing.T) {
 	s.Store.EnsureSession("replay-session")
 	s.Client.AddSession(session.New("replay-session"))
 	s.WriteContextLoadFile("replay-session")
-	s.Transcript.EnrichSession("replay-session")
+	s.Transcript.EnrichSession(t.Context(), "replay-session")
 	first, e := s.Transcript.SessionContextLoads(t.Context(), "replay-session")
 	assert.NoError(t, e)
 	assert.Integer(t, 11, len(first))
-	result := s.Transcript.ColdBackfillAllSessions()
-	assert.Integer(t, 1, result.Enriched)
-	second, f := s.Transcript.SessionContextLoads(t.Context(), "replay-session")
+	result, f := s.Transcript.ColdBackfillAllSessions(t.Context())
 	assert.NoError(t, f)
+	assert.Integer(t, 1, result.Enriched)
+	second, g := s.Transcript.SessionContextLoads(t.Context(), "replay-session")
+	assert.NoError(t, g)
 	assert.Integer(t, len(first), len(second))
 }
 
@@ -79,7 +80,7 @@ func TestContextLoadsRecordTextProfileTiers(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("text-session")
 	s.WriteTranscript("text-session", "context-loads-text.jsonl")
-	s.Transcript.EnrichSession("text-session")
+	s.Transcript.EnrichSession(t.Context(), "text-session")
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "text-session")
 	assert.NoError(t, e)
 	assert.Integer(t, 11, len(loads))
@@ -106,7 +107,7 @@ func TestContextLoadsFollowWholeReadOfPersistedProfile(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("persisted-session")
 	s.WriteTranscript("persisted-session", "context-loads-persisted.jsonl")
-	s.Transcript.EnrichSession("persisted-session")
+	s.Transcript.EnrichSession(t.Context(), "persisted-session")
 	loads, e := s.Transcript.SessionContextLoads(
 		t.Context(),
 		"persisted-session",
@@ -134,8 +135,8 @@ func TestContextLoadsReportRecentPersistedProfileOnce(t *testing.T) {
 		"second-persisted-session",
 		"context-loads-persisted.jsonl",
 	)
-	s.Transcript.EnrichSession("persisted-session")
-	s.Transcript.EnrichSession("second-persisted-session")
+	s.Transcript.EnrichSession(t.Context(), "persisted-session")
+	s.Transcript.EnrichSession(t.Context(), "second-persisted-session")
 	assert.Count(t, 1, s.Reporter.Events())
 }
 
@@ -145,7 +146,7 @@ func TestContextLoadsReportUnreadableProfileOnce(t *testing.T) {
 	s.Store.EnsureSession("second-drift-session")
 	s.WriteTranscript("drift-session", "context-loads-drift.jsonl")
 	s.WriteTranscript("second-drift-session", "context-loads-drift.jsonl")
-	s.Transcript.EnrichSession("drift-session")
-	s.Transcript.EnrichSession("second-drift-session")
+	s.Transcript.EnrichSession(t.Context(), "drift-session")
+	s.Transcript.EnrichSession(t.Context(), "second-drift-session")
 	assert.Count(t, 1, s.Reporter.Events())
 }

@@ -19,7 +19,7 @@ func (v *View) Palette(
 	}
 
 	r := registry.New()
-	r.Register(v.layout.Commands()...)
+	r.Register(v.layout.Commands(q.Context())...)
 
 	if guard.Subject(q) != "" {
 		r.Register(

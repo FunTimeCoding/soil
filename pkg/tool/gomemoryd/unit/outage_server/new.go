@@ -29,7 +29,13 @@ func New(
 	o.ReferenceRoot = t.TempDir()
 	o.Home = system.Home()
 	result := model_context_server.New(t, &o.Web)
-	d := daemon.New(o, logger.New(t.Context()), r, mock_recorder.New())
+	d := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		r,
+		mock_recorder.New(),
+	)
 	result.Mount(d)
 
 	return result, outage_tester.New(t).Guard(

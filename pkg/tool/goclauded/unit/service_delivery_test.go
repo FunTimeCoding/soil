@@ -84,6 +84,7 @@ func TestDeliveryTrimsMemoryActivity(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
+				t.Context(),
 				"session-1",
 				r1.Callsign,
 				constant.QueueMemoryUpdate,
@@ -103,7 +104,7 @@ func TestDeliveryTrimsMemoryActivity(t *testing.T) {
 	assert.True(t, utf8.RuneCountInString(text) <= 2000)
 }
 
-func TestDeliveryOverLimitCountedNotCaptured(t *testing.T) {
+func TestDeliveryOversizeCountedNotCaptured(t *testing.T) {
 	s := service_tester.New(t)
 	r1 := s.Check("session-1")
 
@@ -111,6 +112,7 @@ func TestDeliveryOverLimitCountedNotCaptured(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
+				t.Context(),
 				"session-1",
 				r1.Callsign,
 				constant.QueueSessionUpdate,
@@ -130,7 +132,7 @@ func TestDeliveryOverLimitCountedNotCaptured(t *testing.T) {
 		1,
 		metric_tester.New(t).Sample(
 			s.Registry,
-			"goclauded_delivery_over_limit_total",
+			"goclauded_delivery_oversize_total",
 			nil,
 		),
 	)
@@ -151,7 +153,11 @@ func TestChannelCutsLongMessage(t *testing.T) {
 	r1 := s.Check("session-1")
 	r2 := s.Store.EnsureSession("session-2")
 	s.SendImmediate(r2.Callsign, r1.Callsign, strings.Repeat("e", 5000))
-	drained, e := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
+	drained, e := s.Message.DrainImmediateQueue(
+		t.Context(),
+		"session-1",
+		r1.Callsign,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 1, drained)
 	assert.StringContains(t, "…cut here - ", drained[0].Body)
@@ -162,6 +168,7 @@ func TestNotificationOverLimitIsRefused(t *testing.T) {
 	s := service_tester.New(t)
 	r1 := s.Check("session-1")
 	_, e := s.Message.SendNotification(
+		t.Context(),
 		r1.Callsign,
 		"mattermost",
 		strings.Repeat("f", 501),
@@ -179,6 +186,7 @@ func TestInboundPulseOverLimitIsRefused(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	_, e := s.Message.SendPulse(
+		t.Context(),
 		"session-1",
 		"",
 		strings.Repeat("g", 501),
@@ -191,6 +199,7 @@ func TestOutboundPulseIsNotCapped(t *testing.T) {
 	s := service_tester.New(t)
 	r1 := s.Check("session-1")
 	_, e := s.Message.SendPulse(
+		t.Context(),
 		"session-1",
 		r1.Callsign,
 		strings.Repeat("h", 501),

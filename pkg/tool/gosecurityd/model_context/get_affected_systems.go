@@ -13,7 +13,7 @@ func (s *Server) GetAffectedSystems(
 	_ mcp.CallToolRequest,
 	a argument.GetAffectedSystems,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.system.Affected(a.Identifier)
+	result, e := s.system.Affected(x, a.Identifier)
 
 	if e != nil {
 		return s.answer(x, e)

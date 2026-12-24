@@ -563,6 +563,41 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/sessions/calls:
+    get:
+      operationId: getSessionsCalls
+      description: Every recorded call whose tool name contains the given text, across sessions, oldest first. Recorded are MCP tools and Bash, from each transcript as it is read.
+      parameters:
+      - name: tool
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: since
+        in: query
+        required: false
+        description: A duration such as 24h or 7d; every recorded call when absent.
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The matching calls.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallsResponse"
+        "400":
+          description: The since parameter is not a duration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Internal error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/sessions/bash-dump:
     get:
       operationId: getSessionsBashDump
@@ -1195,7 +1230,7 @@ components:
             $ref: "#/components/schemas/RosterEntry"
     RosterEntry:
       type: object
-      required: [callsign, identifier, last_seen, on_roster]
+      required: [callsign, identifier, last_seen, listed]
       properties:
         callsign:
           type: string
@@ -1204,7 +1239,7 @@ components:
         last_seen:
           type: string
           format: date-time
-        on_roster:
+        listed:
           type: boolean
     ResolveResponse:
       type: object
@@ -1615,16 +1650,16 @@ components:
       type: object
       required:
       - identifier
-      - from
-      - to
+      - sender
+      - recipient
       - body
       - timestamp
       properties:
         identifier:
           type: integer
-        from:
+        sender:
           type: string
-        to:
+        recipient:
           type: string
         body:
           type: string
@@ -2082,6 +2117,39 @@ components:
           type: string
         text:
           type: string
+    CallsResponse:
+      type: object
+      required:
+      - calls
+      properties:
+        calls:
+          type: array
+          items:
+            $ref: "#/components/schemas/SessionCall"
+    SessionCall:
+      type: object
+      required:
+      - session
+      - identifier
+      - tool
+      - input
+      - failed
+      - timestamp
+      properties:
+        session:
+          type: string
+        identifier:
+          type: string
+        tool:
+          type: string
+        input:
+          type: string
+          description: The call's input as the transcript recorded it, JSON.
+        failed:
+          type: boolean
+        timestamp:
+          type: string
+          format: date-time
     BashDumpResponse:
       type: object
       required:

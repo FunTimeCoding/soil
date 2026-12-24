@@ -15,12 +15,23 @@ func TestEventWindowKeepsStartAndExcludesEnd(t *testing.T) {
 	s := service_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.CreateEvent(event.Event{Time: at, Process: "ensembled"}),
+		s.Store.CreateEvent(
+			t.Context(),
+			event.Event{Time: at, Process: "ensembled"},
+		),
 	)
-	ending, e := s.Service().Events(window.New(at.Add(-time.Hour), at), 100)
+	ending, e := s.Service().Events(
+		t.Context(),
+		window.New(at.Add(-time.Hour), at),
+		100,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, ending)
-	starting, f := s.Service().Events(window.New(at, at.Add(time.Hour)), 100)
+	starting, f := s.Service().Events(
+		t.Context(),
+		window.New(at, at.Add(time.Hour)),
+		100,
+	)
 	assert.NoError(t, f)
 	assert.Count(t, 1, starting)
 }
@@ -30,12 +41,23 @@ func TestSnapshotWindowKeepsStartAndExcludesEnd(t *testing.T) {
 	s := service_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.CreateSnapshot(snapshot.Snapshot{Time: at, Kind: "alfa"}),
+		s.Store.CreateSnapshot(
+			t.Context(),
+			snapshot.Snapshot{Time: at, Kind: "alfa"},
+		),
 	)
-	ending, e := s.Service().Snapshots(window.New(at.Add(-time.Hour), at), 100)
+	ending, e := s.Service().Snapshots(
+		t.Context(),
+		window.New(at.Add(-time.Hour), at),
+		100,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, ending)
-	starting, f := s.Service().Snapshots(window.New(at, at.Add(time.Hour)), 100)
+	starting, f := s.Service().Snapshots(
+		t.Context(),
+		window.New(at, at.Add(time.Hour)),
+		100,
+	)
 	assert.NoError(t, f)
 	assert.Count(t, 1, starting)
 }

@@ -139,7 +139,7 @@ func (s *Server) registerMergeRequests() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ReplyToDiscussion,
+			constant.Reply,
 			mcp.WithDescription(
 				"Reply inside an existing merge request discussion thread, as mr_discussions lists them, instead of a new top-level comment",
 			),
@@ -178,7 +178,7 @@ func (s *Server) registerMergeRequests() {
 				),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ReplyToMergeRequestDiscussion),
+		mcp.NewTypedToolHandler(s.Reply),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

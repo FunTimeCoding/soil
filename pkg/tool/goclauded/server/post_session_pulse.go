@@ -13,10 +13,11 @@ func (s *Server) PostSessionPulse(
 	r server.PostSessionPulseRequestObject,
 ) (server.PostSessionPulseResponseObject, error) {
 	delivered, e := s.message.SendPulse(
+		x,
 		r.Identifier,
 		"",
 		r.Body.Body,
-		toDelivery(r.Body.Delivery),
+		deliveryMode(r.Body.Delivery),
 	)
 
 	if e != nil {

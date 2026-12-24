@@ -11,8 +11,8 @@ func NewTyping(
 	for _, r := range text {
 		keys = append(
 			keys,
-			&Key{Type: constant.LadybirdKeyDown, Value: string(r)},
-			&Key{Type: constant.LadybirdKeyUp, Value: string(r)},
+			&Key{Type: constant.LadybirdKeyPress, Value: string(r)},
+			&Key{Type: constant.LadybirdKeyRelease, Value: string(r)},
 		)
 	}
 

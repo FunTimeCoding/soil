@@ -11,6 +11,7 @@ import (
 func New(
 	rescan func(context.Context) []error,
 	sync func(
+		context.Context,
 		string,
 		string,
 	),

@@ -21,10 +21,19 @@ func (s *Server) PostSessionContext(
 		model = *r.Body.Model
 	}
 
-	s.roster.RecordContext(r.Identifier, r.Body.UsedPercentage, window, model)
+	if e := s.roster.RecordContext(
+		x,
+		r.Identifier,
+		r.Body.UsedPercentage,
+		window,
+		model,
+	); e != nil {
+		return server.PostSessionContext500JSONResponse(*s.answer(x, e)), nil
+	}
 
 	if r.Body.FablePercent != nil {
 		if e := s.usage.RecordFable(
+			x,
 			*r.Body.FablePercent,
 			"",
 			epochTimePointer(r.Body.FableReset),
@@ -46,6 +55,7 @@ func (s *Server) PostSessionContext(
 	}
 
 	if e := s.usage.RecordRateLimits(
+		x,
 		fiveHour,
 		*r.Body.SevenDayPercent,
 		epochTime(r.Body.FiveHourReset),

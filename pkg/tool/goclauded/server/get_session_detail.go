@@ -13,7 +13,7 @@ func (s *Server) GetSessionDetail(
 	x context.Context,
 	r server.GetSessionDetailRequestObject,
 ) (server.GetSessionDetailResponseObject, error) {
-	d, e := s.session.SessionDetail(r.Identifier)
+	d, e := s.session.SessionDetail(x, r.Identifier)
 
 	if not_found.Is(e) {
 		return server.GetSessionDetail404JSONResponse(*error_response.New(e)), nil
@@ -113,7 +113,7 @@ func (s *Server) GetSessionDetail(
 		result.Cost = &d.Cost
 	}
 
-	labels, labelError := s.label.Labels(d.Identifier)
+	labels, labelError := s.label.Labels(x, d.Identifier)
 
 	if labelError != nil {
 		return server.GetSessionDetail500JSONResponse(
@@ -131,7 +131,7 @@ func (s *Server) GetSessionDetail(
 		result.Labels = &le
 	}
 
-	pulses, pulseError := s.message.SessionPulses(d.Identifier)
+	pulses, pulseError := s.message.SessionPulses(x, d.Identifier)
 
 	if pulseError != nil {
 		return server.GetSessionDetail500JSONResponse(

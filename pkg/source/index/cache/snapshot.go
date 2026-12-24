@@ -27,11 +27,11 @@ func (c *Cache) Snapshot(root string) *index.Snapshot {
 		}
 	} else {
 		generation = c.trees.Generation(trees...)
-		result = index.NewWithGraph(
+		result = index.New(
 			c.directory,
+			c.trees,
 			root,
-			module_graph.Build(c.trees, root),
-			c.kinds...,
+			index.WithKinds(c.kinds...),
 		)
 	}
 

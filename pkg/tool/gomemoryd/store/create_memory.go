@@ -1,23 +1,26 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 	"time"
 )
 
 func (s *Store) CreateMemory(
+	x context.Context,
 	o *save_option.Option,
 	at time.Time,
 ) (int64, error) {
 	now := at.UTC().Format(time.RFC3339)
-	t, e := s.database.Begin()
+	t, e := s.database.BeginTx(x, nil)
 
 	if e != nil {
 		return 0, e
 	}
 
 	defer rollback(t)
-	result, e := t.Exec(
+	result, e := t.ExecContext(
+		x,
 		`INSERT INTO memory (name, content, description, type, scope, create_time, update_time, parent_identifier,
 			provenance_file, provenance_anchor, provenance_hash, ordinal)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -45,7 +48,8 @@ func (s *Store) CreateMemory(
 		return 0, e
 	}
 
-	_, e = t.Exec(
+	_, e = t.ExecContext(
+		x,
 		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'created', ?)`,
 		identifier,
@@ -61,7 +65,8 @@ func (s *Store) CreateMemory(
 	}
 
 	for _, tag := range o.Tags {
-		_, e = t.Exec(
+		_, e = t.ExecContext(
+			x,
 			`INSERT INTO memory_tag (memory_identifier, tag) VALUES (?, ?)`,
 			identifier,
 			tag,
@@ -73,7 +78,8 @@ func (s *Store) CreateMemory(
 	}
 
 	for key, value := range o.Metadata {
-		_, e = t.Exec(
+		_, e = t.ExecContext(
+			x,
 			`INSERT INTO memory_metadata (memory_identifier, key, value) VALUES (?, ?, ?)`,
 			identifier,
 			key,

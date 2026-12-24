@@ -13,7 +13,7 @@ func (s *Server) keepSubmit(
 ) {
 	errors.Panic(r.ParseForm())
 	domain := r.FormValue(constant.DomainField)
-	e := s.whitelist.Keep(domain)
+	e := s.whitelist.Keep(r.Context(), domain)
 
 	if e != nil {
 		s.view.AnswerIdentifiedForm(

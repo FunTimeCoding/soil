@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model/event_line"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model/task_result"
@@ -8,12 +9,13 @@ import (
 )
 
 func (s *Store) Append(
+	x context.Context,
 	l *event_line.Line,
 	rows []*task_result.Result,
 ) error {
-	return s.mapper.Transaction(
-		func(x *gorm.DB) error {
-			if e := x.Table(constant.EventTable).Create(l).Error; e != nil {
+	return s.mapper.WithContext(x).Transaction(
+		func(t *gorm.DB) error {
+			if e := t.Table(constant.EventTable).Create(l).Error; e != nil {
 				return e
 			}
 
@@ -25,7 +27,7 @@ func (s *Store) Append(
 				r.RunIdentifier = l.RunIdentifier
 			}
 
-			return x.Table(constant.TaskTable).Create(rows).Error
+			return t.Table(constant.TaskTable).Create(rows).Error
 		},
 	)
 }

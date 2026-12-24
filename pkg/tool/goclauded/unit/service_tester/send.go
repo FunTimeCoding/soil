@@ -10,6 +10,12 @@ func (o *Tester) Send(
 	to string,
 	body string,
 ) {
-	_, e := o.Message.Send(name, addressed(to), body, constant.DeliveryQueued)
+	_, e := o.Message.Send(
+		o.t.Context(),
+		name,
+		addressed(to),
+		body,
+		constant.DeliveryQueued,
+	)
 	assert.NoError(o.t, e)
 }

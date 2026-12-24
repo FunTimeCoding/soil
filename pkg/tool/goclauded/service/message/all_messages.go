@@ -1,10 +1,14 @@
 package message
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
+)
 
 func (s *Service) AllMessages(
+	x context.Context,
 	limit int,
 	skip int,
-) []message.Message {
-	return s.store.AllMessages(limit, skip)
+) ([]message.Message, error) {
+	return s.store.AllMessages(x, limit, skip)
 }

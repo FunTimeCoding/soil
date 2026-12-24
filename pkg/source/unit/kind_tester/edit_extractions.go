@@ -25,12 +25,22 @@ func (o *Tester) EditExtractions(edited string) int {
 	var extracted, external int
 	counting := Counting("golf", &extracted, &external)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, counting),
+		index.New(
+			store,
+			warm_forest.New(),
+			directory,
+			index.WithKinds(counting),
+		),
 		counting,
 	)
 	system_tester.New(o.t).Write(directory, "alfa/alfa.go", edited)
 	index.Facts[*string](
-		index.New(store, warm_forest.New(), directory, counting),
+		index.New(
+			store,
+			warm_forest.New(),
+			directory,
+			index.WithKinds(counting),
+		),
 		counting,
 	)
 

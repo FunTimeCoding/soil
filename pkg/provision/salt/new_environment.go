@@ -1,8 +1,8 @@
 package salt
 
 import (
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
-	"github.com/funtimecoding/soil/pkg/strings"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 )
 
@@ -19,7 +19,7 @@ func NewEnvironment() *Client {
 
 	return New(
 		environment.Required(constant.SaltHostEnvironment),
-		strings.MustToInteger(
+		integers.MustParse(
 			environment.Fallback(constant.SaltPortEnvironment, "8000"),
 		),
 		environment.Required(constant.SaltUserEnvironment),

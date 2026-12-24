@@ -1,25 +1,37 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
 )
 
-func (s *Store) ListContexts() []result.ContextEntry {
-	rows, e := s.database.Query(
+func (s *Store) ListContexts(x context.Context) ([]result.ContextEntry, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		"SELECT collection, path_prefix, description FROM context ORDER BY collection, path_prefix",
 	)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+
+	if e != nil {
+		return nil, e
+	}
+
+	defer errors.LogClose(rows)
 	var r []result.ContextEntry
 
 	for rows.Next() {
 		var c result.ContextEntry
-		errors.Panic(rows.Scan(&c.Collection, &c.PathPrefix, &c.Description))
+
+		if f := rows.Scan(&c.Collection, &c.PathPrefix, &c.Description); f != nil {
+			return nil, f
+		}
+
 		r = append(r, c)
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return nil, g
+	}
 
-	return r
+	return r, nil
 }

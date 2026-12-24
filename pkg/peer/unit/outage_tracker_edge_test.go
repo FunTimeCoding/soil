@@ -10,14 +10,14 @@ import (
 )
 
 func TestEdgeStringAndContext(t *testing.T) {
-	down := outage_edge.Down("sentry", errorsConstant.Refused)
-	assert.String(t, "sentry down: connection refused", down.String())
-	c := down.Context()
-	assert.String(t, "down", c[constant.StateKey].(string))
+	start := outage_edge.Start("sentry", errorsConstant.Refused)
+	assert.String(t, "sentry down: connection refused", start.String())
+	c := start.Context()
+	assert.String(t, "unreachable", c[constant.StateKey].(string))
 	assert.String(t, "connection refused", c[constant.ReasonKey].(string))
-	up := outage_edge.Up("sentry", 2*time.Minute)
-	assert.String(t, "sentry up after 2m0s", up.String())
-	c = up.Context()
-	assert.String(t, "up", c[constant.StateKey].(string))
+	end := outage_edge.End("sentry", 2*time.Minute)
+	assert.String(t, "sentry up after 2m0s", end.String())
+	c = end.Context()
+	assert.String(t, "reachable", c[constant.StateKey].(string))
 	assert.String(t, "2m0s", c[constant.DurationKey].(string))
 }

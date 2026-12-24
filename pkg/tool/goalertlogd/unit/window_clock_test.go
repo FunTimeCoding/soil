@@ -22,6 +22,7 @@ func TestRecentAlertWindowRunsOnServiceClock(t *testing.T) {
 	assert.NoError(
 		t,
 		store.New(d).Create(
+			t.Context(),
 			record.Record{
 				Fingerprint: "clocked",
 				Name:        "HypervisorUnreachable",
@@ -47,6 +48,7 @@ func TestTopAlertWindowRunsOnServiceClock(t *testing.T) {
 	assert.NoError(
 		t,
 		store.New(d).Create(
+			t.Context(),
 			record.Record{
 				Fingerprint: "clocked",
 				Name:        "HypervisorUnreachable",
@@ -72,6 +74,7 @@ func TestRecentAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 	assert.NoError(
 		t,
 		store.New(d).Create(
+			t.Context(),
 			record.Record{
 				Fingerprint: "earlier",
 				Name:        "HypervisorUnreachable",
@@ -98,6 +101,7 @@ func TestTopAlertWindowGivenOnlyEndReachesBackFromEnd(t *testing.T) {
 	assert.NoError(
 		t,
 		store.New(d).Create(
+			t.Context(),
 			record.Record{
 				Fingerprint: "earlier",
 				Name:        "HypervisorUnreachable",

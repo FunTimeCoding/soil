@@ -1,9 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) ListScopes() ([]string, error) {
-	rows, e := s.database.Query(
+func (s *Store) ListScopes(x context.Context) ([]string, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT DISTINCT scope FROM memory WHERE is_active = 1 ORDER BY scope`,
 	)
 

@@ -22,7 +22,7 @@ func (s *Server) remediationList(
 		return
 	}
 
-	result, f := s.remediation.List(selected)
+	result, f := s.remediation.List(r.Context(), selected)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)
@@ -30,7 +30,7 @@ func (s *Server) remediationList(
 		return
 	}
 
-	c, g := s.system.Facets(selected)
+	c, g := s.system.Facets(r.Context(), selected)
 
 	if g != nil {
 		s.view.Answer(w, r, s.reporter, g)

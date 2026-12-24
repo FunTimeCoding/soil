@@ -13,7 +13,7 @@ func (s *Server) getCertificate(
 	_ mcp.CallToolRequest,
 	a argument.Serial,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Certificate(a.Serial)
+	result, e := s.service.Certificate(x, a.Serial)
 
 	if e != nil {
 		return s.answer(x, e)

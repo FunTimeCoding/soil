@@ -60,4 +60,22 @@ func (s *Server) registerChannels() {
 		),
 		mcp.NewTypedToolHandler(s.GetChannelHistory),
 	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.SetChannelHeader,
+			mcp.WithDescription(
+				"Replace a channel's whole header. Provide channel_id or channel_name; read the header first with get_channel, since the new one replaces it entirely. An empty header clears it.",
+			),
+			mcp.WithString("channel_id", mcp.Description("Channel ID")),
+			mcp.WithString("channel_name", mcp.Description("Channel name")),
+			mcp.WithString(
+				"header",
+				mcp.Required(),
+				mcp.Description(
+					"The new header, Markdown as Mattermost shows it",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.SetChannelHeader),
+	)
 }

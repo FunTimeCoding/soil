@@ -1,17 +1,18 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"strings"
 )
 
 func (s *Store) AddContext(
+	x context.Context,
 	collection string,
 	pathPrefix string,
 	description string,
-) {
+) error {
 	if !strings.HasPrefix(pathPrefix, stringsConstant.Slash) {
 		pathPrefix = join.Empty(stringsConstant.Slash, pathPrefix)
 	}
@@ -20,7 +21,8 @@ func (s *Store) AddContext(
 		pathPrefix = join.Empty(pathPrefix, stringsConstant.Slash)
 	}
 
-	_, e := s.database.Exec(
+	_, e := s.database.ExecContext(
+		x,
 		`INSERT INTO context (collection, path_prefix, description)
 		VALUES (?, ?, ?)
 		ON CONFLICT(collection, path_prefix) DO UPDATE SET
@@ -29,5 +31,6 @@ func (s *Store) AddContext(
 		pathPrefix,
 		description,
 	)
-	errors.Panic(e)
+
+	return e
 }

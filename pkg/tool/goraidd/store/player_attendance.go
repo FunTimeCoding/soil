@@ -1,7 +1,7 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/raid/model/player_fight_statistic"
 	"github.com/funtimecoding/soil/pkg/raid/model/raid"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/constant"
@@ -9,34 +9,36 @@ import (
 	"time"
 )
 
-func (s *Store) PlayerAttendance(since time.Time) []record.Attendance {
+func (s *Store) PlayerAttendance(x context.Context, since time.Time) ([]record.Attendance, error) {
 	var available int64
-	errors.Panic(
-		s.mapper.Model(raid.Stub()).
-			Where("date >= ?", since).
-			Count(&available).Error,
-	)
+
+	if e := s.mapper.WithContext(x).Model(raid.Stub()).
+		Where("date >= ?", since).
+		Count(&available).Error; e != nil {
+		return nil, e
+	}
 	var rows []record.Attendance
-	errors.Panic(
-		s.mapper.Model(player_fight_statistic.Stub()).
-			Select(
-				constant.AccountColumn,
-				"string_agg(DISTINCT name, ', ' ORDER BY name) as characters",
-				"count(DISTINCT fights.raid_id) as fights",
-			).
-			Joins(
-				"JOIN fights ON fights.filename = player_fight_statistics.filename",
-			).
-			Where("fights.raid_id IS NOT NULL").
-			Where("fights.timestamp >= ?", since).
-			Group(constant.AccountColumn).
-			Order("fights DESC").
-			Find(&rows).Error,
-	)
+
+	if e := s.mapper.WithContext(x).Model(player_fight_statistic.Stub()).
+		Select(
+			constant.AccountColumn,
+			"string_agg(DISTINCT name, ', ' ORDER BY name) as characters",
+			"count(DISTINCT fights.raid_id) as fights",
+		).
+		Joins(
+			"JOIN fights ON fights.filename = player_fight_statistics.filename",
+		).
+		Where("fights.raid_id IS NOT NULL").
+		Where("fights.timestamp >= ?", since).
+		Group(constant.AccountColumn).
+		Order("fights DESC").
+		Find(&rows).Error; e != nil {
+		return nil, e
+	}
 
 	for i := range rows {
 		rows[i].Available = int(available)
 	}
 
-	return rows
+	return rows, nil
 }

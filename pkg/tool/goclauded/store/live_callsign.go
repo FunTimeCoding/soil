@@ -1,16 +1,18 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"time"
 )
 
 func (s *Store) LiveCallsign(
+	x context.Context,
 	sessionIdentifier string,
 	since time.Time,
 ) (string, error) {
 	var i session.Session
-	result := s.database.Where(
+	result := s.database.WithContext(x).Where(
 		"identifier = ?",
 		sessionIdentifier,
 	).Limit(1).Find(&i)

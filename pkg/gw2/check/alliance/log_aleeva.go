@@ -36,7 +36,7 @@ func logAleeva(s *allianceLog) {
 		if slices.Contains(teams, s.currentTeam) {
 			for account, teamIdentifier := range r.WvwTeams {
 				if teamIdentifier == s.currentTeam {
-					s.onTeam = append(s.onTeam, account)
+					s.teamMembers = append(s.teamMembers, account)
 				}
 			}
 
@@ -48,13 +48,13 @@ func logAleeva(s *allianceLog) {
 
 		for account, teamIdentifier := range r.WvwTeams {
 			if teamIdentifier != s.currentTeam {
-				s.confirmedNotOnTeam = append(s.confirmedNotOnTeam, account)
+				s.confirmedNonMembers = append(s.confirmedNonMembers, account)
 			}
 		}
 
 		for account, teamIdentifier := range r.WvwTeams {
 			if teamIdentifier != s.currentTeam {
-				s.onDiscord = append(s.onDiscord, account)
+				s.discordMembers = append(s.discordMembers, account)
 			}
 		}
 	}

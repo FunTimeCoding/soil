@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authentication_session"
@@ -9,10 +10,11 @@ import (
 )
 
 func (s *Store) GetAuthenticationSession(
+	x context.Context,
 	identifier string,
 ) (*authentication_session.AuthenticationSession, error) {
 	var row authentication_session.AuthenticationSession
-	e := s.mapper.Where("identifier = ?", identifier).First(&row).Error
+	e := s.database(x).Where("identifier = ?", identifier).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
@@ -23,18 +25,16 @@ func (s *Store) GetAuthenticationSession(
 	}
 
 	now := time.Now()
-	idle := now.Sub(row.LastUseTime) > constant.AuthenticationIdleTimeToLive
+	idle := now.Sub(row.LastUseTime) > constant.AuthenticationIdleLifetime
 	absolute := now.Sub(row.CreateTime) >
-		constant.AuthenticationAbsoluteTimeToLive
+		constant.AuthenticationAbsoluteLifetime
 
 	if idle || absolute {
-		errors.Panic(s.DeleteAuthenticationSession(identifier))
-
-		return nil, nil
+		return nil, s.DeleteAuthenticationSession(x, identifier)
 	}
 
 	row.LastUseTime = now
-	e = s.mapper.Model(authentication_session.Stub()).
+	e = s.database(x).Model(authentication_session.Stub()).
 		Where("identifier = ?", identifier).
 		Update(constant.LastUseTimeColumn, now).Error
 

@@ -24,7 +24,7 @@ func (c *Client) CreateDraftPage(
 			spaceIdentifier,
 			parentIdentifier,
 			title,
-			page.ToStorage(markdown),
+			page.Storage(markdown),
 		).Encode(),
 		&result,
 	); e != nil {

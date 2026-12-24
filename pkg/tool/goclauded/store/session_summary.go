@@ -1,10 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/summary"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/summary"
+)
 
-func (s *Store) SessionSummary(sessionIdentifier string) (string, error) {
+func (s *Store) SessionSummary(x context.Context, sessionIdentifier string) (string, error) {
 	var i summary.Summary
-	result := s.database.Where(
+	result := s.database.WithContext(x).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Limit(

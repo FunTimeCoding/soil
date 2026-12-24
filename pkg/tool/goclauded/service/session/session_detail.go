@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/pricing"
@@ -8,8 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/session_detail"
 )
 
-func (s *Service) SessionDetail(query string) (*session_detail.Detail, error) {
-	r, e := s.store.ResolveSessionIdentifier(query)
+func (s *Service) SessionDetail(x context.Context, query string) (*session_detail.Detail, error) {
+	r, e := s.store.ResolveSessionIdentifier(x, query)
 
 	if e != nil {
 		return nil, e
@@ -19,7 +20,7 @@ func (s *Service) SessionDetail(query string) (*session_detail.Detail, error) {
 		return nil, not_found.New(constant.SessionKind, query)
 	}
 
-	v, found, f := s.store.FindSession(r.Identifier())
+	v, found, f := s.store.FindSession(x, r.Identifier())
 
 	if f != nil {
 		return nil, f
@@ -29,13 +30,13 @@ func (s *Service) SessionDetail(query string) (*session_detail.Detail, error) {
 		return nil, not_found.New(constant.SessionKind, query)
 	}
 
-	completions, f := s.store.SessionCompletions(v.Identifier)
+	completions, f := s.store.SessionCompletions(x, v.Identifier)
 
 	if f != nil {
 		return nil, f
 	}
 
-	body, f := s.store.SessionSummary(v.Identifier)
+	body, f := s.store.SessionSummary(x, v.Identifier)
 
 	if f != nil {
 		return nil, f

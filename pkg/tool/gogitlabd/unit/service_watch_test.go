@@ -268,7 +268,7 @@ func TestWatchMergedEndsWatch(t *testing.T) {
 		notes[1].Body,
 	)
 	assert.String(t, "queued", string(notes[1].Delivery))
-	left, e := o.Service().MergeRequestSubscriptions("kilo")
+	left, e := o.Service().MergeRequestSubscriptions(t.Context(), "kilo")
 	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 	o.Poll()
@@ -297,7 +297,7 @@ func TestWatchGoneEndsWatch(t *testing.T) {
 		[]string{"[group/app!3] no longer found, stopped watching"},
 		o.Bodies("kilo"),
 	)
-	left, e := o.Service().MergeRequestSubscriptions("kilo")
+	left, e := o.Service().MergeRequestSubscriptions(t.Context(), "kilo")
 	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 }
@@ -352,7 +352,7 @@ func TestWatchSubscribeTwice(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.True(t, existing)
-	all, f := o.Service().MergeRequestSubscriptions("kilo")
+	all, f := o.Service().MergeRequestSubscriptions(t.Context(), "kilo")
 	assert.NoError(t, f)
 	assert.Count(t, 1, all)
 }
@@ -382,6 +382,7 @@ func TestWatchUnsubscribe(t *testing.T) {
 	v := o.SeedWatched()
 	o.Subscribe("kilo")
 	removed, e := o.Service().UnsubscribeMergeRequest(
+		t.Context(),
 		constant.FixtureInstance,
 		constant.FixtureProject,
 		constant.FixtureRequest,
@@ -390,6 +391,7 @@ func TestWatchUnsubscribe(t *testing.T) {
 	assert.NoError(t, e)
 	assert.True(t, removed)
 	again, f := o.Service().UnsubscribeMergeRequest(
+		t.Context(),
 		constant.FixtureInstance,
 		constant.FixtureProject,
 		constant.FixtureRequest,
@@ -407,6 +409,7 @@ func TestWatchResubscribeStartsFresh(t *testing.T) {
 	v := o.SeedWatched()
 	o.Subscribe("kilo")
 	_, e := o.Service().UnsubscribeMergeRequest(
+		t.Context(),
 		constant.FixtureInstance,
 		constant.FixtureProject,
 		constant.FixtureRequest,
@@ -426,10 +429,10 @@ func TestWatchSweepDropsAbsentCallsigns(t *testing.T) {
 	o.Subscribe("lima")
 	o.Connector().Roster = []client.RosterEntry{{Callsign: "lima"}}
 	assert.Count(t, 0, o.Service().SweepRoster(t.Context()))
-	kilo, e := o.Service().MergeRequestSubscriptions("kilo")
+	kilo, e := o.Service().MergeRequestSubscriptions(t.Context(), "kilo")
 	assert.NoError(t, e)
 	assert.Count(t, 0, kilo)
-	lima, f := o.Service().MergeRequestSubscriptions("lima")
+	lima, f := o.Service().MergeRequestSubscriptions(t.Context(), "lima")
 	assert.NoError(t, f)
 	assert.Count(t, 1, lima)
 }
@@ -440,7 +443,7 @@ func TestWatchSweepKeepsWatchesOnRosterOutage(t *testing.T) {
 	o.Subscribe("kilo")
 	o.Connector().Failure = outage_tester.RefusedDial()
 	assert.Count(t, 0, o.Service().SweepRoster(t.Context()))
-	kilo, e := o.Service().MergeRequestSubscriptions("kilo")
+	kilo, e := o.Service().MergeRequestSubscriptions(t.Context(), "kilo")
 	assert.NoError(t, e)
 	assert.Count(t, 1, kilo)
 }

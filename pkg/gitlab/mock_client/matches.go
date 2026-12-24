@@ -17,8 +17,8 @@ func matches(
 		return false
 	case f.State != constant.AllState && r.State != f.State:
 		return false
-	case f.UpdatedAfter != nil &&
-		(r.Update == nil || !r.Update.After(*f.UpdatedAfter)):
+	case f.UpdateStart != nil &&
+		(r.Update == nil || !r.Update.After(*f.UpdateStart)):
 
 		return false
 	case f.Author != "" && r.Author != f.Author:

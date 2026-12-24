@@ -12,7 +12,7 @@ func (s *Server) GetAffectedSystems(
 	x context.Context,
 	r server.GetAffectedSystemsRequestObject,
 ) (server.GetAffectedSystemsResponseObject, error) {
-	result, e := s.system.Affected(r.Identifier)
+	result, e := s.system.Affected(x, r.Identifier)
 
 	if validation.Is(e) {
 		return server.GetAffectedSystems400JSONResponse(*error_response.New(e)), nil

@@ -14,6 +14,7 @@ func (s *Service) Complete(
 	message string,
 ) error {
 	c, e := s.store.UpsertCompletion(
+		x,
 		sessionIdentifier,
 		name,
 		constant.Complete,
@@ -25,7 +26,10 @@ func (s *Service) Complete(
 		return e
 	}
 
+	y := context.WithoutCancel(x)
+
 	if f := s.store.UpsertEvent(
+		y,
 		sessionIdentifier,
 		constant.Complete,
 		name,
@@ -35,13 +39,14 @@ func (s *Service) Complete(
 	}
 
 	if g := s.message.PushQueueBroadcast(
+		y,
 		constant.QueueSessionComplete,
 		fmt.Sprintf("%s completed %s", name, topic),
 	); g != nil {
 		return g
 	}
 
-	slug, metadata, f := s.document.SessionMetadata(sessionIdentifier)
+	slug, metadata, f := s.document.SessionMetadata(y, sessionIdentifier)
 
 	if f != nil {
 		return f
@@ -51,15 +56,7 @@ func (s *Service) Complete(
 		return nil
 	}
 
-	s.report(
-		s.document.PushCompletion(
-			context.WithoutCancel(x),
-			slug,
-			c,
-			message,
-			metadata,
-		),
-	)
+	s.report(s.document.PushCompletion(y, slug, c, message, metadata))
 
 	return nil
 }

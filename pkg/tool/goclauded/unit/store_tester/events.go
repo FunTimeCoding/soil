@@ -7,7 +7,7 @@ import (
 )
 
 func (o *Tester) Events(q *event_query.Query) []event.Event {
-	result, e := o.Store.Events(q)
+	result, e := o.Store.Events(o.t.Context(), q)
 	assert.NoError(o.t, e)
 
 	return result

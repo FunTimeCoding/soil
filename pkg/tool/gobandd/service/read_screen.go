@@ -17,7 +17,7 @@ func readScreen(
 		return e
 	}
 
-	v.ScreenEnabled = r.EnabledInFirmware
+	v.ScreenEnabled = r.FirmwareEnabled
 	v.ScreenTimeout = r.SessionTimeout
 
 	return nil

@@ -14,7 +14,7 @@ func New(t *testing.T) *transcript_watcher.Watcher {
 
 	return transcript_watcher.New(
 		func(context.Context) []error { return nil },
-		func(string, string) {},
+		func(context.Context, string, string) {},
 		func() []string { return []string{directory} },
 		t.TempDir(),
 		logger.New(t.Context()),

@@ -2,18 +2,19 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/finding_group"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"slices"
 )
 
-func (s *Service) Groups(m score_minimum.Minimum) ([]*finding_group.Group, error) {
+func (s *Service) Groups(x context.Context, m score_minimum.Minimum) ([]*finding_group.Group, error) {
 	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
-	details, e := s.Details()
+	details, e := s.Details(x)
 
 	if e != nil {
 		return nil, e

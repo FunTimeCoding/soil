@@ -8,12 +8,13 @@ import (
 )
 
 func (s *Store) SetPKCEChallengeUsed(
-	_ context.Context,
+	x context.Context,
 	clientIdentifier string,
 	challenge string,
 	expireTime time.Time,
 ) error {
 	fresh, e := s.markUsed(
+		x,
 		used_challenge.New(clientIdentifier, challenge, expireTime),
 	)
 

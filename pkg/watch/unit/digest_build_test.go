@@ -25,7 +25,7 @@ func TestDigestBuildSingle(t *testing.T) {
 					constant.MessageNoun,
 					"Foxtrot",
 					"Foxtrot: first message",
-					digest_tester.At(14, 32),
+					digest_tester.DayTime(14, 32),
 				),
 			},
 		),
@@ -49,19 +49,19 @@ func TestDigestBuildEnumerated(t *testing.T) {
 						constant.MessageNoun,
 						"Foxtrot",
 						"Foxtrot: first message",
-						digest_tester.At(14, 32),
+						digest_tester.DayTime(14, 32),
 					),
 					event.New(
 						constant.MessageNoun,
 						"Foxtrot",
 						"Foxtrot: second message",
-						digest_tester.At(15, 0),
+						digest_tester.DayTime(15, 0),
 					),
 					event.New(
 						constant.ReactionNoun,
 						"Golf",
 						"Golf reacted :eyes:",
-						digest_tester.At(15, 10),
+						digest_tester.DayTime(15, 10),
 					),
 				},
 			),
@@ -80,7 +80,7 @@ func TestDigestBuildCollapsesAboveEnumerateLimit(t *testing.T) {
 				constant.MessageNoun,
 				"Foxtrot",
 				"Foxtrot: status update",
-				digest_tester.At(9, i),
+				digest_tester.DayTime(9, i),
 			),
 		)
 	}
@@ -91,7 +91,7 @@ func TestDigestBuildCollapsesAboveEnumerateLimit(t *testing.T) {
 			constant.ReactionNoun,
 			"Golf",
 			"Golf reacted :white_check_mark:",
-			digest_tester.At(10, 0),
+			digest_tester.DayTime(10, 0),
 		),
 	)
 	assert.Strings(
@@ -120,7 +120,7 @@ func TestDigestCountsInFirstSeenOrder(t *testing.T) {
 				noun,
 				"Hotel",
 				"Hotel did something",
-				digest_tester.At(9, i),
+				digest_tester.DayTime(9, i),
 			),
 		)
 	}
@@ -140,7 +140,7 @@ func TestDigestCountsPluralizeSibilantNouns(t *testing.T) {
 	for i := range 6 {
 		events = append(
 			events,
-			event.New("push", "Hotel", "pushed", digest_tester.At(9, i)),
+			event.New("push", "Hotel", "pushed", digest_tester.DayTime(9, i)),
 		)
 	}
 
@@ -157,18 +157,28 @@ func TestDigestAuthorsSkipAnonymousEvents(t *testing.T) {
 				"pipeline",
 				author,
 				"pipeline 11 failed",
-				digest_tester.At(9, i),
+				digest_tester.DayTime(9, i),
 			),
 		)
 	}
 
 	events = append(
 		events,
-		event.New("pipeline", "", "pipeline 12 running", digest_tester.At(9, 5)),
+		event.New(
+			"pipeline",
+			"",
+			"pipeline 12 running",
+			digest_tester.DayTime(9, 5),
+		),
 	)
 	events = append(
 		events,
-		event.New("pipeline", "", "pipeline 12 failed", digest_tester.At(9, 6)),
+		event.New(
+			"pipeline",
+			"",
+			"pipeline 12 failed",
+			digest_tester.DayTime(9, 6),
+		),
 	)
 	assert.String(
 		t,
@@ -188,7 +198,7 @@ func TestDigestBuildCollapsesWhenOverLimit(t *testing.T) {
 				constant.MessageNoun,
 				"Foxtrot",
 				long,
-				digest_tester.At(9, i),
+				digest_tester.DayTime(9, i),
 			),
 		)
 	}
@@ -214,7 +224,7 @@ func TestDigestBuildAuthorOverflow(t *testing.T) {
 				constant.MessageNoun,
 				name,
 				"hello",
-				digest_tester.At(9, 0),
+				digest_tester.DayTime(9, 0),
 			),
 		)
 	}

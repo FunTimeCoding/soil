@@ -12,7 +12,7 @@ import (
 )
 
 func TestFreshStoreCarriesEveryModelColumnAndIndex(t *testing.T) {
-	d := store_tester.New(t).Store.Database()
+	d := store_tester.New(t).Store.Database(t.Context())
 	var missing []string
 
 	for _, model := range migrate.Models() {

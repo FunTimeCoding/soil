@@ -7,8 +7,8 @@ import (
 )
 
 func span(events []*event.Event) string {
-	first := events[0].At.Format(timeConstant.HourMinute)
-	last := events[len(events)-1].At.Format(timeConstant.HourMinute)
+	first := events[0].Time.Format(timeConstant.HourMinute)
+	last := events[len(events)-1].Time.Format(timeConstant.HourMinute)
 
 	if first == last {
 		return first

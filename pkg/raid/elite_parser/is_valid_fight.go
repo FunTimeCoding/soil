@@ -13,7 +13,7 @@ func IsValidFight(fight *elite.Fight) bool {
 	allies := 0
 
 	for _, player := range fight.Players {
-		if !player.NotInSquad {
+		if !player.NonSquad {
 			allies++
 		}
 	}

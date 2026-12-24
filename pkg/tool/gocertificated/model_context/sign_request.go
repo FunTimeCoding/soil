@@ -21,7 +21,7 @@ func (s *Server) signRequest(
 	}
 	optionalNumber(&b.ValidDay, a.ValidDay)
 	optionalText(&b.Replaces, a.Replaces)
-	result, e := s.service.SignRequest(b)
+	result, e := s.service.SignRequest(x, b)
 
 	if e != nil {
 		return s.answer(x, e)

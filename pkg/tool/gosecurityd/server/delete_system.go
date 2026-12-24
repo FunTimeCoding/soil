@@ -11,7 +11,7 @@ func (s *Server) DeleteSystem(
 	x context.Context,
 	r server.DeleteSystemRequestObject,
 ) (server.DeleteSystemResponseObject, error) {
-	e := s.system.Delete(r.Name)
+	e := s.system.Delete(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.DeleteSystem404JSONResponse(*error_response.New(e)), nil

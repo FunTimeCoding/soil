@@ -15,7 +15,9 @@ func (s *Server) PostCollection(
 		pattern = *r.Body.Pattern
 	}
 
-	s.service.AddCollection(r.Body.Name, r.Body.Path, pattern)
+	if e := s.service.AddCollection(x, r.Body.Name, r.Body.Path, pattern); e != nil {
+		return server.PostCollection500JSONResponse(*s.answer(x, e)), nil
+	}
 
 	return server.PostCollection200Response{}, nil
 }

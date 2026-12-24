@@ -48,7 +48,7 @@ func Run(x context.Context, o *option.Check) (*check_result.Result, error) {
 	}
 
 	replacing := o.Inventory.Replacing(o.Root)
-	fixes := layer.Over(
+	fixes := layer.Child(
 		layer.New(o.Trees, slices.Concat([]string{o.Root}, replacing)...),
 	)
 	result.Sections = append(result.Sections, golintStage(x, o, scopes, fixes))

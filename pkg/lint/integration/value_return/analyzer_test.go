@@ -56,7 +56,7 @@ func TestMarkedTypeJudgedAsLoadedAfterDiskChanged(t *testing.T) {
 		"package inner\n\ntype Marked struct {\n\tValue int\n}\n",
 	)
 	s := load_source.New(nil, loaded...)
-	results := output.NewResultsWithDirectory(directory)
+	results := output.NewResults(directory)
 
 	for _, p := range resolve.PreferTestVariants(loaded) {
 		if p.Name == "example" {

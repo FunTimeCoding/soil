@@ -31,7 +31,7 @@ func (c *Client) UpdateVirtualInterface(
 		p.ObjectIdentifier == i.Identifier
 
 	if !assigned {
-		if _, g := c.AssignPhysicalToVirtualInterface(x, p, i.Identifier); g != nil {
+		if _, g := c.AssignVirtualInterfacePhysical(x, p, i.Identifier); g != nil {
 			return nil, g
 		}
 	}

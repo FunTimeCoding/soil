@@ -19,6 +19,7 @@ func (s *Server) PostCompaction(
 	}
 
 	if e := s.roster.RecordCompaction(
+		x,
 		r.Body.Session,
 		constant.CompactionPhase(r.Body.Phase),
 		trigger,

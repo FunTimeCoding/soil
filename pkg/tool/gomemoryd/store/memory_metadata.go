@@ -1,9 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
 
-func (s *Store) memoryMetadata(identifier int64) map[string]string {
-	rows, e := s.database.Query(
+func (s *Store) memoryMetadata(x context.Context, identifier int64) map[string]string {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT key, value FROM memory_metadata WHERE memory_identifier = ?`,
 		identifier,
 	)

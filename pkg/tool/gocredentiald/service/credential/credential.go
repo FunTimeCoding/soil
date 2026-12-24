@@ -8,5 +8,5 @@ type Credential struct {
 	Title      string
 	User       string
 	Locator    string
-	ModifiedAt time.Time
+	ModifyTime time.Time
 }

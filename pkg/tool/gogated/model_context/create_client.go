@@ -26,7 +26,7 @@ func (s *Server) createClient(
 		r.WithPublic()
 	}
 
-	result, e := s.service.RegisterClient(r)
+	result, e := s.service.RegisterClient(x, r)
 
 	if e != nil {
 		return s.answer(x, e)

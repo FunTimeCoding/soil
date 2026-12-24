@@ -1,8 +1,12 @@
 package transcript
 
-import "github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tool_call"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tool_call"
+)
 
 func (s *Service) recordContextLoads(
+	x context.Context,
 	identifier string,
 	calls []*tool_call.Call,
 ) {
@@ -18,7 +22,7 @@ func (s *Service) recordContextLoads(
 		return
 	}
 
-	if e := s.store.SaveContextLoads(loads); e != nil {
+	if e := s.store.SaveContextLoads(x, loads); e != nil {
 		s.reporter.CaptureException(e)
 	}
 }

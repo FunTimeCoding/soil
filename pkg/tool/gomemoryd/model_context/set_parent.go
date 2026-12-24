@@ -18,7 +18,7 @@ func (s *Server) setParent(
 		return response.Fail("memory_id is required")
 	}
 
-	if guard, g := s.guardDocumentSourced(identifier); guard != nil {
+	if guard, g := s.guardDocumentSourced(x, identifier); guard != nil {
 		return guard, g
 	}
 
@@ -29,7 +29,7 @@ func (s *Server) setParent(
 		parentIdentifier = &value
 	}
 
-	if e := s.service.SetParent(identifier, parentIdentifier); e != nil {
+	if e := s.service.SetParent(x, identifier, parentIdentifier); e != nil {
 		return s.answer(x, e)
 	}
 

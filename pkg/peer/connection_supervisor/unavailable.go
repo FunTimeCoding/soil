@@ -15,12 +15,12 @@ func (s *Supervisor) Unavailable() error {
 		return nil
 	}
 
-	if down, x := s.outages.Down(s.name); down {
-		return unavailable.New(s.name, x.Since, x.Reason)
+	if down, x := s.outages.Unreachable(s.name); down {
+		return unavailable.New(s.name, x.StartTime, x.Reason)
 	}
 
 	if detached, x := s.outages.Detached(s.name); detached {
-		return unavailable.New(s.name, x.Since, x.Reason)
+		return unavailable.New(s.name, x.StartTime, x.Reason)
 	}
 
 	return unavailable.New(s.name, time.Now(), constant.NotConnectedReason)

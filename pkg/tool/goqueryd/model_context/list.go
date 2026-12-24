@@ -31,6 +31,7 @@ func (s *Server) list(
 	}
 
 	outcome, f := s.service.ListDocuments(
+		x,
 		collection,
 		metadata,
 		q.GetInt(generativeConstant.ParameterLimit, 10),

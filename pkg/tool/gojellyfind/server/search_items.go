@@ -21,17 +21,17 @@ func (s *Server) SearchItems(
 	}
 
 	page := 0
-	perPage := 0
+	pageSize := 0
 
 	if r.Params.Page != nil {
 		page = *r.Params.Page
 	}
 
-	if r.Params.PerPage != nil {
-		perPage = *r.Params.PerPage
+	if r.Params.PageSize != nil {
+		pageSize = *r.Params.PageSize
 	}
 
-	result, e := s.service.SearchItems(x, r.Params.Q, types, page, perPage)
+	result, e := s.service.SearchItems(x, r.Params.Q, types, page, pageSize)
 
 	if unavailable.Is(e) {
 		return server.SearchItems503JSONResponse(*error_response.New(e)), nil

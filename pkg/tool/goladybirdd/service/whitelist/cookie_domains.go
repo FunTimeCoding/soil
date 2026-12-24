@@ -1,13 +1,14 @@
 package whitelist
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 )
 
-func cookieDomains(d *sql.DB) ([]string, error) {
-	r, e := d.Query(constant.CookieDomainsQuery)
+func cookieDomains(x context.Context, d *sql.DB) ([]string, error) {
+	r, e := d.QueryContext(x, constant.CookieDomainsQuery)
 
 	if e != nil {
 		return nil, e

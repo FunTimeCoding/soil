@@ -15,7 +15,10 @@ import (
 func New(t *testing.T) *Tester {
 	t.Helper()
 	m := http.NewServeMux()
-	v := access_token.New(constant.FixtureIssuer, "delta")
+	v := access_token.New(
+		constant.FixtureIssuer,
+		constant.FixtureVerifierAudience,
+	)
 	t.Cleanup(v.Close)
 	s := server.NewMCPServer("probe", soil.DefaultVersion)
 	t.Cleanup(func() { errors.PanicClose(s) })

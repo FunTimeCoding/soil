@@ -17,13 +17,13 @@ func TestAbandonRunningFailsOnlyRunsLeftRunning(t *testing.T) {
 	s := store.New(m, "runs")
 	left := s.NewRun()
 	left.Status = constant.StoreStatusRunning
-	s.Create(left)
+	assert.NoError(t, s.Create(t.Context(), left))
 	done := s.NewRun()
 	done.Status = constant.StoreStatusSuccess
 	done.Output = "applied"
-	s.Create(done)
-	s.AbandonRunning()
-	abandoned, e := s.Find(left.Identifier)
+	assert.NoError(t, s.Create(t.Context(), done))
+	assert.NoError(t, s.AbandonRunning(t.Context()))
+	abandoned, e := s.Find(t.Context(), left.Identifier)
 	assert.NoError(t, e)
 	assert.String(t, "error", abandoned.Status)
 	assert.String(
@@ -31,7 +31,7 @@ func TestAbandonRunningFailsOnlyRunsLeftRunning(t *testing.T) {
 		"abandoned: the daemon stopped before the run finished",
 		abandoned.ErrorOutput,
 	)
-	kept, f := s.Find(done.Identifier)
+	kept, f := s.Find(t.Context(), done.Identifier)
 	assert.NoError(t, f)
 	assert.String(t, "success", kept.Status)
 	assert.String(t, "", kept.ErrorOutput)

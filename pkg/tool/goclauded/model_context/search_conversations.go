@@ -19,7 +19,7 @@ func (s *Server) searchConversations(
 		return s.answer(x, e)
 	}
 
-	found, e := s.search.SearchConversations(a.Query, a.Kinds, int(a.Limit))
+	found, e := s.search.SearchConversations(x, a.Query, a.Kinds, int(a.Limit))
 
 	if e != nil {
 		return s.answer(x, e)

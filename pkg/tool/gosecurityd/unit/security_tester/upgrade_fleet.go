@@ -58,6 +58,7 @@ func (o *Tester) UpgradeFleet() *Tester {
 	assert.NoError(
 		o.t,
 		s.Put(
+			o.t.Context(),
 			system.New("alfa", "trixie", 2),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -95,6 +96,7 @@ func (o *Tester) UpgradeFleet() *Tester {
 	assert.NoError(
 		o.t,
 		s.Put(
+			o.t.Context(),
 			system.New("bravo", "trixie", 1),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -117,6 +119,7 @@ func (o *Tester) UpgradeFleet() *Tester {
 	assert.NoError(
 		o.t,
 		s.Put(
+			o.t.Context(),
 			system.New("charlie", "bullseye", 1),
 			[]installed_package.Package{
 				*installed_package.New(
@@ -132,6 +135,7 @@ func (o *Tester) UpgradeFleet() *Tester {
 	assert.NoError(
 		o.t,
 		s.Put(
+			o.t.Context(),
 			system.New("delta", "trixie", 0),
 			[]installed_package.Package{
 				*installed_package.New(

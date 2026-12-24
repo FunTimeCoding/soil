@@ -17,7 +17,7 @@ func cleanSections(
 		gofixConstant.Identity.Name(),
 		goanalyzeConstant.Identity.Name(),
 	} {
-		r := output.NewResultsWithDirectory(root)
+		r := output.NewResults(root)
 		r.Header = lint.HeaderLine(name, root, lint.PatternDetail(patterns))
 		result = append(result, r)
 	}

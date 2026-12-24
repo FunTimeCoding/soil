@@ -14,6 +14,7 @@ func (s *State) resolveCall(b *notation.ContentBlock) *tool_call.Call {
 
 	delete(s.Pending, b.ToolUseIdentifier)
 	c.Result = string(b.Content)
+	c.Failed = b.Failed
 
 	return c
 }

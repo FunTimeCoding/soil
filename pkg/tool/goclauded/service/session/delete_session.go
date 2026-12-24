@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
@@ -10,16 +11,17 @@ import (
 )
 
 func (s *Service) DeleteSession(
+	x context.Context,
 	identifier string,
 	confirm string,
 ) (*deletion_result.Result, error) {
-	r, e := s.deleteGate(identifier, confirm)
+	r, e := s.deleteGate(x, identifier, confirm)
 
 	if e != nil {
 		return nil, e
 	}
 
-	result, f := s.deleteCounts(r)
+	result, f := s.deleteCounts(x, r)
 
 	if f != nil {
 		return nil, f
@@ -34,22 +36,24 @@ func (s *Service) DeleteSession(
 		result.Transcript = transcript
 	}
 
-	if g := s.deleteLifetimeWindow(r, result); g != nil {
+	y := context.WithoutCancel(x)
+
+	if g := s.deleteLifetimeWindow(y, r, result); g != nil {
 		return nil, g
 	}
 
 	s.client.Delete(identifier)
 	result.Sources = sweep.DeleteSource(s.sources(), identifier)
 
-	if g := s.store.DeleteSession(identifier); g != nil {
+	if g := s.store.DeleteSession(y, identifier); g != nil {
 		return nil, g
 	}
 
-	if g := s.store.DeleteTrackerState(identifier); g != nil {
+	if g := s.store.DeleteTrackerState(y, identifier); g != nil {
 		return nil, g
 	}
 
-	entries, g := s.index.DeleteSession(identifier)
+	entries, g := s.index.DeleteSession(y, identifier)
 
 	if g != nil {
 		return nil, g

@@ -17,7 +17,13 @@ func (s *Server) deleteCollection(
 		return response.Fail("name is required: %v", e)
 	}
 
-	if s.service.DeleteCollection(name) {
+	deleted, f := s.service.DeleteCollection(x, name)
+
+	if f != nil {
+		return s.answer(x, f)
+	}
+
+	if deleted {
 		return response.Success("collection %s deleted", name)
 	}
 

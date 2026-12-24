@@ -1,6 +1,7 @@
 package transcript
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tracker"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -8,9 +9,10 @@ import (
 )
 
 func (s *Service) RefreshSession(
+	x context.Context,
 	identifier string,
 	state *tracker.State,
-) {
+) error {
 	updates := map[string]any{}
 
 	if state.Slug != "" {
@@ -60,7 +62,9 @@ func (s *Service) RefreshSession(
 		)
 	}
 
-	if len(updates) > 0 {
-		s.store.UpdateFields(identifier, updates)
+	if len(updates) == 0 {
+		return nil
 	}
+
+	return s.store.UpdateFields(x, identifier, updates)
 }

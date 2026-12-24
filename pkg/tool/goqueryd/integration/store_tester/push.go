@@ -15,7 +15,7 @@ func Push(
 	body string,
 	sourceType string,
 ) error {
-	if e := s.EnsurePushCollection(collection); e != nil {
+	if e := s.EnsurePushCollection(x, collection); e != nil {
 		return e
 	}
 
@@ -23,11 +23,11 @@ func Push(
 	hash := store.HashContent(body)
 	title := store.ExtractTitle(body, path)
 
-	if e := s.InsertContent(hash, body, now); e != nil {
+	if e := s.InsertContent(x, hash, body, now); e != nil {
 		return e
 	}
 
-	if e := s.InsertDocument(collection, path, title, hash, now); e != nil {
+	if e := s.InsertDocument(x, collection, path, title, hash, now); e != nil {
 		return e
 	}
 
@@ -35,9 +35,9 @@ func Push(
 		return e
 	}
 
-	if sourceType != "" {
-		s.SetSourceType(collection, path, sourceType)
+	if sourceType == "" {
+		return nil
 	}
 
-	return nil
+	return s.SetSourceType(x, collection, path, sourceType)
 }

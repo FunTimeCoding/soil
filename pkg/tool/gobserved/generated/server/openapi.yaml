@@ -887,7 +887,7 @@ components:
             type: string
     Dashboard:
       type: object
-      required: [identifier, title, in_git, in_grafana, edited_outside]
+      required: [identifier, title, in_git, in_grafana, drifted]
       properties:
         identifier:
           type: string
@@ -902,10 +902,10 @@ components:
           format: int64
         edited_by:
           type: string
-        edited_at:
+        edit_time:
           type: string
           format: date-time
-        edited_outside:
+        drifted:
           type: boolean
     DashboardDetail:
       type: object

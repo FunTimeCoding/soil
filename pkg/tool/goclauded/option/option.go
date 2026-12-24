@@ -22,6 +22,7 @@ type Option struct {
 	Home                   string
 	MemoryBase             string
 	Harbor                 string
+	SeedDirectory          string
 	MonitorUsage           bool
 	UtilizationFallback    bool
 	ChannelAlways          bool

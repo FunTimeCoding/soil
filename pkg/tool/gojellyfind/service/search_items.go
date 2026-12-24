@@ -11,7 +11,7 @@ func (s *Service) SearchItems(
 	term string,
 	types []string,
 	page int,
-	perPage int,
+	pageSize int,
 ) (*search.Result, error) {
 	p := max(page, 1)
 	var items []*item.Item
@@ -20,7 +20,7 @@ func (s *Service) SearchItems(
 		x,
 		func(y context.Context) error {
 			var f error
-			items, total, f = s.client.SearchItems(y, term, types, p, perPage)
+			items, total, f = s.client.SearchItems(y, term, types, p, pageSize)
 
 			return f
 		},

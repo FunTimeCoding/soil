@@ -21,7 +21,7 @@ func (o *Tester) Store() *store.Store {
 		filepath.Join(o.t.TempDir(), "security.sqlite"),
 	)
 	o.t.Cleanup(func() { relational.CloseMapper(m) })
-	migrate.AutoMigrate(m)
+	migrate.AutoMigrate(m.WithContext(o.t.Context()))
 	o.store = store.New(m)
 
 	return o.store

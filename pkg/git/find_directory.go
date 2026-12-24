@@ -6,5 +6,5 @@ import (
 )
 
 func FindDirectory() string {
-	return system.FindDirectoryUp(system.WorkDirectory(), constant.Directory)
+	return system.MarkerDirectory(system.WorkDirectory(), constant.Directory)
 }

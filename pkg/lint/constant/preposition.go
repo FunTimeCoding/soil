@@ -18,9 +18,10 @@ var (
 		"toward":  true,
 		"inside":  true,
 		"outside": true,
+		"with":    true,
 	}
 
-	PrepositionNotFirst = map[string]bool{"from": true, "with": true}
+	PrepositionNotFirst = map[string]bool{"from": true}
 
 	PrepositionLast = map[string]bool{
 		"to":   true,
@@ -28,12 +29,12 @@ var (
 		"onto": true,
 		"on":   true,
 	}
-
-	MomentSuffix = map[string]bool{
-		"column": true,
-		"field":  true,
-		"index":  true,
-	}
 )
 
-const QuestionSegment = "in"
+const (
+	QuestionSegment = "in"
+	OptionSegment   = "with"
+	ContextPackage  = "context"
+	ContextType     = "Context"
+	RequestType     = "Request"
+)

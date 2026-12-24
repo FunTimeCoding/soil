@@ -24,6 +24,7 @@ func (s *Server) passkeyFinish(
 	body := http.MaxBytesReader(w, r.Body, 1<<16)
 	defer errors.PanicClose(body)
 	_, f := s.service.FinishPasskeyEnrolment(
+		r.Context(),
 		guard.Subject(r),
 		cookie.Value,
 		r.URL.Query().Get(constant.PasskeyNameField),

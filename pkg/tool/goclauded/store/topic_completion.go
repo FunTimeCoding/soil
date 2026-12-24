@@ -1,13 +1,17 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+)
 
 func (s *Store) TopicCompletion(
+	x context.Context,
 	sessionIdentifier string,
 	topic string,
 ) (*completion.Completion, error) {
 	var result completion.Completion
-	r := s.database.Where(
+	r := s.database.WithContext(x).Where(
 		"session_identifier = ? AND topic = ?",
 		sessionIdentifier,
 		topic,

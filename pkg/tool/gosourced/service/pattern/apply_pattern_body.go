@@ -34,7 +34,7 @@ func (s *Service) applyPatternBody(
 	partial bool,
 	out *sink.Sink,
 ) (*output.Results, *result.Apply, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	patternSpec, replacementSpec, e := parseApplyPatterns(
 		pattern,
 		replacement,

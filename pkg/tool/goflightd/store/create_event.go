@@ -1,7 +1,10 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goflightd/model/event"
+)
 
-func (s *Store) CreateEvent(v event.Event) error {
-	return s.database.Create(&v).Error
+func (s *Store) CreateEvent(x context.Context, v event.Event) error {
+	return s.database.WithContext(x).Create(&v).Error
 }

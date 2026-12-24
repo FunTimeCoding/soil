@@ -1,11 +1,11 @@
 package service_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 	"testing"
 )
 
 type Tester struct {
-	Service *service.Service
-	t       *testing.T
+	*service_tester.Tester
+	t *testing.T
 }

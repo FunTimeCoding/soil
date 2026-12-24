@@ -6,6 +6,7 @@ import (
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/relayed"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -29,6 +30,18 @@ func TestTableAnswersGatewayStatusesUnavailable(t *testing.T) {
 			request.Get("/items"),
 		)
 		assert.True(t, unavailable.Is(e))
+	}
+}
+
+func TestTableAnswersCloudflareOriginStatusesUnavailable(t *testing.T) {
+	for _, status := range []int{520, 521, 522, 523, 524} {
+		s := upstream_server.New(t, upstream_server.WithStatus(status))
+		_, e := requester_tester.New(t, s.URL).Bytes(
+			t.Context(),
+			request.Get("/items"),
+		)
+		assert.True(t, unavailable.Is(e))
+		assert.False(t, relayed.Is(e))
 	}
 }
 

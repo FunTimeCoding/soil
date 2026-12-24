@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/model/user"
 	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
 	"github.com/funtimecoding/soil/pkg/web/constant"
@@ -8,8 +9,11 @@ import (
 	"time"
 )
 
-func (s *Store) Record(u *signed_user.User) error {
-	return s.mapper.Clauses(
+func (s *Store) Record(
+	x context.Context,
+	u *signed_user.User,
+) error {
+	return s.mapper.WithContext(x).Clauses(
 		clause.OnConflict{
 			Columns: []clause.Column{{Name: constant.KnownUserSubjectColumn}},
 			DoUpdates: clause.AssignmentColumns(

@@ -14,7 +14,7 @@ import (
 
 func TestImportAliasFix(t *testing.T) {
 	directory := module_tester.New(t).ImportAlias()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunImportAliasFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"SuperfluousAlias",

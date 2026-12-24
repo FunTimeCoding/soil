@@ -63,7 +63,7 @@ func New(v *netbox.Device) *Device {
 		PrimaryAddress:    address,
 		ManagementAddress: management,
 		Tags:              tag.Names(v.Tags),
-		Link:              helper.ToWebLink(v.GetUrl()),
+		Link:              helper.WebLink(v.GetUrl()),
 		Raw:               v,
 	}
 }

@@ -16,6 +16,7 @@ func TestDaemonServiceCollectsThroughOptionClients(t *testing.T) {
 	_, e := s.Daemon().Service().Collect(t.Context())
 	assert.NoError(t, e)
 	workloads, f := s.Daemon().Service().Workloads(
+		t.Context(),
 		workload_filter.New().Source(constant.SourceProcess),
 	)
 	assert.NoError(t, f)

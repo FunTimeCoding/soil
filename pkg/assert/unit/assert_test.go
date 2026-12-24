@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/assert/fixture"
 	"github.com/funtimecoding/soil/pkg/assert/unit/skip_recorder"
+	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"net"
 	"net/http"
@@ -186,6 +187,12 @@ func TestFatalOnError(t *testing.T) {
 func TestSkipOutageSkipsTimeout(t *testing.T) {
 	r := skip_recorder.New(t)
 	assert.SkipOutage(r, context.DeadlineExceeded)
+	assert.True(t, r.Skipped())
+}
+
+func TestSkipOutageSkipsUnavailableUpstream(t *testing.T) {
+	r := skip_recorder.New(t)
+	assert.SkipOutage(r, unavailable.Format("upstream.example status: 521"))
 	assert.True(t, r.Skipped())
 }
 

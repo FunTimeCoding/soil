@@ -22,6 +22,6 @@ var (
 const (
 	AlertDetailEvent = "alert-detail"
 	NoLongerFiring   = "No longer firing."
-	BackToAlerts     = "Back to the alerts"
+	AlertsLinkText   = "Back to the alerts"
 	RuleUnread       = "not found among the rules read"
 )

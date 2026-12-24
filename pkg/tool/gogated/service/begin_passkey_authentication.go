@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
@@ -9,10 +10,11 @@ import (
 )
 
 func (s *Service) BeginPasskeyAuthentication(
+	x context.Context,
 	loginSession string,
 	mediation protocol.CredentialMediationRequirement,
 ) (*protocol.CredentialAssertion, error) {
-	row, e := s.store.GetLoginSession(loginSession)
+	row, e := s.store.GetLoginSession(x, loginSession)
 
 	if e != nil {
 		return nil, e
@@ -32,6 +34,7 @@ func (s *Service) BeginPasskeyAuthentication(
 	}
 
 	if g := s.store.SetPasskeyChallenge(
+		x,
 		loginSession,
 		string(notation.Marshal(session)),
 	); g != nil {

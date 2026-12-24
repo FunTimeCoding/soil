@@ -27,7 +27,7 @@ func (c *Client) storePage(
 	r.Body = response.Body{
 		Storage: response.Storage{
 			Representation: constant.ConfluenceStorageFormat,
-			Value:          page.ToStorage(markdown),
+			Value:          page.Storage(markdown),
 		},
 	}
 	r.Links = response.Links{
@@ -35,5 +35,5 @@ func (c *Client) storePage(
 	}
 	c.pages[identifier] = page_entry.New(r)
 
-	return toPage(r), nil
+	return importPage(r), nil
 }

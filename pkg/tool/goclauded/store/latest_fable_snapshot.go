@@ -1,10 +1,15 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/fable_snapshot"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/fable_snapshot"
+)
 
-func (s *Store) LatestFableSnapshot() (*fable_snapshot.Snapshot, error) {
+func (s *Store) LatestFableSnapshot(x context.Context) (*fable_snapshot.Snapshot, error) {
 	var result fable_snapshot.Snapshot
-	r := s.database.Order("create_time DESC").Limit(1).Find(&result)
+	r := s.database.WithContext(x).Order("create_time DESC").Limit(1).Find(
+		&result,
+	)
 
 	if r.Error != nil {
 		return nil, r.Error

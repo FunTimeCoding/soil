@@ -8,7 +8,7 @@ import (
 )
 
 func messageHeader(m *message.Message) string {
-	to := m.ToName
+	to := m.Recipient
 
 	if to == "" {
 		to = constant.MessageEveryone
@@ -17,7 +17,7 @@ func messageHeader(m *message.Message) string {
 	return fmt.Sprintf(
 		constant.MessageHeader,
 		m.Identifier,
-		m.FromName,
+		m.Sender,
 		to,
 		m.CreateTime.Local().Format(timeConstant.DateMinute),
 	)

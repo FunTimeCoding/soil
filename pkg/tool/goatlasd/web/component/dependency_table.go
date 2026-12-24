@@ -56,7 +56,7 @@ func DependencyTable(
 						html.Small(gomponents.Text(constant.RestingValue)),
 					),
 				),
-				layout.TimeCell(d.SeenAt),
+				layout.TimeCell(d.ObserveTime),
 			),
 		)
 	}

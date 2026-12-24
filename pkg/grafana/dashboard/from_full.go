@@ -15,7 +15,7 @@ func FromFull(v *models.DashboardFullWithMeta) *Dashboard {
 	if v.Meta != nil {
 		result.Version = v.Meta.Version
 		result.Editor = v.Meta.UpdatedBy
-		result.EditedAt = time.Time(v.Meta.Updated)
+		result.EditTime = time.Time(v.Meta.Updated)
 	}
 
 	return result

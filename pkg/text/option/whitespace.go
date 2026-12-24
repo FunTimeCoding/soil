@@ -1,6 +1,6 @@
 package option
 
 type Whitespace struct {
-	NewlineAtEnd      bool
+	TrailingNewline   bool
 	AllowedBlankLines int
 }

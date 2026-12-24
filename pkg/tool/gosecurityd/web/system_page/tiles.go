@@ -20,7 +20,7 @@ func Tiles(b *board_result.Result) gomponents.Node {
 					count(b.Untracked, "No tracker for the release"),
 					count(b.Critical, "A vulnerability at 9.0 or higher"),
 					count(b.Upgradable, "A package upgrade fixes something"),
-					count(b.WithFix, "Package findings with a fix"),
+					count(b.Fixable, "Package findings with a fix"),
 					count(b.Stale, "Stale report"),
 				},
 			).Node(),
@@ -53,7 +53,7 @@ func Tiles(b *board_result.Result) gomponents.Node {
 					gomponents.Text(
 						fmt.Sprintf(
 							"%d more package findings have no fix yet, most of them not yet triaged by Debian.",
-							b.NoFix,
+							b.Unfixable,
 						),
 					),
 				),

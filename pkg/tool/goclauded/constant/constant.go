@@ -6,6 +6,7 @@ import (
 )
 
 const CoverageRecentWindow = 30 * 24 * time.Hour
+const MockEventBuffer = 16
 const (
 	PermissionWindowDays     = 7
 	PermissionSampleCommands = 3
@@ -170,6 +171,9 @@ const (
 	OutcomePushed = "pushed"
 	OutcomeFailed = "failed"
 	OutcomeSwept  = "swept"
+
+	DocumentCountMetric = "goclauded_indexed_documents"
+	DocumentCountHelp   = "Documents current in goqueryd after the last complete reconcile, by collection"
 )
 
 const (
@@ -178,6 +182,7 @@ const (
 	SummaryTable              = "summary"
 	LabelTable                = "label"
 	PulseTable                = "pulse"
+	QueueTable                = "queue"
 	MessageTable              = "message"
 	RateSnapshotTable         = "rate_snapshot"
 	FableSnapshotTable        = "fable_snapshot"
@@ -199,7 +204,7 @@ const (
 	Label          = "label"
 	Key            = "key"
 	Value          = "value"
-	Past           = "past"
+	Previous       = "past"
 	Now            = "now"
 	UnsetMarker    = "(unset)"
 	LabelNotSet    = "%s (not set)"
@@ -245,6 +250,7 @@ const (
 	Full                   = "full"
 	Line                   = "line"
 	Message                = "message"
+	Recipient              = "recipient"
 	Identifier             = "identifier"
 )
 
@@ -265,8 +271,8 @@ const (
 )
 
 const (
-	BroadcastLabel = "broadcast"
-	BroadcastOff   = "off"
+	BroadcastLabel    = "broadcast"
+	BroadcastDisabled = "off"
 )
 
 const (
@@ -283,8 +289,6 @@ const (
 )
 
 const (
-	AutocompleteOff = "off"
-
 	DashboardTitle     = "Dashboard"
 	DashboardPath      = "/"
 	SessionsTitle      = "Sessions"
@@ -307,8 +311,6 @@ const (
 )
 
 const (
-	ModelContextServersFile = ".mcp.json"
-
 	FixtureTopic  = "topic"
 	FixtureTarget = "target"
 	FixtureAlias  = "before"
@@ -317,6 +319,11 @@ const (
 	FixtureCompatible = "lead"
 
 	FixtureUnknownDelivery = "eventually"
+
+	FixtureOtherSession = "other"
+
+	FixtureSenderTopic   = "sender"
+	FixtureReceiverTopic = "receiver"
 )
 
 const FixtureChannelHold = 50 * time.Millisecond

@@ -1,21 +1,36 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/source"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/index"
 	"strings"
 	"time"
 )
 
-func (s *Store) Index(collection string) *index.Index {
-	path, pattern := s.collectionPath(collection)
+func (s *Store) Index(x context.Context, collection string) (*index.Index, error) {
+	path, pattern, e := s.collectionPath(x, collection)
+
+	if e != nil {
+		return nil, e
+	}
+
+	files, f := globFiles(path, pattern)
+
+	if f != nil {
+		return nil, f
+	}
+
 	now := time.Now().UTC().Format(time.RFC3339)
 	seen := map[string]bool{}
 	r := index.Stub()
 
-	for _, relative := range globFiles(path, pattern) {
-		b, present := readPresent(path, relative)
+	for _, relative := range files {
+		b, present, g := readPresent(path, relative)
+
+		if g != nil {
+			return nil, g
+		}
 
 		if !present {
 			continue
@@ -23,47 +38,35 @@ func (s *Store) Index(collection string) *index.Index {
 
 		content := string(b)
 
-		if strings.TrimSpace(content) == "" {
+		if strings.TrimSpace(content) == "" ||
+			source.IsGeneratedHeader(content) {
 			continue
 		}
 
-		if source.IsGeneratedHeader(content) {
-			continue
-		}
-
-		hash := HashContent(content)
-		title := ExtractTitle(content, relative)
 		seen[relative] = true
-		existing := s.findActiveDocument(collection, relative)
 
-		if existing != nil {
-			if existing.Hash == hash {
-				if existing.Title != title {
-					s.updateDocumentTitle(existing.Identifier, title, now)
-					r.Updated++
-				} else {
-					r.Unchanged++
-				}
-			} else {
-				errors.Panic(s.InsertContent(hash, content, now))
-				s.updateDocument(existing.Identifier, title, hash, now)
-				r.Updated++
-			}
-		} else {
-			errors.Panic(s.InsertContent(hash, content, now))
-			errors.Panic(
-				s.InsertDocument(collection, relative, title, hash, now),
-			)
-			r.Indexed++
+		if h := s.indexFile(x, collection, relative, content, now, r); h != nil {
+			return nil, h
 		}
 	}
 
-	for _, active := range s.activeDocumentPaths(collection) {
-		if !seen[active] {
-			s.removeDocument(collection, active)
-			r.Removed++
-		}
+	active, i := s.activeDocumentPaths(x, collection)
+
+	if i != nil {
+		return nil, i
 	}
 
-	return r
+	for _, v := range active {
+		if seen[v] {
+			continue
+		}
+
+		if j := s.removeDocument(x, collection, v); j != nil {
+			return nil, j
+		}
+
+		r.Removed++
+	}
+
+	return r, nil
 }

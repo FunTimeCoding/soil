@@ -50,14 +50,14 @@ type Dependency struct {
 	// Job The calling daemon, as Prometheus scrapes it.
 	Job string `json:"job"`
 
+	// ObserveTime When the caller last reported the peer.
+	ObserveTime time.Time `json:"observe_time"`
+
 	// Peer The guarded peer the caller dials.
 	Peer string `json:"peer"`
 
 	// Resting Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
 	Resting bool `json:"resting"`
-
-	// Seen When the caller last reported the peer.
-	Seen time.Time `json:"seen"`
 
 	// Target The host part of the peer's address, as dialed.
 	Target string `json:"target"`
@@ -88,8 +88,8 @@ type Lease struct {
 	HostKind        *string   `json:"hostKind,omitempty"`
 	HostName        *string   `json:"hostName,omitempty"`
 	Hostname        *string   `json:"hostname,omitempty"`
+	ObserveTime     time.Time `json:"observe_time"`
 	Reserved        bool      `json:"reserved"`
-	Seen            time.Time `json:"seen"`
 	Source          string    `json:"source"`
 }
 
@@ -98,15 +98,15 @@ type PowerState struct {
 	HostIdentifier int64     `json:"hostIdentifier"`
 	HostKind       string    `json:"hostKind"`
 	HostName       string    `json:"hostName"`
-	Seen           time.Time `json:"seen"`
-	Since          time.Time `json:"since"`
+	ObserveTime    time.Time `json:"observe_time"`
+	StartTime      time.Time `json:"start_time"`
 	State          string    `json:"state"`
 }
 
 // PowerStateAnnouncement defines model for PowerStateAnnouncement.
 type PowerStateAnnouncement struct {
-	Since time.Time                   `json:"since"`
-	State PowerStateAnnouncementState `json:"state"`
+	StartTime time.Time                   `json:"start_time"`
+	State     PowerStateAnnouncementState `json:"state"`
 }
 
 // PowerStateAnnouncementState defines model for PowerStateAnnouncement.State.
@@ -119,9 +119,9 @@ type Workload struct {
 	HostName       *string   `json:"hostName,omitempty"`
 	Kind           string    `json:"kind"`
 	Name           string    `json:"name"`
+	ObserveTime    time.Time `json:"observe_time"`
 	Package        *string   `json:"package,omitempty"`
 	Scope          *string   `json:"scope,omitempty"`
-	Seen           time.Time `json:"seen"`
 	Source         string    `json:"source"`
 	Version        *string   `json:"version,omitempty"`
 }

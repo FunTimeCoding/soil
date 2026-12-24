@@ -13,10 +13,11 @@ func (s *Server) PostNotify(
 	r server.PostNotifyRequestObject,
 ) (server.PostNotifyResponseObject, error) {
 	delivered, e := s.message.SendNotification(
+		x,
 		r.Body.Callsign,
 		r.Body.Source,
 		r.Body.Body,
-		toDelivery(r.Body.Delivery),
+		deliveryMode(r.Body.Delivery),
 	)
 
 	if e != nil {

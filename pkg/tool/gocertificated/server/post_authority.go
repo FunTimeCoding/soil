@@ -14,7 +14,7 @@ func (s *Server) PostAuthority(
 	x context.Context,
 	r server.PostAuthorityRequestObject,
 ) (server.PostAuthorityResponseObject, error) {
-	result, e := s.service.CreateAuthority(r.Body)
+	result, e := s.service.CreateAuthority(x, r.Body)
 
 	if validation.Is(e) {
 		return server.PostAuthority400JSONResponse(*error_response.New(e)), nil

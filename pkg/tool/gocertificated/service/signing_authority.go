@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/certificate_authority"
+)
 
-func (s *Service) signingAuthority(name string) (*certificate_authority.Authority, error) {
-	r, e := s.store.Authority(name)
+func (s *Service) signingAuthority(x context.Context, name string) (*certificate_authority.Authority, error) {
+	r, e := s.store.Authority(x, name)
 
 	if e != nil {
 		return nil, e

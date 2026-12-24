@@ -12,7 +12,7 @@ func (s *Service) EditMemory(
 	identifier int64,
 	o *save_option.Option,
 ) (*memory_record.Memory, []*memory_record.Memory, error) {
-	existing, e := s.store.GetMemory(identifier)
+	existing, e := s.store.GetMemory(x, identifier)
 
 	if e != nil {
 		return nil, nil, e

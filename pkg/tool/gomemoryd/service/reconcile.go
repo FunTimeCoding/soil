@@ -7,7 +7,7 @@ import (
 )
 
 func (s *Service) Reconcile(x context.Context) []error {
-	memories, e := s.store.ListMemories("", "", constant.AllScope, false)
+	memories, e := s.store.ListMemories(x, "", "", constant.AllScope, false)
 
 	if e != nil {
 		return []error{e}
@@ -16,7 +16,7 @@ func (s *Service) Reconcile(x context.Context) []error {
 	var failed []error
 
 	for _, m := range memories {
-		full, f := s.store.GetMemory(m.Identifier)
+		full, f := s.store.GetMemory(x, m.Identifier)
 
 		if f != nil {
 			return append(failed, f)

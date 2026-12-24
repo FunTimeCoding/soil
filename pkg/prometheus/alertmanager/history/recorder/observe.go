@@ -1,6 +1,7 @@
 package recorder
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/alert"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/outcome"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager/history/store/record"
@@ -10,13 +11,14 @@ import (
 )
 
 func (r *Recorder) Observe(
+	x context.Context,
 	instance string,
 	alerts []*alert.Alert,
 	now time.Time,
 ) (*outcome.Outcome, error) {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
-	fingerprints, e := r.store.UnresolvedFingerprints(instance)
+	fingerprints, e := r.store.UnresolvedFingerprints(x, instance)
 
 	if e != nil {
 		return nil, e
@@ -43,6 +45,7 @@ func (r *Recorder) Observe(
 		}
 
 		if f := r.store.Create(
+			x,
 			record.Record{
 				Instance:    instance,
 				Fingerprint: a.Fingerprint,
@@ -64,26 +67,26 @@ func (r *Recorder) Observe(
 			continue
 		}
 
-		if g := r.store.Resolve(instance, fingerprint, now); g != nil {
+		if g := r.store.Resolve(x, instance, fingerprint, now); g != nil {
 			return nil, g
 		}
 	}
 
 	var h error
 
-	if result.Pruned, h = r.store.Prune(now.Add(-r.retention)); h != nil {
+	if result.Pruned, h = r.store.Prune(x, now.Add(-r.retention)); h != nil {
 		return nil, h
 	}
 
 	var i error
 
-	if result.Firing, i = r.store.UnresolvedCount(); i != nil {
+	if result.Firing, i = r.store.UnresolvedCount(x); i != nil {
 		return nil, i
 	}
 
 	var j error
 
-	if result.Total, j = r.store.Count(); j != nil {
+	if result.Total, j = r.store.Count(x); j != nil {
 		return nil, j
 	}
 

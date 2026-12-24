@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service"
@@ -41,7 +42,9 @@ func New(
 		view: view.New(
 			layout.New(constant.Identity, webConstant.ThemeSentinel, favicon).
 				WithStyle(constant.InlineStyle).
-				WithCommands(func() []*palette.Command { return links }).
+				WithCommands(
+					func(context.Context) []*palette.Command { return links },
+				).
 				WithLiveEndpoint(webConstant.LivePath).
 				WithItems(
 					navigation_item.New(

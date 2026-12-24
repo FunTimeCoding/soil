@@ -16,6 +16,7 @@ import (
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	before := goleak.IgnoreCurrent()
 	d := daemon.New(
+		t.Context(),
 		base.New(t).Option(),
 		logger.New(t.Context()),
 		memory.New(),
@@ -38,6 +39,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 func TestCloseStopsStartedWorkers(t *testing.T) {
 	before := goleak.IgnoreCurrent()
 	d := daemon.New(
+		t.Context(),
 		base.New(t).Option(),
 		logger.New(t.Context()),
 		memory.New(),

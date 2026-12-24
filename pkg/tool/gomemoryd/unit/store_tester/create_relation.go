@@ -13,6 +13,7 @@ func (o *Tester) CreateRelation(
 	assert.NoError(
 		o.t,
 		o.Store.CreateRelation(
+			o.t.Context(),
 			sourceIdentifier,
 			targetIdentifier,
 			"",

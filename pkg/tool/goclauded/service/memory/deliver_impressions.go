@@ -6,13 +6,17 @@ import (
 )
 
 func (s *Service) DeliverImpressions(x context.Context) []error {
-	pending, e := s.store.PendingImpressions()
+	pending, e := s.store.PendingImpressions(x)
 
 	if e != nil {
 		return []error{e}
 	}
 
 	for _, p := range pending {
+		if x.Err() != nil {
+			return nil
+		}
+
 		f := s.saveImpression(x, p.Content, p.Source, p.CaptureTime)
 
 		if unavailable.Is(f) {
@@ -23,7 +27,10 @@ func (s *Service) DeliverImpressions(x context.Context) []error {
 			s.reportRefusedImpression(f, p.Content, p.Source, p.CaptureTime)
 		}
 
-		if g := s.store.DeleteImpression(p.Identifier); g != nil {
+		if g := s.store.DeleteImpression(
+			context.WithoutCancel(x),
+			p.Identifier,
+		); g != nil {
 			return []error{g}
 		}
 	}

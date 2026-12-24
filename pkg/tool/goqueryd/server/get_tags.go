@@ -9,7 +9,12 @@ func (s *Server) GetTags(
 	x context.Context,
 	_ server.GetTagsRequestObject,
 ) (server.GetTagsResponseObject, error) {
-	tags := s.service.ListSourceTypes()
+	tags, e := s.service.ListSourceTypes(x)
+
+	if e != nil {
+		return server.GetTags500JSONResponse(*s.answer(x, e)), nil
+	}
+
 	result := make(server.GetTags200JSONResponse, len(tags))
 
 	for i, t := range tags {

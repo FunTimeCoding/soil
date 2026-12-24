@@ -25,7 +25,7 @@ func (v *View) ImportersLoad(
 	}
 
 	if v.full {
-		return load.Around(
+		return load.Reached(
 			directory,
 			v.Tags(directory),
 			load.ReachedPaths(g, reach),
@@ -53,7 +53,7 @@ func (v *View) ImportersLoad(
 	patterns = slices.Compact(slices.Sorted(slices.Values(patterns)))
 
 	if 2*len(patterns) > len(units) {
-		return load.Around(
+		return load.Reached(
 			directory,
 			v.Tags(directory),
 			load.ReachedPaths(g, reach),

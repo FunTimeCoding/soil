@@ -11,7 +11,7 @@ func PowerState(v *power_state.PowerState) *server.PowerState {
 		HostIdentifier: v.HostIdentifier,
 		HostName:       v.HostName,
 		State:          v.State,
-		Since:          v.Since,
-		Seen:           v.SeenAt,
+		StartTime:      v.StartTime,
+		ObserveTime:    v.ObserveTime,
 	}
 }

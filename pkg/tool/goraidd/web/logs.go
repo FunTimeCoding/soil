@@ -9,6 +9,7 @@ import (
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 	"net/http"
+	"slices"
 	"time"
 )
 
@@ -17,7 +18,14 @@ func (s *Server) logs(
 	r *http.Request,
 ) {
 	q := r.URL.Query()
-	all := s.service.Fights()
+	all, e := s.service.Fights(r.Context())
+
+	if e != nil {
+		s.view.Answer(w, r, s.reporter, e)
+
+		return
+	}
+
 	filtered := q.Has(constant.StartParameter) || q.Has(constant.EndParameter)
 	start := q.Get(constant.StartParameter)
 	end := q.Get(constant.EndParameter)
@@ -25,7 +33,11 @@ func (s *Server) logs(
 	offset := 0
 
 	if filtered {
-		fights = within(all, start, end)
+		bounds := formWindow(start, end)
+		fights = slices.DeleteFunc(
+			all,
+			func(f fight.Fight) bool { return !bounds.Contains(f.Timestamp) },
+		)
 	} else {
 		today := time.Now().Format(timeConstant.DateYear)
 		start = join.Empty(today, "T00:00")

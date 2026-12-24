@@ -10,5 +10,5 @@ func AddressHostPort(
 	host string,
 	port int,
 ) string {
-	return join.Empty(host, stringsConstant.Colon, integers.ToString(port))
+	return join.Empty(host, stringsConstant.Colon, integers.Format(port))
 }

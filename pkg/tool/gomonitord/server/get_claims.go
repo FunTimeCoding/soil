@@ -10,7 +10,7 @@ func (s *Server) GetClaims(
 	x context.Context,
 	_ server.GetClaimsRequestObject,
 ) (server.GetClaimsResponseObject, error) {
-	v, e := s.service.Claims()
+	v, e := s.service.Claims(x)
 
 	if e != nil {
 		return server.GetClaims500JSONResponse(*s.answer(x, e)), nil

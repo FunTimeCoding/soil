@@ -19,7 +19,7 @@ func New(v *netbox.Cable) *Cable {
 		Status:      status,
 		SideA:       terminationLabel(v.GetATerminations()),
 		SideB:       terminationLabel(v.GetBTerminations()),
-		Link:        helper.ToWebLink(v.GetUrl()),
+		Link:        helper.WebLink(v.GetUrl()),
 		Raw:         v,
 	}
 }

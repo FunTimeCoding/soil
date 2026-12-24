@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
+)
 
-func (s *Service) ListContexts() []result.ContextEntry {
-	return s.store.ListContexts()
+func (s *Service) ListContexts(x context.Context) ([]result.ContextEntry, error) {
+	return s.store.ListContexts(x)
 }

@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/server"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/decision_queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/label"
@@ -17,6 +18,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/message"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/roster"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/search"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/seed_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/session"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/startup"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
@@ -24,6 +26,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/finding_observer"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/seed_watcher"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/transcript_watcher"
 	memoryd "github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
 	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
@@ -54,6 +57,9 @@ type Daemon struct {
 	usage            *usage.Service
 	search           *search.Service
 	document         *document.Service
+	decisions        *decision_queue.Service
+	seeds            *seed_tracker.Service
+	seedWatcher      *seed_watcher.Watcher
 	modelContext     *model_context.Server
 	web              *web.Server
 	observer         *finding_observer.Observer

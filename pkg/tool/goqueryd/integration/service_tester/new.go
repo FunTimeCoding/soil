@@ -16,7 +16,7 @@ func New(t *testing.T) *Tester {
 
 	return &Tester{
 		t: t,
-		Service: service_tester.New(
+		Tester: service_tester.New(
 			t,
 			service_tester.WithEmbedder(
 				func() face.ReachableEmbedder { return ollama.NewEnvironment() },
@@ -24,6 +24,6 @@ func New(t *testing.T) *Tester {
 			service_tester.WithReranker(
 				func() queryd.Reranker { return shared_reranker.Lease() },
 			),
-		).Service(),
+		),
 	}
 }

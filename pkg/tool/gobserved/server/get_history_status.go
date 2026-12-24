@@ -10,7 +10,7 @@ func (s *Server) GetHistoryStatus(
 	x context.Context,
 	_ server.GetHistoryStatusRequestObject,
 ) (server.GetHistoryStatusResponseObject, error) {
-	v, e := s.history.Status()
+	v, e := s.history.Status(x)
 
 	if e != nil {
 		return server.GetHistoryStatus500JSONResponse(*s.answer(x, e)), nil

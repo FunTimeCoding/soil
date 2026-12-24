@@ -16,7 +16,7 @@ func TestLoginWhileDirectoryIsAwaySaysSo(t *testing.T) {
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
 	o := flow_tester.New(t, base.WithDirectory(d))
 	reg := o.Register([]string{"https://localhost/callback"})
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	status, body := o.Login(
 		reg.ClientIdentifier,
 		"https://localhost/callback",
@@ -47,7 +47,7 @@ func TestWrongDirectoryPasswordIsStillRejected(t *testing.T) {
 
 func TestLocalLoginWorksWhileDirectoryIsAway(t *testing.T) {
 	d := mock_client.New("")
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	o := flow_tester.New(t, base.WithDirectory(d))
 	reg := o.Register([]string{"https://localhost/callback"})
 	status, _ := o.Login(

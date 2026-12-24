@@ -17,7 +17,7 @@ func TestImportAliasFixIgnoresMethodNamesake(t *testing.T) {
 		[]string{"./..."},
 		directory,
 		false,
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

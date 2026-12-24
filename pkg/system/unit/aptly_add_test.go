@@ -18,7 +18,7 @@ func TestAptlyAddAcceptsWhatAptlyAdded(t *testing.T) {
 	)
 	assert.NoError(
 		t,
-		aptly_tester.New(t, s.URL).AddToRepository(
+		aptly_tester.New(t, s.URL).Add(
 			t.Context(),
 			"rolling",
 			"alfa-1.0.0",
@@ -39,7 +39,7 @@ func TestAptlyAddRefusesWhatAptlyFailed(t *testing.T) {
 			`{"FailedFiles":["/srv/upload/alfa-1.0.0/alfa_1.0.0-1_amd64.deb"],"Report":{"Warnings":["Unable to add package: package already exists and is different: alfa_1.0.0_amd64"],"Added":[],"Removed":[]}}`,
 		),
 	)
-	e := aptly_tester.New(t, s.URL).AddToRepository(
+	e := aptly_tester.New(t, s.URL).Add(
 		t.Context(),
 		"rolling",
 		"alfa-1.0.0",
@@ -58,7 +58,7 @@ func TestAptlyAddForcesReplacement(t *testing.T) {
 	)
 	assert.NoError(
 		t,
-		aptly_tester.New(t, s.URL).AddToRepository(
+		aptly_tester.New(t, s.URL).Add(
 			t.Context(),
 			"rolling",
 			"alfa-1.0.0",

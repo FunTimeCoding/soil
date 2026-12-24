@@ -11,7 +11,7 @@ import (
 func TestFilterStatus(t *testing.T) {
 	o := issue.FixtureOption()
 	r1 := issue.Raw("TEST-1")
-	r1.Fields.Status = &jira.Status{Name: constant.JiraToDo}
+	r1.Fields.Status = &jira.Status{Name: constant.JiraNew}
 	r2 := issue.Raw("TEST-2")
 	r2.Fields.Status = &jira.Status{Name: constant.JiraClosed}
 	actual := issue.FilterStatus(

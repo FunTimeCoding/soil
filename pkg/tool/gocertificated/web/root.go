@@ -11,7 +11,7 @@ func (s *Server) root(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	result, e := s.service.Authority(constant.RootAuthority)
+	result, e := s.service.Authority(r.Context(), constant.RootAuthority)
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

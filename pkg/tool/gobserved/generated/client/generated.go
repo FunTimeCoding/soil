@@ -68,14 +68,14 @@ type Column struct {
 
 // Dashboard defines model for Dashboard.
 type Dashboard struct {
-	EditedAt      *time.Time `json:"edited_at,omitempty"`
-	EditedBy      *string    `json:"edited_by,omitempty"`
-	EditedOutside bool       `json:"edited_outside"`
-	Identifier    string     `json:"identifier"`
-	InGit         bool       `json:"in_git"`
-	InGrafana     bool       `json:"in_grafana"`
-	Title         string     `json:"title"`
-	Version       *int64     `json:"version,omitempty"`
+	Drifted    bool       `json:"drifted"`
+	EditTime   *time.Time `json:"edit_time,omitempty"`
+	EditedBy   *string    `json:"edited_by,omitempty"`
+	Identifier string     `json:"identifier"`
+	InGit      bool       `json:"in_git"`
+	InGrafana  bool       `json:"in_grafana"`
+	Title      string     `json:"title"`
+	Version    *int64     `json:"version,omitempty"`
 }
 
 // DashboardDetail defines model for DashboardDetail.

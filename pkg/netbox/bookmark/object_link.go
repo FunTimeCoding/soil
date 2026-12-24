@@ -18,5 +18,5 @@ func objectLink(object any) string {
 		return ""
 	}
 
-	return helper.ToWebLink(raw)
+	return helper.WebLink(raw)
 }

@@ -20,12 +20,12 @@ func New(
 		runtime.NewScheme(),
 		gvrListKinds(),
 	)
-	c := cluster_client.NewWithResources(
+	c := cluster_client.New(
 		"test",
 		set,
 		dynamic,
 		nil,
-		apiResources(),
+		cluster_client.WithResources(apiResources()),
 	)
 	result := &Tester{
 		Cluster:   c,

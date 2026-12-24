@@ -26,7 +26,10 @@ func TestWatcherStartUpRunsUnderStartContext(t *testing.T) {
 		},
 		0,
 	)
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 

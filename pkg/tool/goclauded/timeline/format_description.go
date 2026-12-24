@@ -46,7 +46,7 @@ func FormatDescription(e *Entry) string {
 	case "send":
 		to := "all"
 
-		if recipient := e.meta("recipient"); recipient != "" {
+		if recipient := e.meta(constant.Recipient); recipient != "" {
 			to = recipient
 		}
 
@@ -71,7 +71,7 @@ func FormatDescription(e *Entry) string {
 			actor,
 			label_change.Format(
 				e.meta(constant.Key),
-				e.meta(constant.Past),
+				e.meta(constant.Previous),
 				e.meta(constant.Now),
 			),
 		)

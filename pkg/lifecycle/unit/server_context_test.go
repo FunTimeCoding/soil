@@ -19,7 +19,7 @@ func TestRequestCarriesServerStartContextWithoutItsCancel(t *testing.T) {
 	)
 	release := make(chan struct{})
 	o := trace_tester.New(t)
-	p := o.ServeUnder(
+	p := o.ServeContext(
 		x,
 		func(g *guard.Mux) {
 			g.Open(

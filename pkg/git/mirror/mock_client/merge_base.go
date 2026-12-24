@@ -13,10 +13,10 @@ func (c *Client) MergeBase(commit string) (string, error) {
 		return "", e
 	}
 
-	checkedOut := c.ancestors(c.head)
+	headAncestors := c.ancestors(c.head)
 
 	for _, ancestor := range c.ancestors(hash) {
-		if slices.Contains(checkedOut, ancestor) {
+		if slices.Contains(headAncestors, ancestor) {
 			return ancestor, nil
 		}
 	}

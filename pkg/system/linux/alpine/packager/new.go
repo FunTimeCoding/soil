@@ -9,10 +9,10 @@ import (
 
 func New(
 	directory string,
-	pathToExecutable string,
+	executablePath string,
 	version string,
 ) *Packager {
-	executableName := filepath.Base(pathToExecutable)
+	executableName := filepath.Base(executablePath)
 	packageVersion := fmt.Sprintf("%s-r%s", version, constant.AlpineRelease)
 	packageName := fmt.Sprintf("%s-%s.apk", executableName, packageVersion)
 	work := filepath.Join(
@@ -22,7 +22,7 @@ func New(
 
 	return &Packager{
 		Directory:        directory,
-		ExecutablePath:   pathToExecutable,
+		ExecutablePath:   executablePath,
 		ExecutableName:   executableName,
 		PackageVersion:   packageVersion,
 		PackageName:      packageName,

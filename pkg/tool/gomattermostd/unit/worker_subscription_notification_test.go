@@ -20,7 +20,10 @@ func TestSocketEventBecomesNotification(t *testing.T) {
 		10*time.Millisecond,
 	)
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	r.Start()
 	r.Upstream.Push(
 		event_tester.Posted(
@@ -60,7 +63,10 @@ func TestSocketEventInUnwatchedThreadIgnored(t *testing.T) {
 		10*time.Millisecond,
 	)
 	r.Goclauded.Store.HoldCallsign("kilo-session", "kilo")
-	r.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	r.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	r.Start()
 	r.Upstream.Push(
 		event_tester.Posted(

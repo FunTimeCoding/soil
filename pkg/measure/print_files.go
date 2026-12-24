@@ -23,9 +23,9 @@ func printFiles(r *result.Result) {
 	for _, f := range files {
 		t.Add(
 			f.Language,
-			integers.ToString(f.Count.Blank),
-			integers.ToString(f.Count.Comment),
-			integers.ToString(f.Count.Code),
+			integers.Format(f.Count.Blank),
+			integers.Format(f.Count.Comment),
+			integers.Format(f.Count.Code),
 			f.Path,
 		)
 	}

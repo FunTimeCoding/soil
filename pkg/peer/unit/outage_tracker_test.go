@@ -16,15 +16,15 @@ func TestOutageTrackerEdgesOnlyOnTransition(t *testing.T) {
 	r := outage_tracker.New(memory.New()).WithClock(c.Now)
 	down := r.Fail("sentry", errorsConstant.Refused)
 	assert.FatalNotNil(t, down)
-	assert.True(t, down.Down)
+	assert.True(t, down.Unreachable)
 	assert.String(t, "sentry", down.Host)
 	assert.String(t, "connection refused", down.Reason)
 	assert.Nil(t, r.Fail("sentry", errorsConstant.Refused))
-	assert.Nil(t, r.Fail("sentry", errorsConstant.TimedOut))
+	assert.Nil(t, r.Fail("sentry", errorsConstant.DeadlineExceeded))
 	c.Advance(130 * time.Second)
 	up := r.Succeed("sentry")
 	assert.FatalNotNil(t, up)
-	assert.False(t, up.Down)
+	assert.False(t, up.Unreachable)
 	assert.Duration(t, 130*time.Second, up.Duration)
 	assert.Nil(t, r.Succeed("sentry"))
 }
@@ -32,8 +32,8 @@ func TestOutageTrackerEdgesOnlyOnTransition(t *testing.T) {
 func TestOutageTrackerKeepsFirstReasonThroughOutage(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	r.Fail("sentry", errorsConstant.Refused)
-	r.Fail("sentry", errorsConstant.TimedOut)
-	down, h := r.Down("sentry")
+	r.Fail("sentry", errorsConstant.DeadlineExceeded)
+	down, h := r.Unreachable("sentry")
 	assert.True(t, down)
 	assert.String(t, "connection refused", h.Reason)
 }
@@ -43,16 +43,16 @@ func TestOutageTrackerHostsAreIndependent(t *testing.T) {
 	assert.NotNil(t, r.Fail("sentry", errorsConstant.Refused))
 	assert.NotNil(t, r.Fail("netbox", errorsConstant.NoRoute))
 	assert.NotNil(t, r.Succeed("sentry"))
-	down, _ := r.Down("netbox")
+	down, _ := r.Unreachable("netbox")
 	assert.True(t, down)
-	down, _ = r.Down("sentry")
+	down, _ = r.Unreachable("sentry")
 	assert.False(t, down)
 }
 
 func TestOutageTrackerSuccessOnUnknownHostIsSilent(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	assert.Nil(t, r.Succeed("sentry"))
-	down, h := r.Down("sentry")
+	down, h := r.Unreachable("sentry")
 	assert.False(t, down)
 	assert.Nil(t, h)
 }
@@ -60,8 +60,8 @@ func TestOutageTrackerSuccessOnUnknownHostIsSilent(t *testing.T) {
 func TestOutageTrackerDownReturnsCopy(t *testing.T) {
 	r := outage_tracker.New(memory.New())
 	r.Fail("sentry", errorsConstant.Refused)
-	_, h := r.Down("sentry")
-	h.Down = false
-	down, _ := r.Down("sentry")
+	_, h := r.Unreachable("sentry")
+	h.Unreachable = false
+	down, _ := r.Unreachable("sentry")
 	assert.True(t, down)
 }

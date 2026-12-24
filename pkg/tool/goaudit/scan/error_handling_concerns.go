@@ -99,7 +99,7 @@ func errorHandlingConcerns(
 					result = append(
 						result,
 						concern.NewPackage(
-							constant.ErrorOnCapturedStatusKey,
+							constant.CapturedStatusErrorKey,
 							fmt.Sprintf(
 								"%s: %s references Error, but every answer with that status is captured (expected ErrorResponse)",
 								op.OperationIdentifier,
@@ -114,7 +114,7 @@ func errorHandlingConcerns(
 					if isSuppressed(
 						suppress,
 						op.OperationIdentifier,
-						constant.ErrorResponseOnUncapturedStatusKey,
+						constant.UncapturedStatusErrorResponseKey,
 					) {
 						continue
 					}
@@ -122,7 +122,7 @@ func errorHandlingConcerns(
 					result = append(
 						result,
 						concern.NewPackage(
-							constant.ErrorResponseOnUncapturedStatusKey,
+							constant.UncapturedStatusErrorResponseKey,
 							fmt.Sprintf(
 								"%s: %s references ErrorResponse, but no captured answer has that status (expected Error)",
 								op.OperationIdentifier,

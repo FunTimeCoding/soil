@@ -29,6 +29,7 @@ import (
 func TestDaemonClosesBothPeerClientsOnce(t *testing.T) {
 	p := peer_tester.New(t)
 	d := daemon.New(
+		t.Context(),
 		p.DaemonOption(),
 		logger.New(t.Context()),
 		memory.New(),
@@ -44,6 +45,7 @@ func TestDaemonClosesBothPeerClientsOnce(t *testing.T) {
 func TestDaemonMigratesFreshDatabase(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
 	daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),
@@ -72,6 +74,7 @@ func TestUtilizationFallbackGuardsItsPeer(t *testing.T) {
 	o.UtilizationFallback = true
 	o.Utilization = func() face.AnthropicClient { return u }
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),
@@ -79,7 +82,7 @@ func TestUtilizationFallbackGuardsItsPeer(t *testing.T) {
 		prometheus.NewRegistry(),
 	)
 	workers := d.Workers()
-	assert.Count(t, 14, workers)
+	assert.Count(t, 15, workers)
 
 	for n, w := range workers {
 		_, guard := w.(*peer.Guard)
@@ -103,6 +106,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 		return credential.New("alfa-token", "", "", time.Now().Add(time.Hour))
 	}
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),
@@ -118,7 +122,9 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 	}
 
 	assert.Integer(t, 1, u.Reads)
-	r, e := store_tester.New(t, store_tester.WithFile(o.LitePath)).Store.LatestRateSnapshot()
+	r, e := store_tester.New(t, store_tester.WithFile(o.LitePath)).Store.LatestRateSnapshot(
+		t.Context(),
+	)
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, r)
 	assert.Integer(t, 22, r.SevenDayPercent)
@@ -127,6 +133,7 @@ func TestUtilizationClockReadsOptionsCredential(t *testing.T) {
 func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),
@@ -135,7 +142,7 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 	)
 	t.Cleanup(d.Close)
 	workers := d.Workers()
-	assert.Count(t, 12, workers)
+	assert.Count(t, 13, workers)
 
 	for n, w := range workers {
 		_, guard := w.(*peer.Guard)
@@ -147,6 +154,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := peer_tester.New(t).DaemonOption()
 	before := goleak.IgnoreCurrent()
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),

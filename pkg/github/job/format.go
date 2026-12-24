@@ -11,7 +11,7 @@ func (j *Job) Format(f *option.Format) string {
 		j.Name,
 		j.Status,
 		j.Conclusion,
-		j.CreatedAt.Format(timeConstant.DateMinute),
+		j.CreateTime.Format(timeConstant.DateMinute),
 		j.Hash,
 	).RawList(j).Format()
 }

@@ -60,6 +60,16 @@ func main() {
 			o.Claude = func() face.ClaudeSource {
 				return transcript_cache.New(claude.New(o.Home))
 			}
+
+			if environment.Exists(goclaudedConstant.SeedDirectoryEnvironment) {
+				o.SeedDirectory = system.ResolvePath(
+					system.WorkDirectory(),
+					environment.Required(
+						goclaudedConstant.SeedDirectoryEnvironment,
+					),
+				)
+			}
+
 			o.ChannelAlways = environment.Exists(
 				goclaudedConstant.ChannelAlwaysEnvironment,
 			)

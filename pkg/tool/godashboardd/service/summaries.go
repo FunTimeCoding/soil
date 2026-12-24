@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/godashboardd/types/summary"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/summary"
+)
 
-func (s *Service) Summaries() ([]summary.Summary, error) {
-	return s.store.Summaries()
+func (s *Service) Summaries(x context.Context) ([]summary.Summary, error) {
+	return s.store.Summaries(x)
 }

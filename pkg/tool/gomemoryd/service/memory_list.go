@@ -1,12 +1,14 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_list"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Service) MemoryList(
+	x context.Context,
 	memoryType string,
 	tag string,
 	scope string,
@@ -19,7 +21,13 @@ func (s *Service) MemoryList(
 		max(page, 1),
 		constant.MemoryPageLimit,
 	)
-	memories, e := s.store.ListMemories(memoryType, tag, listScope(scope), true)
+	memories, e := s.store.ListMemories(
+		x,
+		memoryType,
+		tag,
+		listScope(scope),
+		true,
+	)
 
 	if e != nil {
 		return nil, e
@@ -40,7 +48,7 @@ func (s *Service) MemoryList(
 		result.Memories = visible[offset:min(offset+result.Limit, result.Total)]
 	}
 
-	result.Scopes, e = s.store.ListScopes()
+	result.Scopes, e = s.store.ListScopes(x)
 
 	if e != nil {
 		return nil, e

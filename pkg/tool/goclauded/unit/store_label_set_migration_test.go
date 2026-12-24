@@ -26,12 +26,17 @@ func TestSingleValueIndexIsDroppedOnStart(t *testing.T) {
 	migrate.AutoMigrate(s.Mapper())
 	reopened := store.New(s.Mapper(), time.Now)
 	_, e := reopened.SetLabel(
+		t.Context(),
 		"session-1",
 		constant.FixtureLabelKey,
 		[]string{constant.FixtureCompatible, "on_call"},
 	)
 	assert.NoError(t, e)
-	values, f := reopened.GetLabel("session-1", constant.FixtureLabelKey)
+	values, f := reopened.GetLabel(
+		t.Context(),
+		"session-1",
+		constant.FixtureLabelKey,
+	)
 	assert.NoError(t, f)
 	assert.Any(t, []string{"lead", "on_call"}, values)
 }

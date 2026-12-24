@@ -12,7 +12,14 @@ import (
 func TestAllowSetForbidden(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	_, e := s.Label.SetLabel("session-1", "", "", constant.AllowLabel, "curl")
+	_, e := s.Label.SetLabel(
+		t.Context(),
+		"session-1",
+		"",
+		"",
+		constant.AllowLabel,
+		"curl",
+	)
 	assert.True(t, forbidden.Is(e))
 	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }
@@ -20,7 +27,14 @@ func TestAllowSetForbidden(t *testing.T) {
 func TestAllowAddForbidden(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	_, e := s.Label.AddLabel("session-1", "", "", constant.AllowLabel, "ssh")
+	_, e := s.Label.AddLabel(
+		t.Context(),
+		"session-1",
+		"",
+		"",
+		constant.AllowLabel,
+		"ssh",
+	)
 	assert.True(t, forbidden.Is(e))
 	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }
@@ -28,7 +42,14 @@ func TestAllowAddForbidden(t *testing.T) {
 func TestAllowSwapForbidden(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	_, e := s.Label.SwapLabel("session-1", "", constant.AllowLabel, "", "rm")
+	_, e := s.Label.SwapLabel(
+		t.Context(),
+		"session-1",
+		"",
+		constant.AllowLabel,
+		"",
+		"rm",
+	)
 	assert.True(t, forbidden.Is(e))
 	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }
@@ -51,12 +72,17 @@ func TestAllowClearAllowed(t *testing.T) {
 func TestLightAddsAndClearsToggle(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	_, e := s.Label.Light("session-1", "curl", true)
+	_, e := s.Label.Light(t.Context(), "session-1", "curl", true)
 	assert.NoError(t, e)
-	_, f := s.Label.Light("session-1", constant.GitWriteToggle, true)
+	_, f := s.Label.Light(
+		t.Context(),
+		"session-1",
+		constant.GitWriteToggle,
+		true,
+	)
 	assert.NoError(t, f)
 	assert.String(t, "curl,git-write", s.Labelled(constant.AllowLabel))
-	_, g := s.Label.Light("session-1", "curl", false)
+	_, g := s.Label.Light(t.Context(), "session-1", "curl", false)
 	assert.NoError(t, g)
 	assert.String(t, "git-write", s.Labelled(constant.AllowLabel))
 }
@@ -64,7 +90,7 @@ func TestLightAddsAndClearsToggle(t *testing.T) {
 func TestLightRefusesUnknownToggle(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
-	_, e := s.Label.Light("session-1", "python3", true)
+	_, e := s.Label.Light(t.Context(), "session-1", "python3", true)
 	assert.True(t, refusal.Is(e))
 	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }

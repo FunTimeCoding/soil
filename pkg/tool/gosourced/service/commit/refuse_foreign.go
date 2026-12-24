@@ -10,7 +10,7 @@ func RefuseForeign(
 	directory string,
 	paths []string,
 ) *output.Results {
-	result := output.NewResultsWithDirectory(directory)
+	result := output.NewResults(directory)
 
 	for _, path := range paths {
 		result.AddConcern(

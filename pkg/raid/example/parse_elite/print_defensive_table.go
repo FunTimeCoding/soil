@@ -29,7 +29,7 @@ func printDefensiveTable(players []*elite_parser.AggregatedPlayer) {
 			p.Profession,
 			p.Fights,
 			p.Defensive.DeadCount,
-			p.Defensive.DownCount,
+			p.Defensive.DownstateCount,
 			p.Defensive.DodgeCount,
 			p.Defensive.EvadedCount,
 			p.Defensive.BlockedCount,

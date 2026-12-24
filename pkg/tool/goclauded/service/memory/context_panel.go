@@ -38,7 +38,7 @@ func (s *Service) ContextPanel(
 		return ""
 	}
 
-	loaded := s.loadedIdentifiers(sessionIdentifier)
+	loaded := s.loadedIdentifiers(x, sessionIdentifier)
 	var lines []string
 	lines = append(lines, scopeLine(statistics, len(loaded)))
 

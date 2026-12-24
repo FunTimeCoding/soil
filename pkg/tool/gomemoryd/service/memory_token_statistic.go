@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_summary"
 )
 
 func (s *Service) MemoryTokenStatistic(

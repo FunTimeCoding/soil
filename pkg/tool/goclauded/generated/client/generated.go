@@ -93,6 +93,11 @@ type BashDumpResponse struct {
 	Commands []string `json:"commands"`
 }
 
+// CallsResponse defines model for CallsResponse.
+type CallsResponse struct {
+	Calls []SessionCall `json:"calls"`
+}
+
 // ChannelCallsignResponse defines model for ChannelCallsignResponse.
 type ChannelCallsignResponse struct {
 	Callsign string `json:"callsign"`
@@ -302,10 +307,10 @@ type LabelResponse struct {
 // MessageEntry defines model for MessageEntry.
 type MessageEntry struct {
 	Body       string `json:"body"`
-	From       string `json:"from"`
 	Identifier int    `json:"identifier"`
+	Recipient  string `json:"recipient"`
+	Sender     string `json:"sender"`
 	Timestamp  string `json:"timestamp"`
-	To         string `json:"to"`
 }
 
 // MessageReadResponse defines model for MessageReadResponse.
@@ -448,7 +453,7 @@ type RosterEntry struct {
 	Callsign   string    `json:"callsign"`
 	Identifier string    `json:"identifier"`
 	LastSeen   time.Time `json:"last_seen"`
-	OnRoster   bool      `json:"on_roster"`
+	Listed     bool      `json:"listed"`
 }
 
 // RosterResponse defines model for RosterResponse.
@@ -489,6 +494,18 @@ type SendRequest struct {
 	// Delivery Absent means immediate; a broadcast is always queued.
 	Delivery *Delivery `json:"delivery,omitempty"`
 	To       *[]string `json:"to,omitempty"`
+}
+
+// SessionCall defines model for SessionCall.
+type SessionCall struct {
+	Failed     bool   `json:"failed"`
+	Identifier string `json:"identifier"`
+
+	// Input The call's input as the transcript recorded it, JSON.
+	Input     string    `json:"input"`
+	Session   string    `json:"session"`
+	Timestamp time.Time `json:"timestamp"`
+	Tool      string    `json:"tool"`
 }
 
 // SessionDetail defines model for SessionDetail.
@@ -704,6 +721,14 @@ type GetSessionsParams struct {
 	Unnamed *bool `form:"unnamed,omitempty" json:"unnamed,omitempty"`
 	Limit   *int  `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset  *int  `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetSessionsCallsParams defines parameters for GetSessionsCalls.
+type GetSessionsCallsParams struct {
+	Tool string `form:"tool" json:"tool"`
+
+	// Since A duration such as 24h or 7d; every recorded call when absent.
+	Since *string `form:"since,omitempty" json:"since,omitempty"`
 }
 
 // GetSessionsFindParams defines parameters for GetSessionsFind.
@@ -964,6 +989,11 @@ type ClientInterface interface {
 
 	// GetSessionsBashDump performs a GET /api/sessions/bash-dump (the `GetSessionsBashDump` operationId) request.
 	GetSessionsBashDump(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSessionsCalls performs a GET /api/sessions/calls (the `GetSessionsCalls` operationId) request.
+	//
+	// Every recorded call whose tool name contains the given text, across sessions, oldest first. Recorded are MCP tools and Bash, from each transcript as it is read.
+	GetSessionsCalls(ctx context.Context, params *GetSessionsCallsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostEditSessionWithBody performs a POST /api/sessions/edit (the `PostEditSession` operationId) request,
 	// with any type of body and a specified content type.
@@ -1440,6 +1470,21 @@ func (c *Client) GetSessions(ctx context.Context, params *GetSessionsParams, req
 // GetSessionsBashDump performs a GET /api/sessions/bash-dump (the `GetSessionsBashDump` operationId) request.
 func (c *Client) GetSessionsBashDump(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSessionsBashDumpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSessionsCalls performs a GET /api/sessions/calls (the `GetSessionsCalls` operationId) request.
+//
+// Every recorded call whose tool name contains the given text, across sessions, oldest first. Recorded are MCP tools and Bash, from each transcript as it is read.
+func (c *Client) GetSessionsCalls(ctx context.Context, params *GetSessionsCallsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSessionsCallsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2806,6 +2851,68 @@ func NewGetSessionsBashDumpRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetSessionsCallsRequest constructs an http.Request for the GetSessionsCalls method
+func NewGetSessionsCallsRequest(server string, params *GetSessionsCallsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/sessions/calls")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tool", params.Tool, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Since != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPostEditSessionRequest calls the generic PostEditSession builder with application/json body
 func NewPostEditSessionRequest(server string, body PostEditSessionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -4061,6 +4168,13 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	GetSessionsBashDumpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSessionsBashDumpResponse, error)
 
+	// GetSessionsCallsWithResponse performs a GET /api/sessions/calls (the `GetSessionsCalls` operationId) request.
+	//
+	// Every recorded call whose tool name contains the given text, across sessions, oldest first. Recorded are MCP tools and Bash, from each transcript as it is read.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetSessionsCallsWithResponse(ctx context.Context, params *GetSessionsCallsParams, reqEditors ...RequestEditorFn) (*GetSessionsCallsResponse, error)
+
 	// PostEditSessionWithBodyWithResponse performs a POST /api/sessions/edit (the `PostEditSession` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -5201,6 +5315,61 @@ func (r GetSessionsBashDumpResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetSessionsBashDumpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSessionsCallsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CallsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSessionsCallsResponse) GetJSON200() *CallsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetSessionsCallsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetSessionsCallsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSessionsCallsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSessionsCallsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSessionsCallsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSessionsCallsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -6718,6 +6887,19 @@ func (c *ClientWithResponses) GetSessionsBashDumpWithResponse(ctx context.Contex
 	return ParseGetSessionsBashDumpResponse(rsp)
 }
 
+// GetSessionsCallsWithResponse performs a GET /api/sessions/calls (the `GetSessionsCalls` operationId) request.
+//
+// Every recorded call whose tool name contains the given text, across sessions, oldest first. Recorded are MCP tools and Bash, from each transcript as it is read.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetSessionsCallsWithResponse(ctx context.Context, params *GetSessionsCallsParams, reqEditors ...RequestEditorFn) (*GetSessionsCallsResponse, error) {
+	rsp, err := c.GetSessionsCalls(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionsCallsResponse(rsp)
+}
+
 // PostEditSessionWithBodyWithResponse performs a POST /api/sessions/edit (the `PostEditSession` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -7745,6 +7927,46 @@ func ParseGetSessionsBashDumpResponse(rsp *http.Response) (*GetSessionsBashDumpR
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSessionsCallsResponse parses an HTTP response from a GetSessionsCallsWithResponse call
+func ParseGetSessionsCallsResponse(rsp *http.Response) (*GetSessionsCallsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSessionsCallsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

@@ -17,5 +17,5 @@ func key(
 		return "", false
 	}
 
-	return join.Empty(p, stringsConstant.At, v), true
+	return join.Empty(p, stringsConstant.Arobase, v), true
 }

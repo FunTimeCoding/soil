@@ -21,8 +21,8 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 	forward := make(map[string][]fact.Forward)
 	wrapping := make(map[string][]fact.Forward)
 	arranging := make(map[string][]fact.Condition)
-	spentVia := make(map[string][]string)
-	lendsVia := make(map[string][]string)
+	spentCallees := make(map[string][]string)
+	lentCallees := make(map[string][]string)
 	release := make(map[string][]fact.Release)
 	inertIf := make(map[string][]string)
 
@@ -75,12 +75,12 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 			result.spent[k] = true
 		}
 
-		for k, callees := range s.SpentVia {
-			spentVia[k] = append(spentVia[k], callees...)
+		for k, callees := range s.SpentDelegates {
+			spentCallees[k] = append(spentCallees[k], callees...)
 		}
 
-		for k, callees := range s.LendsVia {
-			lendsVia[k] = append(lendsVia[k], callees...)
+		for k, callees := range s.LendDelegates {
+			lentCallees[k] = append(lentCallees[k], callees...)
 		}
 
 		for k, all := range s.Releases {
@@ -124,14 +124,14 @@ func FromFacts(summaries []*fact.Summary) *Summaries {
 			}
 		}
 
-		for f, callees := range lendsVia {
+		for f, callees := range lentCallees {
 			if !result.lends[f] && allKnown(result.lends, callees) {
 				result.lends[f] = true
 				changed = true
 			}
 		}
 
-		for f, callees := range spentVia {
+		for f, callees := range spentCallees {
 			if !result.spent[f] && allKnown(result.spent, callees) {
 				result.spent[f] = true
 				changed = true

@@ -48,6 +48,7 @@ func (s *Server) update(
 	}
 
 	if f := s.roster.Update(
+		x,
 		c.SessionIdentifier,
 		c.Callsign,
 		topic,

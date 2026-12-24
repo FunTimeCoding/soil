@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/event/notifier"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -15,12 +16,13 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Dashboard,
 	l *logger.Logger,
 	r face.Reporter,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	p := o.Prometheus()
 	result := &Daemon{
 		database:   d,

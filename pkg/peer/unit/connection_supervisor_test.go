@@ -104,8 +104,8 @@ func TestSupervisedConnectionReportsWhereItIsTold(t *testing.T) {
 	assert.Signalled(t, p.Served())
 	assert.Count(t, 1, refused)
 	assert.Count(t, 2, crossed)
-	assert.True(t, (<-crossed).Down)
-	assert.False(t, (<-crossed).Down)
+	assert.True(t, (<-crossed).Unreachable)
+	assert.False(t, (<-crossed).Unreachable)
 	assert.Count(t, 0, r.Events())
 }
 
@@ -127,7 +127,7 @@ func TestSupervisedConnectionIsUnavailableUntilItServes(t *testing.T) {
 	assert.StringContains(t, "not connected", e.Error())
 	h.Start(t.Context())
 	defer h.Close()
-	assert.True(t, assert.Signalled(t, crossed).Down)
+	assert.True(t, assert.Signalled(t, crossed).Unreachable)
 	assert.StringContains(t, "romeo unreachable since", h.Unavailable().Error())
 }
 

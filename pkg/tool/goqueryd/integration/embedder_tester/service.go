@@ -6,11 +6,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/embed"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/external/embed_counter"
 	queryd "github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 )
 
-func (o *Tester) Service() *service.Service {
+func (o *Tester) Service() *service_tester.Tester {
 	o.t.Helper()
 
 	if o.service == nil {
@@ -30,7 +29,7 @@ func (o *Tester) Service() *service.Service {
 					return result
 				},
 			),
-		).Service()
+		)
 	}
 
 	return o.service

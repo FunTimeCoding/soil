@@ -37,7 +37,7 @@ func LoadDirectory(
 		t.Fatalf("package errors: %v", p.Errors)
 	}
 
-	results := output.NewResultsWithDirectory(fmt.Sprintf("%s/", directory))
+	results := output.NewResults(fmt.Sprintf("%s/", directory))
 	t.Cleanup(func() { AssertPositioned(t, results) })
 
 	return p, results

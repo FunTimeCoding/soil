@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
@@ -8,9 +9,9 @@ import (
 	"gorm.io/gorm"
 )
 
-func (s *Store) DeleteSystem(v *system.System) error {
+func (s *Store) DeleteSystem(x context.Context, v *system.System) error {
 	return relational.WriteSerializable(
-		s.database,
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			if e := t.Where(
 				map[string]any{"system_identifier": v.Identifier},

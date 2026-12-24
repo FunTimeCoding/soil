@@ -20,5 +20,5 @@ func (c *Client) LabelValues(
 		return nil, e
 	}
 
-	return label_result.New(helper.LabelValuesToStrings(v), w, n), nil
+	return label_result.New(helper.LabelValueStrings(v), w, n), nil
 }

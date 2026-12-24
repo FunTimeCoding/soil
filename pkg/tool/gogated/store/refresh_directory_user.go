@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/user"
+)
 
 func (s *Store) RefreshDirectoryUser(
+	x context.Context,
 	row *user.User,
 	account string,
 	mail string,
@@ -16,5 +20,5 @@ func (s *Store) RefreshDirectoryUser(
 	row.Mail = mail
 	row.Name = name
 
-	return s.mapper.Save(row).Error
+	return s.database(x).Save(row).Error
 }

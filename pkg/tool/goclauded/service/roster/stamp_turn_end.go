@@ -1,5 +1,7 @@
 package roster
 
-func (s *Service) StampTurnEnd(sessionIdentifier string) error {
-	return s.store.StampTurnEnd(sessionIdentifier, s.clock())
+import "context"
+
+func (s *Service) StampTurnEnd(x context.Context, sessionIdentifier string) error {
+	return s.store.StampTurnEnd(x, sessionIdentifier, s.clock())
 }

@@ -70,7 +70,7 @@ func TestEventCarriesBothWholeSets(t *testing.T) {
 	)
 	events := s.Store.Events(event_query.New().Kind(constant.Label).SetLimit(1))
 	assert.Count(t, 1, events)
-	assert.String(t, "on_call", events[0].Metadata[constant.Past])
+	assert.String(t, "on_call", events[0].Metadata[constant.Previous])
 	assert.String(t, "lead,on_call", events[0].Metadata[constant.Now])
 }
 
@@ -99,8 +99,8 @@ func TestSurfaceSeesOneEntryPerKeyInCommaForm(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	s.SetLabel("session-1", constant.FixtureLabelKey, "on_call,lead")
-	s.SetLabel("session-1", constant.BroadcastLabel, constant.BroadcastOff)
-	labels, e := s.Label.Labels("session-1")
+	s.SetLabel("session-1", constant.BroadcastLabel, constant.BroadcastDisabled)
+	labels, e := s.Label.Labels(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Count(t, 2, labels)
 	assert.String(t, "broadcast", labels[0].Key)

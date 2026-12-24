@@ -16,6 +16,7 @@ func TestEventWindowRunsOnServiceClock(t *testing.T) {
 	assert.NoError(
 		t,
 		store.New(s.Mapper()).CreateEvent(
+			t.Context(),
 			*event.New(
 				clock_tester.Window().Add(-30*time.Minute),
 				"airportd",

@@ -1,15 +1,17 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
 )
 
 func (s *Service) BeginPasskeyEnrolment(
+	x context.Context,
 	userIdentifier string,
 ) (*protocol.CredentialCreation, string, error) {
-	u, e := s.enrollingUser(userIdentifier)
+	u, e := s.enrollingUser(x, userIdentifier)
 
 	if e != nil {
 		return nil, "", e
@@ -35,6 +37,7 @@ func (s *Service) BeginPasskeyEnrolment(
 	}
 
 	enrolment, g := s.store.CreatePasskeyEnrolment(
+		x,
 		userIdentifier,
 		string(notation.Marshal(session)),
 	)

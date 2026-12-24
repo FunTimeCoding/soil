@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Store) relationOverviews(
+	x context.Context,
 	conditions []string,
 	order string,
 	arguments ...any,
@@ -16,7 +18,8 @@ func (s *Store) relationOverviews(
 		[]string{"s.is_active = 1", "t.is_active = 1"},
 		conditions...,
 	)
-	rows, e := s.database.Query(
+	rows, e := s.database.QueryContext(
+		x,
 		fmt.Sprintf(
 			`SELECT r.source_identifier, s.name, s.scope,
 				r.target_identifier, t.name, t.scope,

@@ -23,6 +23,18 @@ func fromRequester(
 		return nil, e
 	}
 
+	v, f := unmarshalForm(form)
+
+	if f != nil {
+		return nil, f
+	}
+
+	u, g := unmarshalSession(session, s)
+
+	if g != nil {
+		return nil, g
+	}
+
 	return &oauth2.Request{
 		ID:              requestIdentifier,
 		RequestedAt:     requestTime,
@@ -30,7 +42,7 @@ func fromRequester(
 		RequestedScope:  unmarshalArguments(scopes),
 		GrantedScope:    unmarshalArguments(grantedScopes),
 		GrantedAudience: unmarshalArguments(grantedAudiences),
-		Form:            unmarshalForm(form),
-		Session:         unmarshalSession(session, s),
+		Form:            v,
+		Session:         u,
 	}, nil
 }

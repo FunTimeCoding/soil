@@ -11,8 +11,8 @@ func TestContains(t *testing.T) {
 	assert.False(t, integers.Contains([]int{0}, 1))
 }
 
-func TestFromUnsigned64(t *testing.T) {
-	assert.Integer(t, 0, integers.FromUnsigned64(0))
+func TestMustInteger(t *testing.T) {
+	assert.Integer(t, 0, integers.MustInteger(0))
 }
 
 func TestNextFreeNumber(t *testing.T) {
@@ -26,16 +26,16 @@ func TestDifference(t *testing.T) {
 	assert.Any(t, []int{3}, integers.Difference([]int{1, 1, 2, 3}, []int{1, 2}))
 }
 
-func TestTo32(t *testing.T) {
-	assert.Integer(t, 0, integers.To32(0))
+func TestMustInteger32(t *testing.T) {
+	assert.Integer(t, 0, integers.MustInteger32(0))
 }
 
-func TestToString(t *testing.T) {
-	assert.String(t, "1", integers.ToString(1))
+func TestFormat(t *testing.T) {
+	assert.String(t, "1", integers.Format(1))
 }
 
-func TestToStrings(t *testing.T) {
-	assert.Any(t, []string{}, integers.ToStrings([]int{}))
-	assert.Any(t, []string{"1"}, integers.ToStrings([]int{1}))
-	assert.Any(t, []string{"2", "3"}, integers.ToStrings([]int{2, 3}))
+func TestFormatAll(t *testing.T) {
+	assert.Any(t, []string{}, integers.FormatAll([]int{}))
+	assert.Any(t, []string{"1"}, integers.FormatAll([]int{1}))
+	assert.Any(t, []string{"2", "3"}, integers.FormatAll([]int{2, 3}))
 }

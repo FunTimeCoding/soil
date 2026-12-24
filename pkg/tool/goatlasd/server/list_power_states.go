@@ -10,7 +10,7 @@ func (s *Server) ListPowerStates(
 	x context.Context,
 	_ server.ListPowerStatesRequestObject,
 ) (server.ListPowerStatesResponseObject, error) {
-	v, e := s.service.PowerStates()
+	v, e := s.service.PowerStates(x)
 
 	if e != nil {
 		return server.ListPowerStates500JSONResponse(*s.answer(x, e)), nil

@@ -33,7 +33,7 @@ func (s *Server) conversationEditSubmit(
 	a.Alias = &alias
 	a.Description = &description
 
-	if e := s.roster.EditSession(session.Identifier, a); e != nil {
+	if e := s.roster.EditSession(q.Context(), session.Identifier, a); e != nil {
 		s.view.Answer(w, q, s.reporter, e)
 
 		return

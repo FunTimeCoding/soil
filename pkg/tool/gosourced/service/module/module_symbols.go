@@ -18,14 +18,14 @@ func moduleSymbols(
 	for _, loaded := range all {
 		if strings.HasSuffix(loaded.ID, ".test") ||
 			loaded.TypesInfo == nil ||
-			belongsToModule(loaded.PkgPath, modulePath) {
+			moduleContains(modulePath, loaded.PkgPath) {
 			continue
 		}
 
 		for expression, selection := range loaded.TypesInfo.Selections {
 			o := selection.Obj()
 
-			if !objectBelongsToModule(o, modulePath) {
+			if !moduleContainsObject(modulePath, o) {
 				continue
 			}
 
@@ -42,7 +42,7 @@ func moduleSymbols(
 		}
 
 		for identity, o := range loaded.TypesInfo.Uses {
-			if !objectBelongsToModule(o, modulePath) ||
+			if !moduleContainsObject(modulePath, o) ||
 				o.Parent() != o.Pkg().Scope() {
 				continue
 			}

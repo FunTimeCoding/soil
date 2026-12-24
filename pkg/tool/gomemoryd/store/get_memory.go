@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -8,8 +9,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) GetMemory(identifier int64) (*memory_record.Memory, error) {
-	row := s.database.QueryRow(
+func (s *Store) GetMemory(x context.Context, identifier int64) (*memory_record.Memory, error) {
+	row := s.database.QueryRowContext(
+		x,
 		`SELECT identifier, name, content, description, type, scope, create_time, update_time, is_active, parent_identifier,
 			provenance_file, provenance_anchor, provenance_hash, ordinal
 		FROM memory WHERE identifier = ?`,
@@ -43,8 +45,8 @@ func (s *Store) GetMemory(identifier int64) (*memory_record.Memory, error) {
 	}
 
 	m.IsActive = active == 1
-	m.Tags = s.memoryTags(identifier)
-	m.Metadata = s.memoryMetadata(identifier)
+	m.Tags = s.memoryTags(x, identifier)
+	m.Metadata = s.memoryMetadata(x, identifier)
 
 	return m, nil
 }

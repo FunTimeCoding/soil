@@ -26,7 +26,7 @@ func Detail(
 	if a == nil {
 		return html.Div(
 			absent(constant.NoLongerFiring),
-			html.P(link(webConstant.RootPath, constant.BackToAlerts)),
+			html.P(link(webConstant.RootPath, constant.AlertsLinkText)),
 		)
 	}
 

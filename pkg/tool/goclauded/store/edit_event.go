@@ -1,18 +1,20 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 )
 
 func (s *Store) EditEvent(
+	x context.Context,
 	identifier uint,
 	value string,
 ) (*event.Event, error) {
 	var existing event.Event
 
-	if e := s.database.Where(
+	if e := s.database.WithContext(x).Where(
 		"identifier = ?",
 		identifier,
 	).First(&existing).Error; e != nil {
@@ -25,11 +27,17 @@ func (s *Store) EditEvent(
 
 	key := editableKey(existing.Kind)
 
-	if e := s.UpdateEventMetadata(identifier, key, value); e != nil {
+	if e := s.UpdateEventMetadata(x, identifier, key, value); e != nil {
 		return nil, e
 	}
 
-	existing.Metadata = s.EventMetadata([]uint{identifier})[identifier]
+	metadata, f := s.EventMetadata(x, []uint{identifier})
+
+	if f != nil {
+		return nil, f
+	}
+
+	existing.Metadata = metadata[identifier]
 
 	return &existing, nil
 }

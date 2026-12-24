@@ -1,9 +1,12 @@
 package store
 
-import "math/rand"
+import (
+	"context"
+	"math/rand"
+)
 
-func (s *Store) NextName() (string, error) {
-	available, e := s.AvailableNames()
+func (s *Store) NextName(x context.Context) (string, error) {
+	available, e := s.AvailableNames(x)
 
 	if e != nil {
 		return "", e

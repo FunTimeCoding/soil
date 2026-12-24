@@ -1,14 +1,18 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/summary"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/summary"
+)
 
 func (s *Store) UpsertSummary(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	body string,
 ) error {
 	var existing summary.Summary
-	result := s.database.Where(
+	result := s.database.WithContext(x).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Limit(
@@ -22,10 +26,12 @@ func (s *Store) UpsertSummary(
 	}
 
 	if result.RowsAffected > 0 {
-		return s.database.Model(&existing).Updates(
+		return s.database.WithContext(x).Model(&existing).Updates(
 			map[string]any{"name": name, "body": body},
 		).Error
 	}
 
-	return s.database.Create(summary.New(sessionIdentifier, name, body)).Error
+	return s.database.WithContext(x).Create(
+		summary.New(sessionIdentifier, name, body),
+	).Error
 }

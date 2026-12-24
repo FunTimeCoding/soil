@@ -21,8 +21,6 @@ const (
 	KeyEnter  = "enter"
 	KeyEscape = "esc"
 	KeySpace  = "space"
-	KeyUp     = "up"
-	KeyDown   = "down"
 	KeyD      = "d"
 	KeyJ      = "j"
 	KeyK      = "k"

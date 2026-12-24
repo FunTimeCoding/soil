@@ -11,7 +11,7 @@ import (
 func TestDeleteEmptySessionNeedsNoConfirmation(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
-	r, e := s.Session.DeleteSession("husk", "")
+	r, e := s.Session.DeleteSession(t.Context(), "husk", "")
 	assert.NoError(t, e)
 	assert.String(t, "husk", r.Identifier)
 	assert.Nil(t, s.Store.GetSession("husk"))
@@ -20,9 +20,9 @@ func TestDeleteEmptySessionNeedsNoConfirmation(t *testing.T) {
 func TestDeleteRefusesWithoutConfirmation(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("doomed", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	_, e := s.Session.DeleteSession("doomed", "")
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	_, e := s.Session.DeleteSession(t.Context(), "doomed", "")
 	assert.Error(t, e)
 	assert.String(
 		t,
@@ -35,11 +35,11 @@ func TestDeleteRefusesWithoutConfirmation(t *testing.T) {
 func TestDeleteRejectsStaleConfirmation(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("doomed", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	stale := s.Session.DeleteHash("doomed")
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	stale := s.Session.DeleteHash(t.Context(), "doomed")
 	s.Store.EnsureSession("doomed")
-	_, e := s.Session.DeleteSession("doomed", stale)
+	_, e := s.Session.DeleteSession(t.Context(), "doomed", stale)
 	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
 	assert.NotNil(t, s.Store.GetSession("doomed"))
@@ -49,9 +49,13 @@ func TestDeleteRejectsForeignConfirmation(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("doomed", "some-slug")
 	s.WriteSessionFile("bystander", "other-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	_, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("bystander"))
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	_, e := s.Session.DeleteSession(
+		t.Context(),
+		"doomed",
+		s.Session.DeleteHash(t.Context(), "bystander"),
+	)
 	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
 	assert.NotNil(t, s.Store.GetSession("doomed"))
@@ -63,6 +67,7 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.LogEvent(
+			t.Context(),
 			"rich",
 			constant.Announce,
 			r.Callsign,
@@ -70,6 +75,7 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 		),
 	)
 	_, e := s.Store.Store.UpsertCompletion(
+		t.Context(),
 		"rich",
 		r.Callsign,
 		constant.Complete,
@@ -79,16 +85,29 @@ func TestDeletionResultCountsWhatWentAway(t *testing.T) {
 	assert.NoError(t, e)
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("rich", r.Callsign, "summary body"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"rich",
+			r.Callsign,
+			"summary body",
+		),
 	)
 	_, f := s.Store.Store.SetLabel(
+		t.Context(),
 		"rich",
 		constant.FixtureLabelKey,
 		[]string{"reviewer"},
 	)
 	assert.NoError(t, f)
-	assert.NoError(t, s.Store.Store.SendPulse("rich", r.Callsign, "a pulse"))
-	result, g := s.Session.DeleteSession("rich", s.Session.DeleteHash("rich"))
+	assert.NoError(
+		t,
+		s.Store.Store.SendPulse(t.Context(), "rich", r.Callsign, "a pulse", nil),
+	)
+	result, g := s.Session.DeleteSession(
+		t.Context(),
+		"rich",
+		s.Session.DeleteHash(t.Context(), "rich"),
+	)
 	assert.NoError(t, g)
 	assert.Integer(t, 1, result.Events)
 	assert.Integer(t, 1, result.EventMetadata)
@@ -105,6 +124,7 @@ func TestDeleteClearsCallsignQueueWindow(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"husk",
 			r.Callsign,
 			constant.QueueTimeout,
@@ -113,10 +133,17 @@ func TestDeleteClearsCallsignQueueWindow(t *testing.T) {
 	)
 	assert.NoError(
 		t,
-		s.Store.Store.SendNotification("husk", r.Callsign, "Dale", "for husk"),
+		s.Store.Store.SendNotification(
+			t.Context(),
+			"husk",
+			r.Callsign,
+			"Dale",
+			"for husk",
+			nil,
+		),
 	)
 	s.Store.Advance(time.Minute)
-	result, e := s.Session.DeleteSession("husk", "")
+	result, e := s.Session.DeleteSession(t.Context(), "husk", "")
 	assert.NoError(t, e)
 	assert.Integer(t, 1, result.Queue)
 	assert.Integer(t, 1, result.Notifications)

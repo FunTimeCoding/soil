@@ -18,7 +18,7 @@ func (c *Client) Runners(
 		var page []*gitlab.Runner
 		var e error
 		options := &gitlab.ListRunnersOptions{
-			PerPage: constant.PerPage100,
+			PerPage: constant.PageLimit,
 			Page:    number,
 		}
 
@@ -34,7 +34,7 @@ func (c *Client) Runners(
 
 		result = append(result, page...)
 
-		if int64(len(page)) < constant.PerPage100 {
+		if int64(len(page)) < constant.PageLimit {
 			break
 		}
 

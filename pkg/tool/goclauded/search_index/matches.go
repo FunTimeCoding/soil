@@ -1,6 +1,7 @@
 package search_index
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -8,13 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/hit"
 )
 
-func (x *Index) matches(
+func (i *Index) matches(
+	x context.Context,
 	terms []string,
 	kinds []string,
 	limit int,
 ) ([]*conversation.Conversation, error) {
 	union, arguments := matched(terms, kinds)
-	rows, e := x.database.Query(
+	rows, e := i.database.QueryContext(
+		x,
 		fmt.Sprintf(
 			`WITH matched AS MATERIALIZED (%s),
 			complete AS (
@@ -50,7 +53,7 @@ func (x *Index) matches(
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []*conversation.Conversation
 	var current *conversation.Conversation
 

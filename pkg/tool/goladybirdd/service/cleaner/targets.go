@@ -1,6 +1,7 @@
 package cleaner
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/external/tab_tracker"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) targets(
+	x context.Context,
 	due []string,
 	profile map[string][]string,
 ) (map[string][]string, error) {
@@ -31,7 +33,7 @@ func (s *Service) targets(
 			continue
 		}
 
-		kept, e := s.whitelist.Kept(host)
+		kept, e := s.whitelist.Kept(x, host)
 
 		if e != nil {
 			return nil, e

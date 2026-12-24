@@ -1,7 +1,10 @@
 package store
 
-import "gorm.io/gorm"
+import (
+	"context"
+	"gorm.io/gorm"
+)
 
-func (s *Store) Database() *gorm.DB {
-	return s.database
+func (s *Store) Database(x context.Context) *gorm.DB {
+	return s.database.WithContext(x)
 }

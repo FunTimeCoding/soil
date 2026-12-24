@@ -13,6 +13,7 @@ func TestRecompletionMovesCompletionTime(t *testing.T) {
 	s := store_tester.New(t)
 	s.AddSession("session-1", "Ash", "Ash", "2026-09-01 10:00:00+00:00")
 	first, e := s.Store.UpsertCompletion(
+		t.Context(),
 		"session-1",
 		"Ash",
 		constant.Complete,
@@ -22,6 +23,7 @@ func TestRecompletionMovesCompletionTime(t *testing.T) {
 	assert.NoError(t, e)
 	s.Advance(time.Hour)
 	second, f := s.Store.UpsertCompletion(
+		t.Context(),
 		"session-1",
 		"Ash",
 		constant.Complete,
@@ -42,7 +44,7 @@ func TestCompletionWithoutStampTakesCreationTime(t *testing.T) {
 	s.AddSession("session-1", "Ash", "Ash", "2026-09-01 10:00:00+00:00")
 	assert.NoError(
 		t,
-		s.Store.Database().Exec(
+		s.Store.Database(t.Context()).Exec(
 			`INSERT INTO completion
 			(session_identifier, name, kind, topic, summary, sequence, create_time)
 			VALUES ('session-1', 'Ash', 'complete', 'search index', 'old', 1,

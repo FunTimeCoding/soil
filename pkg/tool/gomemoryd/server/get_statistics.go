@@ -9,13 +9,13 @@ func (s *Server) GetStatistics(
 	x context.Context,
 	_ server.GetStatisticsRequestObject,
 ) (server.GetStatisticsResponseObject, error) {
-	scopes, e := s.service.ScopeCounts()
+	scopes, e := s.service.ScopeCounts(x)
 
 	if e != nil {
 		return server.GetStatistics500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	tags, f := s.service.ListTags()
+	tags, f := s.service.ListTags(x)
 
 	if f != nil {
 		return server.GetStatistics500JSONResponse(*s.answer(x, f)), nil
@@ -33,7 +33,7 @@ func (s *Server) GetStatistics(
 		)
 	}
 
-	membership, g := s.service.TagMembership()
+	membership, g := s.service.TagMembership(x)
 
 	if g != nil {
 		return server.GetStatistics500JSONResponse(*s.answer(x, g)), nil

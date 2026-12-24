@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Store) SearchKeyword(
+	x context.Context,
 	query string,
 	limit int,
 	collection string,
@@ -55,13 +57,13 @@ func (s *Store) SearchKeyword(
 
 	sql = join.Empty(sql, " ORDER BY fm.bm25_score ASC LIMIT ?")
 	arguments = append(arguments, limit)
-	rows, e := s.database.Query(sql, arguments...)
+	rows, e := s.database.QueryContext(x, sql, arguments...)
 
 	if e != nil {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var u []result.Search
 
 	for rows.Next() {
@@ -82,7 +84,13 @@ func (s *Store) SearchKeyword(
 		}
 
 		r.VirtualPath = buildVirtualPath(r.Collection, r.Path)
-		r.Context = s.ResolveContext(r.Collection, r.Path)
+		description, g := s.ResolveContext(x, r.Collection, r.Path)
+
+		if g != nil {
+			return nil, g
+		}
+
+		r.Context = description
 		r.Score = math.Abs(bm25) / (1 + math.Abs(bm25))
 		r.Source = "full_text_search"
 		r.ChunkPosition = constant.NoChunkPosition

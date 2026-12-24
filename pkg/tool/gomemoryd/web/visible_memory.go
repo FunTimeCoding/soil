@@ -21,7 +21,7 @@ func (s *Server) visibleMemory(
 		return nil, false
 	}
 
-	v, f := s.service.MemoryView(identifier)
+	v, f := s.service.MemoryView(q.Context(), identifier)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

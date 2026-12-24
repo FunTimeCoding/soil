@@ -1,7 +1,10 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/raid/model/fight"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/raid/model/fight"
+)
 
-func (s *Service) Fights() []fight.Fight {
-	return s.store.Fights()
+func (s *Service) Fights(x context.Context) ([]fight.Fight, error) {
+	return s.store.Fights(x)
 }

@@ -2,7 +2,7 @@ package memory_page
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_summary"
 )
 
 func (p *Page) TokenStrip(
@@ -18,7 +18,7 @@ func (p *Page) TokenStrip(
 		fmt.Sprintf("description %d", statistic.Description),
 		fmt.Sprintf(
 			"heavier than %d%% of memories",
-			token_summary.BlockRank(summary, statistic.Block),
+			summary.BlockRank(statistic.Block),
 		),
 		reachText(p.view.Memory),
 	}

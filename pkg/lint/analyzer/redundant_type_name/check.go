@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/strings/camel"
+	"github.com/funtimecoding/soil/pkg/strings/snake"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 )
@@ -15,7 +15,7 @@ func Check(
 	results *output.Results,
 ) {
 	scope := p.Types.Scope()
-	identity := camel.FromSnake(p.Name)
+	identity := snake.Camel(p.Name)
 	var structs []*types.TypeName
 
 	for _, name := range scope.Names() {

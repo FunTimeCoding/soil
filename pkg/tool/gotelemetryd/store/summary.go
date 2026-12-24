@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/model/usage_event"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/types/summary_option"
@@ -8,7 +9,7 @@ import (
 	"time"
 )
 
-func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
+func (s *Store) Summary(x context.Context, o *summary_option.Option) ([]summary_row.Row, error) {
 	selectClause := "tool, COUNT(*) as count"
 	groupClause := "tool"
 
@@ -24,7 +25,7 @@ func (s *Store) Summary(o *summary_option.Option) ([]summary_row.Row, error) {
 		groupClause = "tool, outcome"
 	}
 
-	query := s.mapper.Model(usage_event.Stub()).
+	query := s.mapper.WithContext(x).Model(usage_event.Stub()).
 		Select(selectClause).
 		Group(groupClause).
 		Order("count DESC")

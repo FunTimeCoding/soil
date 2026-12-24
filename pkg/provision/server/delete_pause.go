@@ -10,7 +10,7 @@ func (s *Server) DeletePause(
 	x context.Context,
 	_ server.DeletePauseRequestObject,
 ) (server.DeletePauseResponseObject, error) {
-	if e := s.runner.Resume(); e != nil {
+	if e := s.runner.Resume(x); e != nil {
 		if unavailable.Is(e) {
 			return server.DeletePause503JSONResponse{Error: e.Error()}, nil
 		}

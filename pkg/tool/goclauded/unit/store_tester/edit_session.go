@@ -9,5 +9,5 @@ func (o *Tester) EditSession(
 	identifier string,
 	a *edit_session.Session,
 ) {
-	assert.NoError(o.t, o.Store.EditSession(identifier, a))
+	assert.NoError(o.t, o.Store.EditSession(o.t.Context(), identifier, a))
 }

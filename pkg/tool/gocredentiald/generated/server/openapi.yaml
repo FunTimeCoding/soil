@@ -68,7 +68,7 @@ components:
       - title
       - user
       - locator
-      - modified_at
+      - modify_time
       properties:
         identifier:
           type: string
@@ -80,7 +80,7 @@ components:
           type: string
         locator:
           type: string
-        modified_at:
+        modify_time:
           type: string
           format: date-time
     Password:

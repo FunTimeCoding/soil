@@ -28,7 +28,7 @@ func logoutCommand(
 				return
 			}
 
-			t.Line(constant.LoggedOut)
+			t.Line(constant.LogoutConfirmation)
 		},
 	}
 }

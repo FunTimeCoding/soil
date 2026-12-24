@@ -17,7 +17,7 @@ func EditForm(s *session.Session) gomponents.Node {
 				Text(constant.Alias, "Name", s.AliasValue()).
 				TextArea(constant.Description, "Description", s.Description).
 				Lines("3").
-				Beside(
+				Control(
 					html.A(
 						html.Href(Path(s.Identifier)),
 						gomponents.Text("Cancel"),

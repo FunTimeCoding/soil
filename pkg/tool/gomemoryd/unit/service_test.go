@@ -58,7 +58,7 @@ func TestServiceForgetMemory(t *testing.T) {
 	assert.Count(t, 1, o.Indexer.Deleted)
 	assert.String(t, "memory/1", o.Indexer.Deleted[0].Path)
 	assert.String(t, "memories", o.Indexer.Deleted[0].Collection)
-	active, e := o.Service().ListMemories("", "", "", true)
+	active, e := o.Service().ListMemories(t.Context(), "", "", "", true)
 	assert.NoError(t, e)
 	assert.Count(t, 0, active)
 }
@@ -94,7 +94,7 @@ func TestHiddenTagLeavesIndex(t *testing.T) {
 		o.Service().RemoveTags(t.Context(), m.Identifier, []string{"private"}),
 	)
 	assert.Count(t, 2, o.Indexer.Pushed)
-	hidden, e := o.Service().HiddenIdentifiers()
+	hidden, e := o.Service().HiddenIdentifiers(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, hidden)
 }
@@ -263,7 +263,7 @@ func TestServiceProfileScoped(t *testing.T) {
 		save_tester.Scoped("scoped entry", "alfa"),
 	)
 	assert.NoError(t, f)
-	parent, g := o.Service().GetMemory(2)
+	parent, g := o.Service().GetMemory(t.Context(), 2)
 	assert.NoError(t, g)
 	second := save_tester.Scoped("second shard", "alfa")
 	second.ParentIdentifier = &parent.Identifier
@@ -351,7 +351,7 @@ func TestServiceRenameRewritesCitations(t *testing.T) {
 	assert.NoError(t, e)
 	assert.Count(t, 1, rewritten)
 	assert.String(t, "citing", rewritten[0].Name)
-	reloaded, f := o.Service().GetMemory(citing.Identifier)
+	reloaded, f := o.Service().GetMemory(t.Context(), citing.Identifier)
 	assert.NoError(t, f)
 	assert.String(t, "See `memory://default/tempo` first.", reloaded.Content)
 }
@@ -368,7 +368,7 @@ func TestServiceRenameLeavesSimilarNames(t *testing.T) {
 	_, rewritten, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
 	assert.NoError(t, e)
 	assert.Count(t, 0, rewritten)
-	reloaded, f := o.Service().GetMemory(citing.Identifier)
+	reloaded, f := o.Service().GetMemory(t.Context(), citing.Identifier)
 	assert.NoError(t, f)
 	assert.String(
 		t,
@@ -388,7 +388,7 @@ func TestServiceRenameFollowsScope(t *testing.T) {
 	q := save_tester.Rename(m, "tempo")
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
 	assert.NoError(t, e)
-	reloaded, f := o.Service().GetMemory(citing.Identifier)
+	reloaded, f := o.Service().GetMemory(t.Context(), citing.Identifier)
 	assert.NoError(t, f)
 	assert.String(
 		t,
@@ -399,7 +399,7 @@ func TestServiceRenameFollowsScope(t *testing.T) {
 
 func TestServiceMissingMemoryIsNotFound(t *testing.T) {
 	o := service_tester.New(t)
-	_, e := o.Service().GetMemory(999)
+	_, e := o.Service().GetMemory(t.Context(), 999)
 	assert.String(t, "memory not found: 999", e.Error())
 	assert.True(t, not_found.Is(o.Service().ForgetMemory(t.Context(), 999, "")))
 }
@@ -411,7 +411,7 @@ func TestServiceRenameOntoExistingNameIsRefused(t *testing.T) {
 	q := save_tester.Rename(m, "tempo")
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
 	assert.True(t, conflict.Is(e))
-	reloaded, f := o.Service().GetMemory(m.Identifier)
+	reloaded, f := o.Service().GetMemory(t.Context(), m.Identifier)
 	assert.NoError(t, f)
 	assert.String(t, "pace", reloaded.Name)
 }
@@ -423,7 +423,7 @@ func TestServiceRenameVersionsRewrittenMemory(t *testing.T) {
 	q := save_tester.Rename(m, "tempo")
 	_, _, e := o.Service().UpdateMemory(t.Context(), m.Identifier, q)
 	assert.NoError(t, e)
-	history, f := o.Service().GetMemoryHistory(citing.Identifier)
+	history, f := o.Service().GetMemoryHistory(t.Context(), citing.Identifier)
 	assert.NoError(t, f)
 	last := history[len(history)-1]
 	assert.String(t, "rewritten", last.ChangeType)

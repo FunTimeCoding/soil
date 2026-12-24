@@ -13,16 +13,16 @@ func New(
 	webHost string,
 	alert face.StringAlias,
 	user face.StringAlias,
-	descriptionToName face.StringAlias,
+	nameAlias face.StringAlias,
 	parseDescription detail.Parser,
 ) *Alert {
 	return &Alert{
-		Team:              t,
-		User:              u,
-		WebHost:           webHost,
-		ShortAlert:        alert,
-		ShortUser:         user,
-		DescriptionToName: descriptionToName,
-		ParseDescription:  parseDescription,
+		Team:             t,
+		User:             u,
+		WebHost:          webHost,
+		ShortAlert:       alert,
+		ShortUser:        user,
+		NameAlias:        nameAlias,
+		ParseDescription: parseDescription,
 	}
 }

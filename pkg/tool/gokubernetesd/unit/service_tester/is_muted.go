@@ -7,7 +7,7 @@ func (t *Tester) IsMuted(
 	message string,
 	cluster string,
 ) bool {
-	result, e := t.Service().IsMuted(reason, message, cluster)
+	result, e := t.Service().IsMuted(t.t.Context(), reason, message, cluster)
 	errors.Panic(e)
 
 	return result

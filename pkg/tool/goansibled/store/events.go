@@ -1,9 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goansibled/external/ansible_event"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/ansible_event"
+)
 
-func (s *Store) Events(run uint) ([]*ansible_event.Event, error) {
-	lines, e := s.Lines(run)
+func (s *Store) Events(x context.Context, run uint) ([]*ansible_event.Event, error) {
+	lines, e := s.Lines(x, run)
 
 	if e != nil {
 		return nil, e

@@ -1,14 +1,18 @@
 package usage
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 func (s *Service) RecordRateLimits(
+	x context.Context,
 	fiveHourPercent int,
 	sevenDayPercent int,
 	fiveHourReset time.Time,
 	sevenDayReset time.Time,
 ) error {
-	latest, e := s.store.LatestRateSnapshot()
+	latest, e := s.store.LatestRateSnapshot(x)
 
 	if e != nil {
 		return e
@@ -20,13 +24,15 @@ func (s *Service) RecordRateLimits(
 		return nil
 	}
 
-	s.store.SaveRateSnapshot(
+	if f := s.store.SaveRateSnapshot(
+		x,
 		fiveHourPercent,
 		sevenDayPercent,
 		fiveHourReset,
 		sevenDayReset,
-	)
-	s.store.TrimRateSnapshots()
+	); f != nil {
+		return f
+	}
 
-	return nil
+	return s.store.TrimRateSnapshots(x)
 }

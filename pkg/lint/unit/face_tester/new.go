@@ -41,7 +41,7 @@ func New(t *testing.T) *Tester {
 			t.TempDir(),
 			warm_forest.New(),
 			directory,
-			face.Kind(),
+			index.WithKinds(face.Kind()),
 		),
 		model: model,
 		t:     t,

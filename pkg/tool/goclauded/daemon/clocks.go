@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/decision_queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/memory"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/roster"
@@ -23,14 +24,16 @@ func clocks(
 	u *usage.Service,
 	x *search.Service,
 	d *document.Service,
+	q *decision_queue.Service,
 	o *option.Option,
 	l *logger.Logger,
 	r face.Reporter,
 ) []face.Worker {
 	result := []face.Worker{
 		operation_clock.NewOnce(t.Warm, l, r),
-		operation_clock.NewOnce(x.CatchUpSearch, l, r),
+		operation_clock.NewOnce(x.Backfill, l, r),
 		operation_clock.New(d.Reconcile, l, r, constant.ReconcileInterval),
+		operation_clock.New(q.PulseInputs, l, r, constant.BatchInterval),
 		operation_clock.New(
 			v.RunTimeoutSweep,
 			l,

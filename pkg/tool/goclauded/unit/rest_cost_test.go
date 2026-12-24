@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -31,7 +30,7 @@ func TestCostCarriesItsWindowAndFlagsUnknownModel(t *testing.T) {
 	)
 	days := 2
 	r, e := s.RESTClient().GetCostWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetCostParams{Days: &days},
 	)
 	assert.NoError(t, e)
@@ -69,10 +68,7 @@ func TestSessionDetailFlagsUnknownModel(t *testing.T) {
 	)
 	s.Restart()
 	s.Tick()
-	r, e := s.RESTClient().GetSessionDetailWithResponse(
-		context.Background(),
-		"echo",
-	)
+	r, e := s.RESTClient().GetSessionDetailWithResponse(t.Context(), "echo")
 	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
 	assert.FatalNotNil(t, r.JSON200.Usage)
@@ -91,7 +87,7 @@ func TestEmptyCostStillCarriesItsWindow(t *testing.T) {
 	s := base.New(t)
 	days := 3
 	r, e := s.RESTClient().GetCostWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetCostParams{Days: &days},
 	)
 	assert.NoError(t, e)

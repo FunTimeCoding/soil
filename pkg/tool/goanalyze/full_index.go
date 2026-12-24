@@ -21,7 +21,7 @@ func fullIndex(
 	reached := loadReached(root, snapshot.Graph().Tags, loaded, notice)
 
 	return loaded,
-		face.NewWithIndex(snapshot, loaded),
+		face.New(loaded, face.WithIndex(snapshot)),
 		unclosed_resource.NewSummaries(
 			slices.Concat(loaded, reached),
 			index.Externals[*fact.Summary](snapshot, unclosed_resource.Kind())...,

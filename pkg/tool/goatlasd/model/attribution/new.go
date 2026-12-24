@@ -7,9 +7,9 @@ import (
 
 func New(
 	p *host.Host,
-	seenAt time.Time,
+	observeTime time.Time,
 ) *Attribution {
-	result := &Attribution{SeenAt: seenAt}
+	result := &Attribution{ObserveTime: observeTime}
 
 	if p == nil {
 		return result

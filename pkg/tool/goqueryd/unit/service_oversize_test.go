@@ -28,7 +28,8 @@ func TestOversizeChunkCarriesLinesBytesAndTokens(t *testing.T) {
 }
 
 func TestOversizeListsChunkOverEmbedderAlone(t *testing.T) {
-	r := oversize_tester.New(t).ReportWithin("", math.MaxInt, 8)
+	r := oversize_tester.New(t, oversize_tester.WithLimits(math.MaxInt, 8)).
+		Report("")
 	assert.Integer(t, 8, r.EmbedTokenLimit)
 	assert.Count(t, 1, r.Files)
 	assert.String(t, "bravo.md", r.Files[0].Path)

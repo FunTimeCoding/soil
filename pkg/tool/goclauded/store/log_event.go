@@ -1,18 +1,27 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+	"gorm.io/gorm"
+)
 
 func (s *Store) LogEvent(
+	x context.Context,
 	sessionIdentifier string,
 	kind string,
 	actor string,
 	metadata map[string]string,
 ) error {
-	record := event.New(sessionIdentifier, kind, actor)
+	return s.database.WithContext(x).Transaction(
+		func(t *gorm.DB) error {
+			record := event.New(sessionIdentifier, kind, actor)
 
-	if e := s.database.Create(record).Error; e != nil {
-		return e
-	}
+			if e := t.Create(record).Error; e != nil {
+				return e
+			}
 
-	return s.SetEventMetadata(record.Identifier, metadata)
+			return writeEventMetadata(t, record.Identifier, metadata)
+		},
+	)
 }

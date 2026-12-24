@@ -1,5 +1,7 @@
 package service
 
-func (s *Service) CreateRaid(filenames []string) uint {
-	return s.store.CreateRaid(filenames)
+import "context"
+
+func (s *Service) CreateRaid(x context.Context, filenames []string) (uint, error) {
+	return s.store.CreateRaid(x, filenames)
 }

@@ -17,9 +17,9 @@ func TestSubscriptionsNeedGoclauded(t *testing.T) {
 	assert.NoError(t, e)
 	_, _, f := s.Subscribe(t.Context(), p, "kilo", "", "")
 	assert.True(t, not_configured.Is(f))
-	_, g := s.Unsubscribe("kilo", "alfa")
+	_, g := s.Unsubscribe(t.Context(), "kilo", "alfa")
 	assert.True(t, not_configured.Is(g))
-	_, h := s.Subscriptions("kilo")
+	_, h := s.Subscriptions(t.Context(), "kilo")
 	assert.True(t, not_configured.Is(h))
 }
 

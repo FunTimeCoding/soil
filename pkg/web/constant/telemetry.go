@@ -19,4 +19,5 @@ const (
 	TelemetryBodySize     = "http.request.body.size"
 	TelemetryBody         = "http.request.body"
 	TelemetryHeaderPrefix = "http.request.header"
+	TelemetryRedacted     = "redacted"
 )

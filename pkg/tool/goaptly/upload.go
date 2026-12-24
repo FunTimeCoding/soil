@@ -53,9 +53,7 @@ func upload(
 			name := filepath.Base(arguments[0])
 			directory := strings.TrimSuffix(name, filepath.Ext(name))
 			t.EmitDone(c.Upload(o.Context(), directory, arguments[0]))
-			t.EmitDone(
-				c.AddToRepository(o.Context(), repository, directory, force),
-			)
+			t.EmitDone(c.Add(o.Context(), repository, directory, force))
 		},
 	}
 	result.Flags().String(

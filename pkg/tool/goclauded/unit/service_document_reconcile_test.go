@@ -14,7 +14,12 @@ func TestReconcileCountsPushedSummary(t *testing.T) {
 	s.Store.EditAlias("session-1", "ash-night")
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"session-1",
+			"Ash",
+			"indexed the corpus",
+		),
 	)
 	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Float(
@@ -34,7 +39,7 @@ func TestReconcileCountsPushedSummary(t *testing.T) {
 		1,
 		metric_tester.New(t).Sample(
 			s.Registry,
-			"goclauded_indexed_documents",
+			constant.DocumentCountMetric,
 			map[string]string{constant.Collection: constant.SummaryCollection},
 		),
 	)
@@ -46,12 +51,17 @@ func TestReconcileRepushesSummaryWhoseMetadataChanged(t *testing.T) {
 	s.Store.EditAlias("session-1", "ash-night")
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"session-1",
+			"Ash",
+			"indexed the corpus",
+		),
 	)
 	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.NoError(
 		t,
-		s.Store.Store.Database().Exec(
+		s.Store.Store.Database(t.Context()).Exec(
 			`UPDATE session SET start_time = '2026-09-02 10:00:00+00:00'
 			WHERE identifier = 'session-1'`,
 		).Error,
@@ -66,7 +76,12 @@ func TestReconcileLeavesCurrentSummaryAlone(t *testing.T) {
 	s.Store.EditAlias("session-1", "ash-night")
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"session-1",
+			"Ash",
+			"indexed the corpus",
+		),
 	)
 	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
@@ -88,7 +103,7 @@ func TestReconcileLeavesCurrentSummaryAlone(t *testing.T) {
 		1,
 		metric_tester.New(t).Sample(
 			s.Registry,
-			"goclauded_indexed_documents",
+			constant.DocumentCountMetric,
 			map[string]string{constant.Collection: constant.SummaryCollection},
 		),
 	)

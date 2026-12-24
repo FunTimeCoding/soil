@@ -10,5 +10,5 @@ func pauseAnswer(p *pause.Pause) *server.Pause {
 		return nil
 	}
 
-	return &server.Pause{Reason: p.Reason, Since: p.CreatedAt, Until: p.End}
+	return &server.Pause{Reason: p.Reason, Start: p.Start, End: p.End}
 }

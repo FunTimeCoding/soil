@@ -21,7 +21,7 @@ func (s *Server) GetSessionsSearch(
 		limit = *r.Params.Limit
 	}
 
-	found, e := s.search.SearchConversations(r.Params.Query, kinds, limit)
+	found, e := s.search.SearchConversations(x, r.Params.Query, kinds, limit)
 
 	if e != nil {
 		return server.GetSessionsSearch500JSONResponse(*s.answer(x, e)), nil

@@ -45,7 +45,9 @@ func raidTable(rows []record.PlayerRaid) gomponents.Node {
 				html.Td(
 					gomponents.Text(component.PerMinute(r.DeadCount, minutes)),
 				),
-				html.Td(gomponents.Text(fmt.Sprintf("%.0f", r.DistToCom))),
+				html.Td(
+					gomponents.Text(fmt.Sprintf("%.0f", r.CommanderDistance)),
+				),
 			),
 		)
 	}

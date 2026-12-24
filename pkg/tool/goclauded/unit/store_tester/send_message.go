@@ -6,11 +6,17 @@ import (
 )
 
 func (o *Tester) SendMessage(
-	fromName string,
-	toName string,
+	sender string,
+	recipient string,
 	body string,
 ) *message.Message {
-	result, e := o.Store.SendMessage(fromName, toName, body)
+	result, e := o.Store.SendMessage(
+		o.t.Context(),
+		sender,
+		recipient,
+		body,
+		nil,
+	)
 	assert.NoError(o.t, e)
 
 	return result

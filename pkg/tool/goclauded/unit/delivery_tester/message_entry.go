@@ -8,7 +8,7 @@ import (
 )
 
 func MessageEntry(m *message.Message) *queue.Entry {
-	result := Entry(constant.QueueMessage, join.Empty(m.FromName, ": ", m.Body))
+	result := Entry(constant.QueueMessage, join.Empty(m.Sender, ": ", m.Body))
 	result.MessageIdentifier = new(m.Identifier)
 
 	return result

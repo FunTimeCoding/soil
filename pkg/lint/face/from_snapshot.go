@@ -10,7 +10,7 @@ func FromSnapshot(
 	snapshot *index.Snapshot,
 	loaded []*packages.Package,
 ) *Set {
-	result := NewWithIndex(snapshot, loaded)
+	result := New(loaded, WithIndex(snapshot))
 	live := make(map[string]bool, len(loaded))
 
 	for _, p := range loaded {

@@ -4,9 +4,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/metric/metric_tester"
 	"github.com/funtimecoding/soil/pkg/provision/constant"
+	"github.com/funtimecoding/soil/pkg/provision/metric/success_collector"
 	"github.com/funtimecoding/soil/pkg/provision/migrate"
 	"github.com/funtimecoding/soil/pkg/provision/store"
-	"github.com/funtimecoding/soil/pkg/provision/success_collector"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
 	"github.com/prometheus/client_golang/prometheus"
@@ -31,17 +31,18 @@ func TestSuccessCollectorReadsLoopScopes(t *testing.T) {
 		r := s.NewRun()
 		r.Scope = scope
 		r.Status = outcomes[i]
-		r.CreatedAt = done
-		s.Create(r)
+		r.CreateTime = done
+		assert.NoError(t, s.Create(t.Context(), r))
 	}
 
-	r := prometheus.NewRegistry()
-	r.MustRegister(
-		success_collector.New(
-			s,
-			func() []string { return []string{"alfa.yaml", "bravo.yaml"} },
-		),
+	c := success_collector.New(
+		s,
+		func() []string { return []string{"alfa.yaml", "bravo.yaml"} },
 	)
+	c.Start(t.Context())
+	t.Cleanup(c.Close)
+	r := prometheus.NewRegistry()
+	r.MustRegister(c)
 	o := metric_tester.New(t)
 	name := constant.LastSuccessMetric
 	assert.Float(
@@ -74,14 +75,14 @@ func TestRecentKeepsOnlyGivenStatus(t *testing.T) {
 	} {
 		r := s.NewRun()
 		r.Status = status
-		s.Create(r)
+		assert.NoError(t, s.Create(t.Context(), r))
 	}
 
-	failed, e := s.Recent(10, constant.StoreStatusError)
+	failed, e := s.Recent(t.Context(), 10, constant.StoreStatusError)
 	assert.NoError(t, e)
 	assert.Count(t, 1, failed)
 	assert.String(t, "error", failed[0].Status)
-	every, f := s.Recent(10, "")
+	every, f := s.Recent(t.Context(), 10, "")
 	assert.NoError(t, f)
 	assert.Count(t, 3, every)
 }

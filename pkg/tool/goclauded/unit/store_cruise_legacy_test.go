@@ -13,11 +13,11 @@ func TestLegacyCruiseColumnsAreDropped(t *testing.T) {
 	s := store_tester.New(t, store_tester.WithFile(path))
 	assert.NoError(
 		t,
-		s.Store.Database().Exec("DROP TABLE cruise_setting").Error,
+		s.Store.Database(t.Context()).Exec("DROP TABLE cruise_setting").Error,
 	)
 	assert.NoError(
 		t,
-		s.Store.Database().Exec(
+		s.Store.Database(t.Context()).Exec(
 			`CREATE TABLE cruise_setting (
 				identifier INTEGER PRIMARY KEY AUTOINCREMENT,
 				session_identifier TEXT UNIQUE,
@@ -32,9 +32,9 @@ func TestLegacyCruiseColumnsAreDropped(t *testing.T) {
 	reopened := store_tester.New(t, store_tester.WithFile(path))
 	assert.NoError(
 		t,
-		reopened.Store.SetCruise("session-1", new(10*time.Minute)),
+		reopened.Store.SetCruise(t.Context(), "session-1", new(10*time.Minute)),
 	)
-	setting, e := reopened.Store.CruiseSetting("session-1")
+	setting, e := reopened.Store.CruiseSetting(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.Duration(t, 10*time.Minute, *setting.Grace)
 }

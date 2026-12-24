@@ -6,7 +6,7 @@ func (l *Locator) SetInteger64(
 	k string,
 	v int64,
 ) *Locator {
-	l.value.Set(k, integers64.ToString(v))
+	l.value.Set(k, integers64.Format(v))
 
 	return l
 }

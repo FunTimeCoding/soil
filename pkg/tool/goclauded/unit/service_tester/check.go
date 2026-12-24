@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) Check(sessionIdentifier string) *check_result.Result {
-	result, e := o.Message.Check(sessionIdentifier)
+	result, e := o.Message.Check(o.t.Context(), sessionIdentifier)
 	assert.NoError(o.t, e)
 
 	return result

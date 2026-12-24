@@ -19,7 +19,7 @@ func rebuildStale(
 ) {
 	for _, b := range installed.Outdated(
 		x,
-		system.FindDirectoryUp(directory, gitConstant.Directory),
+		system.MarkerDirectory(directory, gitConstant.Directory),
 	) {
 		console.Format("Rebuild %s in %s\n", b.Name, b.Directory)
 		mainPath := build.GuessMainPath(b.Directory, b.Name)

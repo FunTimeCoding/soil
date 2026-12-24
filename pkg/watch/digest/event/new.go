@@ -8,5 +8,5 @@ func New(
 	line string,
 	at time.Time,
 ) *Event {
-	return &Event{Noun: noun, Author: author, Line: line, At: at}
+	return &Event{Noun: noun, Author: author, Line: line, Time: at}
 }

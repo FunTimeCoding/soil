@@ -1,6 +1,7 @@
 package service_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/provision/store"
@@ -15,7 +16,10 @@ func (o *Tester) LegacyRun(output string) uint {
 	defer relational.CloseMapper(d)
 	r := run.Stub()
 	r.Output = output
-	store.New(d, constant.RunsTable).Create(r)
+	assert.NoError(
+		o.t,
+		store.New(d, constant.RunsTable).Create(o.t.Context(), r),
+	)
 
 	return r.Identifier
 }

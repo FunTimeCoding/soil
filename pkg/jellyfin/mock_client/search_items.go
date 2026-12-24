@@ -11,7 +11,7 @@ func (c *Client) SearchItems(
 	term string,
 	types []string,
 	page int,
-	perPage int,
+	pageSize int,
 ) ([]*item.Item, int, error) {
 	if c.Failure != nil {
 		return nil, 0, c.Failure
@@ -40,17 +40,17 @@ func (c *Client) SearchItems(
 		page = 1
 	}
 
-	if perPage < 1 {
-		perPage = 25
+	if pageSize < 1 {
+		pageSize = 25
 	}
 
-	start := (page - 1) * perPage
+	start := (page - 1) * pageSize
 
 	if start >= total {
 		return nil, total, nil
 	}
 
-	end := min(start+perPage, total)
+	end := min(start+pageSize, total)
 
 	return matched[start:end], total, nil
 }

@@ -1,11 +1,14 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/errors/validation"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+)
 
-func (s *Service) Click(label string) error {
+func (s *Service) Click(x context.Context, label string) error {
 	if !s.labels[label] {
 		return validation.New("unknown label: %s", label)
 	}
 
-	return s.store.Create(label)
+	return s.store.Create(x, label)
 }

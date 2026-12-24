@@ -44,20 +44,20 @@ func TestUnknownStateIsNeverWoken(t *testing.T) {
 func TestIdleSessionInsideGraceIsNotWoken(t *testing.T) {
 	now := time.Now()
 	r := cruise_tester.Settled(now)
-	r.IdleSince = now.Add(-29 * time.Minute)
+	r.IdleStartTime = now.Add(-29 * time.Minute)
 	assert.False(t, r.Wakes(now))
 }
 
 func TestIdleSessionAtGraceIsWoken(t *testing.T) {
 	now := time.Now()
 	r := cruise_tester.Settled(now)
-	r.IdleSince = now.Add(-30 * time.Minute)
+	r.IdleStartTime = now.Add(-30 * time.Minute)
 	assert.True(t, r.Wakes(now))
 }
 
 func TestIdleSessionPastWakeWindowIsNotWoken(t *testing.T) {
 	now := time.Now()
 	r := cruise_tester.Settled(now)
-	r.IdleSince = now.Add(-constant.WakeWindow)
+	r.IdleStartTime = now.Add(-constant.WakeWindow)
 	assert.False(t, r.Wakes(now))
 }

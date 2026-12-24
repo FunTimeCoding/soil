@@ -15,10 +15,10 @@ func requestedState(
 		return bandConstant.PowerRunning, nil
 	case constant.OperationShutdown:
 		if force {
-			return bandConstant.PowerOffSoft, nil
+			return bandConstant.PowerStop, nil
 		}
 
-		return bandConstant.PowerOffSoftGraceful, nil
+		return bandConstant.PowerStopGraceful, nil
 	case constant.OperationReboot:
 		if force {
 			return bandConstant.PowerCycle, nil

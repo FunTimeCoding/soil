@@ -1,14 +1,20 @@
 package roster
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/finding"
 	"sort"
 )
 
-func (s *Service) migrationFindings() []*finding.Finding {
-	unkeyed := s.store.CountUnkeyedRows()
+func (s *Service) migrationFindings(x context.Context) ([]*finding.Finding, error) {
+	unkeyed, e := s.store.CountUnkeyedRows(x)
+
+	if e != nil {
+		return nil, e
+	}
+
 	tables := make([]string, 0, len(unkeyed))
 
 	for table := range unkeyed {
@@ -37,5 +43,5 @@ func (s *Service) migrationFindings() []*finding.Finding {
 		)
 	}
 
-	return result
+	return result, nil
 }

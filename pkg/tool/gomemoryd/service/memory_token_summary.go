@@ -4,7 +4,8 @@ import (
 	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/memory_text"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_spread"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_summary"
 	"slices"
 )
 
@@ -16,7 +17,7 @@ func (s *Service) MemoryTokenSummary(
 		return nil, f
 	}
 
-	memories, e := s.ListFullMemories("", scope)
+	memories, e := s.ListFullMemories(x, "", scope)
 
 	if e != nil {
 		return nil, fmt.Errorf("load memories: %w", e)
@@ -65,8 +66,8 @@ func (s *Service) MemoryTokenSummary(
 
 	return token_summary.New(
 		statistic,
-		token_summary.NewSpread(blocks),
-		token_summary.NewSpread(descriptions),
+		token_spread.New(blocks),
+		token_spread.New(descriptions),
 		withheld,
 	), nil
 }

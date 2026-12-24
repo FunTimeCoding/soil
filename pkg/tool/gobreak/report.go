@@ -22,7 +22,7 @@ func Report(
 			missed++
 		}
 
-		if r.Status == constant.StatusTimedOut {
+		if r.Status == constant.StatusTimeout {
 			timed++
 		}
 	}
@@ -42,7 +42,7 @@ func Report(
 	writer.Print(w, constant.Summary, len(results), len(results)-missed)
 
 	if timed > 0 {
-		writer.Print(w, constant.TimedOutSummary, timed)
+		writer.Print(w, constant.TimeoutSummary, timed)
 	}
 
 	return missed

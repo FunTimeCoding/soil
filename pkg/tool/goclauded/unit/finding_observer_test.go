@@ -21,7 +21,7 @@ func TestFindingObserverPublishesEveryKind(t *testing.T) {
 	g := finding_observer.New(
 		s.Roster.Findings,
 		constant.FindingInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -40,6 +40,7 @@ func TestFindingObserverCountsItemsNotFindings(t *testing.T) {
 		assert.NoError(
 			t,
 			s.Store.Store.PushQueue(
+				t.Context(),
 				"",
 				"Nobody",
 				constant.QueueTimeout,
@@ -52,7 +53,7 @@ func TestFindingObserverCountsItemsNotFindings(t *testing.T) {
 	g := finding_observer.New(
 		s.Roster.Findings,
 		constant.FindingInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -66,6 +67,7 @@ func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"",
 			"Nobody",
 			constant.QueueTimeout,
@@ -76,7 +78,7 @@ func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 	g := finding_observer.New(
 		s.Roster.Findings,
 		constant.FindingInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -85,7 +87,12 @@ func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 	assert.Float(t, 1, finding_tester.Findings(t, r, constant.UnownedQueue))
 	assert.NoError(
 		t,
-		s.Store.Store.DeletePendingQueue("", "Nobody", constant.QueueTimeout),
+		s.Store.Store.DeletePendingQueue(
+			t.Context(),
+			"",
+			"Nobody",
+			constant.QueueTimeout,
+		),
 	)
 	g.Poll(t.Context())
 	assert.Float(t, 0, finding_tester.Findings(t, r, constant.UnownedQueue))
@@ -94,11 +101,11 @@ func TestFindingObserverResetsWhenFindingResolves(t *testing.T) {
 func TestFindingObserverReportsFailedPoll(t *testing.T) {
 	m := memory.New()
 	g := finding_observer.New(
-		func() ([]*finding.Finding, error) {
+		func(context.Context) ([]*finding.Finding, error) {
 			return nil, errors.New("findings refused")
 		},
 		constant.FindingInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		m,
 	)
 	defer g.Close()

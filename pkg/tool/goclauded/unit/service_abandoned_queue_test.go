@@ -15,13 +15,17 @@ func TestSweepDropsPendingEntryOfSessionClosedPastWeek(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"session-1",
 			r.Callsign,
 			constant.QueueMessage,
 			"stale",
 		),
 	)
-	assert.NoError(t, s.Store.Store.MarkClosed("session-1", "exit"))
+	assert.NoError(
+		t,
+		s.Store.Store.MarkClosed(t.Context(), "session-1", "exit"),
+	)
 	s.Store.Advance(8 * 24 * time.Hour)
 	s.Roster.RunTimeoutSweep(t.Context())
 	assert.Integer(t, 0, s.Store.PendingQueue("session-1", "stale"))
@@ -34,13 +38,17 @@ func TestSweepKeepsPendingEntryOfSessionClosedWithinWeek(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"session-1",
 			r.Callsign,
 			constant.QueueMessage,
 			"recent",
 		),
 	)
-	assert.NoError(t, s.Store.Store.MarkClosed("session-1", "exit"))
+	assert.NoError(
+		t,
+		s.Store.Store.MarkClosed(t.Context(), "session-1", "exit"),
+	)
 	s.Store.Advance(6 * 24 * time.Hour)
 	s.Roster.RunTimeoutSweep(t.Context())
 	assert.Integer(t, 1, s.Store.PendingQueue("session-1", "recent"))
@@ -53,6 +61,7 @@ func TestSweepDropsPendingEntryOfSessionReleasedAndUnseenPastWeek(t *testing.T) 
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"session-1",
 			r.Callsign,
 			constant.QueueMessage,
@@ -70,6 +79,7 @@ func TestSweepDropsPendingEntryOfDeletedSession(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"session-gone",
 			"Ghost",
 			constant.QueueMessage,

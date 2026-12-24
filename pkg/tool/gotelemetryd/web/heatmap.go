@@ -30,7 +30,7 @@ func (s *Server) heatmap(
 	o := summary_option.New()
 	o.Span = windowSpan(window)
 	o.Dimension = dimension
-	rows, e := s.service.Summary(o)
+	rows, e := s.service.Summary(r.Context(), o)
 	errors.Panic(e)
 	s.view.RenderPage(
 		w,

@@ -42,7 +42,7 @@ func notFound(
 		constant.HintFormat,
 		result,
 		fmt.Sprintf(
-			constant.FirstLineAt,
+			constant.FirstLinePresent,
 			strings.Join(lines, constant.LineSeparator),
 		),
 	)

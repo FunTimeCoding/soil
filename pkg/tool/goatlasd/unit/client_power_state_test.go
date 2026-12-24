@@ -29,7 +29,7 @@ func TestClientAnnouncesAndReadsPowerState(t *testing.T) {
 	assert.Count(t, 1, held)
 	assert.String(t, "delta", held[0].HostName)
 	assert.String(t, "asleep", held[0].State)
-	assert.True(t, held[0].Since.Equal(constant.FixturePowerStateStart))
+	assert.True(t, held[0].StartTime.Equal(constant.FixturePowerStateStart))
 }
 
 func TestClientReadsPowerStateRefusalsByClass(t *testing.T) {

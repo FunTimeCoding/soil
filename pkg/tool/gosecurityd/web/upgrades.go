@@ -29,7 +29,7 @@ func (s *Server) upgrades(
 		return
 	}
 
-	u, g := s.system.Upgrades(selected, release, kernel)
+	u, g := s.system.Upgrades(r.Context(), selected, release, kernel)
 
 	if g != nil {
 		s.view.Answer(w, r, s.reporter, g)
@@ -37,7 +37,7 @@ func (s *Server) upgrades(
 		return
 	}
 
-	c, h := s.system.Facets(selected)
+	c, h := s.system.Facets(r.Context(), selected)
 
 	if h != nil {
 		s.view.Answer(w, r, s.reporter, h)

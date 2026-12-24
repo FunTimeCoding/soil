@@ -8,12 +8,15 @@ import (
 
 func TestPasskeyChallengeTakenOnce(t *testing.T) {
 	b := base.New(t)
-	session, e := b.Service().CreateLoginSession("query")
+	session, e := b.Service().CreateLoginSession(t.Context(), "query")
 	assert.NoError(t, e)
-	assert.NoError(t, b.Store().SetPasskeyChallenge(session, "challenge"))
-	first, f := b.Store().TakePasskeyChallenge(session)
+	assert.NoError(
+		t,
+		b.Store().SetPasskeyChallenge(t.Context(), session, "challenge"),
+	)
+	first, f := b.Store().TakePasskeyChallenge(t.Context(), session)
 	assert.NoError(t, f)
-	again, g := b.Store().TakePasskeyChallenge(session)
+	again, g := b.Store().TakePasskeyChallenge(t.Context(), session)
 	assert.NoError(t, g)
 	assert.String(t, "challenge", first)
 	assert.String(t, "", again)
@@ -21,22 +24,31 @@ func TestPasskeyChallengeTakenOnce(t *testing.T) {
 
 func TestPasskeyChallengeTakeLeavesOtherSession(t *testing.T) {
 	b := base.New(t)
-	taken, e := b.Service().CreateLoginSession("taken")
+	taken, e := b.Service().CreateLoginSession(t.Context(), "taken")
 	assert.NoError(t, e)
-	kept, f := b.Service().CreateLoginSession("kept")
+	kept, f := b.Service().CreateLoginSession(t.Context(), "kept")
 	assert.NoError(t, f)
-	assert.NoError(t, b.Store().SetPasskeyChallenge(taken, "first"))
-	assert.NoError(t, b.Store().SetPasskeyChallenge(kept, "second"))
-	first, g := b.Store().TakePasskeyChallenge(taken)
+	assert.NoError(
+		t,
+		b.Store().SetPasskeyChallenge(t.Context(), taken, "first"),
+	)
+	assert.NoError(
+		t,
+		b.Store().SetPasskeyChallenge(t.Context(), kept, "second"),
+	)
+	first, g := b.Store().TakePasskeyChallenge(t.Context(), taken)
 	assert.NoError(t, g)
-	second, h := b.Store().TakePasskeyChallenge(kept)
+	second, h := b.Store().TakePasskeyChallenge(t.Context(), kept)
 	assert.NoError(t, h)
 	assert.String(t, "first", first)
 	assert.String(t, "second", second)
 }
 
 func TestPasskeyChallengeUnknownSessionEmpty(t *testing.T) {
-	result, e := base.New(t).Store().TakePasskeyChallenge("missing")
+	result, e := base.New(t).Store().TakePasskeyChallenge(
+		t.Context(),
+		"missing",
+	)
 	assert.NoError(t, e)
 	assert.String(t, "", result)
 }

@@ -7,7 +7,7 @@ import (
 
 func (o *Tester) KindFindings(kind string) []*finding.Finding {
 	o.t.Helper()
-	all, e := o.Roster.Findings()
+	all, e := o.Roster.Findings(o.t.Context())
 	assert.NoError(o.t, e)
 	var result []*finding.Finding
 

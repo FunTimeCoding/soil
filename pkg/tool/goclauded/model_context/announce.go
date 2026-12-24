@@ -43,6 +43,7 @@ func (s *Server) announce(
 	}
 
 	if f := s.roster.Announce(
+		x,
 		c.SessionIdentifier,
 		c.Callsign,
 		topic,

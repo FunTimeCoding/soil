@@ -17,6 +17,6 @@ type Report struct {
 	LastOnline              map[string]string `json:"lastOnline"`
 	IsAdmin                 bool              `json:"isAdmin"`
 	IsBoosting              bool              `json:"isBoosting"`
-	IsTimedOut              bool              `json:"isTimedOut"`
+	TimeLimitReached        bool              `json:"isTimedOut"`
 	IsPending               bool              `json:"isPending"`
 }

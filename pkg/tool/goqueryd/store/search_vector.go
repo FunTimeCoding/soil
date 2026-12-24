@@ -1,19 +1,25 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
 	"sort"
 )
 
 func (s *Store) SearchVector(
+	x context.Context,
 	query string,
 	queryVector []float32,
 	limit int,
 	collection string,
 	full bool,
 	metadata map[string]string,
-) []result.Search {
-	candidates := s.allEmbeddings(collection, dropSourceType(metadata))
+) ([]result.Search, error) {
+	candidates, e := s.allEmbeddings(x, collection, dropSourceType(metadata))
+
+	if e != nil {
+		return nil, e
+	}
 
 	for i := range candidates {
 		candidates[i].Distance = cosineDistance(
@@ -37,6 +43,12 @@ func (s *Store) SearchVector(
 		}
 
 		seen[c.FilePath] = true
+		description, f := s.ResolveContext(x, c.Collection, c.Path)
+
+		if f != nil {
+			return nil, f
+		}
+
 		r := result.Search{
 			VirtualPath:   buildVirtualPath(c.Collection, c.Path),
 			FilePath:      c.FilePath,
@@ -46,7 +58,7 @@ func (s *Store) SearchVector(
 			Hash:          c.Hash,
 			Score:         1 - c.Distance,
 			Source:        "vec",
-			Context:       s.ResolveContext(c.Collection, c.Path),
+			Context:       description,
 			ChunkPosition: c.Position,
 		}
 		snippet, line := ExtractSnippet(c.Body, query, r.ChunkPosition)
@@ -64,5 +76,5 @@ func (s *Store) SearchVector(
 		}
 	}
 
-	return u
+	return u, nil
 }

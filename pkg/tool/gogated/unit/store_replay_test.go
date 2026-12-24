@@ -108,7 +108,7 @@ func TestCleanExpiredUsedChallengesKeepsFresh(t *testing.T) {
 			time.Now().Add(time.Hour),
 		),
 	)
-	assert.NoError(t, s.CleanExpiredUsedChallenges())
+	assert.NoError(t, s.CleanExpiredUsedChallenges(t.Context()))
 	var rows []used_challenge.UsedChallenge
 	assert.NoError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)
@@ -136,7 +136,7 @@ func TestCleanExpiredUsedNoncesKeepsFresh(t *testing.T) {
 			time.Now().Add(time.Hour),
 		),
 	)
-	assert.NoError(t, s.CleanExpiredUsedNonces())
+	assert.NoError(t, s.CleanExpiredUsedNonces(t.Context()))
 	var rows []used_nonce.UsedNonce
 	assert.NoError(t, b.Database().Find(&rows).Error)
 	assert.Count(t, 1, rows)

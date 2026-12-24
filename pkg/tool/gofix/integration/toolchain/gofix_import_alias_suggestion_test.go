@@ -13,7 +13,7 @@ import (
 
 func TestImportAliasSuggestion(t *testing.T) {
 	directory := module_tester.New(t).ImportAliasSuggestion()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunImportAliasFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"StandardLibraryKeepsThePlainName",
@@ -54,7 +54,7 @@ func TestImportAliasSuggestion(t *testing.T) {
 
 func TestOtherCollisionsStayUntouchedAndSilentByDefault(t *testing.T) {
 	directory := module_tester.New(t).ImportAliasSuggestion()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunConstantAliasFix([]string{"./..."}, directory, false, r)
 	assert.String(
 		t,

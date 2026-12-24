@@ -26,7 +26,7 @@ func TestStreamRecordsEachMessage(t *testing.T) {
 		),
 	)
 	assert.Count(t, 0, s.Service().CaptureStream(context.Background()))
-	v, e := s.Service().Status()
+	v, e := s.Service().Status(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 2, v.Events)
 }

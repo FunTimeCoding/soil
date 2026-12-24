@@ -1,6 +1,7 @@
 package apply_runner
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/classify"
 	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
@@ -8,6 +9,7 @@ import (
 )
 
 func (r *Runner) failInventory(
+	x context.Context,
 	e error,
 	triggerSource string,
 	head string,
@@ -22,7 +24,10 @@ func (r *Runner) failInventory(
 	record.Status = provisionConstant.StoreStatusError
 	record.GitHead = head
 	record.ErrorOutput = e.Error()
-	r.store.Create(record)
+
+	if f := r.store.Create(x, record); f != nil && classify.Reportable(f) {
+		r.reporter.CaptureException(f)
+	}
 
 	return []*run.Run{record}
 }

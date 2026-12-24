@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/login_session"
@@ -9,10 +10,11 @@ import (
 )
 
 func (s *Store) GetLoginSession(
+	x context.Context,
 	identifier string,
 ) (*login_session.LoginSession, error) {
 	var row login_session.LoginSession
-	e := s.mapper.Where("identifier = ?", identifier).First(&row).Error
+	e := s.database(x).Where("identifier = ?", identifier).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
@@ -22,10 +24,8 @@ func (s *Store) GetLoginSession(
 		return nil, e
 	}
 
-	if time.Since(row.CreateTime) > constant.LoginSessionTimeToLive {
-		errors.Panic(s.DeleteLoginSession(identifier))
-
-		return nil, nil
+	if time.Since(row.CreateTime) > constant.LoginSessionLifetime {
+		return nil, s.DeleteLoginSession(x, identifier)
 	}
 
 	return &row, nil

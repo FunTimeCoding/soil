@@ -12,12 +12,12 @@ import (
 func New(
 	t *testing.T,
 	position int,
-) (*service.Service, *store.Store) {
+) (*service.Service, *store_tester.Tester) {
 	t.Helper()
 	q := service_tester.New(t)
-	s := store_tester.New(t).OpenFileStore(q.Path)
+	s := store_tester.New(t, store_tester.WithPath(q.Path))
 	d := t.TempDir()
-	store_tester.New(t).WriteFixture(d, "alfa.md", "one two three\n")
+	s.WriteFixture(d, "alfa.md", "one two three\n")
 	s.AddCollection("test", d, constant.DefaultGlob)
 	s.Index("test")
 	s.InsertEmbedding(

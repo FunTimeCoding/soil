@@ -3,7 +3,7 @@ package check
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/console"
-	soilStrings "github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/strings/split"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"strings"
@@ -19,7 +19,7 @@ func diskFull(x context.Context) {
 			continue
 		}
 
-		u := soilStrings.MustToInteger(strings.TrimSuffix(p[len(p)-2], "%"))
+		u := integers.MustParse(strings.TrimSuffix(p[len(p)-2], "%"))
 		point := p[0]
 
 		if u == 100 {

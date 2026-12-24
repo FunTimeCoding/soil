@@ -1,11 +1,17 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
+)
 
-func (s *Store) CountSessionLabels(sessionIdentifier string) (int64, error) {
+func (s *Store) CountSessionLabels(
+	x context.Context,
+	sessionIdentifier string,
+) (int64, error) {
 	var result int64
 
-	return result, s.database.Model(label.Stub()).Where(
+	return result, s.database.WithContext(x).Model(label.Stub()).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
 	).Count(&result).Error

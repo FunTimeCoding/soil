@@ -2,13 +2,14 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/system/matched"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"slices"
 )
 
-func (s *Service) findings(v *system.System) (*matched.Matched, error) {
+func (s *Service) findings(x context.Context, v *system.System) (*matched.Matched, error) {
 	trackers := s.debian.Trackers()
 	scores := s.score.Generation()
 	s.mutex.Lock()
@@ -19,7 +20,7 @@ func (s *Service) findings(v *system.System) (*matched.Matched, error) {
 		return entry, nil
 	}
 
-	packages, e := s.store.Packages(v.Identifier)
+	packages, e := s.store.Packages(x, v.Identifier)
 
 	if e != nil {
 		return nil, e

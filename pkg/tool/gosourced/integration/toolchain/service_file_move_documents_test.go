@@ -64,7 +64,7 @@ func TestMoveSymbolsRetargetsSplitFileToPackage(t *testing.T) {
 	assert.String(t, "Helpers live in `pkg/bravo`.\n", o.Read("doc/note.md"))
 }
 
-func TestExtractToFileRetargetsRenamedResidual(t *testing.T) {
+func TestSplitFileRetargetsRenamedResidual(t *testing.T) {
 	o := service_tester.New(
 		t,
 		service_tester.WithFixture("extract-last-pair/src"),
@@ -74,7 +74,7 @@ func TestExtractToFileRetargetsRenamedResidual(t *testing.T) {
 		"doc/note.md",
 		"Names live in `pkg/target/combined.go`.\n",
 	)
-	r, e := o.File.ExtractToFile(
+	r, e := o.File.SplitFile(
 		t.Context(),
 		o.Directory,
 		"pkg/target/combined.go",

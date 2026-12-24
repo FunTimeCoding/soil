@@ -23,7 +23,7 @@ func TestReportCountsTimedOutApart(t *testing.T) {
 			break_result.New(
 				"endless_ratio",
 				constant.StatusKilled,
-				constant.StatusTimedOut,
+				constant.StatusTimeout,
 			),
 			break_result.New(
 				"label_suffix",

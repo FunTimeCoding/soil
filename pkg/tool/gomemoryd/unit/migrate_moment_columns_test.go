@@ -2,15 +2,15 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/unit/schema_tester"
 	"testing"
 )
 
 func TestMigrationKeepsMemoryTimesUnderNewColumns(t *testing.T) {
 	d := schema_tester.Old(t)
-	store.New(d)
-	store.New(d)
+	migrate.AutoMigrate(t.Context(), d)
+	migrate.AutoMigrate(t.Context(), d)
 	var create, update string
 	assert.NoError(
 		t,
@@ -25,7 +25,7 @@ func TestMigrationKeepsMemoryTimesUnderNewColumns(t *testing.T) {
 
 func TestMigrationKeepsVersionAndImpressionTimes(t *testing.T) {
 	d := schema_tester.Old(t)
-	store.New(d)
+	migrate.AutoMigrate(t.Context(), d)
 	var change, impression string
 	assert.NoError(
 		t,

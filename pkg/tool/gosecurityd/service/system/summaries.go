@@ -2,17 +2,18 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/score_minimum"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_result"
 	"slices"
 )
 
-func (s *Service) Summaries(m score_minimum.Minimum) ([]*system_result.Summary, error) {
+func (s *Service) Summaries(x context.Context, m score_minimum.Minimum) ([]*system_result.Summary, error) {
 	if e := m.Check(); e != nil {
 		return nil, e
 	}
 
-	details, e := s.Details()
+	details, e := s.Details(x)
 
 	if e != nil {
 		return nil, e

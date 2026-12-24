@@ -1,7 +1,9 @@
 package runner
 
-func (r *Runner) Resume() error {
-	if e := r.lift(); e != nil {
+import "context"
+
+func (r *Runner) Resume(x context.Context) error {
+	if e := r.lift(x); e != nil {
 		return e
 	}
 

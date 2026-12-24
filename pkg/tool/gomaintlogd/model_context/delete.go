@@ -17,7 +17,7 @@ func (s *Server) delete(
 		return response.Fail("id is required")
 	}
 
-	if e := s.service.Delete(uint(identifier)); e != nil {
+	if e := s.service.Delete(x, uint(identifier)); e != nil {
 		return s.answer(x, e)
 	}
 

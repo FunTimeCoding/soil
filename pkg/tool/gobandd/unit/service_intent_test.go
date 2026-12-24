@@ -25,7 +25,7 @@ func TestShutdownRecordsHostOffline(t *testing.T) {
 func TestStartRecordsHostActive(t *testing.T) {
 	o := service_tester.Intent(t)
 	v := o.Service()
-	o.Alfa().SetPower(bandConstant.PowerOffSoft, bandConstant.PowerRunning)
+	o.Alfa().SetPower(bandConstant.PowerStop, bandConstant.PowerRunning)
 	c, e := v.Power(t.Context(), "alfa", constant.OperationStart, false)
 	assert.NoError(t, e)
 	assert.String(t, "active", *o.Netbox.Updated["alfa"].Status)

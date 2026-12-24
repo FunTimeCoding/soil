@@ -20,7 +20,7 @@ func (s *Server) tokenUsage(
 		return s.answer(x, e)
 	}
 
-	result, found, f := s.usage.FindUsage()
+	result, found, f := s.usage.FindUsage(x)
 
 	if f != nil {
 		return s.answer(x, f)

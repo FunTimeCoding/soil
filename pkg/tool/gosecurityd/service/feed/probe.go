@@ -42,7 +42,7 @@ func (s *Service) Probe(
 			continue
 		}
 
-		if f := s.store(h.Host, h.Stdout); f != nil {
+		if f := s.store(context.WithoutCancel(x), h.Host, h.Stdout); f != nil {
 			o := probe_outcome.New(h.Host, constant.ProbeUnstored)
 			o.Detail = f.Error()
 			o.Failure = f
@@ -53,7 +53,7 @@ func (s *Service) Probe(
 
 		o := probe_outcome.New(h.Host, constant.ProbeStored)
 
-		if d, g := s.system.Detail(h.Host); g == nil {
+		if d, g := s.system.Detail(x, h.Host); g == nil {
 			o.Summary = d.Summary
 		}
 

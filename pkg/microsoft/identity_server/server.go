@@ -13,7 +13,7 @@ type Server struct {
 	key           *rsa.PrivateKey
 	keyIdentifier string
 	codeLifetime  time.Duration
-	withoutNonce  bool
+	skipNonce     bool
 	authenticated *time.Duration
 	refusing      bool
 	discoveries   int

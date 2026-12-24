@@ -23,7 +23,7 @@ func (s *Server) query(
 	o.Start = r.GetString(constant.Start, "")
 	o.End = r.GetString(constant.End, "")
 	o.Limit = r.GetInt(constant.Limit, 50)
-	events, e := s.service.Query(o)
+	events, e := s.service.Query(x, o)
 
 	if e != nil {
 		return s.answer(x, e)

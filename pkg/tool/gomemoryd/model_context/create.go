@@ -59,7 +59,7 @@ func (s *Server) create(
 		return s.answer(x, h)
 	}
 
-	created := s.withReferences(
+	created := s.appendReferences(
 		x,
 		fmt.Sprintf("Created memory %d tags: %v", m.Identifier, m.Tags),
 		m,

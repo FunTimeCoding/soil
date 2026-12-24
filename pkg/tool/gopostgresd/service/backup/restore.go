@@ -41,5 +41,5 @@ func (s *Service) Restore(
 		return target, s.replace(y, i, p, path)
 	}
 
-	return target, s.beside(y, i, p, target, path)
+	return target, s.restoreCopy(y, i, p, target, path)
 }

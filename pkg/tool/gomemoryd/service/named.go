@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
+)
 
 func (s *Service) named(
+	x context.Context,
 	scope string,
 	name string,
 ) bool {
@@ -10,7 +14,7 @@ func (s *Service) named(
 		scope = ""
 	}
 
-	found, e := s.store.MemoryNamed(scope, name)
+	found, e := s.store.MemoryNamed(x, scope, name)
 
 	return e == nil && found
 }

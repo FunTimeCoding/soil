@@ -59,6 +59,6 @@ func (s *Server) GetStatus(
 		Consent:       v.Consent,
 		Power:         v.Power,
 		Available:     v.Available,
-		Operations:    toOperations(v.Operations),
+		Operations:    operationResponses(v.Operations),
 	}, nil
 }

@@ -7,9 +7,9 @@ func (s *Service) AddTags(
 	identifier int64,
 	tags []string,
 ) error {
-	if e := s.store.AddTags(identifier, tags); e != nil {
+	if e := s.store.AddTags(x, identifier, tags); e != nil {
 		return e
 	}
 
-	return s.reindex(x, identifier)
+	return s.reindex(context.WithoutCancel(x), identifier)
 }

@@ -1,6 +1,11 @@
 package known_users_fake
 
-func (f *Fake) Names(subjects ...string) (map[string]string, error) {
+import "context"
+
+func (f *Fake) Names(
+	_ context.Context,
+	subjects ...string,
+) (map[string]string, error) {
 	result := map[string]string{}
 
 	for _, s := range subjects {

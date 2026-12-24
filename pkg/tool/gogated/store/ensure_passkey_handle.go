@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"crypto/rand"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
@@ -8,12 +9,13 @@ import (
 )
 
 func (s *Store) EnsurePasskeyHandle(
+	x context.Context,
 	userIdentifier string,
 	domain string,
 ) ([]byte, error) {
 	var row passkey_handle.PasskeyHandle
 	found, e := relational.FindOne(
-		s.mapper.Where(
+		s.database(x).Where(
 			map[string]any{
 				"user_identifier": userIdentifier,
 				"domain":          domain,
@@ -33,7 +35,7 @@ func (s *Store) EnsurePasskeyHandle(
 	handle := make([]byte, constant.PasskeyHandleLength)
 	_, _ = rand.Read(handle)
 
-	if f := s.mapper.Create(
+	if f := s.database(x).Create(
 		passkey_handle.New(userIdentifier, domain, handle),
 	).Error; f != nil {
 		return nil, f

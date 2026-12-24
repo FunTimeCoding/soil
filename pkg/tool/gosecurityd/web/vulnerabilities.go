@@ -22,7 +22,7 @@ func (s *Server) vulnerabilities(
 		return
 	}
 
-	groups, f := s.system.Groups(m)
+	groups, f := s.system.Groups(r.Context(), m)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)

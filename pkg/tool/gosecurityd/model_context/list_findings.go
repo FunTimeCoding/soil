@@ -14,7 +14,7 @@ func (s *Server) ListFindings(
 	_ mcp.CallToolRequest,
 	a argument.ListFindings,
 ) (*mcp.CallToolResult, error) {
-	result, e := s.system.Groups(score_minimum.Minimum(a.Score))
+	result, e := s.system.Groups(x, score_minimum.Minimum(a.Score))
 
 	if e != nil {
 		return s.answer(x, e)

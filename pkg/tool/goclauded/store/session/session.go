@@ -21,7 +21,7 @@ type Session struct {
 	WorkDirectory    string     `gorm:"column:work_directory"`
 	Branch           string     `gorm:"column:branch"`
 	SessionTimestamp string     `gorm:"column:session_timestamp"`
-	TimedOut         string     `gorm:"column:timed_out"`
+	TimeoutKind      string     `gorm:"column:timeout_kind"`
 	LastSeen         time.Time  `gorm:"column:last_seen"`
 	LastPromptTime   *time.Time `gorm:"column:last_prompt_time"`
 	LastTurnEndTime  *time.Time `gorm:"column:last_turn_end_time"`

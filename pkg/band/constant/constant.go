@@ -22,12 +22,12 @@ const (
 
 	EnumerationNamespace = "http://schemas.xmlsoap.org/ws/2004/09/enumeration"
 
-	PowerRunning         = 2
-	PowerCycle           = 5
-	PowerOffSoft         = 8
-	PowerReset           = 10
-	PowerOffSoftGraceful = 12
-	PowerResetGraceful   = 14
+	PowerRunning       = 2
+	PowerCycle         = 5
+	PowerStop          = 8
+	PowerReset         = 10
+	PowerStopGraceful  = 12
+	PowerResetGraceful = 14
 
 	AssociatedPowerResource = "http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_AssociatedPowerManagementService"
 	PowerServiceResource    = "http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService"

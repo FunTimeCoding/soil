@@ -16,8 +16,8 @@ func CrossedExcessStep(
 		return false
 	}
 
-	pastDivided := past / percentAmount
-	nowDivided := now / percentAmount
+	previousSteps := past / percentAmount
+	currentSteps := now / percentAmount
 
-	return int(nowDivided) > int(pastDivided)
+	return int(currentSteps) > int(previousSteps)
 }

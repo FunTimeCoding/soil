@@ -34,7 +34,7 @@ func spanFindings(
 
 	for _, c := range pointer.Expand(pointer.NewSpan(span)) {
 		if bare {
-			if f := underBases(c.Span, d.Bases, r); f != nil {
+			if f := baseFinding(c.Span, d.Bases, r); f != nil {
 				result = append(result, f)
 			}
 

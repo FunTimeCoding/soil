@@ -34,7 +34,7 @@ func TestChannelMessagePostedByNames(t *testing.T) {
 func TestThreadReplyPosted(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ReplyToThread(
+	_, e := o.Service().Reply(
 		t.Context(),
 		"Kitchen",
 		"Lunch",
@@ -57,7 +57,7 @@ func TestThreadReplyPosted(t *testing.T) {
 func TestThreadReplyToMessageOfOtherShapeInvalid(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ReplyToThread(
+	_, e := o.Service().Reply(
 		t.Context(),
 		"Kitchen",
 		"Lunch",
@@ -71,7 +71,7 @@ func TestThreadReplyToMessageOfOtherShapeInvalid(t *testing.T) {
 func TestThreadReplyToUnknownMessageNotFound(t *testing.T) {
 	o := service_tester.New(t)
 	o.Seed()
-	_, e := o.Service().ReplyToThread(
+	_, e := o.Service().Reply(
 		t.Context(),
 		"Kitchen",
 		"Lunch",
@@ -91,7 +91,7 @@ func TestChannelMentionResolvedAgainstChannelMembers(t *testing.T) {
 		member.New("Kilo", "user-7"),
 	)
 	o.Source.AddChatMember("19:alpha@thread.v2", member.New("Lima", "user-6"))
-	_, e := o.Service().ReplyToThread(
+	_, e := o.Service().Reply(
 		t.Context(),
 		"Kitchen",
 		"Lunch",
@@ -102,7 +102,7 @@ func TestChannelMentionResolvedAgainstChannelMembers(t *testing.T) {
 	assert.NoError(t, e)
 	assert.Count(t, 1, o.Source.Mentioned)
 	assert.String(t, "user-7", o.Source.Mentioned[0].User)
-	_, f := o.Service().ReplyToThread(
+	_, f := o.Service().Reply(
 		t.Context(),
 		"Kitchen",
 		"Lunch",

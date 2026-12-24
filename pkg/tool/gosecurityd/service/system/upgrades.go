@@ -2,6 +2,7 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/system_selection"
@@ -13,6 +14,7 @@ import (
 )
 
 func (s *Service) Upgrades(
+	x context.Context,
 	selection *system_selection.Selection,
 	release string,
 	kernelOnly bool,
@@ -29,7 +31,7 @@ func (s *Service) Upgrades(
 		return nil, e
 	}
 
-	details, f := s.Selected(selection.WithMinimum(0))
+	details, f := s.Selected(x, selection.WithMinimum(0))
 
 	if f != nil {
 		return nil, f

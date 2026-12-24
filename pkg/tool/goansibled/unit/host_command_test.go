@@ -47,7 +47,7 @@ func TestHostCommandRunsModuleOnGroupMember(t *testing.T) {
 	callback, found := o.Captured(constant.FixtureCallback)
 	assert.True(t, found)
 	assert.String(t, "goansibled_jsonl 1\n", callback)
-	stored, f := o.Service().Find(result.Record.Identifier)
+	stored, f := o.Service().Find(t.Context(), result.Record.Identifier)
 	errors.Panic(f)
 	assert.String(t, "success", stored.Status)
 }
@@ -144,7 +144,7 @@ func TestHostCommandOutsideGroupInvalid(t *testing.T) {
 	assert.True(t, validation.Is(e))
 	_, okay := o.Captured(constant.FixtureAdHoc)
 	assert.False(t, okay)
-	recent, f := o.Service().Recent(10, "")
+	recent, f := o.Service().Recent(t.Context(), 10, "")
 	errors.Panic(f)
 	assert.Count(t, 1, recent)
 }

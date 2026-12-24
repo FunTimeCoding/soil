@@ -19,7 +19,8 @@ func (s *Server) impressionsPage(
 	}
 
 	impressions, f := s.service.RecentImpressions(
-		time.Duration(days) * 24 * time.Hour,
+		q.Context(),
+		time.Duration(days)*24*time.Hour,
 	)
 
 	if f != nil {

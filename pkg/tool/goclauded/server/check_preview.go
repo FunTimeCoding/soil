@@ -9,7 +9,7 @@ func (s *Server) checkPreview(
 	x context.Context,
 	sessionIdentifier string,
 ) (server.GetCheckResponseObject, error) {
-	callsign, e := s.roster.SessionCallsign(sessionIdentifier)
+	callsign, e := s.roster.SessionCallsign(x, sessionIdentifier)
 
 	if e != nil {
 		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil
@@ -22,13 +22,13 @@ func (s *Server) checkPreview(
 		}, nil
 	}
 
-	entries, e := s.message.PeekQueue(sessionIdentifier, callsign)
+	entries, e := s.message.PeekQueue(x, sessionIdentifier, callsign)
 
 	if e != nil {
 		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	text, e := s.message.Render(entries)
+	text, e := s.message.Render(x, entries)
 
 	if e != nil {
 		return server.GetCheck500JSONResponse(*s.answer(x, e)), nil

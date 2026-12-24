@@ -12,10 +12,20 @@ func TestClosedEmptyCandidates(t *testing.T) {
 	s.EnsureSession("empty-closed")
 	s.EnsureSession("empty-open")
 	s.EnsureSession("logged-closed")
-	s.Store.UpdateFields("logged-closed", map[string]any{"lines": 12})
-	assert.NoError(t, s.Store.MarkClosed("empty-closed", "logout"))
-	assert.NoError(t, s.Store.MarkClosed("logged-closed", "logout"))
-	result, e := s.Store.ClosedEmptyCandidates()
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"logged-closed",
+			map[string]any{"lines": 12},
+		),
+	)
+	assert.NoError(t, s.Store.MarkClosed(t.Context(), "empty-closed", "logout"))
+	assert.NoError(
+		t,
+		s.Store.MarkClosed(t.Context(), "logged-closed", "logout"),
+	)
+	result, e := s.Store.ClosedEmptyCandidates(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "empty-closed", result[0].Identifier)
@@ -26,14 +36,24 @@ func TestStaleEmptyCandidates(t *testing.T) {
 	s.EnsureSession("stale")
 	s.EnsureSession("already-closed")
 	s.EnsureSession("spoken")
-	s.Store.UpdateFields("spoken", map[string]any{"turn_count": 3})
-	assert.NoError(t, s.Store.MarkClosed("already-closed", "logout"))
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"spoken",
+			map[string]any{"turn_count": 3},
+		),
+	)
+	assert.NoError(
+		t,
+		s.Store.MarkClosed(t.Context(), "already-closed", "logout"),
+	)
 	now := s.Clock()()
-	result, e := s.Store.StaleEmptyCandidates(now.Add(time.Hour))
+	result, e := s.Store.StaleEmptyCandidates(t.Context(), now.Add(time.Hour))
 	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "stale", result[0].Identifier)
-	none, f := s.Store.StaleEmptyCandidates(now.Add(-time.Hour))
+	none, f := s.Store.StaleEmptyCandidates(t.Context(), now.Add(-time.Hour))
 	assert.NoError(t, f)
 	assert.Count(t, 0, none)
 }
@@ -42,11 +62,15 @@ func TestStaleEmptyCandidatesRespectLogActivity(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("touched")
 	now := s.Clock()()
-	s.Store.UpdateFields(
-		"touched",
-		map[string]any{"last_activity_time": now.Add(time.Hour)},
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"touched",
+			map[string]any{"last_activity_time": now.Add(time.Hour)},
+		),
 	)
-	result, e := s.Store.StaleEmptyCandidates(now.Add(time.Minute))
+	result, e := s.Store.StaleEmptyCandidates(t.Context(), now.Add(time.Minute))
 	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }

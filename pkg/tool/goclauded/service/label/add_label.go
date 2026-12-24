@@ -1,6 +1,9 @@
 package label
 
+import "context"
+
 func (s *Service) AddLabel(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	target string,
@@ -11,11 +14,11 @@ func (s *Service) AddLabel(
 		return "", r
 	}
 
-	old, e := s.store.AddLabel(sessionIdentifier, key, value)
+	old, e := s.store.AddLabel(x, sessionIdentifier, key, value)
 
 	if e != nil {
 		return "", e
 	}
 
-	return s.record(sessionIdentifier, name, target, key, old)
+	return s.record(x, sessionIdentifier, name, target, key, old)
 }

@@ -3,7 +3,7 @@ package alert_log
 import "time"
 
 type Line struct {
-	At    time.Time
+	Time  time.Time
 	Level string
 	Text  string
 }

@@ -1,10 +1,13 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/authentication_session"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authentication_session"
+)
 
-func (s *Service) AuthenticationSessions() (
+func (s *Service) AuthenticationSessions(x context.Context) (
 	[]*authentication_session.AuthenticationSession,
 	error,
 ) {
-	return s.store.AuthenticationSessions()
+	return s.store.AuthenticationSessions(x)
 }

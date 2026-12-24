@@ -2,7 +2,7 @@ package statistic_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/token_summary"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/token_summary"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/web/memory_page"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"maragu.dev/gomponents"

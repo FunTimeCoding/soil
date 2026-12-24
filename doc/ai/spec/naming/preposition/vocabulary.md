@@ -9,6 +9,14 @@ already has. Take that word.
   `go:pkg/peer.Await`. A tool takes the act and what its description leads
   with, and an MCP tool name or a bridge command is ours, renamed with the
   permission rules and docs that name it.
+- **A conversion is named for what it gives back**, never `To…`, as the
+  `<path>/convert/` packages already are
+  (`go:pkg/tool/gohabiticad/convert.Stats`).
+  Text into a value is a parse and a value into text a format, both in the
+  value's own package as `strconv` has them - `integers.Parse`,
+  `integers.MustParse`, `integers.Format`; another shape is named for itself,
+  beside its source (`camel.Snake`, a page's `Markdown`). The standard
+  library's `strings.ToLower` is the one idiom this departs from.
 - **Into ours.** A conversion from another's representation into our type is
   `Import`: `go:pkg/vulnerability/national_database/score.Import`. A
   constructor beside a type that owns the bare name is `New<Type>`.
@@ -40,9 +48,17 @@ already has. Take that word.
   `go:pkg/atlassian/jira/issue.CompareRank`, highest score first,
   `go:pkg/prometheus/alertmanager/alert.CompareRecency`, newest first. An order
   that is not a key sort is a noun for what it returns (`alert.SeverityOrder`).
-- **A hook is named for its point.** A callback a test injects is a hook, the
-  point it runs at its noun: `go:pkg/vfs/layer.Layer.CommitHook`, the mocks'
-  `StatusHook`.
+- **A hook is named for its point.** A callback a test injects, a struct
+  holds or a function takes is a hook, the point it runs at its noun:
+  `go:pkg/vfs/layer.Layer.CommitHook`, the mocks' `StatusHook`, a waker's
+  `wakeHook`.
+- **An observer's method is named for its event**, the one name every
+  implementer shares: a login observer has `Login`, as an attachment observer
+  has `AttachmentChange`. A method that sets an event off is a verb for what it
+  does, as the input binding's `Reaction` is.
+- **An event attribute someone else spells** keeps its value under a name for
+  what it holds: htmx's `hx-on:` is an `ExtendedEventPrefix`, a chip's
+  `onclick` is set by `ClickScript` (`wire.md`).
 
 ## Filler
 
@@ -50,6 +66,12 @@ already has. Take that word.
 what the thing returns or fills and the word its code already says - an
 adjective standing in for that word is a dodge, as a `knownModel` that is the
 lookup `model(name)`.
+
+## Glyphs
+
+A character constant takes the glyph's name, as its siblings `Ampersand` and
+`Colon` do, even where the common name carries a preposition: `"@"` is
+`go:pkg/strings/constant.Arobase`.
 
 ## Maps and lists
 

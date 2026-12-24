@@ -30,7 +30,7 @@ func (s *Server) readMessage(
 		identifiers = append(identifiers, uint(v))
 	}
 
-	found, e := s.message.ReadMessages(identifiers)
+	found, e := s.message.ReadMessages(x, identifiers)
 
 	if e != nil {
 		return s.answer(x, e)

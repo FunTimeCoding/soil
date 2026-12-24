@@ -1,6 +1,7 @@
 package message
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/delivery_renderer"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
@@ -8,16 +9,17 @@ import (
 )
 
 func (s *Service) DrainImmediateQueue(
+	x context.Context,
 	sessionIdentifier string,
 	callsign string,
 ) ([]queue.Entry, error) {
-	result, e := s.store.DrainImmediateQueue(sessionIdentifier, callsign)
+	result, e := s.store.DrainImmediateQueue(x, sessionIdentifier, callsign)
 
 	if e != nil {
 		return nil, e
 	}
 
-	messages, f := s.entryMessages(result)
+	messages, f := s.entryMessages(x, result)
 
 	if f != nil {
 		return nil, f

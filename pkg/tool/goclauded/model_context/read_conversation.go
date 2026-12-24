@@ -19,7 +19,7 @@ func (s *Server) readConversation(
 		return s.answer(x, e)
 	}
 
-	blocks, e := s.search.ReadConversation(a.Session, a.Around, int(a.Count))
+	blocks, e := s.search.ReadConversation(x, a.Session, a.Around, int(a.Count))
 
 	if e != nil {
 		return s.answer(x, e)

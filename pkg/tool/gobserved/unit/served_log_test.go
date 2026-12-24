@@ -13,7 +13,7 @@ import (
 )
 
 func TestServedLogsRoundTrip(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	s.Log.Alfa().Messages = []*message.Message{
 		message.New(
 			[]string{"100000000000", `{"msg":"alfa"}`},
@@ -38,7 +38,7 @@ func TestServedLogsRoundTrip(t *testing.T) {
 }
 
 func TestServedLogsLimitDefaultsAndHeldToLokiMaximum(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	_, e := s.DaemonClient().GetLogs(
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="delta"}`},
@@ -53,7 +53,7 @@ func TestServedLogsLimitDefaultsAndHeldToLokiMaximum(t *testing.T) {
 }
 
 func TestServedLogsSaysLimitCutAnswer(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	s.Log.Alfa().Messages = []*message.Message{
 		message.New([]string{"100000000000", "echo"}, nil),
 	}
@@ -66,14 +66,14 @@ func TestServedLogsSaysLimitCutAnswer(t *testing.T) {
 }
 
 func TestServedLogsWithoutQueryRefused(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	_, e := s.DaemonClient().GetLogs(t.Context(), &client.GetLogsParams{})
 	assert.True(t, validation.Is(e))
 	assert.Count(t, 0, s.Log.Alfa().Asked)
 }
 
 func TestServedLogsInvalidStartRefused(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	_, e := s.DaemonClient().GetLogs(
 		t.Context(),
 		&client.GetLogsParams{
@@ -85,7 +85,7 @@ func TestServedLogsInvalidStartRefused(t *testing.T) {
 }
 
 func TestServedLogMetricRoundTrip(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithLog())
+	s := base.New(t, base.WithSkipGrafana(), base.WithLog())
 	r := query_result.New()
 	r.ResultType = "vector"
 	r.Result = []response.Result{
@@ -109,7 +109,7 @@ func TestServedLogMetricRoundTrip(t *testing.T) {
 }
 
 func TestServedLogsWithoutLokiNotFound(t *testing.T) {
-	s := base.New(t, base.SkipGrafana(), base.WithMetric())
+	s := base.New(t, base.WithSkipGrafana(), base.WithMetric())
 	_, e := s.DaemonClient().GetLogs(
 		t.Context(),
 		&client.GetLogsParams{Query: `{container="india"}`},

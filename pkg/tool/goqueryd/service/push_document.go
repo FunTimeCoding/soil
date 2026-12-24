@@ -16,48 +16,30 @@ func (s *Service) PushDocument(
 	body string,
 	metadata map[string][]string,
 ) (string, error) {
-	if e := s.store.EnsurePushCollection(collection); e != nil {
+	if e := s.store.EnsurePushCollection(x, collection); e != nil {
 		return "", classifyWrite(e)
 	}
 
 	now := time.Now().UTC().Format(time.RFC3339)
 	hash := store.HashContent(body)
-	fresh := s.store.ActiveDocumentHash(collection, path) != hash
+	fresh, e := s.store.PushDocument(x, collection, path, body, metadata, now)
 
-	if fresh {
-		if e := s.store.InsertContent(hash, body, now); e != nil {
-			return "", classifyWrite(e)
-		}
-
-		if e := s.store.InsertDocument(
-			collection,
-			path,
-			store.ExtractTitle(body, path),
-			hash,
-			now,
-		); e != nil {
-			return "", classifyWrite(e)
-		}
-	}
-
-	if len(metadata) > 0 {
-		if e := s.store.SetMetadata(collection, path, metadata); e != nil {
-			return "", classifyWrite(e)
-		}
+	if e != nil {
+		return "", classifyWrite(e)
 	}
 
 	if !fresh {
 		return "", nil
 	}
 
-	_, e := s.embedDocument(x, hash, path, body)
+	_, f := s.embedDocument(x, hash, path, body)
 
 	switch {
-	case e == nil:
+	case f == nil:
 		return "", nil
-	case validation.Is(e):
-		return fmt.Sprintf(constant.EmbeddingRefused, e), nil
+	case validation.Is(f):
+		return fmt.Sprintf(constant.EmbeddingRefused, f), nil
 	default:
-		return fmt.Sprintf(constant.EmbeddingPending, e), nil
+		return fmt.Sprintf(constant.EmbeddingPending, f), nil
 	}
 }

@@ -12,7 +12,7 @@ func (s *Server) PostRelease(
 	x context.Context,
 	r server.PostReleaseRequestObject,
 ) (server.PostReleaseResponseObject, error) {
-	identifier, e := s.roster.ResolveCallsign(r.Body.Callsign)
+	identifier, e := s.roster.ResolveCallsign(x, r.Body.Callsign)
 
 	if e != nil {
 		return server.PostRelease500JSONResponse(*s.answer(x, e)), nil
@@ -26,7 +26,7 @@ func (s *Server) PostRelease(
 		), nil
 	}
 
-	if e := s.roster.Release(identifier, r.Body.Callsign); e != nil {
+	if e := s.roster.Release(x, identifier, r.Body.Callsign); e != nil {
 		return server.PostRelease500JSONResponse(*s.answer(x, e)), nil
 	}
 

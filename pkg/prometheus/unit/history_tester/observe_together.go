@@ -20,7 +20,7 @@ func (o *Tester) ObserveTogether(
 	for range times {
 		group.Go(
 			func() {
-				_, e := o.Recorder.Observe(instance, alerts, at)
+				_, e := o.Recorder.Observe(o.t.Context(), instance, alerts, at)
 				failures <- e
 			},
 		)

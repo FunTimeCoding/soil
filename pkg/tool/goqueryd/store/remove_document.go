@@ -1,15 +1,18 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import "context"
 
 func (s *Store) removeDocument(
+	x context.Context,
 	collection string,
 	path string,
-) {
-	_, e := s.database.Exec(
+) error {
+	_, e := s.database.ExecContext(
+		x,
 		"DELETE FROM document WHERE collection = ? AND path = ?",
 		collection,
 		path,
 	)
-	errors.Panic(e)
+
+	return e
 }

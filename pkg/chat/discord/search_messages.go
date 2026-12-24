@@ -14,8 +14,8 @@ func (c *Client) SearchMessages(
 	query string,
 	limit int,
 ) ([]*message.Message, error) {
-	if limit <= 0 || limit > constant.DiscordSearchMaxPerPage {
-		limit = constant.DiscordSearchMaxPerPage
+	if limit <= 0 || limit > constant.DiscordSearchPageLimit {
+		limit = constant.DiscordSearchPageLimit
 	}
 
 	y, cancel := context.WithTimeout(x, constant.DiscordSearchWait)

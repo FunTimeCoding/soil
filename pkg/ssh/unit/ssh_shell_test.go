@@ -21,12 +21,17 @@ func TestShell(t *testing.T) {
 
 func TestKeyExchanges(t *testing.T) {
 	s := ssh_server.New(t, "diffie-hellman-group14-sha1")
-	refused := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, false).
+	refused := ssh.New("alfa", "127.0.0.1", false, ssh.WithPassword(s.Password)).
 		WithPort(s.Port).
 		WithKeyExchanges("diffie-hellman-group14-sha256")
 	defer refused.Close()
 	assert.Error(t, refused.Dial(t.Context()))
-	accepted := ssh.NewWithPassword("alfa", "127.0.0.1", s.Password, false).
+	accepted := ssh.New(
+		"alfa",
+		"127.0.0.1",
+		false,
+		ssh.WithPassword(s.Password),
+	).
 		WithPort(s.Port).
 		WithKeyExchanges("diffie-hellman-group14-sha1")
 	assert.NoError(t, accepted.Dial(t.Context()))

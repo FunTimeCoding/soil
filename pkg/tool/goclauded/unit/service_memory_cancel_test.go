@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func TestImpressionOfCancelledTickStillDelivered(t *testing.T) {
+func TestCancelledTickLeavesImpressionQueued(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("tick-session")
 	s.MemoryPeer.Failure = outage_tester.RefusedDial()
@@ -18,11 +18,29 @@ func TestImpressionOfCancelledTickStillDelivered(t *testing.T) {
 	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
+	failures := s.Memory.DeliverImpressions(x)
+	left, e := s.Store.Store.PendingImpressions(t.Context())
+	assert.NoError(t, e)
+	assert.Count(t, 1, left)
+	assert.Count(t, 0, s.MemoryPeer.Impressions)
+	assert.Count(t, 1, failures)
+	assert.ErrorIs(t, failures[0], context.Canceled)
+}
+
+func TestImpressionDeliveredAsTickEndsLeavesOutbox(t *testing.T) {
+	s := service_tester.New(t)
+	s.Store.EnsureSession("tick-session")
+	s.MemoryPeer.Failure = outage_tester.RefusedDial()
+	s.Moment("tick-session", "kilo", "the light through the blinds")
+	s.MemoryPeer.Failure = nil
+	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
+	x, cancel := context.WithCancel(t.Context())
+	s.MemoryPeer.ImpressionHook = cancel
 	assert.Count(t, 0, s.Memory.DeliverImpressions(x))
-	assert.Count(t, 1, s.MemoryPeer.Impressions)
-	left, e := s.Store.Store.PendingImpressions()
+	left, e := s.Store.Store.PendingImpressions(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, left)
+	assert.Count(t, 1, s.MemoryPeer.Impressions)
 	assert.Count(t, 0, s.Reporter.Events())
 }
 

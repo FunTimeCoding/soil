@@ -1,29 +1,36 @@
 package roster
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/time/minute"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 )
 
-func (s *Service) sweepCompleteTimeout() []error {
+func (s *Service) sweepCompleteTimeout(x context.Context) []error {
 	var result []error
 	cutoff := s.clock().Add(-constant.CompleteTimeoutWindow)
-	sessions := s.store.SweepCompleteTimeout(cutoff)
+	sessions, e := s.store.SweepCompleteTimeout(x, cutoff)
 
-	for _, e := range sessions {
+	if e != nil {
+		return []error{e}
+	}
+
+	for _, v := range sessions {
 		if f := s.store.LogEvent(
-			e.Identifier,
+			x,
+			v.Identifier,
 			constant.CompleteTimeout,
-			e.CallsignValue(),
+			v.CallsignValue(),
 			nil,
 		); f != nil {
 			result = append(result, f)
 		}
 
 		if f := s.message.PushQueue(
-			e.Identifier,
-			e.CallsignValue(),
+			x,
+			v.Identifier,
+			v.CallsignValue(),
 			constant.QueueTimeout,
 			fmt.Sprintf(
 				"%s since completing. Removed from roster.",

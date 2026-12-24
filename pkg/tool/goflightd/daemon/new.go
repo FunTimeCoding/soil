@@ -25,7 +25,7 @@ func New(
 	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	v := service.New(
 		store.New(d),
 		l,

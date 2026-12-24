@@ -1,17 +1,22 @@
 package runner
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"time"
 )
 
-func (r *Runner) expirePause() {
+func (r *Runner) expirePause(x context.Context) {
 	p := r.Paused()
 
 	if p == nil || p.End == nil || time.Now().Before(*p.End) {
 		return
 	}
 
-	errors.Panic(r.lift())
+	if e := r.lift(x); e != nil {
+		r.capture(e)
+
+		return
+	}
+
 	r.logger.Structured("apply_pause_expired")
 }

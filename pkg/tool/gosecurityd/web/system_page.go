@@ -23,7 +23,7 @@ func (s *Server) systemPage(
 		return
 	}
 
-	p, f := s.system.Packages(name, m)
+	p, f := s.system.Packages(r.Context(), name, m)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)

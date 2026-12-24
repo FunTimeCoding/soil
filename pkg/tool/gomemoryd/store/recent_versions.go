@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
 func (s *Store) RecentVersions(
+	x context.Context,
 	since string,
 	limit int,
 	excludeTag string,
@@ -27,7 +29,7 @@ func (s *Store) RecentVersions(
 
 	parts = append(parts, `ORDER BY identifier DESC LIMIT ?`)
 	arguments = append(arguments, limit)
-	rows, e := s.database.Query(join.Space(parts...), arguments...)
+	rows, e := s.database.QueryContext(x, join.Space(parts...), arguments...)
 
 	if e != nil {
 		return nil, e

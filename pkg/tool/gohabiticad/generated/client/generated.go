@@ -131,10 +131,10 @@ type CreateTaskRequestType string
 
 // CronResult defines model for CronResult.
 type CronResult struct {
-	LastCron   string `json:"last_cron"`
-	New        *Stats `json:"new,omitempty"`
-	Old        *Stats `json:"old,omitempty"`
-	RolledOver bool   `json:"rolled_over"`
+	LastCron string `json:"last_cron"`
+	New      *Stats `json:"new,omitempty"`
+	Old      *Stats `json:"old,omitempty"`
+	Ran      bool   `json:"ran"`
 }
 
 // Error defines model for Error.
@@ -166,19 +166,19 @@ type ScoreResult struct {
 
 // Stats defines model for Stats.
 type Stats struct {
-	Class string  `json:"class"`
-	Con   int     `json:"con"`
-	Gp    float32 `json:"gp"`
-	Hp    float32 `json:"hp"`
-	Int   int     `json:"int"`
-	Level int     `json:"level"`
-	Mp    float32 `json:"mp"`
-	Per   int     `json:"per"`
+	Class        string  `json:"class"`
+	Constitution int     `json:"constitution"`
+	Gp           float32 `json:"gp"`
+	Hp           float32 `json:"hp"`
+	Intelligence int     `json:"intelligence"`
+	Level        int     `json:"level"`
+	Mp           float32 `json:"mp"`
+	Perception   int     `json:"perception"`
 
 	// Points Unspent stat points.
-	Points int     `json:"points"`
-	Str    int     `json:"str"`
-	Xp     float32 `json:"xp"`
+	Points   int     `json:"points"`
+	Strength int     `json:"strength"`
+	Xp       float32 `json:"xp"`
 }
 
 // Tag defines model for Tag.

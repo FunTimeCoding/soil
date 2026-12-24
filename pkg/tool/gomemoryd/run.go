@@ -19,7 +19,7 @@ func Run(
 	r := i.Reporter()
 	t := i.Recorder()
 	l := i.Logger()
-	d := daemon.New(o, l, r, t)
+	d := daemon.New(x, o, l, r, t)
 	defer d.Close()
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)

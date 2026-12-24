@@ -1,19 +1,20 @@
 package usage
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 	"time"
 )
 
-func (s *Service) FindUsage() (*usage_result.Result, bool, error) {
-	rate, e := s.store.LatestRateSnapshot()
+func (s *Service) FindUsage(x context.Context) (*usage_result.Result, bool, error) {
+	rate, e := s.store.LatestRateSnapshot(x)
 
 	if e != nil || rate == nil {
 		return nil, false, e
 	}
 
-	fable, f := s.store.LatestFableSnapshot()
+	fable, f := s.store.LatestFableSnapshot(x)
 
 	if f != nil {
 		return nil, false, f

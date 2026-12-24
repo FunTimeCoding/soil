@@ -17,7 +17,7 @@ func (s *Server) status(
 		return s.answer(x, e)
 	}
 
-	findings, e := s.roster.Findings()
+	findings, e := s.roster.Findings(x)
 
 	if e != nil {
 		return s.answer(x, e)

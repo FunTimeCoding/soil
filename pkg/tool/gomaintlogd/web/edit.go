@@ -9,7 +9,7 @@ func (s *Server) edit(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	e, f := s.queryEntry(r)
+	e, f := s.queryEntry(r.Context(), r)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)

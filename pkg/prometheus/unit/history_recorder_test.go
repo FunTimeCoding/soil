@@ -17,7 +17,7 @@ func TestObserveOpensRecordForNewAlert(t *testing.T) {
 		history_tester.Active("bravo"),
 	)
 	assert.Integer(t, 1, o.Created)
-	open, e := r.Store.UnresolvedFingerprints("alfa")
+	open, e := r.Store.UnresolvedFingerprints(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"bravo"}, open)
 }
@@ -40,7 +40,10 @@ func TestObserveResolvesGoneAlert(t *testing.T) {
 	later := history_tester.Moment().Add(5 * time.Minute)
 	o := r.Observe("alfa", later)
 	assert.Integer(t, 0, o.Firing)
-	v, e := r.Store.Records(record_query.New().Identifiers([]uint{1}))
+	v, e := r.Store.Records(
+		t.Context(),
+		record_query.New().Identifiers([]uint{1}),
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.True(t, v[0].End != nil && v[0].End.Equal(later))
@@ -68,7 +71,7 @@ func TestObserveKeepsInstancesApart(t *testing.T) {
 	assert.Integer(t, 2, o.Firing)
 	o = r.Observe("delta", history_tester.Moment())
 	assert.Integer(t, 1, o.Firing)
-	open, e := r.Store.UnresolvedFingerprints("alfa")
+	open, e := r.Store.UnresolvedFingerprints(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"charlie"}, open)
 }
@@ -81,7 +84,7 @@ func TestObserveConcurrentlyOpensOnce(t *testing.T) {
 		history_tester.Moment(),
 		history_tester.Active("echo"),
 	)
-	n, e := r.Store.Count()
+	n, e := r.Store.Count(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 1, n)
 }
@@ -91,6 +94,7 @@ func TestObservePrunesPastRetention(t *testing.T) {
 	assert.NoError(
 		t,
 		r.Store.Create(
+			t.Context(),
 			record.Record{
 				Instance:    "alfa",
 				Fingerprint: "foxtrot",

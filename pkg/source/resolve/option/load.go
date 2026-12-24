@@ -16,4 +16,5 @@ type Load struct {
 	TestVariants bool
 	FileSet      *token.FileSet
 	Source       *load_source.Source
+	Workspace    string
 }

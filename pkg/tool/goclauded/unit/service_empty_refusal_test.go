@@ -12,7 +12,7 @@ func TestEmptyRefusalAcceptsHusk(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
 	r := s.Store.GetSession("husk")
-	result, e := s.Session.EmptyRefusal(r)
+	result, e := s.Session.EmptyRefusal(t.Context(), r)
 	assert.NoError(t, e)
 	assert.Nil(t, result)
 }
@@ -20,14 +20,28 @@ func TestEmptyRefusalAcceptsHusk(t *testing.T) {
 func TestEmptyRefusalNamesTurns(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("ghost")
-	s.Store.Store.UpdateFields("ghost", map[string]any{"turn_count": 12})
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"ghost",
+			map[string]any{"turn_count": 12},
+		),
+	)
 	assert.String(t, "session has turns", s.SessionRefusal("ghost"))
 }
 
 func TestEmptyRefusalNamesTranscriptLines(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("ghost")
-	s.Store.Store.UpdateFields("ghost", map[string]any{"lines": 400})
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"ghost",
+			map[string]any{"lines": 400},
+		),
+	)
 	assert.String(t, "session has transcript lines", s.SessionRefusal("ghost"))
 }
 
@@ -35,6 +49,7 @@ func TestEmptyRefusalNamesCompletions(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("held")
 	_, e := s.Store.Store.UpsertCompletion(
+		t.Context(),
 		"held",
 		r.Callsign,
 		constant.Complete,
@@ -50,7 +65,12 @@ func TestEmptyRefusalNamesSummary(t *testing.T) {
 	r := s.Store.EnsureSession("held")
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("held", r.Callsign, "a summary"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"held",
+			r.Callsign,
+			"a summary",
+		),
 	)
 	assert.String(t, "session has a summary", s.SessionRefusal("held"))
 }
@@ -59,6 +79,7 @@ func TestEmptyRefusalNamesLabels(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("held")
 	_, e := s.Store.Store.SetLabel(
+		t.Context(),
 		"held",
 		constant.FixtureLabelKey,
 		[]string{"reviewer"},
@@ -70,7 +91,10 @@ func TestEmptyRefusalNamesLabels(t *testing.T) {
 func TestEmptyRefusalNamesPulses(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Store.EnsureSession("held")
-	assert.NoError(t, s.Store.Store.SendPulse("held", r.Callsign, "a pulse"))
+	assert.NoError(
+		t,
+		s.Store.Store.SendPulse(t.Context(), "held", r.Callsign, "a pulse", nil),
+	)
 	assert.String(t, "session has pulses", s.SessionRefusal("held"))
 }
 
@@ -84,7 +108,7 @@ func TestEmptyRefusalNamesContextLoads(t *testing.T) {
 	load.Kind = "memory"
 	assert.NoError(
 		t,
-		s.Store.Store.SaveContextLoads([]context_load.Load{*load}),
+		s.Store.Store.SaveContextLoads(t.Context(), []context_load.Load{*load}),
 	)
 	assert.String(t, "session has context loads", s.SessionRefusal("held"))
 }
@@ -95,6 +119,7 @@ func TestEmptyRefusalNamesEventsBeyondLifecycle(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.LogEvent(
+			t.Context(),
 			"held",
 			constant.Announce,
 			r.Callsign,
@@ -111,9 +136,9 @@ func TestEmptyRefusalNamesEventsBeyondLifecycle(t *testing.T) {
 func TestEmptyRefusalIgnoresLifecycleEvents(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
-	assert.NoError(t, s.Roster.CloseSession("husk", "logout"))
+	assert.NoError(t, s.Roster.CloseSession(t.Context(), "husk", "logout"))
 	r := s.Store.GetSession("husk")
-	result, e := s.Session.EmptyRefusal(r)
+	result, e := s.Session.EmptyRefusal(t.Context(), r)
 	assert.NoError(t, e)
 	assert.Nil(t, result)
 }

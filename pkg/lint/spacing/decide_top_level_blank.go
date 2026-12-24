@@ -7,9 +7,9 @@ import (
 )
 
 func (s *Spacing) decideTopLevelBlank(h *spacing_shape.Shape) {
-	pastIsVariable := strings.HasPrefix(h.PastTrimmed, "var ")
-	pastIsConstant := strings.HasPrefix(h.PastTrimmed, "const ")
-	sameKind := (pastIsVariable && h.Variable) || (pastIsConstant && h.Constant)
+	previousVariable := strings.HasPrefix(h.PreviousTrimmed, "var ")
+	previousConstant := strings.HasPrefix(h.PreviousTrimmed, "const ")
+	sameKind := (previousVariable && h.Variable) || (previousConstant && h.Constant)
 
 	if sameKind {
 		s.concern(

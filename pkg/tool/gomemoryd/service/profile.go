@@ -28,7 +28,7 @@ func (s *Service) Profile(
 		return nil, nil, validation.New("scope name is reserved: %s", scope)
 	}
 
-	always, e := s.ListFullMemories(constant.AlwaysTag, scope)
+	always, e := s.ListFullMemories(x, constant.AlwaysTag, scope)
 
 	if e != nil {
 		return nil, nil, fmt.Errorf("load always memories: %w", e)
@@ -40,7 +40,7 @@ func (s *Service) Profile(
 		alwaysIDs[m.Identifier] = true
 	}
 
-	allMemories, f := s.ListMemories("", "", scope, true)
+	allMemories, f := s.ListMemories(x, "", "", scope, true)
 
 	if f != nil {
 		return nil, nil, fmt.Errorf("list memories: %w", f)
@@ -193,7 +193,7 @@ func (s *Service) Profile(
 	var impressions []memory_record.Impression
 
 	if scope == "" {
-		latest, g := s.LatestImpressions(10)
+		latest, g := s.LatestImpressions(x, 10)
 
 		if g == nil {
 			for i := range latest {

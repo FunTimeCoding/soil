@@ -16,7 +16,7 @@ func (s *Server) MuteEvent(
 		return response.Fail("reason is required")
 	}
 
-	e := s.service.MuteEvent(a.Reason, a.Message, a.Cluster)
+	e := s.service.MuteEvent(x, a.Reason, a.Message, a.Cluster)
 
 	if e != nil {
 		return s.answerMessage(x, e, "create mute rule")

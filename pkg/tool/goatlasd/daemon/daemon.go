@@ -6,6 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/lease_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric/dependency_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric/power_state_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/service"
@@ -27,6 +29,8 @@ type Daemon struct {
 	service      *service.Service
 	web          *web.Server
 	observer     *source_observer.Observer
+	powerStates  *power_state_collector.Collector
+	dependencies *dependency_collector.Collector
 	restClock    face.Worker
 	logger       *logger.Logger
 	reporter     face.Reporter

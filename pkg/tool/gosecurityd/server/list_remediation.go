@@ -26,7 +26,7 @@ func (s *Server) ListRemediation(
 		return server.ListRemediation400JSONResponse(*error_response.New(e)), nil
 	}
 
-	result, f := s.remediation.List(selected)
+	result, f := s.remediation.List(x, selected)
 
 	if validation.Is(f) {
 		return server.ListRemediation400JSONResponse(*error_response.New(f)), nil

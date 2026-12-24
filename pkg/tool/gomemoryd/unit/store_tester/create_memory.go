@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) CreateMemory(p *save_option.Option) int64 {
 	o.t.Helper()
-	result, e := o.Store.CreateMemory(p, time.Now())
+	result, e := o.Store.CreateMemory(o.t.Context(), p, time.Now())
 	assert.NoError(o.t, e)
 
 	return result

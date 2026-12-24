@@ -10,7 +10,7 @@ import (
 func (c *Client) commentPage(
 	x context.Context,
 	key string,
-	startAt int,
+	offset int,
 ) (*response.Comments, error) {
 	var result response.Comments
 
@@ -23,7 +23,7 @@ func (c *Client) commentPage(
 			constant.JiraCommentPageSize,
 		).SetInteger(
 			"startAt",
-			startAt,
+			offset,
 		).String(),
 		&result,
 	); e != nil {

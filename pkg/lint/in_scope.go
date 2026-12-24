@@ -6,5 +6,5 @@ func InScope(
 	o *option.Lint,
 	path string,
 ) bool {
-	return len(o.Scopes) == 0 || WithinScopes(path, o.Scopes)
+	return len(o.Scopes) == 0 || Covers(o.Scopes, path)
 }

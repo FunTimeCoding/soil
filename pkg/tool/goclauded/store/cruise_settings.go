@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/cruise_setting"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/cruise_setting"
+)
 
 func (s *Store) CruiseSettings(
+	x context.Context,
 	sessionIdentifiers []string,
 ) (map[string]*cruise_setting.Setting, error) {
 	result := map[string]*cruise_setting.Setting{}
@@ -12,7 +16,10 @@ func (s *Store) CruiseSettings(
 	}
 
 	var rows []cruise_setting.Setting
-	e := s.database.Where("session_identifier IN ?", sessionIdentifiers).Find(
+	e := s.database.WithContext(x).Where(
+		"session_identifier IN ?",
+		sessionIdentifiers,
+	).Find(
 		&rows,
 	).Error
 

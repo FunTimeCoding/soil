@@ -13,12 +13,19 @@ func TestQueueWindowIgnoresBoundLocation(t *testing.T) {
 	s := store_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.PushQueue("", "Nobody", constant.QueueTimeout, "waiting"),
+		s.Store.PushQueue(
+			t.Context(),
+			"",
+			"Nobody",
+			constant.QueueTimeout,
+			"waiting",
+		),
 	)
 	east, e := time.LoadLocation("Europe/Berlin")
 	assert.NoError(t, e)
 	now := time.Now()
 	removed, f := s.Store.DeleteQueueWindow(
+		t.Context(),
 		"Nobody",
 		window.New(now.Add(-time.Hour).In(east), now.Add(time.Hour).In(east)),
 	)
@@ -30,12 +37,19 @@ func TestQueueWindowExcludesRowOutsideWindow(t *testing.T) {
 	s := store_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.PushQueue("", "Nobody", constant.QueueTimeout, "waiting"),
+		s.Store.PushQueue(
+			t.Context(),
+			"",
+			"Nobody",
+			constant.QueueTimeout,
+			"waiting",
+		),
 	)
 	utc, e := time.LoadLocation("UTC")
 	assert.NoError(t, e)
 	now := time.Now()
 	removed, f := s.Store.DeleteQueueWindow(
+		t.Context(),
 		"Nobody",
 		window.New(now.Add(time.Hour).In(utc), now.Add(2*time.Hour).In(utc)),
 	)

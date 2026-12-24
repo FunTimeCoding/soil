@@ -31,7 +31,10 @@ func TestUpdateClearsSystemPassedEmpty(t *testing.T) {
 	var output bytes.Buffer
 	command := gomaintlog.New(
 		c,
-		terminal.NewWith(command_end_recorder.New(), &output, &output, nil),
+		terminal.New(
+			command_end_recorder.New(),
+			terminal.WithStreams(&output, &output, nil),
+		),
 	)
 	command.SetArgs(
 		[]string{
@@ -65,7 +68,10 @@ func TestUpdateKeepsSystemNotPassed(t *testing.T) {
 	var output bytes.Buffer
 	command := gomaintlog.New(
 		c,
-		terminal.NewWith(command_end_recorder.New(), &output, &output, nil),
+		terminal.New(
+			command_end_recorder.New(),
+			terminal.WithStreams(&output, &output, nil),
+		),
 	)
 	command.SetArgs(
 		[]string{

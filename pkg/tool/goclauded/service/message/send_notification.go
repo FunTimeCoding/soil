@@ -1,6 +1,7 @@
 package message
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) SendNotification(
+	x context.Context,
 	callsign string,
 	source string,
 	body string,
@@ -23,7 +25,7 @@ func (s *Service) SendNotification(
 		return false, f
 	}
 
-	holder, e := s.store.CallsignSession(callsign)
+	holder, e := s.store.CallsignSession(x, callsign)
 
 	if e != nil {
 		return false, e
@@ -33,22 +35,30 @@ func (s *Service) SendNotification(
 		return false, not_found.New(constant.Callsign, callsign)
 	}
 
-	if e := s.store.SendNotification(
+	entry := queue.New(
+		holder.Identifier,
+		callsign,
+		constant.QueueNotification,
+		fmt.Sprintf("%s: %s", source, body),
+	)
+	delivered, g := s.prepare(x, entry, d)
+
+	if g != nil {
+		return false, g
+	}
+
+	if h := s.store.SendNotification(
+		x,
 		holder.Identifier,
 		callsign,
 		source,
 		body,
-	); e != nil {
-		return false, e
+		entry,
+	); h != nil {
+		return false, h
 	}
 
-	return s.pushDelivery(
-		queue.New(
-			holder.Identifier,
-			callsign,
-			constant.QueueNotification,
-			fmt.Sprintf("%s: %s", source, body),
-		),
-		d,
-	)
+	s.notify()
+
+	return delivered, nil
 }

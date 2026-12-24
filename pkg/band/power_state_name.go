@@ -14,13 +14,13 @@ func PowerStateName(state int) string {
 		return "off hard"
 	case 7:
 		return "hibernate"
-	case constant.PowerOffSoft:
+	case constant.PowerStop:
 		return "off soft"
 	case constant.PowerReset:
 		return "reset"
 	case 11:
 		return "diagnostic interrupt"
-	case constant.PowerOffSoftGraceful:
+	case constant.PowerStopGraceful:
 		return "off soft graceful"
 	case 13:
 		return "off hard graceful"

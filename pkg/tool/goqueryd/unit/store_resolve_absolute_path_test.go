@@ -7,7 +7,7 @@ import (
 )
 
 func TestResolveAbsolutePath(t *testing.T) {
-	s := store_tester.New(t).IndexedTestStore()
+	s := store_tester.New(t, store_tester.WithSearchFixture())
 	path := s.ResolveAbsolutePath("test", "alfa.md")
 	assert.StringContains(t, "alfa.md", path)
 	assert.StringContains(t, "/", path)

@@ -12,9 +12,9 @@ func addSummary(
 ) {
 	t.Add(
 		s.Language,
-		integers.ToString(s.Files),
-		integers.ToString(s.Count.Blank),
-		integers.ToString(s.Count.Comment),
-		integers.ToString(s.Count.Code),
+		integers.Format(s.Files),
+		integers.Format(s.Count.Blank),
+		integers.Format(s.Count.Comment),
+		integers.Format(s.Count.Code),
 	)
 }

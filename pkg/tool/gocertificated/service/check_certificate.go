@@ -66,11 +66,11 @@ func (s *Service) CheckCertificate(
 		now,
 	)
 
-	if f := s.verifyInternal(result, chain, serverName); f != nil {
+	if f := s.verifyInternal(x, result, chain, serverName); f != nil {
 		return nil, f
 	}
 
-	match, g := s.recordMatch(chain[0])
+	match, g := s.recordMatch(x, chain[0])
 
 	if g != nil {
 		return nil, g

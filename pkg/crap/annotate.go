@@ -1,7 +1,6 @@
 package crap
 
 import (
-	"github.com/funtimecoding/soil/pkg/crap/mutation"
 	"github.com/funtimecoding/soil/pkg/crap/mutation_report"
 	"github.com/funtimecoding/soil/pkg/crap/report"
 	"path"
@@ -32,8 +31,6 @@ func Annotate(
 			continue
 		}
 
-		e.Annotate(
-			mutation.Within(mutants, e.Function.Line, e.Function.EndLine),
-		)
+		e.Annotate(e.Function.Mutants(mutants))
 	}
 }

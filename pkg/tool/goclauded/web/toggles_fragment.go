@@ -11,7 +11,7 @@ func (s *Server) togglesFragment(
 	identifier string,
 	refused error,
 ) {
-	setting, e := s.cruise.Setting(identifier)
+	setting, e := s.cruise.Setting(q.Context(), identifier)
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)
@@ -19,7 +19,7 @@ func (s *Server) togglesFragment(
 		return
 	}
 
-	labels, f := s.label.Labels(identifier)
+	labels, f := s.label.Labels(q.Context(), identifier)
 
 	if f != nil {
 		s.view.Answer(w, q, s.reporter, f)

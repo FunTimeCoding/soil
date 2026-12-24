@@ -1,6 +1,7 @@
 package system
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
@@ -11,10 +12,12 @@ import (
 )
 
 func (s *Service) Upgrade(
+	x context.Context,
 	release string,
 	source string,
 ) (*upgrade_group.Group, error) {
 	r, e := s.Upgrades(
+		x,
 		system_selection.New(),
 		release,
 		kernel(strings.TrimSuffix(source, constant.BackportsLabel)),
@@ -30,13 +33,13 @@ func (s *Service) Upgrade(
 		}
 
 		for _, host := range g.Hosts {
-			v, f := s.store.System(host.Name)
+			v, f := s.store.System(x, host.Name)
 
 			if f != nil {
 				return nil, f
 			}
 
-			packages, h := s.store.Packages(v.Identifier)
+			packages, h := s.store.Packages(x, v.Identifier)
 
 			if h != nil {
 				return nil, h

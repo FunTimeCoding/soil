@@ -1,6 +1,7 @@
 package view_tester
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
@@ -14,7 +15,7 @@ func Palette() *view.View {
 		layout.New(identity.New("test", "test tool", "test"), "", nil).
 			WithItems(navigation_item.New("/alfa", "Alfa")).
 			WithCommands(
-				func() []*palette.Command {
+				func(context.Context) []*palette.Command {
 					return []*palette.Command{
 						palette.NewCommand(
 							"Bravo",

@@ -18,11 +18,11 @@ func findActiveBlock(all []*common.Timestamped) *Block {
 		needNew := current == nil
 
 		if !needNew {
-			pastEnd := ts.Time.Equal(current.end) ||
+			ended := ts.Time.Equal(current.end) ||
 				ts.Time.After(current.end)
 			gap := len(current.entries) > 0 &&
 				ts.Time.Sub(current.entries[len(current.entries)-1].Time) >= window
-			needNew = pastEnd || gap
+			needNew = ended || gap
 		}
 
 		if needNew {

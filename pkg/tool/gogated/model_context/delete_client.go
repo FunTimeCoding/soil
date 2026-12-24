@@ -13,11 +13,11 @@ func (s *Server) deleteClient(
 	_ mcp.CallToolRequest,
 	a argument.Identifier,
 ) (*mcp.CallToolResult, error) {
-	if _, e := s.service.Client(a.Identifier); e != nil {
+	if _, e := s.service.Client(x, a.Identifier); e != nil {
 		return s.answer(x, e)
 	}
 
-	if e := s.service.DeleteClient(a.Identifier); e != nil {
+	if e := s.service.DeleteClient(x, a.Identifier); e != nil {
 		return s.answer(x, e)
 	}
 

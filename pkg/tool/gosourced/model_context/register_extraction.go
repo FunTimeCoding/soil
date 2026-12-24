@@ -52,7 +52,7 @@ func (s *Server) registerExtraction() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ExtractToFile,
+			constant.SplitFile,
 			mcp.WithDescription(
 				"Extract a function, method, or type from a file into its own file. Carries needed imports, removes unused imports from the source. When one identity remains in the source, the source is renamed to match it.",
 			),
@@ -77,6 +77,6 @@ func (s *Server) registerExtraction() {
 				),
 			),
 		),
-		mcp.NewTypedToolHandler(s.extractToFile),
+		mcp.NewTypedToolHandler(s.splitFile),
 	)
 }

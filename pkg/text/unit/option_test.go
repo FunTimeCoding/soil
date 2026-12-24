@@ -8,6 +8,6 @@ import (
 
 func TestWhitespace(t *testing.T) {
 	c := option.Compact()
-	assert.False(t, c.NewlineAtEnd)
+	assert.False(t, c.TrailingNewline)
 	assert.Integer(t, 0, c.AllowedBlankLines)
 }

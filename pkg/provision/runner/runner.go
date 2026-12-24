@@ -29,7 +29,7 @@ type Runner struct {
 	) any
 	initFunction        func(context.Context)
 	setupFunction       func(context.Context) bool
-	cleanupFunction     func()
+	cleanupFunction     func(context.Context) error
 	changeFunction      func(value any) *change.Change
 	hostCommandFunction func(
 		x context.Context,

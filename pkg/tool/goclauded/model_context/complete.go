@@ -28,7 +28,7 @@ func (s *Server) complete(
 		return response.Fail("message is required: %v", e)
 	}
 
-	topic, f := s.roster.CompleteTask(c.Callsign)
+	topic, f := s.roster.CompleteTask(x, c.Callsign)
 
 	if f != nil {
 		return s.answer(x, f)

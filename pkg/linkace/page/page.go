@@ -5,5 +5,5 @@ type Page[T any] struct {
 	Total       int
 	CurrentPage int
 	LastPage    int
-	PerPage     int
+	PageSize    int
 }

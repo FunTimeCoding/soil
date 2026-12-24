@@ -20,6 +20,7 @@ func (s *Server) searchPage(
 	if query != "" {
 		var e error
 		results, e = s.service.VisibleSearchResults(
+			q.Context(),
 			PrefixQuery(query),
 			constant.SearchLimit,
 			"",

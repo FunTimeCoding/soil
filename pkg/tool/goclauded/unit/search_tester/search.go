@@ -14,7 +14,7 @@ func Search(
 	kinds ...string,
 ) []*conversation.Conversation {
 	t.Helper()
-	result, e := x.Search(query, kinds, 20)
+	result, e := x.Search(t.Context(), query, kinds, 20)
 	assert.NoError(t, e)
 
 	return result

@@ -11,7 +11,7 @@ func TestFindingsReportUnkeyedRows(t *testing.T) {
 	s := service_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.Store.Database().Exec(
+		s.Store.Store.Database(t.Context()).Exec(
 			`INSERT INTO queue (callsign, kind, body, consumed, create_time)
 			VALUES ('Jade', 'message', 'unkeyed', 0, '2026-09-02 10:00:00+00:00')`,
 		).Error,
@@ -27,6 +27,7 @@ func TestFindingsAreSilentWhenEveryRowCarriesItsSession(t *testing.T) {
 	s := service_tester.New(t)
 	r := s.Check("session-1")
 	_, e := s.Message.Send(
+		t.Context(),
 		r.Callsign,
 		[]string{r.Callsign},
 		"hello",

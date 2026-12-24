@@ -11,7 +11,7 @@ func (s *Server) DeleteClaim(
 	x context.Context,
 	r server.DeleteClaimRequestObject,
 ) (server.DeleteClaimResponseObject, error) {
-	e := s.service.Release(r.Params.Item, r.Params.Owner)
+	e := s.service.Release(x, r.Params.Item, r.Params.Owner)
 
 	if validation.Is(e) {
 		return server.DeleteClaim400JSONResponse(*error_response.New(e)), nil

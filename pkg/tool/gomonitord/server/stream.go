@@ -11,14 +11,15 @@ import (
 )
 
 func (s *Server) stream() http.HandlerFunc {
-	return layout.HandleServerSideEvent(
+	return layout.HandleRequestServerSideEvent(
 		s.service,
 		func(
 			w http.ResponseWriter,
 			f http.Flusher,
+			r *http.Request,
 			_ *stream_event.Event,
 		) {
-			claims, e := s.service.Claims()
+			claims, e := s.service.Claims(r.Context())
 
 			if e != nil {
 				s.reporter.CaptureException(e)

@@ -19,7 +19,7 @@ func (s *Server) tag(
 		return response.Fail("memory_id is required")
 	}
 
-	if guard, g := s.guardDocumentSourced(identifier); guard != nil {
+	if guard, g := s.guardDocumentSourced(x, identifier); guard != nil {
 		return guard, g
 	}
 
@@ -77,7 +77,7 @@ func (s *Server) tag(
 		}
 	}
 
-	m, e := s.service.GetMemory(identifier)
+	m, e := s.service.GetMemory(x, identifier)
 
 	if e != nil {
 		return s.answer(x, e)

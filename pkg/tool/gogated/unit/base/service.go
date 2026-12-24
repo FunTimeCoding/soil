@@ -21,15 +21,20 @@ func (s *Server) Service() *service.Service {
 	m := s.Database()
 	migrate.AutoMigrate(m)
 	s.store = store.New(m)
-	signingKey, keyIdentifier, e := s.store.EnsureSigningKey()
+	signingKey, keyIdentifier, e := s.store.EnsureSigningKey(s.t.Context())
 	assert.NoError(s.t, e)
 	assert.NoError(
 		s.t,
-		s.store.SeedAdministrator(o.SuperUserMail, o.SuperUserPassword),
+		s.store.SeedAdministrator(
+			s.t.Context(),
+			o.SuperUserMail,
+			o.SuperUserPassword,
+		),
 	)
 	assert.NoError(
 		s.t,
 		s.store.SeedAdminClient(
+			s.t.Context(),
 			o.AdminClientIdentifier,
 			o.AdminClientSecret,
 			o.Issuer,

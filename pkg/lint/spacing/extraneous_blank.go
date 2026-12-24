@@ -14,6 +14,6 @@ func (s *Spacing) extraneousBlank(h *spacing_shape.Shape) {
 	)
 
 	if !s.pendingBlank {
-		s.needBlankAfterClosingBrace = false
+		s.pendingBraceBlank = false
 	}
 }

@@ -10,11 +10,15 @@ import (
 func TestResolveBySlug(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	s.Store.UpdateFields(
-		"session-1",
-		map[string]any{constant.Slug: "quiet-folding-heron"},
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"session-1",
+			map[string]any{constant.Slug: "quiet-folding-heron"},
+		),
 	)
-	r, e := s.Store.ResolveSessionIdentifier("quiet-folding-heron")
+	r, e := s.Store.ResolveSessionIdentifier(t.Context(), "quiet-folding-heron")
 	assert.NoError(t, e)
 	assert.True(t, r.Found())
 	assert.String(t, "session-1", r.Identifier())
@@ -25,15 +29,23 @@ func TestResolveSharedSlugIsAmbiguous(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
 	s.EnsureSession("session-2")
-	s.Store.UpdateFields(
-		"session-1",
-		map[string]any{constant.Slug: "quiet-folding-heron"},
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"session-1",
+			map[string]any{constant.Slug: "quiet-folding-heron"},
+		),
 	)
-	s.Store.UpdateFields(
-		"session-2",
-		map[string]any{constant.Slug: "quiet-folding-heron"},
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"session-2",
+			map[string]any{constant.Slug: "quiet-folding-heron"},
+		),
 	)
-	r, e := s.Store.ResolveSessionIdentifier("quiet-folding-heron")
+	r, e := s.Store.ResolveSessionIdentifier(t.Context(), "quiet-folding-heron")
 	assert.NoError(t, e)
 	assert.True(t, r.Ambiguous())
 	assert.Count(t, 2, r.Matches)
@@ -42,12 +54,16 @@ func TestResolveSharedSlugIsAmbiguous(t *testing.T) {
 func TestResolveSlugEqualToOwnAliasMatchesOnce(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("session-1")
-	s.Store.UpdateFields(
-		"session-1",
-		map[string]any{constant.Slug: "quiet-folding-heron"},
+	assert.NoError(
+		t,
+		s.Store.UpdateFields(
+			t.Context(),
+			"session-1",
+			map[string]any{constant.Slug: "quiet-folding-heron"},
+		),
 	)
 	s.EditAlias("session-1", "quiet-folding-heron")
-	r, e := s.Store.ResolveSessionIdentifier("quiet-folding-heron")
+	r, e := s.Store.ResolveSessionIdentifier(t.Context(), "quiet-folding-heron")
 	assert.NoError(t, e)
 	assert.Count(t, 1, r.Matches)
 	assert.String(t, "alias", r.Matches[0].Field)

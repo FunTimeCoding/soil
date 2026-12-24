@@ -23,9 +23,9 @@ func TestClientAndItsMockShareFace(t *testing.T) {
 func TestMockAnswersWhatWasSeeded(t *testing.T) {
 	m := mock_client.New()
 	r := query_result.New(nil, nil, nil)
-	m.SeedResult(constant.Up, r)
+	m.SeedResult(constant.TargetHealth, r)
 	m.SeedFloat("free", 0.25)
-	result, e := m.Query(t.Context(), constant.Up, time.Now())
+	result, e := m.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.NoError(t, e)
 	assert.True(t, result == r)
 	value, f := m.QueryFloat(t.Context(), "free", time.Now())
@@ -39,6 +39,6 @@ func TestMockFailsEveryCallOnFailure(t *testing.T) {
 	m.Failure = unavailable.Format("prometheus maintenance")
 	_, e := m.QueryFloat(t.Context(), "free", time.Now())
 	assert.True(t, unavailable.Is(e))
-	_, f := m.Query(t.Context(), constant.Up, time.Now())
+	_, f := m.Query(t.Context(), constant.TargetHealth, time.Now())
 	assert.True(t, unavailable.Is(f))
 }

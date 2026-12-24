@@ -32,7 +32,7 @@ func TestOversizedLineDoesNotStopExtraction(t *testing.T) {
 			0o644,
 		),
 	)
-	s.Transcript.EnrichSession("oversized-session")
+	s.Transcript.EnrichSession(t.Context(), "oversized-session")
 	loads, e := s.Transcript.SessionContextLoads(
 		t.Context(),
 		"oversized-session",

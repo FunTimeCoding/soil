@@ -26,7 +26,7 @@ func (c *Client) DraftPage(
 	}
 
 	if e.Page != nil && e.Page.Status == constant.ConfluenceDraftStatus {
-		return toPage(e.Page), nil
+		return importPage(e.Page), nil
 	}
 
 	return nil, not_found.New(constant.ConfluencePageKind, identifier)

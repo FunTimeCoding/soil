@@ -11,8 +11,9 @@ func (s *Server) sessionDeleteAction(
 ) {
 	identifier := q.PathValue(constant.Identifier)
 	_, e := s.session.DeleteSession(
+		q.Context(),
 		identifier,
-		s.session.DeleteHash(identifier),
+		s.session.DeleteHash(q.Context(), identifier),
 	)
 
 	if e != nil {

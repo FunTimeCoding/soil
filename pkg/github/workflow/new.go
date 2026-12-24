@@ -7,7 +7,7 @@ func New(v *github.Workflow) *Workflow {
 		Identifier: v.GetID(),
 		Name:       v.GetName(),
 		State:      v.GetState(),
-		CreatedAt:  v.CreatedAt.Time,
+		CreateTime: v.CreatedAt.Time,
 		Raw:        v,
 	}
 }

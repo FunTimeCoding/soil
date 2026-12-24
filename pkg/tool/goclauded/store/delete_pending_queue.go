@@ -1,15 +1,19 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+)
 
 func (s *Store) DeletePendingQueue(
+	x context.Context,
 	sessionIdentifier string,
 	callsign string,
 	kind string,
 ) error {
 	condition, arguments := sessionKeyMatch(sessionIdentifier, callsign)
 
-	return s.database.Where(
+	return s.database.WithContext(x).Where(
 		condition,
 		arguments...,
 	).Where(

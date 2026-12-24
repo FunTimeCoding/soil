@@ -22,7 +22,7 @@ func (s *Service) nameParametersBody(
 	paths []string,
 	out *sink.Sink,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	refuse := func(message string) (*output.Results, error) {
 		r.AddConcern(
 			concern.NewFile(constant.ConcernValidation, message, "", false),

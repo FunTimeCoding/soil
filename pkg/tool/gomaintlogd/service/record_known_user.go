@@ -1,7 +1,13 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/web/authorization/signed_user"
+)
 
-func (s *Service) RecordKnownUser(u *signed_user.User) error {
-	return s.store.RecordKnownUser(u)
+func (s *Service) RecordKnownUser(
+	x context.Context,
+	u *signed_user.User,
+) error {
+	return s.store.RecordKnownUser(x, u)
 }

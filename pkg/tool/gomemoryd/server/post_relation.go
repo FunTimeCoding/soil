@@ -19,6 +19,7 @@ func (s *Server) PostRelation(
 	}
 
 	e := s.service.CreateRelation(
+		x,
 		r.Body.SourceIdentifier,
 		r.Body.TargetIdentifier,
 		relationType,

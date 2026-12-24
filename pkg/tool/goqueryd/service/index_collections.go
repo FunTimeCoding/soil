@@ -1,9 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goqueryd/types/index_result"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/types/index_result"
+)
 
-func (s *Service) IndexCollections(collection string) ([]*index_result.IndexResult, error) {
-	status, e := s.store.Status()
+func (s *Service) IndexCollections(x context.Context, collection string) ([]*index_result.IndexResult, error) {
+	status, e := s.store.Status(x)
 
 	if e != nil {
 		return nil, e
@@ -20,7 +23,12 @@ func (s *Service) IndexCollections(collection string) ([]*index_result.IndexResu
 			continue
 		}
 
-		r := s.store.Index(c.Name)
+		r, f := s.store.Index(x, c.Name)
+
+		if f != nil {
+			return nil, f
+		}
+
 		results = append(
 			results,
 			index_result.New(

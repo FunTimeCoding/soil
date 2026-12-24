@@ -9,7 +9,7 @@ func (s *Server) GetSourcedMemories(
 	x context.Context,
 	r server.GetSourcedMemoriesRequestObject,
 ) (server.GetSourcedMemoriesResponseObject, error) {
-	memories, e := s.service.ListDocumentSourced(r.Params.Scope)
+	memories, e := s.service.ListDocumentSourced(x, r.Params.Scope)
 
 	if e != nil {
 		return server.GetSourcedMemories500JSONResponse(*s.answer(x, e)), nil

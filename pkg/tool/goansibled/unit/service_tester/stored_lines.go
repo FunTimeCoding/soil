@@ -12,7 +12,7 @@ func (o *Tester) StoredLines(run uint) []*event_line.Line {
 	o.t.Helper()
 	d := lite.New(logger.New(o.t.Context()), o.litePath)
 	defer relational.CloseMapper(d)
-	result, e := store.New(d).Lines(run)
+	result, e := store.New(d).Lines(o.t.Context(), run)
 
 	if e != nil {
 		o.t.Fatal(e)

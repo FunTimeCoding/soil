@@ -42,18 +42,18 @@ func assignLetters(variables []TypedVariable) map[*ast.Ident]string {
 	}
 
 	for _, v := range singleLetterVars {
-		perVariableTaken := make(
+		variableTaken := make(
 			map[string]bool,
 			len(taken)+len(v.scopedNames)+len(v.descendantNames),
 		)
 
 		for k := range taken {
-			perVariableTaken[k] = true
+			variableTaken[k] = true
 		}
 
 		if v.kind == constant.VariableKindLocal {
 			for k := range v.scopedNames {
-				perVariableTaken[k] = true
+				variableTaken[k] = true
 			}
 
 			for k := range v.descendantNames {
@@ -61,7 +61,7 @@ func assignLetters(variables []TypedVariable) map[*ast.Ident]string {
 					continue
 				}
 
-				perVariableTaken[k] = true
+				variableTaken[k] = true
 			}
 		} else {
 			for k := range v.scopedNames {
@@ -69,11 +69,11 @@ func assignLetters(variables []TypedVariable) map[*ast.Ident]string {
 					continue
 				}
 
-				perVariableTaken[k] = true
+				variableTaken[k] = true
 			}
 		}
 
-		letter := pickLetter(v.typ, perVariableTaken)
+		letter := pickLetter(v.typ, variableTaken)
 
 		if letter == "" {
 			continue

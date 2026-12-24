@@ -19,6 +19,7 @@ func (s *Server) memoriesPage(
 	}
 
 	l, f := s.service.MemoryList(
+		q.Context(),
 		values.Get(constant.Type),
 		values.Get(constant.Tag),
 		values.Get(constant.Scope),

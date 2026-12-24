@@ -10,6 +10,7 @@ func (s *Server) GetEvents(
 	r server.GetEventsRequestObject,
 ) (server.GetEventsResponseObject, error) {
 	events, e := s.service.Events(
+		x,
 		timeRange(r.Params.Start, r.Params.End),
 		limitOr(r.Params.Limit, 1000),
 	)
@@ -18,5 +19,5 @@ func (s *Server) GetEvents(
 		return server.GetEvents500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.GetEvents200JSONResponse(toEvents(events)), nil
+	return server.GetEvents200JSONResponse(eventResponses(events)), nil
 }

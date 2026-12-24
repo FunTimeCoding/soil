@@ -3,7 +3,7 @@ package score
 import "context"
 
 func (s *Service) Sync(x context.Context) []error {
-	if e := s.load(); e != nil {
+	if e := s.load(x); e != nil {
 		return []error{e}
 	}
 

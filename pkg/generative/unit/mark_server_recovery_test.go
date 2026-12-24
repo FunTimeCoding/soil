@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/unit/identified_reporter"
 	"github.com/funtimecoding/soil/pkg/generative/unit/server_tester"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -9,7 +10,7 @@ import (
 )
 
 func TestPanickingToolAnswersReadableErrorWithEventIdentifier(t *testing.T) {
-	r := identified_reporter.New("echo")
+	r := identified_reporter.New(constant.FixtureToolEvent)
 	c := server_tester.New(t).Panicking(r)
 	q := mcp.CallToolRequest{}
 	q.Params.Name = "golf"
@@ -25,7 +26,7 @@ func TestPanickingToolAnswersReadableErrorWithEventIdentifier(t *testing.T) {
 }
 
 func TestPanickingResourceAnswersErrorWithEventIdentifier(t *testing.T) {
-	r := identified_reporter.New("foxtrot")
+	r := identified_reporter.New(constant.FixtureResourceEvent)
 	c := server_tester.New(t).Panicking(r)
 	q := mcp.ReadResourceRequest{}
 	q.Params.URI = "test://charlie"

@@ -1,16 +1,17 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/system"
 )
 
-func (s *Store) System(name string) (*system.System, error) {
+func (s *Store) System(x context.Context, name string) (*system.System, error) {
 	var result system.System
 
 	if e := relational.FetchOne(
-		s.database.Where(map[string]any{"name": name}),
+		s.database.WithContext(x).Where(map[string]any{"name": name}),
 		&result,
 		constant.SystemKind,
 		name,

@@ -12,7 +12,7 @@ func (s *Server) ListFindings(
 	x context.Context,
 	r server.ListFindingsRequestObject,
 ) (server.ListFindingsResponseObject, error) {
-	result, e := s.system.Groups(convert.Minimum(r.Params.Score))
+	result, e := s.system.Groups(x, convert.Minimum(r.Params.Score))
 
 	if validation.Is(e) {
 		return server.ListFindings400JSONResponse(*error_response.New(e)), nil

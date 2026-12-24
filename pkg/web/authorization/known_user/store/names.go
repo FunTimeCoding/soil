@@ -1,15 +1,19 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/model/user"
 	"github.com/funtimecoding/soil/pkg/web/constant"
 )
 
-func (s *Store) Names(subjects ...string) (map[string]string, error) {
+func (s *Store) Names(
+	x context.Context,
+	subjects ...string,
+) (map[string]string, error) {
 	var rows []*user.User
 
-	if e := s.mapper.Where(
+	if e := s.mapper.WithContext(x).Where(
 		join.Empty(constant.KnownUserSubjectColumn, " IN ?"),
 		subjects,
 	).Find(&rows).Error; e != nil {

@@ -1,0 +1,42 @@
+package model_context
+
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/model_context/argument"
+	"github.com/mark3labs/mcp-go/mcp"
+)
+
+func (s *Server) splitFile(
+	x context.Context,
+	_ mcp.CallToolRequest,
+	a argument.SplitFile,
+) (*mcp.CallToolResult, error) {
+	if a.File == "" {
+		return response.Fail("file is required")
+	}
+
+	if a.Symbol == "" {
+		return response.Fail("symbol is required")
+	}
+
+	directory, e := s.resolveDirectory(x)
+
+	if e != nil {
+		return s.answer(x, e)
+	}
+
+	r, e := s.file.SplitFile(
+		turnContext(x),
+		directory,
+		a.File,
+		a.Symbol,
+		a.DryRun,
+	)
+
+	if e != nil {
+		return s.answer(x, e)
+	}
+
+	return answerConcerns(r)
+}

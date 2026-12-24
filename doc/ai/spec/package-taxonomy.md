@@ -13,6 +13,7 @@ every package; one is introduced when its criterion is met, not before.
 | `<path>/constant/` | declarative data: constants, instances, registries |
 | `<path>/model/` | stored entities: gorm-tagged structs and their methods |
 | `<path>/store/` | data access over the model |
+| `<path>/metric/` | the daemon's own series: the instruments its services and workers record into, and the collectors that read state at scrape |
 | `<path>/service/` | the use cases the surfaces call |
 | `<path>/face/` | one full interface per client, and nothing else |
 | `<path>/daemon/` | the owner that builds everything and mounts the surfaces |
@@ -43,6 +44,15 @@ call, decodes the payload through the sender's `<path>/external/` package -
 the sender's records stop there, as any outside system's do - and calls the
 service.
 
+`<path>/metric/` holds one `Metric` type at its top level - the counters and
+histograms an event records into where it happens - and each scrape-time
+collector as a sub-package, `<content>_collector`
+(`go:pkg/tool/goatlasd/metric/power_state_collector`). Nothing outside it sets
+a gauge: state is read at scrape, by a collector or a `GaugeFunc`, from where it
+lives (`service-tool/daemon.md`, Workers). An observer is the collector for its
+own series, so those stay in its worker. Where a file needs soil's own
+`pkg/metric` beside the daemon's, soil's is imported as `soilMetric`.
+
 `<path>/constant/` holds data and no logic (`conventions/constants.md`), and
 services and faces are described in `service-tool/daemon.md`, and the shared
 web parts in `service-tool/web.md`.
@@ -50,11 +60,12 @@ web parts in `service-tool/web.md`.
 ## Dependency direction
 
 Imports point down: types at the bottom, then constants, then the model with the
-domain rules beside it, then the external clients, then stores, then services,
-then the surfaces. A domain rule over types alone sits below the model, which
-may call it - `go:pkg/tool/gocertificated/model/record` encodes its material
-through `go:pkg/tool/gocertificated/domain/text_armor` - and a rule that reads
-models sits above them. Nothing imports upward, and peer roles - services,
+domain rules beside it, then the external clients, then stores with the
+daemon's series beside them, then services, then the surfaces. A domain rule
+over types alone sits below the model, which may call it -
+`go:pkg/tool/gocertificated/model/record` encodes its material through
+`go:pkg/tool/gocertificated/domain/text_armor` - and a rule that reads models
+sits above them. Nothing imports upward, and peer roles - services,
 surfaces, workers, each an entry into its own use case - never import each
 other; what two of them share moves down. Surfaces call services rather than
 stores, and the surfaces and the daemon's client are imported only by the

@@ -1,12 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/store"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 )
 
-func (s *Store) KnownNames(entries ...*entry.Entry) (map[string]string, error) {
+func (s *Store) KnownNames(x context.Context, entries ...*entry.Entry) (map[string]string, error) {
 	var subjects []string
 
 	for _, e := range entries {
@@ -19,5 +20,5 @@ func (s *Store) KnownNames(entries ...*entry.Entry) (map[string]string, error) {
 		return nil, nil
 	}
 
-	return store.New(s.database).Names(subjects...)
+	return store.New(s.database.WithContext(x)).Names(x, subjects...)
 }

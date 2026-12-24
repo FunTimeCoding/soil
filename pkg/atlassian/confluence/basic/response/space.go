@@ -8,7 +8,7 @@ type Space struct {
 	Icon               string    `json:"icon"`
 	Description        string    `json:"description"`
 	Status             string    `json:"status"`
-	CreatedAt          time.Time `json:"createdAt"`
+	CreateTime         time.Time `json:"createdAt"`
 	Name               string    `json:"name"`
 	Key                string    `json:"key"`
 	Identifier         string    `json:"id"`

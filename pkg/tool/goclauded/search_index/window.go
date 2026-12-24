@@ -1,16 +1,19 @@
 package search_index
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
 )
 
-func (x *Index) Window(
+func (i *Index) Window(
+	x context.Context,
 	session string,
 	around string,
 	count int,
 ) ([]*block.Block, error) {
-	rows, e := x.database.Query(
+	rows, e := i.database.QueryContext(
+		x,
 		`WITH ordered AS (
 			SELECT rowid, identifier, role, kind, turn_time,
 				row_number() OVER (ORDER BY rowid) AS position
@@ -35,7 +38,7 @@ func (x *Index) Window(
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var result []*block.Block
 
 	for rows.Next() {

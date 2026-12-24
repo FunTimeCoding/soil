@@ -1,18 +1,19 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/external/playbook_text"
 )
 
-func (s *Service) Find(identifier uint) (*run.Run, error) {
-	result, e := s.store.Find(identifier)
+func (s *Service) Find(x context.Context, identifier uint) (*run.Run, error) {
+	result, e := s.store.Find(x, identifier)
 
 	if e != nil {
 		return nil, e
 	}
 
-	events, f := s.events.Events(identifier)
+	events, f := s.events.Events(x, identifier)
 
 	if f != nil {
 		return nil, f

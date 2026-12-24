@@ -27,8 +27,6 @@ const (
 
 	LiteUniversalTable = "lite_universal_time"
 
-	PostgresAdministratorLocatorEnvironment = "POSTGRES_ADMINISTRATOR_LOCATOR"
-
 	PostgresLocatorEnvironment = "POSTGRES_LOCATOR"
 	PostgresLocatorUsage       = "Postgres locator"
 

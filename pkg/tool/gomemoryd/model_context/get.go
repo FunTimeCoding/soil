@@ -25,13 +25,13 @@ func (s *Server) get(
 		return response.Fail("memory_id or memory_ids is required")
 	}
 
-	m, e := s.service.GetMemory(identifier)
+	m, e := s.service.GetMemory(x, identifier)
 
 	if e != nil {
 		return s.answer(x, e)
 	}
 
-	related, f := s.service.ListRelated(identifier)
+	related, f := s.service.ListRelated(x, identifier)
 
 	if f != nil {
 		return s.answerMessage(x, f, "load relations")
@@ -40,7 +40,7 @@ func (s *Server) get(
 	var history []memory_record.Version
 
 	if q.GetBool(constant.IncludeHistory, false) {
-		history, e = s.service.GetMemoryHistory(identifier)
+		history, e = s.service.GetMemoryHistory(x, identifier)
 
 		if e != nil {
 			return s.answerMessage(x, e, "load history")

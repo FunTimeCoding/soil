@@ -16,6 +16,7 @@ func TestImmediateIsRateLimitedToSlowPath(t *testing.T) {
 
 	for range constant.ImmediateLimit {
 		result, e := s.Message.Send(
+			t.Context(),
 			r2.Callsign,
 			[]string{r1.Callsign},
 			"burst",
@@ -26,6 +27,7 @@ func TestImmediateIsRateLimitedToSlowPath(t *testing.T) {
 	}
 
 	result, e := s.Message.Send(
+		t.Context(),
 		r2.Callsign,
 		[]string{r1.Callsign},
 		"over",
@@ -33,7 +35,11 @@ func TestImmediateIsRateLimitedToSlowPath(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.Count(t, 1, result.Held)
-	drained, f := s.Message.DrainImmediateQueue("session-1", r1.Callsign)
+	drained, f := s.Message.DrainImmediateQueue(
+		t.Context(),
+		"session-1",
+		r1.Callsign,
+	)
 	assert.NoError(t, f)
 	assert.Count(t, 6, drained)
 	remaining := s.Check("session-1")
@@ -51,6 +57,7 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 
 	for range constant.ImmediateLimit {
 		_, e := s.Message.Send(
+			t.Context(),
 			r2.Callsign,
 			[]string{r1.Callsign},
 			"burst",
@@ -60,6 +67,7 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 	}
 
 	blocked, e := s.Message.Send(
+		t.Context(),
 		r2.Callsign,
 		[]string{r1.Callsign},
 		"over",
@@ -69,6 +77,7 @@ func TestImmediateRecoversAfterWindow(t *testing.T) {
 	assert.Count(t, 1, blocked.Held)
 	s.Store.Advance(constant.ImmediateWindow + time.Minute)
 	allowed, f := s.Message.Send(
+		t.Context(),
 		r2.Callsign,
 		[]string{r1.Callsign},
 		"later",

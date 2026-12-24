@@ -14,7 +14,7 @@ func NewDaily(
 	at *daily_time.Time,
 ) *Clock {
 	result := New(tick, l, r, 0)
-	result.at = at
+	result.tickTime = at
 
 	return result
 }

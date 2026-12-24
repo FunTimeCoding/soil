@@ -21,7 +21,7 @@ func (s *Service) Audit(staleYears int) *audit_report.Report {
 		) {
 			described := describe(path, entry)
 
-			if described.ModifiedAt.Before(cutoff) {
+			if described.ModifyTime.Before(cutoff) {
 				report.Stale = append(report.Stale, described)
 			}
 

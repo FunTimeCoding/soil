@@ -11,6 +11,6 @@ func (i *Instance) Address() string {
 	return join.Empty(
 		i.GetString(constant.BindAddress),
 		stringsConstant.Colon,
-		integers.ToString(i.GetInteger(constant.Port)),
+		integers.Format(i.GetInteger(constant.Port)),
 	)
 }

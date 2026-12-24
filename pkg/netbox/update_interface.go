@@ -38,7 +38,7 @@ func (c *Client) UpdateInterface(
 	}
 
 	if !assigned {
-		_, g := c.AssignPhysicalToInterface(x, p, i)
+		_, g := c.AssignInterfacePhysical(x, p, i)
 
 		if g != nil {
 			return nil, g

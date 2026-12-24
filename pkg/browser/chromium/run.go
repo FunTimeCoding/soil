@@ -14,7 +14,7 @@ func (c *Client) Run(
 		return e
 	}
 
-	y, done := scope.Within(x, c.context)
+	y, done := scope.Link(x, c.context)
 	defer done()
 
 	return chromedp.Do(y, steps...)

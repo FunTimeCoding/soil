@@ -1,17 +1,19 @@
 package service
 
 import (
+	"context"
 	"crypto/x509"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_check"
 )
 
 func (s *Service) verifyInternal(
+	x context.Context,
 	c *certificate_check.Check,
 	chain []*x509.Certificate,
 	serverName string,
 ) error {
-	authorities, e := s.store.Authorities()
+	authorities, e := s.store.Authorities(x)
 
 	if e != nil {
 		return e

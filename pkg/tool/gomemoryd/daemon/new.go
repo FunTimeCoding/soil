@@ -1,12 +1,14 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/option"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/server"
@@ -17,12 +19,14 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Memory,
 	l *logger.Logger,
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
 	d := connection.New(l, o.LitePath)
+	migrate.AutoMigrate(x, d)
 	q := o.Query()
 	result := &Daemon{
 		database: d,

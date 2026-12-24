@@ -1,107 +1,59 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	gw2Constant "github.com/funtimecoding/soil/pkg/gw2/constant"
-	"github.com/funtimecoding/soil/pkg/notation"
-	"github.com/funtimecoding/soil/pkg/raid/elite"
-	"github.com/funtimecoding/soil/pkg/raid/elite_parser"
 	"github.com/funtimecoding/soil/pkg/raid/model/fight"
 	"github.com/funtimecoding/soil/pkg/raid/model/player_fight_statistic"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/time"
+	"gorm.io/gorm"
 	"strings"
 )
 
 func (s *Store) EnrichFight(
+	x context.Context,
 	name string,
-	f *elite.Fight,
-) (bool, int) {
-	timestamp := time.Parse("2006-01-02 15:04:05 -07:00", f.TimeStartStd)
-	alliedTeamIdentifier := 0
+	columns map[string]any,
+	statistics []*player_fight_statistic.Statistic,
+) (bool, error) {
+	base := strings.TrimSuffix(name, gw2Constant.DetailedWvWKillSuffix)
+	result := false
+	e := relational.WriteSerializable(
+		s.mapper.WithContext(x),
+		func(y *gorm.DB) error {
+			var f fight.Fight
+			found, e := relational.FindOne(
+				y.Where("filename LIKE ?", join.Empty("%", base, "%")),
+				&f,
+			)
 
-	if len(f.Players) > 0 {
-		alliedTeamIdentifier = f.Players[0].TeamIdentifier
-	}
+			if e != nil || !found || f.Enriched {
+				return e
+			}
 
-	enemyCount := 0
-	enemyTeams := map[int]int{}
+			if g := y.Model(&f).Updates(columns).Error; g != nil {
+				return g
+			}
 
-	for _, target := range f.Targets {
-		if target.TeamIdentifier == 0 {
-			continue
-		}
+			if g := y.Where("filename = ?", f.Filename).
+				Delete(player_fight_statistic.Stub()).Error; g != nil {
+				return g
+			}
 
-		enemyCount++
-		enemyTeams[target.TeamIdentifier]++
-	}
+			for _, v := range statistics {
+				v.Filename = f.Filename
 
-	enemyTeamsString := string(notation.Marshal(enemyTeams))
-	zevtcBase := strings.TrimSuffix(name, gw2Constant.DetailedWvWKillSuffix)
-	var fightRow fight.Fight
-	lookup := s.mapper.
-		Where("filename LIKE ?", join.Empty("%", zevtcBase, "%")).
-		First(&fightRow)
+				if g := y.Create(v).Error; g != nil {
+					return g
+				}
+			}
 
-	if lookup.Error != nil || fightRow.Enriched {
-		return false, 0
-	}
+			result = true
 
-	s.mapper.Model(&fightRow).Updates(
-		map[string]any{
-			"timestamp":      timestamp,
-			"duration_ms":    f.DurationMS,
-			"map_id":         f.MapIdentifier,
-			"map_name":       f.FightName,
-			"allied_count":   len(f.Players),
-			"allied_team_id": alliedTeamIdentifier,
-			"enemy_count":    enemyCount,
-			"enemy_teams":    enemyTeamsString,
-			"success":        f.Success,
-			"enriched":       true,
+			return nil
 		},
 	)
 
-	if !elite_parser.IsValidFight(f) {
-		return true, 0
-	}
-
-	s.mapper.Where("filename = ?", fightRow.Filename).
-		Delete(player_fight_statistic.Stub())
-	stats := elite_parser.Extract(f)
-
-	for _, stat := range stats {
-		row := player_fight_statistic.Stub()
-		row.Filename = fightRow.Filename
-		row.Account = stat.Identity.Account
-		row.Name = stat.Identity.Name
-		row.Profession = stat.Identity.Profession
-		row.GroupNumber = stat.Identity.Group
-		row.Commander = stat.Identity.Commander
-		row.ActiveTimeMS = stat.Identity.ActiveTimeMS
-		row.Damage = stat.Offensive.Damage
-		row.DamageTaken = stat.Defensive.DamageTaken
-		row.DownCount = stat.Defensive.DownCount
-		row.DeadCount = stat.Defensive.DeadCount
-		row.Kills = stat.Offensive.Kills
-		row.Downs = stat.Offensive.Downs
-		row.BoonStrips = stat.Support.BoonStrips
-		row.ConditionCleanses = stat.Support.ConditionCleanses
-		row.Healing = stat.Support.Healing
-		row.Barrier = stat.Support.Barrier
-		row.DodgeCount = stat.Defensive.DodgeCount
-		row.EvadedCount = stat.Defensive.EvadedCount
-		row.BlockedCount = stat.Defensive.BlockedCount
-		row.InvulnedCount = stat.Defensive.InvulnedCount
-		row.StabilityUptime = stat.Boons.Stability
-		row.MightUptime = stat.Boons.Might
-		row.FuryUptime = stat.Boons.Fury
-		row.QuicknessUptime = stat.Boons.Quickness
-		row.ProtectionUptime = stat.Boons.Protection
-		row.ResistanceUptime = stat.Boons.Resistance
-		row.DistToCom = stat.Identity.DistToCom
-		errors.Panic(s.mapper.Create(row).Error)
-	}
-
-	return true, len(stats)
+	return result, e
 }

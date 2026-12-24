@@ -1,9 +1,13 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+)
 
 func (s *Service) UserPasskeys(
+	x context.Context,
 	userIdentifier string,
 ) ([]*passkey.Passkey, error) {
-	return s.store.UserPasskeys(userIdentifier, s.webAuthn.Config.RPID)
+	return s.store.UserPasskeys(x, userIdentifier, s.webAuthn.Config.RPID)
 }

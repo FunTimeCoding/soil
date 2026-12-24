@@ -13,7 +13,7 @@ func (s *Spacing) shape(
 	trimmed := strings.TrimSpace(stripRawStrings(line))
 	blank := strings.TrimSpace(line) == ""
 	topLevel := len(s.blockStack) == 0
-	pastTrimmed := strings.TrimSpace(stripRawStrings(s.pastLine))
+	previousTrimmed := strings.TrimSpace(stripRawStrings(s.previousLine))
 	h := spacing_shape.New()
 	h.Line = line
 	h.Number = number
@@ -37,12 +37,12 @@ func (s *Spacing) shape(
 		strings.HasPrefix(trimmed, "case ") ||
 		trimmed == "default:"
 	h.ElseContinuation = strings.HasPrefix(trimmed, "} else")
-	h.EndsWithBrace = strings.HasSuffix(trimmed, "{")
-	h.PastTrimmed = pastTrimmed
-	h.PastOpensBlock = strings.HasSuffix(pastTrimmed, "{") ||
-		strings.HasPrefix(pastTrimmed, "case ") ||
-		pastTrimmed == "default:" ||
-		strings.HasPrefix(pastTrimmed, constant.CommentPrefix)
+	h.OpensBlock = strings.HasSuffix(trimmed, "{")
+	h.PreviousTrimmed = previousTrimmed
+	h.PreviousOpensBlock = strings.HasSuffix(previousTrimmed, "{") ||
+		strings.HasPrefix(previousTrimmed, "case ") ||
+		previousTrimmed == "default:" ||
+		strings.HasPrefix(previousTrimmed, constant.CommentPrefix)
 
 	return h
 }

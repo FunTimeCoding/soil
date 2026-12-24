@@ -35,7 +35,7 @@ func collect(o *option.Report) ([]*preposition_finding.Finding, []string, error)
 				f.Path = filepath.ToSlash(relative)
 			}
 
-			if within(f.Path, o.Paths) {
+			if selects(o.Paths, f.Path) {
 				result = append(result, f)
 			}
 		}

@@ -14,7 +14,7 @@ func (s *Server) EmptyContentParent() int64 {
 	p.Description = "document description"
 	p.Type = "reference"
 	p.ProvenanceFile = "canon/Document.yaml"
-	identifier, e := s.store.CreateMemory(p, time.Now())
+	identifier, e := s.store.CreateMemory(s.t.Context(), p, time.Now())
 	assert.NoError(s.t, e)
 
 	return identifier

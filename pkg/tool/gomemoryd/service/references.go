@@ -18,6 +18,8 @@ func (s *Service) References(x context.Context, m *memory_record.Memory) []*memo
 		m.Content,
 		base_directory.Parse(m.Metadata[constant.BaseKey]),
 		lint.ReferenceResolver(x, s.referenceRoot),
-		s.named,
+		func(scope string, name string) bool {
+			return s.named(x, scope, name)
+		},
 	)
 }

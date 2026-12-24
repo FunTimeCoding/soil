@@ -10,7 +10,7 @@ func (s *Server) ListHosts(
 	x context.Context,
 	_ server.ListHostsRequestObject,
 ) (server.ListHostsResponseObject, error) {
-	v, e := s.service.Hosts()
+	v, e := s.service.Hosts(x)
 
 	if e != nil {
 		return server.ListHosts500JSONResponse(*s.answer(x, e)), nil

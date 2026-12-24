@@ -1,11 +1,12 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/gw2/log_manager/log"
 	"github.com/funtimecoding/soil/pkg/raid/model/fight"
 )
 
-func (s *Store) SaveLogEntries(logs []*log.Log) int {
+func (s *Store) SaveLogEntries(x context.Context, logs []*log.Log) (int, error) {
 	result := 0
 
 	for _, l := range logs {
@@ -14,14 +15,18 @@ func (s *Store) SaveLogEntries(logs []*log.Log) int {
 		f.Timestamp = l.Time
 		f.MapIdentifier = l.Raw.MapIdentifier
 		f.AlliedCount = len(l.Raw.Players)
+		r := s.mapper.WithContext(x).Where("filename = ?", f.Filename).FirstOrCreate(
+			f,
+		)
 
-		if r := s.mapper.Where(
-			"filename = ?",
-			f.Filename,
-		).FirstOrCreate(f); r.RowsAffected > 0 {
+		if r.Error != nil {
+			return result, r.Error
+		}
+
+		if r.RowsAffected > 0 {
 			result++
 		}
 	}
 
-	return result
+	return result, nil
 }

@@ -9,8 +9,11 @@ func ReadSnapshot(
 	m *gorm.DB,
 	read func(*gorm.DB) error,
 ) error {
-	return m.Transaction(
-		read,
-		&sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true},
+	return endCause(
+		m,
+		m.Transaction(
+			read,
+			&sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true},
+		),
 	)
 }

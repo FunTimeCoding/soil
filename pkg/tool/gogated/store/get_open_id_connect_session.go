@@ -9,12 +9,12 @@ import (
 )
 
 func (s *Store) GetOpenIDConnectSession(
-	_ context.Context,
+	x context.Context,
 	authorizeCode string,
 	q oauth2.Requester,
 ) (oauth2.Requester, error) {
 	var row open_identity_session.Session
-	e := s.mapper.Where("signature = ?", authorizeCode).First(&row).Error
+	e := s.database(x).Where("signature = ?", authorizeCode).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
@@ -35,7 +35,7 @@ func (s *Store) GetOpenIDConnectSession(
 		row.RequestTime,
 		q.GetSession(),
 		func(identifier string) (oauth2.Client, error) {
-			return s.getClientInternal(identifier)
+			return s.getClientInternal(x, identifier)
 		},
 	)
 }

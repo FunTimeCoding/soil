@@ -15,13 +15,14 @@ import (
 )
 
 func TestDaemonHandsOutItsGuardsThenItsClock(t *testing.T) {
-	assert.Count(t, 5, base.New(t).Daemon().Workers())
+	assert.Count(t, 7, base.New(t).Daemon().Workers())
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	o := service_tester.New(t).Option
 	before := goleak.IgnoreCurrent()
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(context.Background()),
 		memory.New(),

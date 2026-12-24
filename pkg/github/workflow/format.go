@@ -10,6 +10,6 @@ func (w *Workflow) Format(f *option.Format) string {
 	return status.New(f).String(
 		w.Name,
 		w.State,
-		w.CreatedAt.Format(timeConstant.DateMinute),
+		w.CreateTime.Format(timeConstant.DateMinute),
 	).RawList(w).Format()
 }

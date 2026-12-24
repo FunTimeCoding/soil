@@ -26,6 +26,7 @@ func (s *Server) ListUpgrades(
 	}
 
 	result, f := s.system.Upgrades(
+		x,
 		selected,
 		release,
 		p.Kernel != nil && *p.Kernel,

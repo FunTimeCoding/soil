@@ -13,5 +13,5 @@ func (c *Client) Subscription(
 	_ *logger.Logger,
 	_ face.Reporter,
 ) clauded.Subscription {
-	return mock_event_subscription.New(nil)
+	return mock_event_subscription.New(c.events)
 }

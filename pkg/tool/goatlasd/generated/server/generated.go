@@ -56,14 +56,14 @@ type Dependency struct {
 	// Job The calling daemon, as Prometheus scrapes it.
 	Job string `json:"job"`
 
+	// ObserveTime When the caller last reported the peer.
+	ObserveTime time.Time `json:"observe_time"`
+
 	// Peer The guarded peer the caller dials.
 	Peer string `json:"peer"`
 
 	// Resting Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
 	Resting bool `json:"resting"`
-
-	// Seen When the caller last reported the peer.
-	Seen time.Time `json:"seen"`
 
 	// Target The host part of the peer's address, as dialed.
 	Target string `json:"target"`
@@ -94,8 +94,8 @@ type Lease struct {
 	HostKind        *string   `json:"hostKind,omitempty"`
 	HostName        *string   `json:"hostName,omitempty"`
 	Hostname        *string   `json:"hostname,omitempty"`
+	ObserveTime     time.Time `json:"observe_time"`
 	Reserved        bool      `json:"reserved"`
-	Seen            time.Time `json:"seen"`
 	Source          string    `json:"source"`
 }
 
@@ -104,15 +104,15 @@ type PowerState struct {
 	HostIdentifier int64     `json:"hostIdentifier"`
 	HostKind       string    `json:"hostKind"`
 	HostName       string    `json:"hostName"`
-	Seen           time.Time `json:"seen"`
-	Since          time.Time `json:"since"`
+	ObserveTime    time.Time `json:"observe_time"`
+	StartTime      time.Time `json:"start_time"`
 	State          string    `json:"state"`
 }
 
 // PowerStateAnnouncement defines model for PowerStateAnnouncement.
 type PowerStateAnnouncement struct {
-	Since time.Time                   `json:"since"`
-	State PowerStateAnnouncementState `json:"state"`
+	StartTime time.Time                   `json:"start_time"`
+	State     PowerStateAnnouncementState `json:"state"`
 }
 
 // PowerStateAnnouncementState defines model for PowerStateAnnouncement.State.
@@ -125,9 +125,9 @@ type Workload struct {
 	HostName       *string   `json:"hostName,omitempty"`
 	Kind           string    `json:"kind"`
 	Name           string    `json:"name"`
+	ObserveTime    time.Time `json:"observe_time"`
 	Package        *string   `json:"package,omitempty"`
 	Scope          *string   `json:"scope,omitempty"`
-	Seen           time.Time `json:"seen"`
 	Source         string    `json:"source"`
 	Version        *string   `json:"version,omitempty"`
 }
@@ -991,31 +991,31 @@ func (sh *strictHandler) ListWorkloads(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

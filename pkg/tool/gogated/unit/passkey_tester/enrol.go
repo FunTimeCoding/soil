@@ -15,11 +15,16 @@ func (t *Tester) Enrol(
 ) []byte {
 	t.t.Helper()
 	domain := web.ParseLocator(b.Issuer()).Hostname()
-	handle, e := b.Store().EnsurePasskeyHandle(userIdentifier, domain)
+	handle, e := b.Store().EnsurePasskeyHandle(
+		t.t.Context(),
+		userIdentifier,
+		domain,
+	)
 	assert.NoError(t.t, e)
 	assert.NoError(
 		t.t,
 		b.Store().CreatePasskey(
+			t.t.Context(),
 			passkey.New(
 				t.Credential(identifier),
 				domain,

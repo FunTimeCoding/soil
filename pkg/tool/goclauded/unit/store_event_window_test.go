@@ -13,7 +13,10 @@ import (
 func TestEventWindowKeepsStartAndExcludesEnd(t *testing.T) {
 	s := store_tester.New(t)
 	s.EnsureSession("alfa")
-	assert.NoError(t, s.Store.LogEvent("alfa", constant.Announce, "bravo", nil))
+	assert.NoError(
+		t,
+		s.Store.LogEvent(t.Context(), "alfa", constant.Announce, "bravo", nil),
+	)
 	logged := s.Events(event_query.New().SetLimit(10).Kind(constant.Announce))
 	assert.Count(t, 1, logged)
 	at := logged[0].CreateTime

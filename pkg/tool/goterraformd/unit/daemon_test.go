@@ -30,7 +30,7 @@ func TestDaemonHandsOutItsGuardsFirst(t *testing.T) {
 			mock_client.New("bravo:8080"),
 		),
 	).Daemon().Workers()
-	assert.Count(t, 5, workers)
+	assert.Count(t, 6, workers)
 
 	for n, w := range workers {
 		_, guard := w.(*peer.Guard)
@@ -53,6 +53,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	}
 	before := goleak.IgnoreCurrent()
 	d := daemon.New(
+		t.Context(),
 		o,
 		logger.New(t.Context()),
 		memory.New(),

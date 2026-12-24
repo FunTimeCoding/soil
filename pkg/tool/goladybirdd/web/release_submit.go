@@ -11,7 +11,7 @@ func (s *Server) releaseSubmit(
 	r *http.Request,
 ) {
 	errors.Panic(r.ParseForm())
-	e := s.whitelist.Release(r.FormValue(constant.DomainField))
+	e := s.whitelist.Release(r.Context(), r.FormValue(constant.DomainField))
 
 	if e != nil {
 		s.view.AnswerForm(w, r, s.reporter, e, constant.WhitelistPath, nil)

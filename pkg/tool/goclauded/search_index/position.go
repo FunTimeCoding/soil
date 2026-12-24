@@ -1,24 +1,23 @@
 package search_index
 
 import (
+	"context"
 	"database/sql"
 	"errors"
-	soilErrors "github.com/funtimecoding/soil/pkg/errors"
 )
 
-func (x *Index) position(session string) (int64, string) {
+func (i *Index) position(x context.Context, session string) (int64, string, error) {
 	var consumed int64
 	var turn string
-	e := x.database.QueryRow(
+	e := i.database.QueryRowContext(
+		x,
 		"SELECT consumed, turn FROM harbor_file WHERE session = ?",
 		session,
 	).Scan(&consumed, &turn)
 
 	if errors.Is(e, sql.ErrNoRows) {
-		return 0, ""
+		return 0, "", nil
 	}
 
-	soilErrors.Panic(e)
-
-	return consumed, turn
+	return consumed, turn, e
 }

@@ -12,6 +12,7 @@ func (s *Server) sessionToggleSubmit(
 ) {
 	identifier := q.PathValue(constant.Identifier)
 	refused := s.toggle(
+		q.Context(),
 		identifier,
 		q.FormValue(constant.ToggleField),
 		q.FormValue(constant.ToggleState) == constant.ToggleChecked,

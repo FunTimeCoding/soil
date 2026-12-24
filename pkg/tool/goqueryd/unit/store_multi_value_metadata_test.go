@@ -9,8 +9,8 @@ import (
 )
 
 func TestDocumentIsFoundByEitherOfItsValues(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
-	build := s.MustSearchKeyword(
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
+	build := s.SearchKeyword(
 		"quasar",
 		10,
 		"",
@@ -18,7 +18,7 @@ func TestDocumentIsFoundByEitherOfItsValues(t *testing.T) {
 		store_tester.TagFilter(constant.FixtureBuildValue),
 	)
 	assert.Count(t, 2, build)
-	groom := s.MustSearchKeyword(
+	groom := s.SearchKeyword(
 		"quasar",
 		10,
 		"",
@@ -29,11 +29,11 @@ func TestDocumentIsFoundByEitherOfItsValues(t *testing.T) {
 }
 
 func TestAbsentValueMatchesNothing(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
 	assert.Count(
 		t,
 		0,
-		s.MustSearchKeyword(
+		s.SearchKeyword(
 			"quasar",
 			10,
 			"",
@@ -44,8 +44,8 @@ func TestAbsentValueMatchesNothing(t *testing.T) {
 }
 
 func TestTwoFiltersNarrowTogether(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
-	results := s.MustSearchKeyword(
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
+	results := s.SearchKeyword(
 		"quasar",
 		10,
 		"",
@@ -60,21 +60,18 @@ func TestTwoFiltersNarrowTogether(t *testing.T) {
 }
 
 func TestReplaceRemovesDroppedValues(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
-	assert.NoError(
-		t,
-		s.SetMetadata(
-			"test",
-			"alfa.md",
-			map[string][]string{
-				constant.FixtureTagKey: {constant.FixtureBuildValue},
-			},
-		),
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
+	s.SetMetadata(
+		"test",
+		"alfa.md",
+		map[string][]string{
+			constant.FixtureTagKey: {constant.FixtureBuildValue},
+		},
 	)
 	assert.Count(
 		t,
 		1,
-		s.MustSearchKeyword(
+		s.SearchKeyword(
 			"quasar",
 			10,
 			"",
@@ -85,10 +82,10 @@ func TestReplaceRemovesDroppedValues(t *testing.T) {
 }
 
 func TestScalarKeyStaysScalar(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
 	filter := map[string]string{constant.FixtureAuthorKey: "one"}
 	results := s.EnrichResults(
-		s.MustSearchKeyword("quasar", 10, "", false, filter),
+		s.SearchKeyword("quasar", 10, "", false, filter),
 		filter,
 	)
 	assert.Count(t, 2, results)
@@ -96,24 +93,21 @@ func TestScalarKeyStaysScalar(t *testing.T) {
 }
 
 func TestResultCarriesEveryValue(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
 	two := map[string]string{constant.FixtureAuthorKey: "two"}
 	results := s.EnrichResults(
-		s.MustSearchKeyword("quasar", 10, "", false, two),
+		s.SearchKeyword("quasar", 10, "", false, two),
 		two,
 	)
 	assert.Count(t, 1, results)
 	assert.Count(t, 1, results[0].Metadata[constant.FixtureTagKey])
 	one := map[string]string{constant.FixtureAuthorKey: "one"}
-	alfa := s.EnrichResults(
-		s.MustSearchKeyword("quasar", 10, "", false, one),
-		one,
-	)
+	alfa := s.EnrichResults(s.SearchKeyword("quasar", 10, "", false, one), one)
 	assert.Count(t, 2, alfa[0].Metadata[constant.FixtureTagKey])
 }
 
 func TestCollectionFacetsCountEachValue(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
 	facets := s.CollectionFacets("test", nil, 20, constant.FixtureTagKey)
 	tag := store_tester.FindFacet(facets, constant.FixtureTagKey)
 	assert.FatalNotNil(t, tag)
@@ -123,9 +117,9 @@ func TestCollectionFacetsCountEachValue(t *testing.T) {
 }
 
 func TestPanelQueryShape(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
 	filter := store_tester.TagFilter(constant.FixtureBuildValue)
-	found := s.MustSearchKeyword("quasar", 10, "", false, filter)
+	found := s.SearchKeyword("quasar", 10, "", false, filter)
 	unread := s.EnrichResults(
 		store.ExcludePaths(found, []string{"alfa.md"}),
 		filter,
@@ -136,23 +130,20 @@ func TestPanelQueryShape(t *testing.T) {
 }
 
 func TestRepeatedValueStoresOnce(t *testing.T) {
-	s := store_tester.New(t).TaggedStore()
-	assert.NoError(
-		t,
-		s.SetMetadata(
-			"test",
-			"alfa.md",
-			map[string][]string{
-				constant.FixtureTagKey: {
-					constant.FixtureBuildValue,
-					constant.FixtureBuildValue,
-				},
+	s := store_tester.New(t, store_tester.WithTaggedFixture())
+	s.SetMetadata(
+		"test",
+		"alfa.md",
+		map[string][]string{
+			constant.FixtureTagKey: {
+				constant.FixtureBuildValue,
+				constant.FixtureBuildValue,
 			},
-		),
+		},
 	)
 	filter := store_tester.TagFilter(constant.FixtureBuildValue)
 	results := s.EnrichResults(
-		s.MustSearchKeyword("quasar", 10, "", false, filter),
+		s.SearchKeyword("quasar", 10, "", false, filter),
 		filter,
 	)
 	assert.Count(t, 2, results)

@@ -12,7 +12,7 @@ func (s *Server) pendingPublication(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Pending()
+	result, e := s.service.Pending(x)
 
 	if e != nil {
 		return s.answer(x, e)

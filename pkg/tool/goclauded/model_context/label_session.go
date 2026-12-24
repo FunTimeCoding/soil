@@ -37,7 +37,7 @@ func (s *Server) labelSession(
 	remove := q.GetString(constant.LabelRemove, "")
 
 	if !set && add == "" && remove == "" {
-		value, g := s.label.GetLabel(sessionIdentifier, key)
+		value, g := s.label.GetLabel(x, sessionIdentifier, key)
 
 		if g != nil {
 			return s.answer(x, g)
@@ -59,7 +59,7 @@ func (s *Server) labelSession(
 		)
 	}
 
-	change, h := s.changeLabel(sessionIdentifier, c.Callsign, target, key, q)
+	change, h := s.changeLabel(x, sessionIdentifier, c.Callsign, target, key, q)
 
 	if h != nil {
 		return s.answer(x, h)

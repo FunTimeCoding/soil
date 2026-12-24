@@ -28,6 +28,6 @@ type MattermostUserClient interface {
 	Users(
 		x context.Context,
 		page int,
-		perPage int,
+		pageSize int,
 	) ([]*model.User, error)
 }

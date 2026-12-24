@@ -1,17 +1,20 @@
 package store
 
 import (
+	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/save_option"
 )
 
 func writeMemory(
+	x context.Context,
 	t *sql.Tx,
 	identifier int64,
 	o *save_option.Option,
 	now string,
 ) error {
-	_, e := t.Exec(
+	_, e := t.ExecContext(
+		x,
 		`UPDATE memory SET name = ?, content = ?, description = ?, provenance_hash = ?, ordinal = ?, update_time = ?
 		WHERE identifier = ?`,
 		o.Name,
@@ -27,7 +30,8 @@ func writeMemory(
 		return e
 	}
 
-	_, e = t.Exec(
+	_, e = t.ExecContext(
+		x,
 		`INSERT INTO memory_version (memory_identifier, name, content, description, change_time, change_type, source)
 		VALUES (?, ?, ?, ?, ?, 'updated', ?)`,
 		identifier,
@@ -42,7 +46,8 @@ func writeMemory(
 		return e
 	}
 
-	_, e = t.Exec(
+	_, e = t.ExecContext(
+		x,
 		`DELETE FROM memory_tag WHERE memory_identifier = ?`,
 		identifier,
 	)
@@ -52,7 +57,8 @@ func writeMemory(
 	}
 
 	for _, tag := range o.Tags {
-		_, e = t.Exec(
+		_, e = t.ExecContext(
+			x,
 			`INSERT INTO memory_tag (memory_identifier, tag) VALUES (?, ?)`,
 			identifier,
 			tag,
@@ -63,7 +69,8 @@ func writeMemory(
 		}
 	}
 
-	_, e = t.Exec(
+	_, e = t.ExecContext(
+		x,
 		`DELETE FROM memory_metadata WHERE memory_identifier = ?`,
 		identifier,
 	)
@@ -73,7 +80,8 @@ func writeMemory(
 	}
 
 	for key, value := range o.Metadata {
-		_, e = t.Exec(
+		_, e = t.ExecContext(
+			x,
 			`INSERT INTO memory_metadata (memory_identifier, key, value) VALUES (?, ?, ?)`,
 			identifier,
 			key,

@@ -25,5 +25,5 @@ func (c *Client) messages(
 		return nil, e
 	}
 
-	return toMessages(decoded), nil
+	return importMessages(decoded), nil
 }

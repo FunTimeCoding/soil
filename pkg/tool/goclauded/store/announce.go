@@ -1,17 +1,19 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
 func (s *Store) Announce(
+	x context.Context,
 	name string,
 	topic string,
 	files string,
 ) error {
-	result := s.database.Model(session.Stub()).Where(
+	result := s.database.WithContext(x).Model(session.Stub()).Where(
 		"callsign = ?",
 		name,
 	).Updates(

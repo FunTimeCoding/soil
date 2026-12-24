@@ -18,7 +18,7 @@ func TestCollectionFacets(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"a.md",
@@ -32,7 +32,7 @@ func TestCollectionFacets(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"b.md",
@@ -46,7 +46,7 @@ func TestCollectionFacets(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"c.md",
@@ -57,7 +57,7 @@ func TestCollectionFacets(t *testing.T) {
 			},
 		),
 	)
-	facets := s.Service.CollectionFacets("notes", nil)
+	facets := s.CollectionFacets("notes", nil)
 	authorFacet := store_tester.FindFacet(facets, constant.FixtureAuthorKey)
 	assert.FatalNotNil(t, authorFacet)
 	assert.Integer(t, 2, authorFacet.Distinct)
@@ -75,7 +75,7 @@ func TestCollectionFacetsForKey(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"a.md",
@@ -89,7 +89,7 @@ func TestCollectionFacetsForKey(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"b.md",
@@ -100,7 +100,7 @@ func TestCollectionFacetsForKey(t *testing.T) {
 			},
 		),
 	)
-	facets := s.Service.CollectionKeyFacets("notes", constant.FixtureAuthorKey)
+	facets := s.CollectionKeyFacets("notes", constant.FixtureAuthorKey)
 	assert.Count(t, 1, facets)
 	assert.String(t, "author", facets[0].Key)
 	assert.Integer(t, 2, facets[0].Distinct)
@@ -111,11 +111,11 @@ func TestCollectionFacetsForKey(t *testing.T) {
 func TestEmbedCreatesEmbeddings(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	result, e := s.Service.Embed(t.Context())
+	result, e := s.Service().Embed(t.Context())
 	assert.NoError(t, e)
 	assert.Greater(t, 0, result.Documents)
 	assert.Greater(t, 0, result.Chunks)
-	status := s.Service.MustStatus()
+	status := s.Status()
 	assert.Greater(t, 0, status.TotalEmbeddings)
 	assert.Integer(t, 0, status.PendingEmbeddings)
 }
@@ -123,13 +123,13 @@ func TestEmbedCreatesEmbeddings(t *testing.T) {
 func TestEmbedIdempotent(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	first, e := s.Service.Embed(t.Context())
+	first, e := s.Service().Embed(t.Context())
 	assert.NoError(t, e)
-	second, e := s.Service.Embed(t.Context())
+	second, e := s.Service().Embed(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 0, second.Documents)
 	assert.Integer(t, 0, second.Chunks)
-	status := s.Service.MustStatus()
+	status := s.Status()
 	assert.Integer(t, first.Chunks, status.TotalEmbeddings)
 }
 
@@ -138,7 +138,7 @@ func TestEmbedAfterPush(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"embed-me.md",
@@ -146,14 +146,14 @@ func TestEmbedAfterPush(t *testing.T) {
 			nil,
 		),
 	)
-	status := s.Service.MustStatus()
+	status := s.Status()
 	assert.Greater(t, 0, status.TotalEmbeddings)
 }
 
 func TestGetDocument(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	document, similar, e := s.Service.GetDocument("test/alfa.md")
+	document, similar, e := s.Service().GetDocument(t.Context(), "test/alfa.md")
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, document)
 	assert.String(t, "Search Pipeline", document.Title)
@@ -163,7 +163,10 @@ func TestGetDocument(t *testing.T) {
 func TestGetDocumentNotFoundWithSuggestions(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	document, similar, e := s.Service.GetDocument("test/alfaa.md")
+	document, similar, e := s.Service().GetDocument(
+		t.Context(),
+		"test/alfaa.md",
+	)
 	assert.True(t, not_found.Is(e))
 	assert.Nil(t, document)
 	assert.Greater(t, 0, len(similar))
@@ -172,7 +175,8 @@ func TestGetDocumentNotFoundWithSuggestions(t *testing.T) {
 func TestGetDocumentNotFoundNoSuggestions(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	document, similar, e := s.Service.GetDocument(
+	document, similar, e := s.Service().GetDocument(
+		t.Context(),
 		"test/completely-unrelated.md",
 	)
 	assert.True(t, not_found.Is(e))
@@ -183,7 +187,10 @@ func TestGetDocumentNotFoundNoSuggestions(t *testing.T) {
 func TestGetDocumentMalformedReference(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	document, similar, e := s.Service.GetDocument("completely-unrelated")
+	document, similar, e := s.Service().GetDocument(
+		t.Context(),
+		"completely-unrelated",
+	)
 	assert.True(t, validation.Is(e))
 	assert.Nil(t, document)
 	assert.Count(t, 0, similar)
@@ -192,7 +199,7 @@ func TestGetDocumentMalformedReference(t *testing.T) {
 func TestIndexCollections(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	results, e := s.Service.IndexCollections("")
+	results, e := s.Service().IndexCollections(t.Context(), "")
 	assert.NoError(t, e)
 	assert.Count(t, 1, results)
 	assert.String(t, "test", results[0].Collection)
@@ -203,7 +210,7 @@ func TestIndexCollections(t *testing.T) {
 func TestIndexCollectionsFilter(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	results, e := s.Service.IndexCollections("nonexistent")
+	results, e := s.Service().IndexCollections(t.Context(), "nonexistent")
 	assert.NoError(t, e)
 	assert.Count(t, 0, results)
 }
@@ -213,7 +220,7 @@ func TestPushDocumentAppearsInList(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"first.md",
@@ -221,7 +228,14 @@ func TestPushDocumentAppearsInList(t *testing.T) {
 			nil,
 		),
 	)
-	outcome, e := s.Service.ListDocuments("notes", nil, 0, 0, false)
+	outcome, e := s.Service().ListDocuments(
+		t.Context(),
+		"notes",
+		nil,
+		0,
+		0,
+		false,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 1, outcome.Results)
 	assert.String(t, "First Note", outcome.Results[0].Title)
@@ -233,7 +247,7 @@ func TestPushDocumentAppearsInSearch(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"searchable.md",
@@ -243,7 +257,7 @@ func TestPushDocumentAppearsInSearch(t *testing.T) {
 	)
 	o := search_option.New("platypus", 10)
 	o.Mode = "keyword"
-	result, e := s.Service.Search(t.Context(), o)
+	result, e := s.Service().Search(t.Context(), o)
 	assert.NoError(t, e)
 	assert.Count(t, 1, result.Results)
 	assert.String(t, "Searchable", result.Results[0].Title)
@@ -255,17 +269,24 @@ func TestPushDocumentDedup(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(t.Context(), "notes", "first.md", body, nil),
+		s.PushDocument(t.Context(), "notes", "first.md", body, nil),
 	)
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(t.Context(), "notes", "first.md", body, nil),
+		s.PushDocument(t.Context(), "notes", "first.md", body, nil),
 	)
-	outcome, e := s.Service.ListDocuments("notes", nil, 0, 0, false)
+	outcome, e := s.Service().ListDocuments(
+		t.Context(),
+		"notes",
+		nil,
+		0,
+		0,
+		false,
+	)
 	assert.NoError(t, e)
 	assert.Count(t, 1, outcome.Results)
-	status := s.Service.MustStatus()
+	status := s.Status()
 	assert.Integer(t, 1, status.TotalDocuments)
 }
 
@@ -274,7 +295,7 @@ func TestPushDocumentUpdate(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"evolving.md",
@@ -285,7 +306,7 @@ func TestPushDocumentUpdate(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"notes",
 			"evolving.md",
@@ -293,7 +314,7 @@ func TestPushDocumentUpdate(t *testing.T) {
 			nil,
 		),
 	)
-	d, _, e := s.Service.GetDocument("notes/evolving.md")
+	d, _, e := s.Service().GetDocument(t.Context(), "notes/evolving.md")
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, d)
 	assert.String(t, "Updated", d.Title)
@@ -305,7 +326,7 @@ func TestPushDocumentCreatesCollection(t *testing.T) {
 	assert.String(
 		t,
 		"",
-		s.Service.MustPushDocument(
+		s.PushDocument(
 			t.Context(),
 			"dynamic",
 			"auto.md",
@@ -313,7 +334,7 @@ func TestPushDocumentCreatesCollection(t *testing.T) {
 			nil,
 		),
 	)
-	status := s.Service.MustStatus()
+	status := s.Status()
 	found := false
 
 	for _, c := range status.Collections {
@@ -331,7 +352,7 @@ func TestSearchKeyword(t *testing.T) {
 	s.IndexFixtures()
 	o := search_option.New("hybrid search pipeline", 10)
 	o.Mode = "keyword"
-	outcome, e := s.Service.Search(t.Context(), o)
+	outcome, e := s.Service().Search(t.Context(), o)
 	assert.NoError(t, e)
 	assert.Greater(t, 0, len(outcome.Results))
 	assert.String(t, "Search Pipeline", outcome.Results[0].Title)
@@ -340,9 +361,9 @@ func TestSearchKeyword(t *testing.T) {
 func TestSearchHybrid(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	_, e := s.Service.Embed(t.Context())
+	_, e := s.Service().Embed(t.Context())
 	assert.NoError(t, e)
-	outcome, f := s.Service.Search(
+	outcome, f := s.Service().Search(
 		t.Context(),
 		search_option.New("semantic meaning", 10),
 	)
@@ -356,7 +377,7 @@ func TestSearchCollectionFilter(t *testing.T) {
 	o := search_option.New("chunking", 10)
 	o.Collection = "test"
 	o.Mode = "keyword"
-	outcome, e := s.Service.Search(t.Context(), o)
+	outcome, e := s.Service().Search(t.Context(), o)
 	assert.NoError(t, e)
 	assert.Greater(t, 0, len(outcome.Results))
 	assert.String(t, "test", outcome.Results[0].Collection)
@@ -365,7 +386,7 @@ func TestSearchCollectionFilter(t *testing.T) {
 func TestHybridSearchWithoutEmbeddingsFindsKeywordMatches(t *testing.T) {
 	s := service_tester.New(t)
 	s.IndexFixtures()
-	outcome, e := s.Service.Search(
+	outcome, e := s.Service().Search(
 		t.Context(),
 		search_option.New("chunking strategy", 10),
 	)

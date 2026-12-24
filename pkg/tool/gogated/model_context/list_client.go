@@ -13,7 +13,7 @@ func (s *Server) listClient(
 	_ mcp.CallToolRequest,
 	_ argument.Empty,
 ) (*mcp.CallToolResult, error) {
-	rows, e := s.service.ListClients()
+	rows, e := s.service.ListClients(x)
 
 	if e != nil {
 		return s.answer(x, e)

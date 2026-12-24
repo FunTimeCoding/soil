@@ -20,7 +20,7 @@ func (s *Server) ListDependencies(
 		f.Host(a.Host)
 	}
 
-	v, e := s.service.Dependencies(f)
+	v, e := s.service.Dependencies(x, f)
 
 	if e != nil {
 		return s.answerMessage(x, e, "dependencies not listed")

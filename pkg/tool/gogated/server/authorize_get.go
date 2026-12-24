@@ -57,7 +57,10 @@ func (s *Server) authorizeGet(
 		}
 	}
 
-	sessionIdentifier, e := s.service.CreateLoginSession(r.URL.RawQuery)
+	sessionIdentifier, e := s.service.CreateLoginSession(
+		r.Context(),
+		r.URL.RawQuery,
+	)
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

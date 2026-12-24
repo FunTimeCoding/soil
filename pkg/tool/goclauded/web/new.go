@@ -5,11 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/decision_queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/label"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/message"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/roster"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/search"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/seed_tracker"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/session"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
@@ -29,6 +31,8 @@ func New(
 	transcriptService *transcript.Service,
 	usageService *usage.Service,
 	searchService *search.Service,
+	decisionService *decision_queue.Service,
+	seedService *seed_tracker.Service,
 	n face.EventNotifier,
 	f face.Reporter,
 	memoryBase string,
@@ -48,6 +52,11 @@ func New(
 					constant.SessionsPath,
 					constant.SessionsTitle,
 				),
+				navigation_item.New(
+					constant.DecisionSessionsPath,
+					constant.DecisionSessionsTitle,
+				),
+				navigation_item.New(constant.SeedsPath, constant.SeedsTitle),
 				navigation_item.New(
 					constant.MessagesPath,
 					constant.MessagesTitle,
@@ -83,6 +92,8 @@ func New(
 		transcript: transcriptService,
 		usage:      usageService,
 		search:     searchService,
+		decisions:  decisionService,
+		seeds:      seedService,
 		reporter:   f,
 		notifier:   n,
 		view:       v,

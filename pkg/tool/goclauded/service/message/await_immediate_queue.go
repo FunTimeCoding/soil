@@ -18,7 +18,7 @@ func (s *Service) AwaitImmediateQueue(
 	defer t.Stop()
 
 	for {
-		drained, e := s.DrainImmediateQueue(sessionIdentifier, callsign)
+		drained, e := s.DrainImmediateQueue(x, sessionIdentifier, callsign)
 
 		if e != nil {
 			return nil, e

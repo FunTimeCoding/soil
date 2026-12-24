@@ -17,6 +17,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_assertion"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/nil_dependency"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/omit_empty_zero"
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/preposition_name"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/redundant_type_name"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/restricted_call"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/restricted_literal"
@@ -51,6 +52,7 @@ func check(
 	summaries *unclosed_resource.Summaries,
 ) {
 	naming.Check(p, results, faces)
+	preposition_name.Check(p, results, faces)
 	forbidden_call.Check(p, results)
 	restricted_call.Check(p, results)
 	restricted_literal.Check(p, results)

@@ -17,7 +17,7 @@ func (s *Server) ListSubscriptions(
 		return response.Fail("callsign is required")
 	}
 
-	result, e := s.service.Subscriptions(a.Callsign)
+	result, e := s.service.Subscriptions(x, a.Callsign)
 
 	if e != nil {
 		return s.answer(x, e)

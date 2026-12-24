@@ -1,12 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
 )
 
-func (s *Store) ListTags() ([]memory_record.TagCount, error) {
-	rows, e := s.database.Query(
+func (s *Store) ListTags(x context.Context) ([]memory_record.TagCount, error) {
+	rows, e := s.database.QueryContext(
+		x,
 		`SELECT t.tag, COUNT(*) as count
 		FROM memory_tag t
 		JOIN memory m ON m.identifier = t.memory_identifier AND m.is_active = 1

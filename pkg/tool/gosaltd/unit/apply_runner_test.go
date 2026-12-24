@@ -3,6 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/face"
+	provisionConstant "github.com/funtimecoding/soil/pkg/provision/constant"
 	"github.com/funtimecoding/soil/pkg/provision/salt/salt_server"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/worker/apply_runner"
@@ -23,7 +24,7 @@ func TestRunnerImplementsDrainer(t *testing.T) {
 func TestCloseWaitsForKeyAcceptInFlight(t *testing.T) {
 	m := salt_server.New(t, "bravo")
 	m.Pend("charlie")
-	m.HoldPost()
+	m.HoldFunction(provisionConstant.SaltKeyAccept)
 	r := service_tester.KeySyncRunner(t, m)
 	r.Start(t.Context())
 

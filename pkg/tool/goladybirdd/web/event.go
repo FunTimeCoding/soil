@@ -8,15 +8,24 @@ import (
 )
 
 func (s *Server) event() http.HandlerFunc {
-	return layout.HandleServerSideEvent(
+	return layout.HandleRequestServerSideEvent(
 		s.notifier,
 		func(
 			w http.ResponseWriter,
 			f http.Flusher,
+			r *http.Request,
 			_ *stream_event.Event,
 		) {
-			layout.PushEvent(w, constant.WhitelistEvent, s.whitelistTable())
-			layout.PushEvent(w, constant.CookiesEvent, s.cookieTable())
+			layout.PushEvent(
+				w,
+				constant.WhitelistEvent,
+				s.whitelistTable(r.Context()),
+			)
+			layout.PushEvent(
+				w,
+				constant.CookiesEvent,
+				s.cookieTable(r.Context()),
+			)
 			f.Flush()
 		},
 	)

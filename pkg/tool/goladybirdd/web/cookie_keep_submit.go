@@ -11,7 +11,7 @@ func (s *Server) cookieKeepSubmit(
 	r *http.Request,
 ) {
 	errors.Panic(r.ParseForm())
-	e := s.whitelist.Keep(r.FormValue(constant.DomainField))
+	e := s.whitelist.Keep(r.Context(), r.FormValue(constant.DomainField))
 
 	if e != nil {
 		s.view.AnswerForm(w, r, s.reporter, e, constant.CookiesPath, nil)

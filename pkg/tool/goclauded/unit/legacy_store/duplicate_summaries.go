@@ -19,7 +19,7 @@ func DuplicateSummaries(t *testing.T) string {
 	defer relational.CloseMapper(d)
 	migrate.AutoMigrate(d)
 	s := store.New(d, func() time.Time { return time.Now().UTC() })
-	_, e := s.EnsureSession("session-1")
+	_, e := s.EnsureSession(t.Context(), "session-1")
 	assert.NoError(t, e)
 	assert.NoError(t, d.Exec("DROP INDEX summary_session").Error)
 

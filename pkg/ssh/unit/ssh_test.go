@@ -44,21 +44,24 @@ func TestEnvironmentPrefix(t *testing.T) {
 }
 
 func TestPanicDefault(t *testing.T) {
-	assert.True(t, ssh.NewWithPassword("alfa", "localhost", "", false).Panic)
+	assert.True(
+		t,
+		ssh.New("alfa", "localhost", false, ssh.WithPassword("")).Panic,
+	)
 	assert.False(
 		t,
-		ssh.NewWithPassword("alfa", "localhost", "", false).NoPanic().Panic,
+		ssh.New("alfa", "localhost", false, ssh.WithPassword("")).NoPanic().Panic,
 	)
 }
 
 func TestNotDialed(t *testing.T) {
-	c := ssh.NewWithPassword("alfa", "localhost", "", false)
+	c := ssh.New("alfa", "localhost", false, ssh.WithPassword(""))
 	defer c.Close()
 	assert.Panic(t, func() { c.Run("true") })
 }
 
 func TestDialUnreachable(t *testing.T) {
-	c := ssh.NewWithPassword("alfa", "unknown.invalid", "", false)
+	c := ssh.New("alfa", "unknown.invalid", false, ssh.WithPassword(""))
 	defer c.Close()
 	e := c.Dial(t.Context())
 	assert.True(t, unreachable.Is(e))

@@ -10,7 +10,10 @@ func (s *Server) clientDetail(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	found, e := s.service.Client(r.PathValue(constant.IdentifierParameter))
+	found, e := s.service.Client(
+		r.Context(),
+		r.PathValue(constant.IdentifierParameter),
+	)
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -29,7 +28,7 @@ func TestCostWindowRunsOnServiceClock(t *testing.T) {
 	)
 	days := 1
 	r, e := s.RESTClient().GetCostWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetCostParams{Days: &days},
 	)
 	assert.NoError(t, e)

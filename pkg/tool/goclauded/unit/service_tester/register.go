@@ -6,7 +6,7 @@ import (
 )
 
 func (o *Tester) Register(sessionIdentifier string) *ensure_result.Result {
-	result, e := o.Roster.Register(sessionIdentifier)
+	result, e := o.Roster.Register(o.t.Context(), sessionIdentifier)
 	assert.NoError(o.t, e)
 
 	return result

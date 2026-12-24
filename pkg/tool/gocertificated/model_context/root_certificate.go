@@ -12,7 +12,7 @@ func (s *Server) rootCertificate(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Authority(constant.RootAuthority)
+	result, e := s.service.Authority(x, constant.RootAuthority)
 
 	if e != nil {
 		return s.answer(x, e)

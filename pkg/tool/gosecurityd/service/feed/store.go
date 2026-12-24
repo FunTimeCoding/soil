@@ -1,11 +1,13 @@
 package feed
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/domain/probe_snapshot"
 )
 
 func (s *Service) store(
+	x context.Context,
 	host string,
 	output string,
 ) error {
@@ -21,5 +23,7 @@ func (s *Service) store(
 		return f
 	}
 
-	return s.system.Put(convert.Snapshot(host, snapshot))
+	v, packages := convert.Snapshot(host, snapshot)
+
+	return s.system.Put(x, v, packages)
 }

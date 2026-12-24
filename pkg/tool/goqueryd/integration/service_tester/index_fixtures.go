@@ -8,11 +8,11 @@ import (
 )
 
 func (t *Tester) IndexFixtures() {
-	t.Service.AddCollection(
+	t.AddCollection(
 		"test",
 		fixture.Path(systemConstant.SearchPath),
 		constant.DefaultGlob,
 	)
-	_, e := t.Service.IndexCollections("test")
+	_, e := t.Service().IndexCollections(t.t.Context(), "test")
 	assert.NoError(t.t, e)
 }

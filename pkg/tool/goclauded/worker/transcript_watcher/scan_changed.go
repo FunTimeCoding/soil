@@ -1,8 +1,10 @@
 package transcript_watcher
 
-func (w *Watcher) scanChanged() {
+import "context"
+
+func (w *Watcher) scanChanged(x context.Context) {
 	for identifier, sourcePath := range w.changed {
-		w.sync(identifier, sourcePath)
+		w.sync(x, identifier, sourcePath)
 	}
 
 	w.changed = make(map[string]string)

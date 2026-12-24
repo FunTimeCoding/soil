@@ -77,7 +77,7 @@ func TestFindingsCarryScoresAndFollowChanges(t *testing.T) {
 	o := security_tester.New(t).UpgradeFleet()
 	assert.Count(t, 0, o.Score().Sync(t.Context()))
 	s := o.System()
-	before, e := s.Detail("bravo")
+	before, e := s.Detail(t.Context(), "bravo")
 	assert.NoError(t, e)
 	assert.Float(t, 0, before.Findings[0].Score)
 	o.NationalDatabase.SeedScore(
@@ -87,7 +87,7 @@ func TestFindingsCarryScoresAndFollowChanges(t *testing.T) {
 		time.Now(),
 	)
 	assert.Count(t, 0, o.Score().Sync(t.Context()))
-	after, f := s.Detail("bravo")
+	after, f := s.Detail(t.Context(), "bravo")
 	assert.NoError(t, f)
 	scored := map[string]float64{}
 
@@ -96,14 +96,14 @@ func TestFindingsCarryScoresAndFollowChanges(t *testing.T) {
 	}
 
 	assert.Float(t, 10.0, scored[vulnerabilityConstant.FixtureIdentifier])
-	u, g := s.Upgrades(system_selection.New(), "", false)
+	u, g := s.Upgrades(t.Context(), system_selection.New(), "", false)
 	assert.NoError(t, g)
 	assert.Float(t, 10.0, u.Groups[0].TopScore)
-	a, h := s.Affected(vulnerabilityConstant.FixtureIdentifier)
+	a, h := s.Affected(t.Context(), vulnerabilityConstant.FixtureIdentifier)
 	assert.NoError(t, h)
 	assert.Float(t, 10.0, a.Score)
 	assert.String(t, "CRITICAL", a.Severity)
-	p, i := s.Packages("bravo", 0)
+	p, i := s.Packages(t.Context(), "bravo", 0)
 	assert.NoError(t, i)
 	assert.Float(t, 10.0, p.Upgrade[0].TopScore)
 }

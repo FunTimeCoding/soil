@@ -42,6 +42,7 @@ func (s *Service) PollUtilization(x context.Context) []error {
 	var failures []error
 
 	if f := s.RecordRateLimits(
+		x,
 		result.SessionPercent,
 		result.WeeklyPercent,
 		result.SessionReset,
@@ -52,6 +53,7 @@ func (s *Service) PollUtilization(x context.Context) []error {
 
 	if result.FableSeen {
 		if g := s.RecordFable(
+			x,
 			result.FablePercent,
 			"",
 			fableReset(result.FableReset),

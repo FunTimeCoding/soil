@@ -6,52 +6,40 @@ import (
 	"github.com/funtimecoding/soil/pkg/chat/telegram"
 	"github.com/funtimecoding/soil/pkg/chat/telegram/message"
 	"github.com/funtimecoding/soil/pkg/console"
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/text/multi_line"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"strings"
+	"sync"
 	"time"
 )
 
 func OllamaSession(x context.Context) {
 	o := ollama.NewEnvironment()
 	defer o.Close()
-	t := telegram.NewEnvironment(x)
-	defer t.Close()
-	t.PrintDatabase()
 	f := constant.TelegramFormat
 	c := environment.Required(constant.TelegramChannelEnvironment)
 	verbose := true
 	statistics := false
-	ownName := t.Self().UserName
+	var ownName string
+	var mutex sync.Mutex
 	var messages []*message.Message
-
-	if false {
-		messages = t.ChannelMessages(c)
-
-		if len(messages) > 0 {
-			console.Line("Messages already in channel")
-
-			for _, m := range messages {
-				console.Line(m.Format(f))
-			}
-		}
-	}
-
-	go func() {
-		console.Format("Listening to channel %s\n", c)
-
-		for u := range t.Listen() {
-			if u.FromChat().Title != c {
-				continue
+	var t *telegram.Client
+	t = telegram.NewEnvironment(
+		x,
+		func(y context.Context, m *message.Message) {
+			if m.Raw.Chat.Title != c {
+				return
 			}
 
-			m := message.New(u.Message)
+			mutex.Lock()
+			defer mutex.Unlock()
 			messages = append(messages, m)
 
-			if u.SentFrom().UserName == ownName {
-				continue
+			if m.Sender == ownName {
+				return
 			}
 
 			console.Line(m.Format(f))
@@ -68,12 +56,12 @@ func OllamaSession(x context.Context) {
 			if history.Count() == 0 {
 				console.Line("Chat empty")
 
-				continue
+				return
 			}
 
 			p := ollama.DecideAction()
 			p.History(history.Render())
-			decision := o.GenerateSimple(x, p.Render())
+			decision := o.GenerateSimple(y, p.Render())
 
 			if verbose {
 				console.Format("Decision: %s\n", decision.Text)
@@ -87,7 +75,7 @@ func OllamaSession(x context.Context) {
 				strings.ToLower(decision.Text),
 				"no action needed",
 			) {
-				continue
+				return
 			}
 
 			l := multi_line.New()
@@ -98,7 +86,7 @@ func OllamaSession(x context.Context) {
 				time.Now().Format(timeConstant.DateMinute),
 			)
 			l.Add(history.Render())
-			response := o.GenerateSimple(x, l.Render())
+			response := o.GenerateSimple(y, l.Render())
 
 			if verbose {
 				console.Format("Response: %s\n", response.Text)
@@ -108,9 +96,15 @@ func OllamaSession(x context.Context) {
 				}
 			}
 
-			t.SendMessage(t.Channel(c).Identifier, response.Text)
-		}
-	}()
+			errors.Log(t.SendMessage(y, m.Raw.Chat.ID, response.Text))
+		},
+	)
+	defer t.Close()
+	errors.Panic(t.PrintDatabase(x))
+	self, e := t.Self(x)
+	errors.Panic(e)
+	ownName = self.Username
+	console.Format("Listening to channel %s\n", c)
+	t.Start(x)
 	<-x.Done()
-	t.Close()
 }

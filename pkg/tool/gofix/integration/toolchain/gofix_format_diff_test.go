@@ -23,7 +23,7 @@ func TestFormatDiffShowsFullRun(t *testing.T) {
 				[]string{"./..."},
 				directory,
 				true,
-				output.NewResultsWithDirectory(directory),
+				output.NewResults(directory),
 			)
 		},
 	)
@@ -40,7 +40,7 @@ func TestFormatDiffShowsFullRun(t *testing.T) {
 		[]string{"./..."},
 		directory,
 		false,
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

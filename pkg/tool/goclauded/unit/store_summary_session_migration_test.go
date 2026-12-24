@@ -19,9 +19,12 @@ func TestSummarySessionMigrationKeepsNewestRow(t *testing.T) {
 
 func TestSummarySessionRefusesSecondRow(t *testing.T) {
 	s := store_tester.New(t)
-	_, e := s.Store.EnsureSession("session-1")
+	_, e := s.Store.EnsureSession(t.Context(), "session-1")
 	assert.NoError(t, e)
-	assert.NoError(t, s.Store.UpsertSummary("session-1", "Frost", "rewrite"))
+	assert.NoError(
+		t,
+		s.Store.UpsertSummary(t.Context(), "session-1", "Frost", "rewrite"),
+	)
 	assert.Error(
 		t,
 		s.Mapper().Exec(

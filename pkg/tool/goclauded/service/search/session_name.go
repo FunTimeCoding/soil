@@ -1,7 +1,9 @@
 package search
 
-func (s *Service) sessionName(identifier string) string {
-	session, found, e := s.store.FindSession(identifier)
+import "context"
+
+func (s *Service) sessionName(x context.Context, identifier string) string {
+	session, found, e := s.store.FindSession(x, identifier)
 
 	if e != nil || !found {
 		return ""

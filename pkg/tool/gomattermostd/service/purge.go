@@ -12,7 +12,7 @@ func (s *Service) Purge(x context.Context) []error {
 		return nil
 	}
 
-	pruned, e := s.store.Prune(time.Now().Add(-s.purge))
+	pruned, e := s.store.Prune(x, time.Now().Add(-s.purge))
 
 	if e != nil {
 		return []error{e}
@@ -24,7 +24,7 @@ func (s *Service) Purge(x context.Context) []error {
 	for _, v := range pruned {
 		dropped[v.Callsign] = append(dropped[v.Callsign], v.Label())
 
-		if f := s.forgetIfUnwatched(v.RootIdentifier); f != nil {
+		if f := s.forgetIfUnwatched(context.WithoutCancel(x), v.RootIdentifier); f != nil {
 			result = append(result, f)
 		}
 	}

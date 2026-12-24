@@ -13,7 +13,7 @@ func (s *Service) watchLimit(text string) {
 	}
 
 	s.logger.Structured(
-		constant.DeliveryOverLimit,
+		constant.DeliveryOversize,
 		constant.DeliveryCharacters,
 		characters,
 		constant.DeliveryLimitKey,

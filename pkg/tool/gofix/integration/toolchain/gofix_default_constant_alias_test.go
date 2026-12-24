@@ -13,7 +13,7 @@ import (
 func TestDefaultRewritesConstantImport(t *testing.T) {
 	m := module_tester.New(t)
 	directory := m.ConstantAlias()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./..."), r)
 	assert.String(
 		t,

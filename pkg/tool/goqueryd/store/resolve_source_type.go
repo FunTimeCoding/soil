@@ -1,14 +1,20 @@
 package store
 
+import (
+	"context"
+	"database/sql"
+	"github.com/funtimecoding/soil/pkg/errors"
+)
+
 func (s *Store) ResolveSourceType(
+	x context.Context,
 	collection string,
 	documentPath string,
-) string {
-	prefixes := sourceTypePrefixes(documentPath)
-
-	for _, prefix := range prefixes {
+) (string, error) {
+	for _, prefix := range sourceTypePrefixes(documentPath) {
 		var sourceType string
-		e := s.database.QueryRow(
+		e := s.database.QueryRowContext(
+			x,
 			`SELECT source_type FROM source_type_tag
 			WHERE (collection = ? OR collection = '') AND path_prefix = ?
 			ORDER BY CASE WHEN collection = ? THEN 0 ELSE 1 END
@@ -19,9 +25,13 @@ func (s *Store) ResolveSourceType(
 		).Scan(&sourceType)
 
 		if e == nil {
-			return sourceType
+			return sourceType, nil
+		}
+
+		if !errors.Is(e, sql.ErrNoRows) {
+			return "", e
 		}
 	}
 
-	return ""
+	return "", nil
 }

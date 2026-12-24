@@ -8,7 +8,7 @@ import (
 
 func (o *Tester) Alerts(name string) []record.Record {
 	o.t.Helper()
-	result, e := o.Service.Alerts(record_query.New().Name(name))
+	result, e := o.Service.Alerts(o.t.Context(), record_query.New().Name(name))
 	assert.NoError(o.t, e)
 
 	return result

@@ -12,15 +12,16 @@ import (
 func TestRevokingTwiceFindsNothingSecondTime(t *testing.T) {
 	v := service_tester.New(t).Chain()
 	r, _, e := v.IssueCertificate(
+		t.Context(),
 		server_tester.LeafBody(
 			constant.FixtureCommonName,
 			[]string{constant.FixtureHost},
 		),
 	)
 	assert.NoError(t, e)
-	first, f := v.Revoke(r.Serial)
+	first, f := v.Revoke(t.Context(), r.Serial)
 	assert.NoError(t, f)
 	assert.NotNil(t, first.Revoked)
-	_, g := v.Revoke(r.Serial)
+	_, g := v.Revoke(t.Context(), r.Serial)
 	assert.True(t, not_found.Is(g))
 }

@@ -7,7 +7,7 @@ import (
 
 type AptlyClient interface {
 	face.Reachable
-	AddToRepository(
+	Add(
 		x context.Context,
 		repository string,
 		directory string,

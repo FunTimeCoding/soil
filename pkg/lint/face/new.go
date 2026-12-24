@@ -5,7 +5,10 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
-func New(loaded []*packages.Package) *Set {
+func New(
+	loaded []*packages.Package,
+	o ...Option,
+) *Set {
 	result := &Set{
 		methodInterfaces: make(map[string][]*fact.Interface),
 		known:            make(map[string]bool),
@@ -17,6 +20,10 @@ func New(loaded []*packages.Package) *Set {
 		if p.Types != nil {
 			result.collect(p.Types, seen)
 		}
+	}
+
+	for _, p := range o {
+		p(result)
 	}
 
 	return result

@@ -12,7 +12,7 @@ func (s *Server) GetAuthority(
 	x context.Context,
 	r server.GetAuthorityRequestObject,
 ) (server.GetAuthorityResponseObject, error) {
-	result, e := s.service.Authority(r.Name)
+	result, e := s.service.Authority(x, r.Name)
 
 	if not_found.Is(e) {
 		return server.GetAuthority404JSONResponse(*error_response.New(e)), nil

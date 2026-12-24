@@ -1,6 +1,8 @@
 package mock_runner
 
-func (r *Runner) Resume() error {
+import "context"
+
+func (r *Runner) Resume(_ context.Context) error {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
 

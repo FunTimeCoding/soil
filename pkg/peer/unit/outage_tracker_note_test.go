@@ -38,7 +38,7 @@ func TestNotedRefusalComesBackOncePerReason(t *testing.T) {
 	assert.NoError(t, f)
 	_, g := r.Note("ilo", errors.Format("iLO error", "0x0004"))
 	assert.Error(t, g)
-	down, _ := r.Down("ilo")
+	down, _ := r.Unreachable("ilo")
 	assert.False(t, down)
 	assert.Count(t, 0, m.Events())
 }

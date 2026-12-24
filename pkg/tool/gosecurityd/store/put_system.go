@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/model/installed_package"
@@ -10,11 +11,12 @@ import (
 )
 
 func (s *Store) PutSystem(
+	x context.Context,
 	v *system.System,
 	packages []installed_package.Package,
 ) error {
 	return relational.WriteSerializable(
-		s.database,
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			stored := *v
 			rows := slices.Clone(packages)

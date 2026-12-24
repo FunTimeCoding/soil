@@ -10,6 +10,7 @@ func (s *Server) register() {
 	s.registerRenameSymbols()
 	s.registerRenameReceivers()
 	s.registerParameters()
+	s.registerFieldChain()
 	s.registerMoveSymbol()
 	s.registerMoveSymbols()
 	s.registerMoveMethods()

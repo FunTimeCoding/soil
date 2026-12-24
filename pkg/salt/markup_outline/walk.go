@@ -21,8 +21,14 @@ func (b *Builder) walk(nodes []*node.Node) {
 			b.branches(n)
 		case constant.NodeKindLoop:
 			b.tag(n)
-			b.within(constant.GuardKindLoop, n.Expression, nil, n.Line, n.Body)
-			b.within(
+			b.guardBody(
+				constant.GuardKindLoop,
+				n.Expression,
+				nil,
+				n.Line,
+				n.Body,
+			)
+			b.guardBody(
 				constant.GuardKindLoop,
 				nil,
 				[]*expression.Expression{n.Expression},
@@ -31,7 +37,7 @@ func (b *Builder) walk(nodes []*node.Node) {
 			)
 		case constant.NodeKindMacro:
 			b.tag(n)
-			b.within(constant.GuardKindMacro, nil, nil, n.Line, n.Body)
+			b.guardBody(constant.GuardKindMacro, nil, nil, n.Line, n.Body)
 		default:
 			b.tag(n)
 		}

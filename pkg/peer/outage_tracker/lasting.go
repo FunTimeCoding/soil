@@ -13,17 +13,17 @@ func (r *Tracker) lasting(
 	defer r.mutex.Unlock()
 	h, present := r.states[name]
 
-	if !present || !h.Down || h.Reported {
+	if !present || !h.Unreachable || h.Reported {
 		return nil
 	}
 
 	if r.suspension != nil {
-		if w := r.suspension.Resumed(); w.After(h.Since) {
-			h.Since = w
+		if w := r.suspension.Resumed(); w.After(h.StartTime) {
+			h.StartTime = w
 		}
 	}
 
-	took := r.clock().Sub(h.Since)
+	took := r.clock().Sub(h.StartTime)
 
 	if took < constant.Lasting {
 		return nil
@@ -31,5 +31,5 @@ func (r *Tracker) lasting(
 
 	h.Reported = true
 
-	return outage.New(name, h.Since, took, e)
+	return outage.New(name, h.StartTime, took, e)
 }

@@ -9,9 +9,9 @@ import (
 func (r *Role) RestoreTargets() []*restore_target.Target {
 	return []*restore_target.Target{
 		restore_target.New(
-			relationalConstant.RestoreBeside,
-			constant.RestoreBesideLabel,
-			constant.RestoreBesideConfirm,
+			relationalConstant.RestoreCopy,
+			constant.RestoreCopyLabel,
+			constant.RestoreCopyConfirm,
 		),
 		restore_target.New(
 			relationalConstant.RestoreReplace,

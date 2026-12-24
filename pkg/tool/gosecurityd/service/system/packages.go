@@ -1,6 +1,7 @@
 package system
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/package_group"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/package_result"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) Packages(
+	x context.Context,
 	name string,
 	m score_minimum.Minimum,
 ) (*package_result.Result, error) {
@@ -15,7 +17,7 @@ func (s *Service) Packages(
 		return nil, e
 	}
 
-	d, e := s.Detail(name)
+	d, e := s.Detail(x, name)
 
 	if e != nil {
 		return nil, e

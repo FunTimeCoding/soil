@@ -99,11 +99,13 @@ func TestWarmTreeReadOfMovedFileInstallsItsVersion(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "alfa.txt", "bravo\n")
 	var observed []string
-	tree := warm_tree.NewWithObserver(
+	tree := warm_tree.New(
 		root,
-		func(relative string) {
-			observed = append(observed, relative)
-		},
+		warm_tree.WithObserver(
+			func(relative string) {
+				observed = append(observed, relative)
+			},
+		),
 	)
 	system_tester.New(t).Write(root, "alfa.txt", "charlie delta\n")
 	b, e := tree.ReadFile("alfa.txt")
@@ -120,11 +122,13 @@ func TestWarmTreeReadOfUnmovedFileReportsNothing(t *testing.T) {
 	root := t.TempDir()
 	system_tester.New(t).Write(root, "alfa.txt", "bravo\n")
 	var observed []string
-	tree := warm_tree.NewWithObserver(
+	tree := warm_tree.New(
 		root,
-		func(relative string) {
-			observed = append(observed, relative)
-		},
+		warm_tree.WithObserver(
+			func(relative string) {
+				observed = append(observed, relative)
+			},
+		),
 	)
 	_, e := tree.ReadFile("alfa.txt")
 	assert.NoError(t, e)
@@ -136,11 +140,13 @@ func TestWarmTreeReadOfGoneFileDropsIt(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa/bravo.txt", "charlie\n")
 	system_tester.New(t).Write(root, "alfa/delta.txt", "echo\n")
 	var observed []string
-	tree := warm_tree.NewWithObserver(
+	tree := warm_tree.New(
 		root,
-		func(relative string) {
-			observed = append(observed, relative)
-		},
+		warm_tree.WithObserver(
+			func(relative string) {
+				observed = append(observed, relative)
+			},
+		),
 	)
 	assert.NoError(t, os.Remove(filepath.Join(root, "alfa", "bravo.txt")))
 	_, e := tree.Stat("alfa/bravo.txt")

@@ -1,14 +1,15 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/login_session"
 )
 
-func (s *Store) TakePasskeyChallenge(loginSession string) (string, error) {
+func (s *Store) TakePasskeyChallenge(x context.Context, loginSession string) (string, error) {
 	var row login_session.LoginSession
 	found, e := relational.FindOne(
-		s.mapper.Where("identifier = ?", loginSession),
+		s.database(x).Where("identifier = ?", loginSession),
 		&row,
 	)
 
@@ -16,7 +17,7 @@ func (s *Store) TakePasskeyChallenge(loginSession string) (string, error) {
 		return "", e
 	}
 
-	r := s.mapper.Model(login_session.Stub()).
+	r := s.database(x).Model(login_session.Stub()).
 		Where(
 			"identifier = ? AND passkey_challenge = ?",
 			loginSession,

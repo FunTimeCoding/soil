@@ -13,7 +13,7 @@ func (s *Server) renderSection(
 	alert string,
 	success string,
 ) {
-	section, e := s.section(values, alert, "")
+	section, e := s.section(r.Context(), values, alert, "")
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

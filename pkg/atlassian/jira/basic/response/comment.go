@@ -5,5 +5,5 @@ type Comment struct {
 	Self       string `json:"self"`
 	MaxResults int    `json:"maxResults"`
 	Total      int    `json:"total"`
-	StartAt    int    `json:"startAt"`
+	Offset     int    `json:"startAt"`
 }

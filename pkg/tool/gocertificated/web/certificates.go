@@ -12,9 +12,9 @@ import (
 
 func (s *Server) certificates(
 	w http.ResponseWriter,
-	_ *http.Request,
+	r *http.Request,
 ) {
-	result, e := s.service.Certificates(certificate_filter.New())
+	result, e := s.service.Certificates(r.Context(), certificate_filter.New())
 	errors.Panic(e)
 	s.view.RenderPage(
 		w,

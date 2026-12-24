@@ -20,7 +20,7 @@ func TestDefaultDiffShowsCombinedRun(t *testing.T) {
 		func() {
 			m.RunDefault(
 				m.Options(directory, true, false, "./..."),
-				output.NewResultsWithDirectory(directory),
+				output.NewResults(directory),
 			)
 		},
 	)
@@ -35,7 +35,7 @@ func TestDefaultDiffShowsCombinedRun(t *testing.T) {
 	)
 	m.RunDefault(
 		m.Options(directory, false, false, "./..."),
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

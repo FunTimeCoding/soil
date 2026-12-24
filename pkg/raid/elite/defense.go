@@ -2,7 +2,7 @@ package elite
 
 type Defense struct {
 	DamageTaken       int `json:"damageTaken"`
-	DownCount         int `json:"downCount"`
+	DownstateCount    int `json:"downCount"`
 	DeadCount         int `json:"deadCount"`
 	ConditionCleanses int `json:"conditionCleanses"`
 	DodgeCount        int `json:"dodgeCount"`

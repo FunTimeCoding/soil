@@ -21,11 +21,11 @@ func Parse(body []byte) *usage_result.Result {
 		switch l.Kind {
 		case "session":
 			result.SessionPercent = l.Percent
-			result.SessionReset = resetTime(l.ResetsAt)
+			result.SessionReset = resetTime(l.ResetTime)
 			result.SessionSeen = true
 		case constant.AnthropicLimitWeekly:
 			result.WeeklyPercent = l.Percent
-			result.WeeklyReset = resetTime(l.ResetsAt)
+			result.WeeklyReset = resetTime(l.ResetTime)
 			found = true
 		case constant.AnthropicLimitWeeklyScoped:
 			if !fableScoped(l.Scope) {
@@ -33,7 +33,7 @@ func Parse(body []byte) *usage_result.Result {
 			}
 
 			result.FablePercent = l.Percent
-			result.FableReset = resetTime(l.ResetsAt)
+			result.FableReset = resetTime(l.ResetTime)
 			result.FableSeen = true
 		}
 	}

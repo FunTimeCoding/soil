@@ -14,7 +14,7 @@ func (s *Server) token(
 		return
 	}
 
-	if e = s.service.CheckRefresh(r, accessRequest); e != nil {
+	if e = s.service.CheckRefresh(r.Context(), r, accessRequest); e != nil {
 		s.service.WriteAccessError(r, w, e)
 
 		return

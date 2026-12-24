@@ -2,9 +2,9 @@ package prometheus
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/prometheus/parse"
 	"github.com/funtimecoding/soil/pkg/prometheus/result/generic/integer"
-	"github.com/funtimecoding/soil/pkg/strings"
 	"time"
 )
 
@@ -30,7 +30,7 @@ func (c *Client) QueryStructInteger(
 	}
 
 	r.Time = result[0].Time
-	r.Value = strings.ToInteger(result[0].Value, fallback)
+	r.Value = integers.ParseFallback(result[0].Value, fallback)
 	r.Raw = result[0]
 
 	return r, nil

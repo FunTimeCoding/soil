@@ -15,6 +15,7 @@ func TestHeatmapWindowRunsOnServiceClock(t *testing.T) {
 	assert.NoError(
 		t,
 		b.Store().Create(
+			t.Context(),
 			&usage_event.Event{
 				Tool:       "clocked_tool",
 				Surface:    constant.SurfaceWebService,

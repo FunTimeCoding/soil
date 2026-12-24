@@ -20,7 +20,7 @@ func (s *Service) moveMethodsFollow(
 	typeName string,
 	methods []string,
 ) (*output.Results, error) {
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	objects := func(
 		loaded []*packages.Package,
 		_ *token.FileSet,

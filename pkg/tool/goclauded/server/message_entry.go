@@ -9,8 +9,8 @@ import (
 func messageEntry(m *message.Message) *server.MessageEntry {
 	return &server.MessageEntry{
 		Identifier: int(m.Identifier),
-		From:       m.FromName,
-		To:         m.ToName,
+		Sender:     m.Sender,
+		Recipient:  m.Recipient,
 		Body:       m.Body,
 		Timestamp:  m.CreateTime.UTC().Format(time.RFC3339),
 	}

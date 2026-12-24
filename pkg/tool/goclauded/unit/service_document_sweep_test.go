@@ -43,7 +43,12 @@ func TestReconcileSweepsSummaryUnderFormerName(t *testing.T) {
 	s.Store.EditAlias("session-1", "ash-night")
 	assert.NoError(
 		t,
-		s.Store.Store.UpsertSummary("session-1", "Ash", "indexed the corpus"),
+		s.Store.Store.UpsertSummary(
+			t.Context(),
+			"session-1",
+			"Ash",
+			"indexed the corpus",
+		),
 	)
 	assert.Count(t, 0, s.Document.ReconcileSummaries(t.Context()))
 	s.Store.EditAlias("session-1", "ash-blair")

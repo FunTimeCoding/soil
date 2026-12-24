@@ -13,7 +13,7 @@ func (s *Server) PostSigningRequest(
 	x context.Context,
 	r server.PostSigningRequestRequestObject,
 ) (server.PostSigningRequestResponseObject, error) {
-	result, e := s.service.SignRequest(r.Body)
+	result, e := s.service.SignRequest(x, r.Body)
 
 	if validation.Is(e) {
 		return server.PostSigningRequest400JSONResponse(*error_response.New(e)), nil

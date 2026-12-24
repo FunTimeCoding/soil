@@ -93,8 +93,11 @@ func TestBuildOptionsDefaults(t *testing.T) {
 		constant.InternetConfigurationOption,
 	)
 	assert.Boolean(t, false, hasCI)
-	_, hasOnBoot := service_tester.FindOption(options, constant.AutoStartOption)
-	assert.Boolean(t, false, hasOnBoot)
+	_, hasAutoStart := service_tester.FindOption(
+		options,
+		constant.AutoStartOption,
+	)
+	assert.Boolean(t, false, hasAutoStart)
 }
 
 func TestBuildOptionsOnBoot(t *testing.T) {

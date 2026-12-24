@@ -13,7 +13,7 @@ import (
 
 func TestVariableNamingFix(t *testing.T) {
 	directory := module_tester.New(t).VariableNaming()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	gofix.RunVariableNamingFix([]string{"./..."}, directory, false, r)
 	t.Run(
 		"WrongSingleLetter",

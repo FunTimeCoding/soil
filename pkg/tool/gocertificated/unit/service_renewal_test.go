@@ -18,13 +18,13 @@ func TestRenewalNamesItsPredecessorAndLeavesItUnrevoked(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	predecessor, _, e := v.IssueCertificate(b)
+	predecessor, _, e := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
-	successor, _, f := v.IssueCertificate(b)
+	successor, _, f := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, f)
 	assert.String(t, predecessor.Serial, successor.Replaces)
-	kept, g := v.Certificate(predecessor.Serial)
+	kept, g := v.Certificate(t.Context(), predecessor.Serial)
 	assert.NoError(t, g)
 	assert.Nil(t, kept.Revoked)
 }
@@ -38,10 +38,10 @@ func TestSignedRenewalNamesItsPredecessor(t *testing.T) {
 			constant.FixtureRequestHost,
 		),
 	}
-	predecessor, e := v.SignRequest(b)
+	predecessor, e := v.SignRequest(t.Context(), b)
 	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
-	successor, f := v.SignRequest(b)
+	successor, f := v.SignRequest(t.Context(), b)
 	assert.NoError(t, f)
 	assert.String(t, predecessor.Serial, successor.Replaces)
 }
@@ -53,20 +53,20 @@ func TestRenewalOfUnknownSerialRefused(t *testing.T) {
 	)
 	unknown := constant.FixtureUnknownSerial
 	b.Replaces = &unknown
-	_, _, e := service_tester.New(t).Chain().IssueCertificate(b)
+	_, _, e := service_tester.New(t).Chain().IssueCertificate(t.Context(), b)
 	assert.True(t, validation.Is(e))
 }
 
 func TestRenewalOfAuthorityRefused(t *testing.T) {
 	v := service_tester.New(t).Chain()
-	cluster, e := v.Authority(constant.FixtureClusterAuthority)
+	cluster, e := v.Authority(t.Context(), constant.FixtureClusterAuthority)
 	assert.NoError(t, e)
 	b := server_tester.LeafBody(
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
 	b.Replaces = &cluster.Serial
-	_, _, f := v.IssueCertificate(b)
+	_, _, f := v.IssueCertificate(t.Context(), b)
 	assert.True(t, validation.Is(f))
 }
 
@@ -76,12 +76,12 @@ func TestSecondRenewalOfOneCertificateRefused(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	predecessor, _, e := v.IssueCertificate(b)
+	predecessor, _, e := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, e)
 	b.Replaces = &predecessor.Serial
-	_, _, f := v.IssueCertificate(b)
+	_, _, f := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, f)
-	_, _, g := v.IssueCertificate(b)
+	_, _, g := v.IssueCertificate(t.Context(), b)
 	assert.True(t, validation.Is(g))
 }
 
@@ -91,16 +91,16 @@ func TestLiveLeavesOutReplacedAndRevoked(t *testing.T) {
 		constant.FixtureCommonName,
 		[]string{constant.FixtureHost},
 	)
-	predecessor, _, e := v.IssueCertificate(b)
+	predecessor, _, e := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, e)
-	revoked, _, f := v.IssueCertificate(b)
+	revoked, _, f := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, f)
-	_, g := v.Revoke(revoked.Serial)
+	_, g := v.Revoke(t.Context(), revoked.Serial)
 	assert.NoError(t, g)
 	b.Replaces = &predecessor.Serial
-	successor, _, h := v.IssueCertificate(b)
+	successor, _, h := v.IssueCertificate(t.Context(), b)
 	assert.NoError(t, h)
-	live, i := v.Live()
+	live, i := v.Live(t.Context())
 	assert.NoError(t, i)
 	var serial []string
 

@@ -39,7 +39,7 @@ func TestReplyToMissingMessageAnsweredQuietly(t *testing.T) {
 		t,
 		"message not found: 9",
 		o.Tools().MustCallToolError(
-			constant.ReplyToMessage,
+			constant.Reply,
 			map[string]any{
 				"channel_id": "5",
 				"message_id": "9",

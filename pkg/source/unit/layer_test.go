@@ -20,7 +20,7 @@ func TestLayerReadsThroughParentToDisk(t *testing.T) {
 	root := layer_tester.New(t).Module()
 	base := layer.New(warm_forest.New(), root)
 	base.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
-	child := layer.Over(base)
+	child := layer.Child(base)
 	assert.String(
 		t,
 		"package alfa\n\n",
@@ -279,7 +279,7 @@ func TestLayerCommitIgnoresChangeBeforeItWasMade(t *testing.T) {
 		"package delta\n\nimport \"example/alfa\"\n\nvar _ = alfa.Bravo\n\nvar Echo = 1\n",
 	)
 	f.Refresh()
-	l := layer.Over(layer.New(f, root))
+	l := layer.Child(layer.New(f, root))
 	l.Write(filepath.Join(root, "alfa/alfa.go"), []byte("package alfa\n\n"))
 	refused, e := l.Commit(
 		concurrent_write.Guard(

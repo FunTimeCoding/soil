@@ -13,18 +13,18 @@ func (d *Device) formatTags(f *option.Format) string {
 		return ""
 	}
 
-	var toFilter []string
+	var filterTags []string
 
 	for _, a := range f.Filters {
 		if a.Key == soil.TagKey {
-			toFilter = append(toFilter, a.Value)
+			filterTags = append(filterTags, a.Value)
 		}
 	}
 
 	var filtered []string
 
 	for _, a := range d.Tags {
-		if !slices.Contains(toFilter, a) {
+		if !slices.Contains(filterTags, a) {
 			filtered = append(filtered, a)
 		}
 	}

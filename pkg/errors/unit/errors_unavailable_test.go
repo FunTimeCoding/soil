@@ -15,13 +15,13 @@ func TestOutageKeepsItsStartAndReason(t *testing.T) {
 		"alfa unreachable since 2026-01-02 03:04:05: not connected",
 		e.Error(),
 	)
-	assert.True(t, since.Equal(e.Since))
+	assert.True(t, since.Equal(e.StartTime))
 	assert.String(t, "not connected", e.Reason)
 }
 
 func TestFormattedOutageHasNoStart(t *testing.T) {
 	e := unavailable.Format("bravo is down")
 	assert.String(t, "bravo is down", e.Error())
-	assert.True(t, e.Since.IsZero())
+	assert.True(t, e.StartTime.IsZero())
 	assert.String(t, "", e.Reason)
 }

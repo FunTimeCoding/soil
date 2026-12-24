@@ -1,8 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/chat/telegram/database/channel"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/chat/telegram/database/channel"
+)
 
 func (s *Store) SaveChannel(
+	x context.Context,
 	identifier int64,
 	name string,
 ) error {
@@ -10,7 +14,7 @@ func (s *Store) SaveChannel(
 	h.Name = name
 	h.Identifier = identifier
 
-	return s.database.
+	return s.database.WithContext(x).
 		Where("identifier = ?", identifier).
 		FirstOrCreate(h).Error
 }

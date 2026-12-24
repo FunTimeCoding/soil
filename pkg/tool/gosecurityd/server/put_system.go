@@ -12,7 +12,8 @@ func (s *Server) PutSystem(
 	x context.Context,
 	r server.PutSystemRequestObject,
 ) (server.PutSystemResponseObject, error) {
-	e := s.system.Put(convert.Snapshot(r.Name, r.Body))
+	v, packages := convert.Snapshot(r.Name, r.Body)
+	e := s.system.Put(x, v, packages)
 
 	if validation.Is(e) {
 		return server.PutSystem400JSONResponse(*error_response.New(e)), nil

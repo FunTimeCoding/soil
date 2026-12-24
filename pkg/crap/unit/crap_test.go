@@ -228,11 +228,9 @@ func TestMutationLoadAndByFile(t *testing.T) {
 	mutants := m.FileMutants()
 	assert.Count(t, 2, mutants)
 	assert.Count(t, 2, mutants["example.test/m/pkg/a/half.go"])
-	assert.Count(
-		t,
-		1,
-		mutation.Within(mutants["example.test/m/pkg/a/half.go"], 5, 9),
-	)
+	f := function.New("example.test/m/pkg/a", "half.go", 5, "Half", 1)
+	f.EndLine = 9
+	assert.Count(t, 1, f.Mutants(mutants["example.test/m/pkg/a/half.go"]))
 }
 
 func TestAnnotateRescoresSurvivors(t *testing.T) {

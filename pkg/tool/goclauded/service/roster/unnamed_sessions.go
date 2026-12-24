@@ -1,15 +1,17 @@
 package roster
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/enriched_session"
 )
 
 func (s *Service) UnnamedSessions(
+	x context.Context,
 	limit int,
 	offset int,
 ) ([]*enriched_session.Session, error) {
-	sessions, e := s.store.UnnamedSessions(limit, offset)
+	sessions, e := s.store.UnnamedSessions(x, limit, offset)
 
 	if e != nil {
 		return nil, e

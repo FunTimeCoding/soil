@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
@@ -22,7 +21,7 @@ func TestCheckPreviewNoSession(t *testing.T) {
 	s.NewSession()
 	restClient := s.RESTClient()
 	response, e := restClient.GetCheckWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetCheckParams{
 			Session: uuid.New().String(),
 			Preview: new(true),

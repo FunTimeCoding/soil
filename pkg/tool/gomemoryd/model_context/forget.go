@@ -17,7 +17,7 @@ func (s *Server) forget(
 		return response.Fail("memory_id is required")
 	}
 
-	if guard, g := s.guardDocumentSourced(identifier); guard != nil {
+	if guard, g := s.guardDocumentSourced(x, identifier); guard != nil {
 		return guard, g
 	}
 

@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Store) ListIncidentRelations(
+	x context.Context,
 	identifiers []int64,
 ) ([]memory_record.RelationOverview, error) {
 	if len(identifiers) == 0 {
@@ -25,6 +27,7 @@ func (s *Store) ListIncidentRelations(
 	set := join.CommaSpace(placeholders)
 
 	return s.relationOverviews(
+		x,
 		[]string{
 			fmt.Sprintf(
 				"(r.source_identifier IN (%s) OR r.target_identifier IN (%s))",

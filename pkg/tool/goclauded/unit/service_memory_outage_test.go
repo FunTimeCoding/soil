@@ -15,7 +15,7 @@ func TestRedactionFailsClosedWhileMemoryIsDown(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("closed-session")
 	s.WriteContextLoadFile("closed-session")
-	s.Transcript.EnrichSession("closed-session")
+	s.Transcript.EnrichSession(t.Context(), "closed-session")
 	s.MemoryPeer.Failure = outage_tester.RefusedDial()
 	loads, e := s.Transcript.SessionContextLoads(t.Context(), "closed-session")
 	assert.Count(t, 0, loads)
@@ -49,7 +49,7 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 	s.MemoryPeer.Failure = outage_tester.RefusedDial()
 	s.Moment("moment-session", "kilo", "the light through the blinds")
 	assert.Count(t, 0, s.MemoryPeer.Impressions)
-	pending, e := s.Store.Store.PendingImpressions()
+	pending, e := s.Store.Store.PendingImpressions(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 1, pending)
 	s.MemoryPeer.Failure = nil
@@ -65,7 +65,7 @@ func TestMomentWhileMemoryIsDownIsDeliveredLaterWithItsTime(t *testing.T) {
 		t,
 		s.MemoryPeer.Impressions[0].CaptureTime.Equal(pending[0].CaptureTime),
 	)
-	left, f := s.Store.Store.PendingImpressions()
+	left, f := s.Store.Store.PendingImpressions(t.Context())
 	assert.NoError(t, f)
 	assert.Count(t, 0, left)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -81,7 +81,7 @@ func TestRefusedImpressionGoesToSentryAndLeavesOutbox(t *testing.T) {
 	assert.NoError(t, s.MemoryGuard().Wait(t.Context()))
 	s.MemoryPeer.Failure = errors.New("save impression status: 400: too long")
 	assert.Count(t, 0, s.Memory.DeliverImpressions(t.Context()))
-	left, e := s.Store.Store.PendingImpressions()
+	left, e := s.Store.Store.PendingImpressions(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, left)
 	reported := s.Reporter.Events()

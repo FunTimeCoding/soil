@@ -3,8 +3,8 @@ package run
 import "time"
 
 type Run struct {
-	Identifier          uint `gorm:"primaryKey;column:id"`
-	CreatedAt           time.Time
+	Identifier          uint      `gorm:"primaryKey;column:id"`
+	CreateTime          time.Time `gorm:"autoCreateTime"`
 	Scope               string
 	TriggerSource       string
 	DurationMillisecond int64

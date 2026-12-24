@@ -28,7 +28,7 @@ func (s *Service) SubscribeMergeRequest(
 	}
 
 	k := watched_request.New(instance, project, request)
-	existing, found, e := s.store.Find(callsign, k)
+	existing, found, e := s.store.Find(x, callsign, k)
 
 	if e != nil {
 		return nil, nil, false, e
@@ -52,7 +52,7 @@ func (s *Service) SubscribeMergeRequest(
 		)
 	}
 
-	_, known, g := s.store.Snapshot(k)
+	_, known, g := s.store.Snapshot(x, k)
 
 	if g != nil {
 		return nil, nil, false, g
@@ -66,7 +66,7 @@ func (s *Service) SubscribeMergeRequest(
 
 	result := subscription.New(callsign, k, reference(detail), alias, d)
 
-	if h := s.store.Create(result); h != nil {
+	if h := s.store.Create(x, result); h != nil {
 		return nil, nil, false, h
 	}
 

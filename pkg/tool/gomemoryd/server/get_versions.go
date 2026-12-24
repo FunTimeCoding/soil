@@ -21,13 +21,13 @@ func (s *Server) GetVersions(
 		offset = *r.Params.Offset
 	}
 
-	versions, e := s.service.Versions(r.Params.Since, limit, offset)
+	versions, e := s.service.Versions(x, r.Params.Since, limit, offset)
 
 	if e != nil {
 		return server.GetVersions500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	hidden, e := s.service.HiddenIdentifiers()
+	hidden, e := s.service.HiddenIdentifiers(x)
 
 	if e != nil {
 		return server.GetVersions500JSONResponse(*s.answer(x, e)), nil

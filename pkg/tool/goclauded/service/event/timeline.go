@@ -38,7 +38,7 @@ func (s *Service) Timeline(
 		q.SetKinds(a.Kinds)
 	}
 
-	events, e := s.store.Events(q)
+	events, e := s.store.Events(x, q)
 
 	if e != nil {
 		return nil, e
@@ -52,7 +52,7 @@ func (s *Service) Timeline(
 		}
 	}
 
-	aliases := s.resolveAliases(sessionIDs)
+	aliases := s.resolveAliases(x, sessionIDs)
 	var entries []*timeline.Entry
 
 	for _, v := range events {

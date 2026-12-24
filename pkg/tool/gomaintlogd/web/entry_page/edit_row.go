@@ -31,7 +31,7 @@ func EditRow(
 			Text(constant.Service, "Service", e.Service).
 			TextArea(constant.Description, "Description", e.Description).
 			Lines("4").
-			Beside(
+			Control(
 				load.New(fragment(constant.DetailPath, e.Identifier), "Cancel").
 					Swap(r.Target(), webConstant.SwapOuter).
 					Button().

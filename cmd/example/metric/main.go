@@ -28,7 +28,7 @@ func main() {
 					option.New(
 						join.Empty(
 							stringsConstant.Colon,
-							integers.ToString(metricConstant.Port),
+							integers.Format(metricConstant.Port),
 						),
 					),
 					memory.New(),

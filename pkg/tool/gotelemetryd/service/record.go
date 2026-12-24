@@ -8,7 +8,7 @@ import (
 )
 
 func (s *Service) Record(
-	_ context.Context,
+	x context.Context,
 	e *record.Record,
 ) {
 	u := usage_event.Stub()
@@ -26,7 +26,7 @@ func (s *Service) Record(
 		}
 	}
 
-	if f := s.store.Create(u); f != nil {
+	if f := s.store.Create(context.WithoutCancel(x), u); f != nil {
 		s.reporter.CaptureException(f)
 	}
 }

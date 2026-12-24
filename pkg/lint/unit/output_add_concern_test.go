@@ -9,7 +9,7 @@ import (
 )
 
 func TestAddConcernRelativizesPath(t *testing.T) {
-	r := output.NewResultsWithDirectory("/Users/example/src/soil/")
+	r := output.NewResults("/Users/example/src/soil/")
 	r.AddConcern(
 		concern.NewFile(
 			constant.ExampleConcernKey,
@@ -23,7 +23,7 @@ func TestAddConcernRelativizesPath(t *testing.T) {
 }
 
 func TestAddConcernPreservesFields(t *testing.T) {
-	r := output.NewResultsWithDirectory("")
+	r := output.NewResults("")
 	r.AddConcern(
 		concern.NewLine(
 			constant.PaddedBlockKey,

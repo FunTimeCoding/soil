@@ -12,7 +12,7 @@ import (
 )
 
 func TestClientAndItsMockKeepSSHFace(t *testing.T) {
-	c := ssh.NewWithPassword("alfa", "alfa.example", "secret", false)
+	c := ssh.New("alfa", "alfa.example", false, ssh.WithPassword("secret"))
 	m := mock_client.New()
 	clients := []face.SSHClient{c, m}
 	m.Close()

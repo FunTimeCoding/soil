@@ -12,6 +12,7 @@ func (o *Tester) PublicClient(
 ) *register_client.Response {
 	o.t.Helper()
 	result, e := o.server.Service().RegisterClient(
+		o.t.Context(),
 		register_client.NewFleetRequest(
 			name,
 			[]string{redirectLocator},

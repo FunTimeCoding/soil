@@ -10,7 +10,10 @@ import (
 func TestSweepRemovesClosedEmptySessionAtOnce(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
-	assert.NoError(t, s.Roster.CloseSession("husk", "prompt_input_exit"))
+	assert.NoError(
+		t,
+		s.Roster.CloseSession(t.Context(), "husk", "prompt_input_exit"),
+	)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	assert.Nil(t, s.Store.GetSession("husk"))
 }
@@ -28,9 +31,9 @@ func TestSweepKeepsUnmarkedEmptySessionUntilCutoff(t *testing.T) {
 func TestSweepKeepsClosedSessionWithContent(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("spoken", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	assert.NoError(t, s.Roster.CloseSession("spoken", "logout"))
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	assert.NoError(t, s.Roster.CloseSession(t.Context(), "spoken", "logout"))
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	assert.NotNil(t, s.Store.GetSession("spoken"))
@@ -39,9 +42,13 @@ func TestSweepKeepsClosedSessionWithContent(t *testing.T) {
 func TestSweepKeepsMetadataGhost(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("ghost")
-	s.Store.Store.UpdateFields(
-		"ghost",
-		map[string]any{"alias": "named-by-hand"},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"ghost",
+			map[string]any{"alias": "named-by-hand"},
+		),
 	)
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
@@ -51,9 +58,13 @@ func TestSweepKeepsMetadataGhost(t *testing.T) {
 func TestSweepKeepsDescribedSession(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("described")
-	s.Store.Store.UpdateFields(
-		"described",
-		map[string]any{"description": "written by hand"},
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"described",
+			map[string]any{"description": "written by hand"},
+		),
 	)
 	s.Store.Advance(25 * time.Hour)
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
@@ -63,7 +74,7 @@ func TestSweepKeepsDescribedSession(t *testing.T) {
 func TestSweptSessionReregistersOnResume(t *testing.T) {
 	s := service_tester.New(t)
 	first := s.Store.EnsureSession("husk")
-	assert.NoError(t, s.Roster.CloseSession("husk", "logout"))
+	assert.NoError(t, s.Roster.CloseSession(t.Context(), "husk", "logout"))
 	assert.Count(t, 0, s.Roster.RunTimeoutSweep(t.Context()))
 	assert.Nil(t, s.Store.GetSession("husk"))
 	second := s.Store.EnsureSession("husk")

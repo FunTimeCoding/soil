@@ -86,8 +86,8 @@ const (
 )
 
 const (
-	FixtureFreshPath   = "/fresh"
-	FixtureFreshWithin = 5 * time.Minute
+	FixtureFreshPath  = "/fresh"
+	FixtureMaximumAge = 5 * time.Minute
 )
 
 const (

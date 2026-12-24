@@ -10,7 +10,7 @@ func Settled(now time.Time) *cruise_reading.Reading {
 	r.StateKnown = true
 	r.Idle = true
 	r.Grace = 30 * time.Minute
-	r.IdleSince = now.Add(-31 * time.Minute)
+	r.IdleStartTime = now.Add(-31 * time.Minute)
 
 	return r
 }

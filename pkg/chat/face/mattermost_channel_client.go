@@ -55,6 +55,13 @@ type MattermostChannelClient interface {
 		u *model.User,
 		text string,
 	) *model.Post
+	MustSetChannelHeaderSegment(
+		x context.Context,
+		h *model.Channel,
+		prefix string,
+		text string,
+		separator string,
+	) *model.Channel
 	MustTeam(
 		x context.Context,
 		name string,
@@ -63,18 +70,23 @@ type MattermostChannelClient interface {
 		x context.Context,
 		userIdentifier string,
 	) []*model.Team
-	MustUpdateChannelHeader(
-		x context.Context,
-		h *model.Channel,
-		prefix string,
-		text string,
-		separator string,
-	) *model.Channel
 	SearchChannels(
 		x context.Context,
 		t *model.Team,
 		query string,
 	) ([]*model.Channel, error)
+	SetChannelHeader(
+		x context.Context,
+		h *model.Channel,
+		header string,
+	) (*model.Channel, error)
+	SetChannelHeaderSegment(
+		x context.Context,
+		h *model.Channel,
+		prefix string,
+		text string,
+		separator string,
+	) (*model.Channel, error)
 	Team(
 		x context.Context,
 		name string,
@@ -83,11 +95,4 @@ type MattermostChannelClient interface {
 		x context.Context,
 		userIdentifier string,
 	) ([]*model.Team, error)
-	UpdateChannelHeader(
-		x context.Context,
-		h *model.Channel,
-		prefix string,
-		text string,
-		separator string,
-	) (*model.Channel, error)
 }

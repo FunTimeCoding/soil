@@ -96,9 +96,9 @@ type SearchItemsParams struct {
 	Q string `form:"q" json:"q"`
 
 	// Types Comma-separated item types.
-	Types   *string `form:"types,omitempty" json:"types,omitempty"`
-	Page    *int    `form:"page,omitempty" json:"page,omitempty"`
-	PerPage *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
+	Types    *string `form:"types,omitempty" json:"types,omitempty"`
+	Page     *int    `form:"page,omitempty" json:"page,omitempty"`
+	PageSize *int    `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
 // PlaybackCommandJSONRequestBody defines body for PlaybackCommand for application/json ContentType.
@@ -449,9 +449,9 @@ func NewSearchItemsRequest(server string, params *SearchItemsParams) (*http.Requ
 
 		}
 
-		if params.PerPage != nil {
+		if params.PageSize != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

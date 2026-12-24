@@ -12,10 +12,15 @@ func EmbedPending(
 	o *ollama.Client,
 ) error {
 	now := "2024-01-01T00:00:00Z"
+	pending, e := s.PendingEmbeddings(x)
 
-	for _, p := range s.PendingEmbeddings() {
-		if e := insertEmbeddings(x, s, o, p.Hash, p.Path, p.Body, now); e != nil {
-			return e
+	if e != nil {
+		return e
+	}
+
+	for _, p := range pending {
+		if f := insertEmbeddings(x, s, o, p.Hash, p.Path, p.Body, now); f != nil {
+			return f
 		}
 	}
 

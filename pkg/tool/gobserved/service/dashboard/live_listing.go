@@ -21,8 +21,8 @@ func (s *Service) liveListing(
 	result.InGrafana = true
 	result.Version = d.Version
 	result.Editor = d.Editor
-	result.EditedAt = d.EditedAt
-	result.EditedOutside = d.Editor != account
+	result.EditTime = d.EditTime
+	result.Drifted = d.Editor != account
 
 	return result, nil
 }

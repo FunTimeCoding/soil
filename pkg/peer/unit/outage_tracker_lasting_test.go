@@ -91,7 +91,7 @@ func TestLastingOutageReportsTransportFailureWithItsEpisode(t *testing.T) {
 		t,
 		map[string]any{
 			"host":     "sentry",
-			"state":    "down",
+			"state":    "unreachable",
 			"since":    "2026-10-06 11:23:00",
 			"duration": "6m0s",
 		},

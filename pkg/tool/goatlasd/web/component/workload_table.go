@@ -36,7 +36,7 @@ func WorkloadTable(
 				gomponents.If(scoped, html.Td(gomponents.Text(p.Scope))),
 				gomponents.If(hostColumn, HostCell(p.HostKind, p.HostName)),
 				html.Td(html.Small(gomponents.Text(p.Source))),
-				layout.TimeCell(p.SeenAt),
+				layout.TimeCell(p.ObserveTime),
 			),
 		)
 	}

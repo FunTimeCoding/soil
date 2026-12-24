@@ -13,7 +13,7 @@ func (s *Server) clients(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	clients, e := s.service.ListClients()
+	clients, e := s.service.ListClients(r.Context())
 
 	if e != nil {
 		s.view.Answer(w, r, s.reporter, e)

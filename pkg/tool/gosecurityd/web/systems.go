@@ -21,7 +21,7 @@ func (s *Server) systems(
 		return
 	}
 
-	b, f := s.system.Board(selected)
+	b, f := s.system.Board(r.Context(), selected)
 
 	if f != nil {
 		s.view.Answer(w, r, s.reporter, f)
@@ -29,7 +29,7 @@ func (s *Server) systems(
 		return
 	}
 
-	c, g := s.system.Facets(selected)
+	c, g := s.system.Facets(r.Context(), selected)
 
 	if g != nil {
 		s.view.Answer(w, r, s.reporter, g)

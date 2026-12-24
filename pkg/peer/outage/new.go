@@ -9,9 +9,9 @@ func New(
 	cause error,
 ) *OutageError {
 	return &OutageError{
-		Peer:     peer,
-		Since:    since,
-		Duration: duration,
-		cause:    cause,
+		Peer:      peer,
+		StartTime: since,
+		Duration:  duration,
+		cause:     cause,
 	}
 }

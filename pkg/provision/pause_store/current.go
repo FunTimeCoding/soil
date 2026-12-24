@@ -1,12 +1,16 @@
 package pause_store
 
-import "github.com/funtimecoding/soil/pkg/provision/model/pause"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/provision/constant"
+	"github.com/funtimecoding/soil/pkg/provision/model/pause"
+)
 
-func (s *Store) Current() (*pause.Pause, error) {
+func (s *Store) Current(x context.Context) (*pause.Pause, error) {
 	var result []pause.Pause
 
-	if e := s.mapper.Table(s.tableName).
-		Order("created_at desc").
+	if e := s.mapper.WithContext(x).Table(s.tableName).
+		Order(constant.NewestPauseOrder).
 		Limit(1).
 		Find(&result).Error; e != nil {
 		return nil, e

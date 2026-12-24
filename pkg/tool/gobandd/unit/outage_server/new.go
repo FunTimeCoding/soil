@@ -25,7 +25,7 @@ func New(
 	s.Alfa().SetPower(
 		bandConstant.PowerRunning,
 		bandConstant.PowerRunning,
-		bandConstant.PowerOffSoftGraceful,
+		bandConstant.PowerStopGraceful,
 	)
 
 	switch peer {

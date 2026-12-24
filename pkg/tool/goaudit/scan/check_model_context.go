@@ -52,7 +52,7 @@ func (s *Service) checkModelContext(
 	if !passesName(
 		f,
 		"",
-		constant.WithRecorderMethod,
+		constant.RecorderOptionMethod,
 		recorderParameters(f),
 	) {
 		s.addConcern(

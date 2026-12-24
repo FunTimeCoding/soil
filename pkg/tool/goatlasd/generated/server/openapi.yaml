@@ -178,7 +178,7 @@ components:
       - source
       - kind
       - name
-      - seen
+      - observe_time
       properties:
         source:
           type: string
@@ -199,7 +199,7 @@ components:
           format: int64
         hostName:
           type: string
-        seen:
+        observe_time:
           type: string
           format: date-time
     Lease:
@@ -209,7 +209,7 @@ components:
       - hardwareAddress
       - address
       - reserved
-      - seen
+      - observe_time
       properties:
         source:
           type: string
@@ -228,7 +228,7 @@ components:
           format: int64
         hostName:
           type: string
-        seen:
+        observe_time:
           type: string
           format: date-time
     Host:
@@ -251,7 +251,7 @@ components:
       type: object
       required:
       - state
-      - since
+      - start_time
       properties:
         state:
           type: string
@@ -259,7 +259,7 @@ components:
           - asleep
           - awake
           - dark_wake
-        since:
+        start_time:
           type: string
           format: date-time
     PowerState:
@@ -269,8 +269,8 @@ components:
       - hostIdentifier
       - hostName
       - state
-      - since
-      - seen
+      - start_time
+      - observe_time
       properties:
         hostKind:
           type: string
@@ -281,10 +281,10 @@ components:
           type: string
         state:
           type: string
-        since:
+        start_time:
           type: string
           format: date-time
-        seen:
+        observe_time:
           type: string
           format: date-time
     Dependency:
@@ -294,7 +294,7 @@ components:
       - peer
       - target
       - resting
-      - seen
+      - observe_time
       properties:
         job:
           type: string
@@ -316,7 +316,7 @@ components:
         resting:
           type: boolean
           description: Whether the host sleeps or is not active in NetBox, so the peer's absence is expected.
-        seen:
+        observe_time:
           type: string
           format: date-time
           description: When the caller last reported the peer.

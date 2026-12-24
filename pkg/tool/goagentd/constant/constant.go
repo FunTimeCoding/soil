@@ -23,7 +23,7 @@ const (
 const (
 	IntentRequired = "intent is required"
 	AlreadyRunning = "agent already running"
-	ShuttingDown   = "runner is shutting down"
+	Stopping       = "runner is shutting down"
 	NotStarted     = "runner has not started"
 	Unfinished     = "agent stopped before it finished"
 )

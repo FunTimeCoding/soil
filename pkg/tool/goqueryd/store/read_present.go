@@ -9,16 +9,18 @@ import (
 func readPresent(
 	base string,
 	name string,
-) ([]byte, bool) {
+) ([]byte, bool, error) {
 	r := system.Root(base)
-	defer errors.PanicClose(r)
+	defer errors.LogClose(r)
 	result, e := r.ReadFile(name)
 
 	if errors.Is(e, fs.ErrNotExist) {
-		return nil, false
+		return nil, false, nil
 	}
 
-	errors.Panic(e)
+	if e != nil {
+		return nil, false, e
+	}
 
-	return result, true
+	return result, true, nil
 }

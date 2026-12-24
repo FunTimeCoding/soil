@@ -44,11 +44,11 @@ func Summary(o *overview.Overview) []string {
 		result = append(result, fmt.Sprintf("%d pending", len(o.Pending)))
 	}
 
-	for _, i := range o.Down {
+	for _, i := range o.UnreachableInstances {
 		result = append(result, fmt.Sprintf("%s unreachable", i))
 	}
 
-	for _, i := range o.RulesDown {
+	for _, i := range o.UnreachableRuleInstances {
 		result = append(result, fmt.Sprintf("%s Prometheus unreachable", i))
 	}
 

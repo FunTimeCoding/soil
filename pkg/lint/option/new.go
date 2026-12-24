@@ -36,10 +36,10 @@ func New(
 		systemConstant.FixturePath,
 		systemConstant.Temporary,
 	} {
-		withSlash := fmt.Sprintf("%s/", skip)
+		skipDirectory := fmt.Sprintf("%s/", skip)
 
-		if !slices.Contains(result.Skips, withSlash) {
-			result.Skips = append(result.Skips, withSlash)
+		if !slices.Contains(result.Skips, skipDirectory) {
+			result.Skips = append(result.Skips, skipDirectory)
 		}
 	}
 

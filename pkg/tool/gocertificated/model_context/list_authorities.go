@@ -12,7 +12,7 @@ func (s *Server) listAuthorities(
 	_ mcp.CallToolRequest,
 	_ struct{},
 ) (*mcp.CallToolResult, error) {
-	result, e := s.service.Authorities()
+	result, e := s.service.Authorities(x)
 
 	if e != nil {
 		return s.answer(x, e)

@@ -259,7 +259,7 @@ func TestSpanToEndReplacesRest(t *testing.T) {
 			path,
 			goreplace_tester.Span(
 				"## Echo",
-				textConstant.ToEndMarker,
+				textConstant.OpenEndMarker,
 				"",
 				"## Echo\nnone",
 			),
@@ -336,7 +336,7 @@ func TestSpanRefusesTextAfterToEnd(t *testing.T) {
 	path := goreplace_tester.Target(t, "alpha\n")
 	e := goreplace.Run(
 		path,
-		goreplace_tester.Span("alpha", textConstant.ToEndMarker, "beta", ""),
+		goreplace_tester.Span("alpha", textConstant.OpenEndMarker, "beta", ""),
 		false,
 		&bytes.Buffer{},
 	)

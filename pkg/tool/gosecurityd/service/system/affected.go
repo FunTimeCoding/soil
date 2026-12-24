@@ -2,6 +2,7 @@ package system
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/affected_result"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/affected_row"
@@ -9,12 +10,12 @@ import (
 	"slices"
 )
 
-func (s *Service) Affected(name string) (*affected_result.Result, error) {
+func (s *Service) Affected(x context.Context, name string) (*affected_result.Result, error) {
 	if e := identifier.Check(name); e != nil {
 		return nil, e
 	}
 
-	details, f := s.Details()
+	details, f := s.Details(x)
 
 	if f != nil {
 		return nil, f

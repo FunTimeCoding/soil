@@ -2,6 +2,7 @@ package repository
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	gitConstant "github.com/funtimecoding/soil/pkg/git/constant"
 	"github.com/funtimecoding/soil/pkg/git/repository_tester"
 	"github.com/funtimecoding/soil/pkg/lint/reach"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
@@ -15,7 +16,7 @@ func TestOnlyEditsGitStillSeesChangedAreInReach(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa.go", "package alfa\n")
 	system_tester.New(t).Write(root, "bravo.go", "package alfa\n")
 	system_tester.New(t).Write(root, "charlie.go", "package alfa\n")
-	repository_tester.Identified(t.Context(), root, "init", "-q")
+	repository_tester.Identified(t.Context(), root, gitConstant.Init, "-q")
 	repository_tester.Identified(t.Context(), root, "add", "--all")
 	repository_tester.Identified(
 		t.Context(),
@@ -69,7 +70,7 @@ func TestGlobReachesChangedFilesItMatches(t *testing.T) {
 	system_tester.New(t).Write(root, "alfa.md", "alfa\n")
 	system_tester.New(t).Write(root, "bravo.md", "bravo\n")
 	system_tester.New(t).Write(root, "charlie.go", "package charlie\n")
-	repository_tester.Identified(t.Context(), root, "init", "-q")
+	repository_tester.Identified(t.Context(), root, gitConstant.Init, "-q")
 	repository_tester.Identified(t.Context(), root, "add", "--all")
 	repository_tester.Identified(
 		t.Context(),

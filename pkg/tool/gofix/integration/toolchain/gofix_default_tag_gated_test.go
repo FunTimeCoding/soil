@@ -14,7 +14,7 @@ func TestDefaultFixesTagGatedFile(t *testing.T) {
 	directory := m.TagGated()
 	m.RunDefault(
 		m.Options(directory, false, false, "./..."),
-		output.NewResultsWithDirectory(directory),
+		output.NewResults(directory),
 	)
 	assert.String(
 		t,

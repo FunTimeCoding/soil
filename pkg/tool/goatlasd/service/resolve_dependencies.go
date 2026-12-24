@@ -17,7 +17,7 @@ func (s *Service) resolveDependencies(
 		return e
 	}
 
-	presences, f := s.store.PowerStates()
+	presences, f := s.store.PowerStates(x)
 
 	if f != nil {
 		return f
@@ -33,13 +33,13 @@ func (s *Service) resolveDependencies(
 		p, okay := s.resolveDependency(x, g, d.Target)
 
 		if !okay {
-			d.Attribution = *attribution.New(nil, d.SeenAt)
+			d.Attribution = *attribution.New(nil, d.ObserveTime)
 			d.Resting = false
 
 			continue
 		}
 
-		d.Attribution = *attribution.New(p, d.SeenAt)
+		d.Attribution = *attribution.New(p, d.ObserveTime)
 		d.Resting = p.Rests() || away[p.Name]
 	}
 

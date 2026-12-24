@@ -7,5 +7,6 @@ import (
 )
 
 func AutoMigrate(d *gorm.DB) {
+	renameCreateTimeColumn(d)
 	errors.Panic(d.AutoMigrate(whitelist_entry.Stub()))
 }

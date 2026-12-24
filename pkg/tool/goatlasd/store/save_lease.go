@@ -1,13 +1,14 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/lease"
 	"gorm.io/gorm/clause"
 )
 
-func (s *Store) SaveLease(v *lease.Lease) error {
-	return s.mapper.Clauses(
+func (s *Store) SaveLease(x context.Context, v *lease.Lease) error {
+	return s.mapper.WithContext(x).Clauses(
 		clause.OnConflict{
 			Columns: []clause.Column{
 				{Name: constant.SourceColumn},
@@ -21,7 +22,7 @@ func (s *Store) SaveLease(v *lease.Lease) error {
 					constant.HostKindColumn,
 					constant.HostIdentifierColumn,
 					constant.HostNameColumn,
-					constant.SeenColumn,
+					constant.ObserveTimeColumn,
 				},
 			),
 		},

@@ -11,6 +11,13 @@ func (o *Tester) Update(
 ) {
 	assert.NoError(
 		o.t,
-		o.Roster.Update(sessionIdentifier, name, topic, message, files),
+		o.Roster.Update(
+			o.t.Context(),
+			sessionIdentifier,
+			name,
+			topic,
+			message,
+			files,
+		),
 	)
 }

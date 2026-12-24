@@ -23,7 +23,7 @@ func (s *Server) delete(
 		return response.Fail("path is required: %v", f)
 	}
 
-	deleted, g := s.service.DeleteDocument(collection, path)
+	deleted, g := s.service.DeleteDocument(x, collection, path)
 
 	if g != nil {
 		return s.answer(x, g)

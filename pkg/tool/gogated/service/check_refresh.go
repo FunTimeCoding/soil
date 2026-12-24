@@ -3,12 +3,14 @@ package service
 import (
 	"authelia.com/provider/oauth2"
 	"authelia.com/provider/oauth2/handler/openid"
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"net/http"
 )
 
 func (s *Service) CheckRefresh(
+	x context.Context,
 	r *http.Request,
 	q oauth2.AccessRequester,
 ) error {
@@ -34,7 +36,7 @@ func (s *Service) CheckRefresh(
 
 	authenticationTime := session.IDTokenClaims().GetAuthTimeSafe()
 
-	if u != nil && s.clock().Sub(authenticationTime) <= constant.AuthenticationAbsoluteTimeToLive {
+	if u != nil && s.clock().Sub(authenticationTime) <= constant.AuthenticationAbsoluteLifetime {
 		return nil
 	}
 

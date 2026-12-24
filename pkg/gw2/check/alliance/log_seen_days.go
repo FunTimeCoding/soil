@@ -11,7 +11,7 @@ import (
 func logSeenDays(s *allianceLog) {
 	daysAgo := 56
 	ago := time.Now().AddDate(0, 0, -daysAgo)
-	s.seenDays = log.SeenDaysPerMemberSlice(s.members, s.logs, &ago)
+	s.seenDays = log.SeenDaysMembers(s.members, s.logs, &ago)
 	console.Format("Total members: %d\n", len(s.members))
 	console.Format(
 		"  Seen days count since %s (%d days): %d\n",
@@ -32,16 +32,16 @@ func logSeenDays(s *allianceLog) {
 
 	console.Format("  Less than four days count: %d\n", len(lessThanFour))
 	var exceptionCount int
-	var noAleevaOrNotOnTeamCount int
-	var confirmedNotOnTeamCount int
+	var unlistedCount int
+	var confirmedNonMemberCount int
 
 	for _, member := range s.members {
-		if !slices.Contains(s.onTeam, member) {
-			noAleevaOrNotOnTeamCount++
+		if !slices.Contains(s.teamMembers, member) {
+			unlistedCount++
 		}
 
-		if slices.Contains(s.confirmedNotOnTeam, member) {
-			confirmedNotOnTeamCount++
+		if slices.Contains(s.confirmedNonMembers, member) {
+			confirmedNonMemberCount++
 		}
 
 		if slices.Contains(s.exceptionNames, member) {
@@ -59,10 +59,10 @@ func logSeenDays(s *allianceLog) {
 	console.Format("    Exception count: %d\n", exceptionCount)
 	console.Format(
 		"    Confirmed not on team count: %d\n",
-		confirmedNotOnTeamCount,
+		confirmedNonMemberCount,
 	)
 	console.Format(
 		"    No Aleeva count: %d\n",
-		noAleevaOrNotOnTeamCount-confirmedNotOnTeamCount,
+		unlistedCount-confirmedNonMemberCount,
 	)
 }

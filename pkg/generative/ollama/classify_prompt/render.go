@@ -5,7 +5,7 @@ import "github.com/funtimecoding/soil/pkg/text/multi_line"
 func (p *Prompt) Render() string {
 	m := multi_line.New()
 	m.Format("Instructions: %s", p.instructions)
-	m.Format("Sample to classify: %s", p.toClassify)
+	m.Format("Sample to classify: %s", p.subject)
 	m.Blank()
 	m.Add("## Answer format")
 	m.Add(p.answerFormat)

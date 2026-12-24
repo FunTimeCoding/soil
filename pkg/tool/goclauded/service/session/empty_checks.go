@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion"
 )
@@ -22,8 +23,9 @@ func (s *Service) emptyChecks() []deletion.EmptyCheck {
 			Message: "session has context loads",
 		},
 		{
-			Count: func(i string) (int64, error) {
+			Count: func(x context.Context, i string) (int64, error) {
 				return s.store.CountSessionEventsExcluding(
+					x,
 					i,
 					constant.LifecycleKinds,
 				)

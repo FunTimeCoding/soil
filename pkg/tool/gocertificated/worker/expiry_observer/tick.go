@@ -2,8 +2,8 @@ package expiry_observer
 
 import "context"
 
-func (o *Observer) tick(context.Context) []error {
-	live, e := o.live()
+func (o *Observer) tick(x context.Context) []error {
+	live, e := o.live(x)
 
 	if e != nil {
 		return []error{e}

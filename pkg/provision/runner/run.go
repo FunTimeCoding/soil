@@ -17,7 +17,7 @@ func (r *Runner) run(y context.Context) {
 	}
 
 	r.recovery.RunContext(y, func() { r.gitClone(y) })
-	r.recovery.Run(r.loadPause)
+	r.recovery.RunContext(y, func() { r.loadPause(y) })
 	r.initialize(y)
 	r.recovery.RunContext(y, func() { r.timed(y) })
 	syncTicker := time.NewTicker(constant.RunnerSyncInterval)
@@ -34,7 +34,7 @@ func (r *Runner) run(y context.Context) {
 		case <-y.Done():
 			return
 		case <-syncTicker.C:
-			r.recovery.Run(r.expirePause)
+			r.recovery.RunContext(y, func() { r.expirePause(y) })
 
 			if r.syncTick(y) {
 				r.initialize(y)
@@ -68,7 +68,10 @@ func (r *Runner) run(y context.Context) {
 			r.recovery.Run(r.pruneQuarantine)
 
 			if r.cleanupFunction != nil {
-				r.recovery.Run(r.cleanupFunction)
+				r.recovery.RunContext(
+					y,
+					func() { r.capture(r.cleanupFunction(y)) },
+				)
 			}
 		}
 	}

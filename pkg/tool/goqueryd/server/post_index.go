@@ -15,7 +15,7 @@ func (s *Server) PostIndex(
 		collection = *r.Body.Collection
 	}
 
-	results, e := s.service.IndexCollections(collection)
+	results, e := s.service.IndexCollections(x, collection)
 
 	if e != nil {
 		return server.PostIndex500JSONResponse(*s.answer(x, e)), nil

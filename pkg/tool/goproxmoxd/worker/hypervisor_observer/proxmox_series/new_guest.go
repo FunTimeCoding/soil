@@ -7,7 +7,7 @@ func NewGuest() *Guest {
 		Status: description(
 			"proxmox_guest_status",
 			"Guest status, one series per observed status with value 1",
-			withStatus(constant.GuestLabels),
+			appendStatus(constant.GuestLabels),
 		),
 		Template: description(
 			"proxmox_guest_template",
@@ -17,7 +17,7 @@ func NewGuest() *Guest {
 		Tag: description(
 			"proxmox_guest_tag",
 			"One series per tag assigned to the guest, always 1",
-			withLabel(constant.GuestLabels, constant.TagLabel),
+			appendLabel(constant.GuestLabels, constant.TagLabel),
 		),
 		Processor: description(
 			"proxmox_guest_processor_ratio",

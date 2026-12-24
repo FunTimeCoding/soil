@@ -7,7 +7,12 @@ import (
 )
 
 func (s *Service) Embed(x context.Context) (*embed.Embed, error) {
-	pending := s.store.PendingEmbeddings()
+	pending, f := s.store.PendingEmbeddings(x)
+
+	if f != nil {
+		return nil, f
+	}
+
 	r := embed.New(len(pending))
 	var refused error
 

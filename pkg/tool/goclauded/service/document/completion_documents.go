@@ -1,17 +1,26 @@
 package document
 
 import (
+	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stored_document"
 )
 
-func (s *Service) completionDocuments() []*stored_document.Document {
+func (s *Service) completionDocuments(x context.Context) ([]*stored_document.Document, error) {
+	completions, e := s.store.ListCompletions(x)
+
+	if e != nil {
+		return nil, e
+	}
+
 	var result []*stored_document.Document
 
-	for _, c := range s.store.ListCompletions() {
-		slug, metadata, e := s.SessionMetadata(c.SessionIdentifier)
-		errors.Panic(e)
+	for _, c := range completions {
+		slug, metadata, f := s.SessionMetadata(x, c.SessionIdentifier)
+
+		if f != nil {
+			return nil, f
+		}
 
 		if slug == "" {
 			continue
@@ -28,5 +37,5 @@ func (s *Service) completionDocuments() []*stored_document.Document {
 		)
 	}
 
-	return result
+	return result, nil
 }

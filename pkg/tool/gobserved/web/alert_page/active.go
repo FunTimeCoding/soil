@@ -21,7 +21,7 @@ func Active(
 
 	var nodes []gomponents.Node
 
-	for _, i := range o.Down {
+	for _, i := range o.UnreachableInstances {
 		nodes = append(
 			nodes,
 			component.Alert(
@@ -39,7 +39,7 @@ func Active(
 	}
 
 	if len(cards) == 0 {
-		if len(o.Down) == 0 {
+		if len(o.UnreachableInstances) == 0 {
 			nodes = append(nodes, absent(constant.NothingFiring))
 		}
 

@@ -10,14 +10,20 @@ import (
 func TestDeleteSessionClearsTrackerState(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("doomed", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
 	assert.NotNil(t, s.Store.GetSession("doomed"))
-	_, e := s.Session.DeleteSession("doomed", s.Session.DeleteHash("doomed"))
+	_, e := s.Session.DeleteSession(
+		t.Context(),
+		"doomed",
+		s.Session.DeleteHash(t.Context(), "doomed"),
+	)
 	errors.Panic(e)
-	_, tracked := s.Store.Store.TrackerStates()["doomed"]
+	states, f := s.Store.Store.TrackerStates(t.Context())
+	assert.NoError(t, f)
+	_, tracked := states["doomed"]
 	assert.False(t, tracked)
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
 	assert.Nil(t, s.Store.GetSession("doomed"))
 }

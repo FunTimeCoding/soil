@@ -76,7 +76,7 @@ func (s *Service) clusterEvents(
 		}
 
 		if !q.IncludeMuted {
-			muted, g := s.IsMuted(ev.Reason, ev.Message, clusterName)
+			muted, g := s.IsMuted(x, ev.Reason, ev.Message, clusterName)
 
 			if g != nil {
 				return nil, g

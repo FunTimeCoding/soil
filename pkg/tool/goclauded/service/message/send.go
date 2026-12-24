@@ -1,6 +1,7 @@
 package message
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Service) Send(
+	x context.Context,
 	name string,
 	to []string,
 	body string,
@@ -20,7 +22,7 @@ func (s *Service) Send(
 		return nil, e
 	}
 
-	holders, f := s.recipients(name, to)
+	holders, f := s.recipients(x, name, to)
 
 	if f != nil {
 		return nil, f
@@ -32,14 +34,9 @@ func (s *Service) Send(
 		d = constant.DeliveryQueued
 	}
 
-	m, g := s.store.SendMessage(name, strings.Join(to, ", "), body)
-
-	if g != nil {
-		return nil, g
-	}
-
 	formatted := fmt.Sprintf("%s: %s", name, body)
 	result := send_result.New(requested, d)
+	var entries []*queue.Entry
 
 	for _, h := range holders {
 		entry := queue.New(
@@ -48,16 +45,31 @@ func (s *Service) Send(
 			constant.QueueMessage,
 			formatted,
 		)
-		entry.MessageIdentifier = new(m.Identifier)
-		delivered, i := s.pushDelivery(entry, d)
+		delivered, g := s.prepare(x, entry, d)
 
-		if i != nil {
-			return nil, i
+		if g != nil {
+			return nil, g
 		}
 
 		if d == constant.DeliveryImmediate && !delivered {
 			result.Held = append(result.Held, h.CallsignValue())
 		}
+
+		entries = append(entries, entry)
+	}
+
+	if _, i := s.store.SendMessage(
+		x,
+		name,
+		strings.Join(to, ", "),
+		body,
+		entries,
+	); i != nil {
+		return nil, i
+	}
+
+	if len(entries) > 0 {
+		s.notify()
 	}
 
 	return result, nil

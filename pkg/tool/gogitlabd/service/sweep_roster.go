@@ -39,7 +39,7 @@ func (s *Service) SweepRoster(x context.Context) []error {
 		present = append(present, v.Callsign)
 	}
 
-	dropped, f := s.store.Abandon(present)
+	dropped, f := s.store.Abandon(x, present)
 
 	if f != nil {
 		return []error{f}
@@ -52,7 +52,7 @@ func (s *Service) SweepRoster(x context.Context) []error {
 		if k := v.Key(); !seen[k.String()] {
 			seen[k.String()] = true
 
-			if g := s.forget(k); g != nil {
+			if g := s.forget(context.WithoutCancel(x), k); g != nil {
 				result = append(result, g)
 			}
 		}

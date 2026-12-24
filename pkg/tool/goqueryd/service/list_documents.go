@@ -1,8 +1,12 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/result"
+)
 
 func (s *Service) ListDocuments(
+	x context.Context,
 	collection string,
 	metadata map[string]string,
 	limit int,
@@ -10,6 +14,7 @@ func (s *Service) ListDocuments(
 	full bool,
 ) (*result.ListOutcome, error) {
 	results, e := s.store.ListDocuments(
+		x,
 		collection,
 		metadata,
 		limit,
@@ -21,8 +26,11 @@ func (s *Service) ListDocuments(
 		return nil, e
 	}
 
-	return result.NewListOutcome(
-		results,
-		s.store.CollectionFacets(collection, metadata, 20),
-	), nil
+	facets, f := s.store.CollectionFacets(x, collection, metadata, 20)
+
+	if f != nil {
+		return nil, f
+	}
+
+	return result.NewListOutcome(results, facets), nil
 }

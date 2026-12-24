@@ -15,7 +15,10 @@ func TestWatcherDispatchReplyInWatchedThread(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
 	o.Client.AddUser("foxtrot", "Foxtrot")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
 		t.Context(),
@@ -34,13 +37,16 @@ func TestWatcherDispatchReplyInWatchedThread(t *testing.T) {
 	assert.String(t, "Foxtrot", events[0].Author)
 	assert.String(t, "message", events[0].Noun)
 	assert.String(t, "Foxtrot: first message", events[0].Line)
-	assert.True(t, events[0].At.Equal(dispatch_tester.PostTime()))
+	assert.True(t, events[0].Time.Equal(dispatch_tester.PostTime()))
 }
 
 func TestWatcherDispatchIgnoresUnwatchedThread(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddUser("foxtrot", "Foxtrot")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Dispatch(
 		t.Context(),
 		worker_tester.PostEvent(
@@ -58,7 +64,10 @@ func TestWatcherDispatchIgnoresUnwatchedThread(t *testing.T) {
 func TestWatcherDispatchIgnoresOwnPost(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
 		t.Context(),
@@ -77,9 +86,12 @@ func TestWatcherDispatchIgnoresOwnPost(t *testing.T) {
 func TestWatcherDispatchReactionResolvesThroughIndex(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
-	o.Client.AddReply("alfa", "reply")
+	o.Client.AddReply("alfa", "hotel")
 	o.Client.AddUser("golf", "Golf")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
 		t.Context(),
@@ -87,7 +99,7 @@ func TestWatcherDispatchReactionResolvesThroughIndex(t *testing.T) {
 			model.WebsocketEventReactionAdded,
 			&model.Reaction{
 				UserId:    "golf",
-				PostId:    "reply",
+				PostId:    "hotel",
 				EmojiName: "eyes",
 			},
 		),
@@ -123,9 +135,12 @@ func TestWatcherDispatchFlattensMessageLine(t *testing.T) {
 func TestWatcherDispatchRemovedReactionLine(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
-	o.Client.AddReply("alfa", "reply")
+	o.Client.AddReply("alfa", "hotel")
 	o.Client.AddUser("golf", "Golf")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
 		t.Context(),
@@ -133,7 +148,7 @@ func TestWatcherDispatchRemovedReactionLine(t *testing.T) {
 			model.WebsocketEventReactionRemoved,
 			&model.Reaction{
 				UserId:    "golf",
-				PostId:    "reply",
+				PostId:    "hotel",
 				EmojiName: "eyes",
 			},
 		),
@@ -148,7 +163,10 @@ func TestWatcherDispatchReactionOnUnknownPostIgnored(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
 	o.Client.AddUser("golf", "Golf")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Dispatch(
 		t.Context(),
@@ -168,7 +186,10 @@ func TestWatcherForgetStopsMatching(t *testing.T) {
 	o := worker_tester.New(t).DispatchWatcher()
 	o.Client.AddPost("alfa")
 	o.Client.AddUser("foxtrot", "Foxtrot")
-	o.Store.MustCreate(subscription.New("kilo", "alfa", "bravo", "papa"))
+	o.Store.MustCreate(
+		t.Context(),
+		subscription.New("kilo", "alfa", "bravo", "papa"),
+	)
 	o.Watcher.Index(t.Context(), "alfa")
 	o.Watcher.Forget("alfa")
 	o.Watcher.Dispatch(

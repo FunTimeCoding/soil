@@ -35,6 +35,7 @@ const (
 
 	EmbedderPeer      = "embedder"
 	DocumentKind      = "document"
+	CollectionKind    = "collection"
 	HybridMode        = "hybrid"
 	KeywordMode       = "keyword"
 	ResultsIdentifier = "search-results"

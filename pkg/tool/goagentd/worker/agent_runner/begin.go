@@ -12,7 +12,7 @@ func (r *Runner) Begin(intent string) error {
 	defer r.mutex.Unlock()
 
 	if r.closed {
-		return unavailable.Format(constant.ShuttingDown)
+		return unavailable.Format(constant.Stopping)
 	}
 
 	y, running := r.scope.Context()

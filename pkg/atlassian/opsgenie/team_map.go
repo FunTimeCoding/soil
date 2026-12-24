@@ -8,7 +8,7 @@ import (
 func (c *Client) TeamMap(x context.Context) *team_map.Map {
 	if c.teamMap == nil {
 		c.teamMap = team_map.New(c.Teams(x))
-		c.teamMap.TagToName(c.tagToTeam)
+		c.teamMap.NameAlias(c.teamAlias)
 
 		for name, key := range c.teamKeys {
 			c.teamMap.AddKey(name, key)

@@ -17,7 +17,12 @@ func (s *Server) GetSessionWindow(
 		count = *r.Params.Count
 	}
 
-	blocks, e := s.search.ReadConversation(r.Identifier, r.Params.Around, count)
+	blocks, e := s.search.ReadConversation(
+		x,
+		r.Identifier,
+		r.Params.Around,
+		count,
+	)
 
 	if e != nil {
 		return server.GetSessionWindow500JSONResponse(*s.answer(x, e)), nil

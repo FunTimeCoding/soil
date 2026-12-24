@@ -11,7 +11,7 @@ import (
 
 func virtualWorkloads(
 	machines []*client.VirtualMachine,
-	seenAt time.Time,
+	observeTime time.Time,
 ) []*workload.Workload {
 	var result []*workload.Workload
 
@@ -29,7 +29,7 @@ func virtualWorkloads(
 						m.Identifier,
 						m.Name,
 					),
-					seenAt,
+					observeTime,
 				),
 			)
 		}

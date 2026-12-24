@@ -6,12 +6,12 @@ func New(
 	callsign string,
 	identifier string,
 	lastSeen time.Time,
-	onRoster bool,
+	listed bool,
 ) *Entry {
 	return &Entry{
 		Callsign:   callsign,
 		Identifier: identifier,
 		LastSeen:   lastSeen,
-		OnRoster:   onRoster,
+		Listed:     listed,
 	}
 }

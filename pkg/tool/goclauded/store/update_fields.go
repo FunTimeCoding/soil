@@ -1,17 +1,16 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
 func (s *Store) UpdateFields(
+	x context.Context,
 	identifier string,
 	updates map[string]any,
-) {
-	errors.Panic(
-		s.database.Model(session.Stub()).
-			Where("identifier = ?", identifier).
-			Updates(updates).Error,
-	)
+) error {
+	return s.database.WithContext(x).Model(session.Stub()).
+		Where("identifier = ?", identifier).
+		Updates(updates).Error
 }

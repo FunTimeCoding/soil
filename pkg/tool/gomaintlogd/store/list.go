@@ -1,15 +1,16 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/types/entry_filter"
 )
 
-func (s *Store) List(f *entry_filter.Filter) ([]entry.Entry, error) {
+func (s *Store) List(x context.Context, f *entry_filter.Filter) ([]entry.Entry, error) {
 	c := f.Criteria()
-	q := s.database.Model(entry.Stub())
+	q := s.database.WithContext(x).Model(entry.Stub())
 
 	if c.System != nil {
 		q = q.Where(map[string]any{"system": *c.System})

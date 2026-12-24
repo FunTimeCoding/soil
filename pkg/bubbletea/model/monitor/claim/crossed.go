@@ -7,7 +7,7 @@ import (
 )
 
 func (c *Connection) Crossed(x *outage_edge.Edge) {
-	if !x.Down {
+	if !x.Unreachable {
 		return
 	}
 

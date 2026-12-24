@@ -7,5 +7,5 @@ func NewLine(
 	level string,
 	text string,
 ) *Line {
-	return &Line{At: at, Level: level, Text: text}
+	return &Line{Time: at, Level: level, Text: text}
 }

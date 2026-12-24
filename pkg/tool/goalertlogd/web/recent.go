@@ -32,7 +32,7 @@ func (s *Server) recent(
 	bounded := s.service.RecentWindow(given)
 	start, _ := bounded.Start()
 	end, _ := bounded.End()
-	records, e := s.service.RecentAlerts(bounded)
+	records, e := s.service.RecentAlerts(r.Context(), bounded)
 	errors.Panic(e)
 	table := alert_page.Recent(records)
 

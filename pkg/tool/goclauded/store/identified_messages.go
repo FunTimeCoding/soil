@@ -1,11 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
 )
 
 func (s *Store) IdentifiedMessages(
+	x context.Context,
 	identifiers []uint,
 ) ([]*message.Message, error) {
 	var result []*message.Message
@@ -14,7 +16,7 @@ func (s *Store) IdentifiedMessages(
 		return result, nil
 	}
 
-	return result, s.database.Where(
+	return result, s.database.WithContext(x).Where(
 		"identifier IN ?",
 		identifiers,
 	).Order(constant.Identifier).Find(&result).Error

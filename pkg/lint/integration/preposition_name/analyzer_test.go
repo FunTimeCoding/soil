@@ -12,7 +12,7 @@ func TestPrepositionNameFlagsTable(t *testing.T) {
 		testutil.PrepareTestPackage(t, "testdata/src/example"),
 		preposition_name.Check,
 	)
-	testutil.AssertBlocked(t, results, 42)
+	testutil.AssertBlocked(t, results, 58)
 
 	for _, text := range []string{
 		`OwnedBy carries "by"`,
@@ -45,21 +45,12 @@ func TestPrepositionNameLeavesBoundaries(t *testing.T) {
 	)
 
 	for _, name := range []string{
-		"CreatedAt ",
-		"SeenAt ",
-		"OnSaleUntil ",
-		"ForSale ",
-		"AtCapacity ",
-		"RestockAt ",
-		"ShipsAt ",
-		"ClosedAt ",
 		"AddToList ",
 		"HeightToWidth ",
 		"FromName ",
 		"NewFromName ",
 		"PanicOnError ",
 		"OrdersPerDay ",
-		"WithTimeout ",
 		"FatalOnZero ",
 		"TestItemByNameForEmptyStore ",
 		"ClientByName ",
@@ -68,15 +59,27 @@ func TestPrepositionNameLeavesBoundaries(t *testing.T) {
 	}
 }
 
-func TestPrepositionNameMomentAnswerKeepsOnlyAt(t *testing.T) {
+func TestPrepositionNameFlagsStatesAndMoments(t *testing.T) {
 	results := testutil.AnalyzeFaces(
 		t,
 		testutil.PrepareTestPackage(t, "testdata/src/example"),
 		preposition_name.Check,
 	)
-	testutil.AssertBlockedContains(t, results, `ResaleFrom carries "from"`)
-	testutil.AssertBlockedContains(t, results, `dayOf carries "of"`)
-	testutil.AssertNotBlockedContains(t, results, "RestockAt ")
+
+	for _, text := range []string{
+		`CreatedAt carries "at"`,
+		`SeenAt carries "at"`,
+		"OnSaleUntil carries",
+		`ForSale carries "for"`,
+		`AtCapacity carries "at"`,
+		`RestockAt carries "at"`,
+		`ShipsAt carries "at"`,
+		`ClosedAt carries "at"`,
+		`ResaleFrom carries "from"`,
+		`dayOf carries "of"`,
+	} {
+		testutil.AssertBlockedContains(t, results, text)
+	}
 }
 
 func TestPrepositionNameChecksConstantsAndVariables(t *testing.T) {
@@ -91,16 +94,11 @@ func TestPrepositionNameChecksConstantsAndVariables(t *testing.T) {
 		`AtDoorCondition carries "at"`,
 		`PriceByLabel carries "by"`,
 		`aisleOfDay carries "of"`,
+		`ShelvedAtColumn carries "at"`,
+		`ShelvedAt carries "at"`,
+		`StockedAtIndex carries "at"`,
 	} {
 		testutil.AssertBlockedContains(t, results, text)
-	}
-
-	for _, name := range []string{
-		"ShelvedAtColumn ",
-		"ShelvedAt ",
-		"StockedAtIndex ",
-	} {
-		testutil.AssertNotBlockedContains(t, results, name)
 	}
 }
 
@@ -116,6 +114,7 @@ func TestPrepositionNameChecksParametersAndLocals(t *testing.T) {
 		`sinceOpen carries "since"`,
 		`labelsByCrate carries "by"`,
 		`labelByName carries "by"`,
+		`seenAt carries "at"`,
 	} {
 		testutil.AssertBlockedContains(t, results, text)
 	}
@@ -124,7 +123,6 @@ func TestPrepositionNameChecksParametersAndLocals(t *testing.T) {
 		"from carries",
 		"to carries",
 		"since carries",
-		"seenAt ",
 	} {
 		testutil.AssertNotBlockedContains(t, results, name)
 	}
@@ -155,8 +153,33 @@ func TestPrepositionNameFlagsAnsweredWords(t *testing.T) {
 		testutil.AssertBlockedContains(t, results, text)
 	}
 
-	for _, name := range []string{"WithNote ", "NewWithLabel ", "LookUp "} {
+	testutil.AssertNotBlockedContains(t, results, "LookUp ")
+}
+
+func TestPrepositionNameSparesWithOnlyInOptionShapes(t *testing.T) {
+	results := testutil.AnalyzeFaces(
+		t,
+		testutil.PrepareTestPackage(t, "testdata/src/example"),
+		preposition_name.Check,
+	)
+
+	for _, name := range []string{
+		"WithShelfLabel ",
+		"WithOpen ",
+		"WithLabelText ",
+		"WithAisle ",
+		"WithCrate ",
+	} {
 		testutil.AssertNotBlockedContains(t, results, name)
+	}
+
+	for _, text := range []string{
+		`WithCount carries "with"`,
+		`WithNote carries "with"`,
+		`NewWithLabel carries "with"`,
+		`WithTimeout carries "with"`,
+	} {
+		testutil.AssertBlockedContains(t, results, text)
 	}
 }
 

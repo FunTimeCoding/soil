@@ -13,7 +13,7 @@ import (
 func TestDirectoryOutageHoldsNextLoginOff(t *testing.T) {
 	d := mock_client.New("")
 	d.AddEntry("unique-1", "member", "member@example.test", "secret", true)
-	d.Failure = directory_tester.Down()
+	d.Failure = directory_tester.Unreachable()
 	b := base.New(t, base.WithDirectory(d))
 
 	for range 2 {

@@ -43,7 +43,7 @@ func (s *Service) EnrichExisting(x context.Context) []error {
 			continue
 		}
 
-		if g := s.EnrichFile(s.elitePath, n); g != nil {
+		if g := s.EnrichFile(x, s.elitePath, n); g != nil {
 			result = append(result, g)
 		}
 	}

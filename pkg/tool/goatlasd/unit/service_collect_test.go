@@ -23,6 +23,7 @@ func TestCollectKeepsSourcesAfterFailingOne(t *testing.T) {
 	assert.NoError(t, outcomes[2].Error)
 	assert.Integer(t, 1, outcomes[2].Count)
 	workloads, f := v.Service.Workloads(
+		t.Context(),
 		workload_filter.New().Source(constant.SourceProcess),
 	)
 	assert.NoError(t, f)
@@ -41,6 +42,7 @@ func TestCollectKeepsFailingSourceWorkloads(t *testing.T) {
 	assert.NoError(t, f)
 	assert.Error(t, outcomes[2].Error)
 	workloads, g := v.Service.Workloads(
+		t.Context(),
 		workload_filter.New().Source(constant.SourceProcess),
 	)
 	assert.NoError(t, g)
@@ -70,7 +72,7 @@ func TestCollectSightsLeases(t *testing.T) {
 	assert.String(t, "gopnsensed", last.Source)
 	assert.True(t, last.Leases)
 	assert.Integer(t, 1, last.Count)
-	leases, f := v.Service.Leases(lease_filter.New().Host("delta"))
+	leases, f := v.Service.Leases(t.Context(), lease_filter.New().Host("delta"))
 	assert.NoError(t, f)
 	assert.Count(t, 1, leases)
 }

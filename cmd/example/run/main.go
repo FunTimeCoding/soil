@@ -10,7 +10,7 @@ func main() {
 	w := system.WorkDirectory()
 	console.Format("Directory: %s\n", w)
 
-	if !runtime.RunningFromBinary() {
+	if runtime.TemporaryBuild() {
 		console.Line("Run from source")
 	} else {
 		console.Line("Run from binary")

@@ -39,7 +39,7 @@ const (
 	Local          = "local"
 	Loop           = "loop"
 	Once           = "once"
-	OnUpgrade      = "on-upgrade"
+	UpgradeMode    = "upgrade-mode"
 	Parallel       = "parallel"
 	Pretend        = "pretend"
 	Single         = "single"

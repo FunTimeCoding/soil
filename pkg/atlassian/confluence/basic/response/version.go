@@ -7,5 +7,5 @@ type Version struct {
 	Message          string    `json:"message"`
 	MinorEdit        bool      `json:"minorEdit"`
 	AuthorIdentifier string    `json:"authorId"`
-	CreatedAt        time.Time `json:"createdAt"`
+	CreateTime       time.Time `json:"createdAt"`
 }

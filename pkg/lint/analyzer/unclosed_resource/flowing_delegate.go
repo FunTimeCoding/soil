@@ -31,7 +31,7 @@ func flowingDelegate(
 
 		o, okay := p.TypesInfo.Defs[i].(*types.Var)
 
-		if okay && flowsToResult(p, body, o) {
+		if okay && returns(p, body, o) {
 			return callee(p, call)
 		}
 	}

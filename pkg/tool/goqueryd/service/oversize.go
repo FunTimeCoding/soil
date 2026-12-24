@@ -1,12 +1,13 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/types/oversize"
 	"sort"
 )
 
-func (s *Service) Oversize(collection string) (*oversize.Report, error) {
-	documents, e := s.store.DocumentBodies(collection)
+func (s *Service) Oversize(x context.Context, collection string) (*oversize.Report, error) {
+	documents, e := s.store.DocumentBodies(x, collection)
 
 	if e != nil {
 		return oversize.Stub(), e

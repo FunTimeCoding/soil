@@ -6,12 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric/metric_tester"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
+	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/store_tester"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"github.com/prometheus/client_golang/prometheus"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -21,8 +22,8 @@ func TestMaintenanceIndexesWhileEmbedderIsDown(t *testing.T) {
 	q.Embedder.Fail(outage_tester.RefusedDial())
 	v := q.Service()
 	d := t.TempDir()
-	store_tester.New(t).WriteFixture(d, "alfa.md", "# Alfa\n\nzulu.\n")
-	v.AddCollection("test", d, constant.DefaultGlob)
+	system.SaveFile(filepath.Join(d, "alfa.md"), "# Alfa\n\nzulu.\n")
+	q.AddCollection("test", d, constant.DefaultGlob)
 	r := memory.New()
 	w := operation_clock.New(
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
@@ -34,30 +35,19 @@ func TestMaintenanceIndexesWhileEmbedderIsDown(t *testing.T) {
 	defer w.Close()
 	deadline := time.Now().Add(time.Second)
 
-	for time.Now().Before(deadline) && v.MustStatus().TotalDocuments == 0 {
+	for time.Now().Before(deadline) && q.Status().TotalDocuments == 0 {
 		time.Sleep(time.Millisecond)
 	}
 
-	assert.Integer(t, 1, v.MustStatus().TotalDocuments)
+	assert.Integer(t, 1, q.Status().TotalDocuments)
 	assert.Count(t, 0, r.Events())
 }
 
 func TestMaintenanceCountsWhatItPrunes(t *testing.T) {
-	v := service_tester.New(t).Service()
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nzulu.\n",
-		nil,
-	)
-	v.MustPushDocument(
-		t.Context(),
-		"notes",
-		"alfa.md",
-		"# Alfa\n\nyankee.\n",
-		nil,
-	)
+	q := service_tester.New(t)
+	v := q.Service()
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
+	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nyankee.\n", nil)
 	g := prometheus.NewRegistry()
 	w := operation_clock.New(
 		metric.New(g).Pruning(v.Maintain),

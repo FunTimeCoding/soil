@@ -12,7 +12,7 @@ func (t *Tester) AddCertificate(
 	namespace string,
 	name string,
 	dnsNames []string,
-	notAfter time.Time,
+	expireTime time.Time,
 	ready bool,
 ) {
 	readyStatus := "False"
@@ -45,7 +45,7 @@ func (t *Tester) AddCertificate(
 				},
 				"spec": map[string]any{"dnsNames": dnsNamesRaw},
 				"status": map[string]any{
-					"notAfter": notAfter.Format(time.RFC3339),
+					"notAfter": expireTime.Format(time.RFC3339),
 					"conditions": []any{
 						map[string]any{"type": "Ready", "status": readyStatus},
 					},

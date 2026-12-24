@@ -10,7 +10,7 @@ func (s *Server) dashboard(
 	w http.ResponseWriter,
 	q *http.Request,
 ) {
-	v, e := s.service.DashboardView()
+	v, e := s.service.DashboardView(q.Context())
 
 	if e != nil {
 		s.view.Answer(w, q, s.reporter, e)

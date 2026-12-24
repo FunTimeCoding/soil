@@ -26,7 +26,7 @@ func typePrecedence(t types.Type) int {
 		return constant.PrecedenceWriter
 	}
 
-	if isNamedType(t, "context", "Context") {
+	if isNamedType(t, constant.ContextPackage, constant.ContextType) {
 		return constant.PrecedenceContext
 	}
 

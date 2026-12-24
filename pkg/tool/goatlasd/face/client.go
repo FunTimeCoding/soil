@@ -31,7 +31,7 @@ type Client interface {
 		x context.Context,
 		host string,
 		state string,
-		since time.Time,
+		startTime time.Time,
 	) error
 	Close()
 }

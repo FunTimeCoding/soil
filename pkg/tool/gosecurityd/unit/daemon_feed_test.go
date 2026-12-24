@@ -19,7 +19,13 @@ func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
 	a := mock_client.New(constant.AnsiblePeer)
 	o := s.Option()
 	o.Ansible = func() face.Client { return a }
-	d := daemon.New(o, logger.New(t.Context()), s.Reporter, mock_recorder.New())
+	d := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		s.Reporter,
+		mock_recorder.New(),
+	)
 	workers := d.Workers()
 	assert.Count(t, 7, workers)
 

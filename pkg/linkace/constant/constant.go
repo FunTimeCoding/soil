@@ -6,8 +6,8 @@ const (
 	HostEnvironment  = "LINKACE_HOST"
 	TokenEnvironment = "LINKACE_TOKEN"
 
-	DefaultPerPage = 24
-	BasePath       = "api/v2"
+	DefaultPageSize = 24
+	BasePath        = "api/v2"
 
 	ListSubject = "list"
 	TagSubject  = "tag"

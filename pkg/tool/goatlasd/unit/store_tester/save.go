@@ -11,12 +11,13 @@ import (
 func (o *Tester) Save(
 	source string,
 	name string,
-	seenAt time.Time,
+	observeTime time.Time,
 ) {
 	o.t.Helper()
 	assert.NoError(
 		o.t,
 		o.Store.SaveWorkload(
+			o.t.Context(),
 			workload.New(
 				source,
 				constant.KindService,
@@ -27,7 +28,7 @@ func (o *Tester) Save(
 					1,
 					constant.FixtureDeviceNode,
 				),
-				seenAt,
+				observeTime,
 			),
 		),
 	)

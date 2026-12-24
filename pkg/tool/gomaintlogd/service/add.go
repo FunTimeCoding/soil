@@ -1,21 +1,20 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/store/entry"
+)
 
-func (s *Service) Add(e *entry.Entry) error {
+func (s *Service) Add(x context.Context, e *entry.Entry) error {
 	if f := check(e); f != nil {
 		return f
 	}
 
-	if f := s.store.Add(e); f != nil {
-		return f
-	}
-
-	if f := s.name(e); f != nil {
+	if f := s.store.Add(x, e); f != nil {
 		return f
 	}
 
 	s.notifier.NotifyDebounced()
 
-	return nil
+	return s.name(x, e)
 }

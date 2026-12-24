@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/message"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/session"
+	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/web/markup_tester"
@@ -33,7 +34,10 @@ func TestConversationsLinkOpensSessionAndMarksIt(t *testing.T) {
 	s.Peers.Client.AddSession(session.New("echo"))
 	s.Peers.Client.AddMessage(
 		"echo",
-		message.New("user", "can you help me fix the login bug"),
+		message.New(
+			generativeConstant.RoleUser,
+			"can you help me fix the login bug",
+		),
 	)
 	page := s.ContextServer.Body(t, constant.ConversationsPath)
 	markup_tester.New(t).AssertAttribute(

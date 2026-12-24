@@ -31,6 +31,7 @@ func (s *Server) UnsubscribeMergeRequest(
 	}
 
 	removed, f := s.service.UnsubscribeMergeRequest(
+		x,
 		instance,
 		project,
 		a.MergeRequest,

@@ -10,18 +10,10 @@ import (
 )
 
 func TestSearchHybridFusesKeywordAndVectorResults(t *testing.T) {
-	s := store_tester.New(t).OpenTestStore()
+	s := store_tester.New(t)
 	d := t.TempDir()
-	store_tester.New(t).WriteFixture(
-		d,
-		"alfa.md",
-		"# Alfa\n\nzulu appears here.\n",
-	)
-	store_tester.New(t).WriteFixture(
-		d,
-		"bravo.md",
-		"# Bravo\n\nnothing to match.\n",
-	)
+	s.WriteFixture(d, "alfa.md", "# Alfa\n\nzulu appears here.\n")
+	s.WriteFixture(d, "bravo.md", "# Bravo\n\nnothing to match.\n")
 	s.AddCollection("test", d, constant.DefaultGlob)
 	s.Index("test")
 	now := "2024-01-01T00:00:00Z"
@@ -39,7 +31,11 @@ func TestSearchHybridFusesKeywordAndVectorResults(t *testing.T) {
 		[]float32{1, 0},
 		now,
 	)
-	results, e := s.SearchHybrid(search_option.New("zulu", 10), []float32{1, 0})
+	results, e := s.SearchHybrid(
+		t.Context(),
+		search_option.New("zulu", 10),
+		[]float32{1, 0},
+	)
 	assert.NoError(t, e)
 	var paths []string
 

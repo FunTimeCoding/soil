@@ -10,5 +10,6 @@ func AutoMigratePause(
 	d *gorm.DB,
 	tableName string,
 ) {
+	renameStartColumn(d, tableName)
 	errors.Panic(d.Table(tableName).AutoMigrate(pause.Stub()))
 }

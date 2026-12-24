@@ -10,10 +10,10 @@ func (c *Client) allComments(
 	key string,
 ) ([]*jira.Comment, error) {
 	var result []*jira.Comment
-	startAt := 0
+	offset := 0
 
 	for {
-		p, e := c.commentPage(x, key, startAt)
+		p, e := c.commentPage(x, key, offset)
 
 		if e != nil {
 			return nil, e
@@ -21,11 +21,11 @@ func (c *Client) allComments(
 
 		result = append(result, p.Comments...)
 
-		if startAt+p.MaxResults >= p.Total {
+		if offset+p.MaxResults >= p.Total {
 			break
 		}
 
-		startAt += p.MaxResults
+		offset += p.MaxResults
 	}
 
 	return result, nil

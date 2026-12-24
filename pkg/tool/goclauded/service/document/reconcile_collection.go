@@ -71,7 +71,9 @@ func (s *Service) reconcileCollection(
 		return failed
 	}
 
-	s.metric.SetIndexed(collection, pushed+skipped)
+	s.mutex.Lock()
+	s.counts[collection] = pushed + skipped
+	s.mutex.Unlock()
 
 	return failed
 }

@@ -16,7 +16,7 @@ func Inventory(x context.Context) {
 		"%s %s, up %d seconds\n",
 		device.Model,
 		device.Software,
-		device.UpTimeSeconds,
+		device.UptimeSeconds,
 	)
 	external, f := c.External(x)
 

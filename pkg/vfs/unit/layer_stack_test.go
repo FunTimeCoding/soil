@@ -14,7 +14,7 @@ func TestLayerChangesSpanStack(t *testing.T) {
 	base := layer.New(warm_forest.New(), root)
 	alfa := filepath.Join(root, "alfa/alfa.go")
 	base.Write(alfa, []byte("package alfa\n\n"))
-	child := layer.Over(base)
+	child := layer.Child(base)
 	foxtrot := filepath.Join(root, "alfa/foxtrot.go")
 	child.Move(alfa, foxtrot)
 	charlie := filepath.Join(root, "charlie/charlie.go")

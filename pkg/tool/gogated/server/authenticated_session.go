@@ -15,5 +15,5 @@ func (s *Server) authenticatedSession(
 		return nil, nil
 	}
 
-	return s.service.GetAuthenticationSession(cookie.Value)
+	return s.service.GetAuthenticationSession(r.Context(), cookie.Value)
 }

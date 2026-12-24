@@ -1,10 +1,13 @@
 package store
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
+	"context"
 	"github.com/funtimecoding/soil/pkg/provision/model/run"
 )
 
-func (s *Store) Update(r *run.Run) {
-	errors.Panic(s.mapper.Table(s.tableName).Save(r).Error)
+func (s *Store) Update(
+	x context.Context,
+	r *run.Run,
+) error {
+	return s.mapper.WithContext(x).Table(s.tableName).Save(r).Error
 }

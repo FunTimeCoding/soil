@@ -11,7 +11,7 @@ func (s *Server) GetResolve(
 	x context.Context,
 	r server.GetResolveRequestObject,
 ) (server.GetResolveResponseObject, error) {
-	result, e := s.roster.ResolveSessionIdentifier(r.Params.Query)
+	result, e := s.roster.ResolveSessionIdentifier(x, r.Params.Query)
 
 	if e != nil {
 		return server.GetResolve500JSONResponse(*s.answer(x, e)), nil

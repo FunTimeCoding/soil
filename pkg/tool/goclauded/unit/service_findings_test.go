@@ -12,9 +12,9 @@ import (
 func TestFindingsCleanState(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("healthy", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
-	result, e := s.Roster.Findings()
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
+	result, e := s.Roster.Findings(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 0, result)
 }
@@ -49,7 +49,14 @@ func TestFindingsMissingTranscriptSplit(t *testing.T) {
 	s := service_tester.New(t)
 	s.Store.EnsureSession("husk")
 	s.Store.EnsureSession("named")
-	s.Store.Store.UpdateFields("named", map[string]any{"alias": "kept-by-hand"})
+	assert.NoError(
+		t,
+		s.Store.Store.UpdateFields(
+			t.Context(),
+			"named",
+			map[string]any{"alias": "kept-by-hand"},
+		),
+	)
 	s.Store.Advance(31 * time.Minute)
 	empty := s.KindFindings(constant.MissingTranscriptEmpty)
 	assert.Count(t, 1, empty)
@@ -63,10 +70,10 @@ func TestFindingsMissingTranscriptSplit(t *testing.T) {
 func TestFindingsOrphanTrackerState(t *testing.T) {
 	s := service_tester.New(t)
 	s.WriteSessionFile("vanished", "some-slug")
-	s.Transcript.PopulateCache()
-	s.Transcript.CheckConsistency()
+	assert.NoError(t, s.Transcript.PopulateCache(t.Context()))
+	assert.NoError(t, s.Transcript.CheckConsistency(t.Context()))
 	assert.Count(t, 0, s.KindFindings(constant.OrphanTrackerState))
-	assert.NoError(t, s.Store.Store.DeleteSession("vanished"))
+	assert.NoError(t, s.Store.Store.DeleteSession(t.Context(), "vanished"))
 	result := s.KindFindings(constant.OrphanTrackerState)
 	assert.Count(t, 1, result)
 	assert.String(t, "vanished", result[0].Subject)
@@ -77,6 +84,7 @@ func TestFindingsUnownedQueue(t *testing.T) {
 	assert.NoError(
 		t,
 		s.Store.Store.PushQueue(
+			t.Context(),
 			"",
 			"Nobody",
 			constant.QueueTimeout,
@@ -94,7 +102,14 @@ func TestFindingsUnownedNotification(t *testing.T) {
 	s := service_tester.New(t)
 	assert.NoError(
 		t,
-		s.Store.Store.SendNotification("", "Nobody", "Dale", "orphaned"),
+		s.Store.Store.SendNotification(
+			t.Context(),
+			"",
+			"Nobody",
+			"Dale",
+			"orphaned",
+			nil,
+		),
 	)
 	result := s.KindFindings(constant.UnownedNotification)
 	assert.Count(t, 1, result)

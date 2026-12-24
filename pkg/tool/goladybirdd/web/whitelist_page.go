@@ -15,7 +15,7 @@ func (s *Server) whitelistPage(
 	w http.ResponseWriter,
 	r *http.Request,
 ) {
-	table := s.whitelistTable()
+	table := s.whitelistTable(r.Context())
 	s.view.RenderPage(
 		w,
 		constant.WhitelistTitle,

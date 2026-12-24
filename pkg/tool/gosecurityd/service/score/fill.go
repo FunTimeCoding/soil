@@ -26,7 +26,7 @@ func (s *Service) fill(
 		m.Start += len(p.Scores)
 		m.Filled = len(p.Scores) == 0 || m.Start >= m.Total
 
-		if f := s.apply(p.Scores, m); f != nil {
+		if f := s.apply(x, p.Scores, m); f != nil {
 			return f
 		}
 

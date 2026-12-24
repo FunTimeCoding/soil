@@ -44,11 +44,11 @@ func Rule(r *rule.Rule) server.Rule {
 				Value:    a.Value,
 			}
 
-			if m := labelSetToMap(a.Labels); m != nil {
+			if m := labelSetMap(a.Labels); m != nil {
 				v.Labels = &m
 			}
 
-			if m := labelSetToMap(a.Annotations); m != nil {
+			if m := labelSetMap(a.Annotations); m != nil {
 				v.Annotations = &m
 			}
 

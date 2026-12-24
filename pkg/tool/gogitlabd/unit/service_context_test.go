@@ -2,19 +2,33 @@ package unit
 
 import (
 	"context"
-	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/unit/service_tester"
 	"testing"
 )
 
-func TestCallerWhoLeftTakesForgeCallWithIt(t *testing.T) {
-	o := service_tester.New(t)
-	s := o.Service()
-	o.Alfa().SeedProject(1, "group", "app")
+func TestCancelledCallerKeepsSubscription(t *testing.T) {
+	o := service_tester.New(t, service_tester.WithWatches())
+	o.SeedWatched()
+	o.Subscribe("kilo")
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	_, e := s.Projects(x, constant.FixtureInstance, "")
-	assert.True(t, errors.Is(e, context.Canceled))
+	_, e := o.Service().UnsubscribeMergeRequest(
+		x,
+		constant.FixtureInstance,
+		constant.FixtureProject,
+		constant.FixtureRequest,
+		"kilo",
+	)
+	assert.ErrorIs(t, e, context.Canceled)
+	removed, f := o.Service().UnsubscribeMergeRequest(
+		t.Context(),
+		constant.FixtureInstance,
+		constant.FixtureProject,
+		constant.FixtureRequest,
+		"kilo",
+	)
+	assert.NoError(t, f)
+	assert.True(t, removed)
 }

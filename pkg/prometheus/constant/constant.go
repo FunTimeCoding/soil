@@ -30,11 +30,11 @@ const (
 )
 
 const (
-	Up      = "up"
-	Restart = "kube_pod_container_status_restarts_total"
-	Load1   = "node_load1"
-	Load5   = "node_load5"
-	Load15  = "node_load15"
+	TargetHealth = "up"
+	Restart      = "kube_pod_container_status_restarts_total"
+	Load1        = "node_load1"
+	Load5        = "node_load5"
+	Load15       = "node_load15"
 )
 
 const (

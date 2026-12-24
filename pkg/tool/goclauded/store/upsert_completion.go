@@ -1,11 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
 )
 
 func (s *Store) UpsertCompletion(
+	x context.Context,
 	sessionIdentifier string,
 	name string,
 	kind string,
@@ -14,7 +16,7 @@ func (s *Store) UpsertCompletion(
 ) (*completion.Completion, error) {
 	now := s.clock()
 	var existing completion.Completion
-	result := s.database.Where(
+	result := s.database.WithContext(x).Where(
 		"session_identifier = ? AND topic = ?",
 		sessionIdentifier,
 		topic,
@@ -25,7 +27,7 @@ func (s *Store) UpsertCompletion(
 	}
 
 	if result.RowsAffected > 0 {
-		e := s.database.Model(&existing).Updates(
+		e := s.database.WithContext(x).Model(&existing).Updates(
 			map[string]any{
 				"name":                      name,
 				"kind":                      kind,
@@ -47,15 +49,19 @@ func (s *Store) UpsertCompletion(
 	}
 
 	var count int64
-	s.database.Model(completion.Stub()).Where(
+
+	if e := s.database.WithContext(x).Model(completion.Stub()).Where(
 		"session_identifier = ?",
 		sessionIdentifier,
-	).Count(&count)
+	).Count(&count).Error; e != nil {
+		return nil, e
+	}
+
 	c := completion.New(sessionIdentifier, name, kind, topic, message)
 	c.Sequence = int(count) + 1
 	c.CompleteTime = now
 
-	if e := s.database.Create(c).Error; e != nil {
+	if e := s.database.WithContext(x).Create(c).Error; e != nil {
 		return nil, e
 	}
 

@@ -54,12 +54,12 @@ func New(
 			g.Session(route.Get(constant.RootPattern), subjectPage)
 			g.FreshSession(
 				route.Get(constant.FixtureFreshPath),
-				constant.FixtureFreshWithin,
+				constant.FixtureMaximumAge,
 				subjectPage,
 			)
 			g.FreshSession(
 				route.Post(constant.FixtureFreshPath),
-				constant.FixtureFreshWithin,
+				constant.FixtureMaximumAge,
 				subjectPage,
 			)
 		},

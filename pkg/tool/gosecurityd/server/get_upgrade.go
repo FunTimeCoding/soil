@@ -12,7 +12,7 @@ func (s *Server) GetUpgrade(
 	x context.Context,
 	r server.GetUpgradeRequestObject,
 ) (server.GetUpgradeResponseObject, error) {
-	result, e := s.system.Upgrade(r.Release, r.Source)
+	result, e := s.system.Upgrade(x, r.Release, r.Source)
 
 	if not_found.Is(e) {
 		return server.GetUpgrade404JSONResponse(*error_response.New(e)), nil

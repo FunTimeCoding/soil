@@ -11,7 +11,7 @@ func (c *Client) AnnouncePowerState(
 	x context.Context,
 	host string,
 	state string,
-	since time.Time,
+	startTime time.Time,
 ) error {
 	c.mutex.Lock()
 	delay := c.delay
@@ -31,10 +31,10 @@ func (c *Client) AnnouncePowerState(
 	}
 
 	v := client.PowerState{
-		HostName: host,
-		State:    state,
-		Since:    since,
-		Seen:     time.Now(),
+		HostName:    host,
+		State:       state,
+		StartTime:   startTime,
+		ObserveTime: time.Now(),
 	}
 	c.announced = append(c.announced, v)
 	c.PowerStateList = slices.DeleteFunc(

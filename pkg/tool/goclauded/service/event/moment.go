@@ -12,6 +12,7 @@ func (s *Service) Moment(
 	line string,
 ) error {
 	if e := s.store.LogEvent(
+		x,
 		sessionIdentifier,
 		constant.Moment,
 		name,

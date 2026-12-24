@@ -16,6 +16,11 @@ func (d *Daemon) Close() {
 
 			d.observer.Close()
 			d.watcher.Close()
+
+			if d.seedWatcher != nil {
+				d.seedWatcher.Close()
+			}
+
 			d.modelContext.Close()
 			d.memoryGuard.Close()
 			d.queryGuard.Close()

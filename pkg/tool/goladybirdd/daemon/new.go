@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"crypto/rand"
 	browserConstant "github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/ladybird_option"
@@ -27,16 +28,17 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Ladybird,
 	l *logger.Logger,
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	n := notifier.New()
 	v := whitelist.New(store.New(d), profileDatabase(o.ProfilePath), n)
-	cleanProfile(v, l, r)
+	cleanProfile(x, v, l, r)
 	w := navigation_tracker.New(
 		constant.NavigationWindow,
 		constant.NavigationLimit,
@@ -81,7 +83,7 @@ func New(
 	result.modelContext = model_context.New(result.browser, r, t, l)
 
 	if o.Credential != nil {
-		result.withCredential(o, secret, messages, l, r)
+		result.connectCredential(o, secret, messages, l, r)
 	}
 
 	return result

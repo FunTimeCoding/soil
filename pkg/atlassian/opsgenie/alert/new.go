@@ -3,7 +3,7 @@ package alert
 import (
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/alert/option"
 	"github.com/funtimecoding/soil/pkg/atlassian/opsgenie/team"
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/opsgenie/opsgenie-go-sdk-v2/alert"
 )
 
@@ -14,14 +14,14 @@ func New(
 ) *Alert {
 	result := &Alert{
 		Identifier:      v.Id,
-		SmallIdentifier: strings.MustToInteger(v.TinyID),
+		SmallIdentifier: integers.MustParse(v.TinyID),
 		Status:          v.Status,
 		Priority:        v.Priority,
 		Seen:            v.Seen,
 		Acknowledged:    v.Acknowledged,
 		Create:          v.CreatedAt,
 		Snoozed:         v.Snoozed,
-		SnoozeUntil:     v.SnoozedUntil,
+		SnoozeEndTime:   v.SnoozedUntil,
 		Update:          v.UpdatedAt,
 		Report:          v.Report,
 		Responders:      v.Responders,

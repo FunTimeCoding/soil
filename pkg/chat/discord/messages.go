@@ -28,7 +28,7 @@ func (c *Client) Messages(
 			0,
 			0,
 			after,
-			constant.DiscordMessageMaxPerPage,
+			constant.DiscordMessagePageLimit,
 			rest.WithCtx(x),
 		)
 
@@ -42,7 +42,7 @@ func (c *Client) Messages(
 			after = max(after, m.ID)
 		}
 
-		if len(page) < constant.DiscordMessageMaxPerPage {
+		if len(page) < constant.DiscordMessagePageLimit {
 			break
 		}
 	}

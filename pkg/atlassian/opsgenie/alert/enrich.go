@@ -21,8 +21,8 @@ func (a *Alert) enrich(
 	a.Link = link(a.Identifier, p.WebHost)
 	a.shortUser = p.ShortUser
 	a.shortAlert = p.ShortAlert
-	a.descriptionToName = p.DescriptionToName
+	a.nameAlias = p.NameAlias
 	a.parseDescription = p.ParseDescription
 	a.Name = a.findName()
-	a.Prometheus = a.descriptionToDetail()
+	a.Prometheus = a.prometheusDetail()
 }

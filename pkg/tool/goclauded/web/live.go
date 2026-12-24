@@ -23,19 +23,19 @@ func (s *Server) live() http.HandlerFunc {
 			subs := subscription.Parse(q)
 
 			if subs.Has(constant.EventSummary) {
-				s.pushSummary(w)
+				s.pushSummary(q.Context(), w)
 			}
 
 			if subs.Has(constant.Usage) {
 				layout.PushEvent(
 					w,
 					constant.UsageChart,
-					usage_page.Chart(s.usage.UsageWindow()),
+					usage_page.Chart(s.usage.UsageWindow(q.Context())),
 				)
 			}
 
 			if subs.Has(constant.Roster) {
-				s.pushRoster(w)
+				s.pushRoster(q.Context(), w)
 			}
 
 			if subs.Has(constant.Activity) {
@@ -48,10 +48,55 @@ func (s *Server) live() http.HandlerFunc {
 				)
 			}
 
+			for _, sort := range []string{constant.Seeds, constant.SeedsRecent} {
+				if subs.Has(sort) {
+					s.push(
+						w,
+						sort,
+						func() (gomponents.Node, error) {
+							return s.seedTable(
+								q.Context(),
+								sort == constant.SeedsRecent,
+							)
+						},
+					)
+				}
+			}
+
+			if subs.Has(constant.DecisionSessionsEvent) {
+				s.push(
+					w,
+					constant.DecisionSessionsEvent,
+					func() (gomponents.Node, error) {
+						return s.decisionSessionList(q.Context())
+					},
+				)
+			}
+
+			if subs.Has(constant.DecisionCountersEvent) {
+				s.push(
+					w,
+					constant.DecisionCountersEvent,
+					func() (gomponents.Node, error) {
+						return s.decisionCounterTable(q.Context())
+					},
+				)
+			}
+
+			if name := q.URL.Query().Get(constant.SessionParameter); subs.Has(constant.DecisionsEvent) && name != "" {
+				decisions, e := s.decisions.Decisions(q.Context(), name)
+
+				if e != nil {
+					s.reporter.CaptureException(e)
+				} else {
+					pushDecisions(w, decisions)
+				}
+			}
+
 			identifier := q.URL.Query().Get(constant.EventSession)
 
 			if subs.Has(constant.Pulse) && identifier != "" {
-				pulses, e := s.message.SessionPulses(identifier)
+				pulses, e := s.message.SessionPulses(q.Context(), identifier)
 
 				if e != nil {
 					s.reporter.CaptureException(e)

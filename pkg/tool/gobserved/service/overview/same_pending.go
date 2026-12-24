@@ -9,6 +9,6 @@ func samePending(
 	a *pending.Pending,
 	b *pending.Pending,
 ) bool {
-	return a.Rule == b.Rule && a.Since.Equal(b.Since) &&
+	return a.Rule == b.Rule && a.StartTime.Equal(b.StartTime) &&
 		maps.Equal(a.Labels, b.Labels)
 }

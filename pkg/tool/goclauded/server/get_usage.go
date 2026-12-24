@@ -9,7 +9,7 @@ func (s *Server) GetUsage(
 	x context.Context,
 	_ server.GetUsageRequestObject,
 ) (server.GetUsageResponseObject, error) {
-	result, found, e := s.usage.FindUsage()
+	result, found, e := s.usage.FindUsage(x)
 
 	if e != nil {
 		return server.GetUsage500JSONResponse(*s.answer(x, e)), nil

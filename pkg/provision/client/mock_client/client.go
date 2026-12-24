@@ -16,5 +16,6 @@ type Client struct {
 	hostCommandStatus string
 	hostResults       []client.HostCommandResult
 	failures          *failure.Failure
+	answered          func()
 	mutex             sync.Mutex
 }

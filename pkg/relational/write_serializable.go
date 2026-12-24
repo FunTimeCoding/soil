@@ -11,7 +11,10 @@ func WriteSerializable(
 	m *gorm.DB,
 	write func(*gorm.DB) error,
 ) error {
-	e := m.Transaction(write, &sql.TxOptions{Isolation: sql.LevelSerializable})
+	e := endCause(
+		m,
+		m.Transaction(write, &sql.TxOptions{Isolation: sql.LevelSerializable}),
+	)
 
 	if IsErrorCode(e, constant.SerializationFailure) ||
 		IsErrorCode(e, constant.DeadlockDetected) {

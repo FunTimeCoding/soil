@@ -37,7 +37,7 @@ func renameCommand(
 				root,
 				lint.PatternDetail(patterns),
 			)
-			r := output.NewResultsWithDirectory(root)
+			r := output.NewResults(root)
 			gofix.RunVariableNamingFix(patterns, root, !fix, r)
 
 			if found := output.PrintResults(r.Entries, false); found {

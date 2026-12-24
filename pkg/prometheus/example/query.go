@@ -14,29 +14,30 @@ func Query(x context.Context) {
 	c := prometheus.NewEnvironment()
 	defer c.Close()
 	t := time.Now()
+	healthy := c.MustQueryIntegers(x, constant.TargetHealth, t)
 
-	for _, k := range maps.StringKeys(c.MustQueryIntegers(x, constant.Up, t)) {
+	for _, k := range maps.StringKeys(healthy) {
 		console.Format("Up: %s\n", k)
 	}
 
-	countPerScrapeJob := c.MustQueryIntegers(
+	scrapeJobCounts := c.MustQueryIntegers(
 		x,
 		`count by (job)({__name__=~".+"})`,
 		t,
 	)
 
-	for _, k := range maps.StringKeys(countPerScrapeJob) {
-		console.Format("Scrape Job: %s Count: %d\n", k, countPerScrapeJob[k])
+	for _, k := range maps.StringKeys(scrapeJobCounts) {
+		console.Format("Scrape Job: %s Count: %d\n", k, scrapeJobCounts[k])
 	}
 
-	cardinalityPerMetric := c.MustQueryIntegers(
+	metricCardinalities := c.MustQueryIntegers(
 		x,
 		`count by (__name__)({__name__=~".+"})`,
 		t,
 	)
 
-	for _, k := range maps.StringKeys(cardinalityPerMetric) {
-		console.Format("Metric: %s Count: %d\n", k, cardinalityPerMetric[k])
+	for _, k := range maps.StringKeys(metricCardinalities) {
+		console.Format("Metric: %s Count: %d\n", k, metricCardinalities[k])
 	}
 
 	console.Format(

@@ -39,7 +39,7 @@ func (s *Server) registerMessages() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
-			constant.ReplyToThread,
+			constant.Reply,
 			mcp.WithDescription(
 				"Reply to a message thread, optionally adding an emoji reaction to the root message",
 			),
@@ -65,7 +65,7 @@ func (s *Server) registerMessages() {
 				),
 			),
 		),
-		mcp.NewTypedToolHandler(s.ReplyToThread),
+		mcp.NewTypedToolHandler(s.Reply),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

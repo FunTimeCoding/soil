@@ -11,7 +11,7 @@ func (b *Builder) branches(n *node.Node) {
 	var earlier []*expression.Expression
 
 	for _, branch := range append([]*node.Node{n}, n.Alternatives...) {
-		b.within(
+		b.guardBody(
 			constant.GuardKindBranch,
 			branch.Condition,
 			slices.Clone(earlier),
@@ -22,6 +22,6 @@ func (b *Builder) branches(n *node.Node) {
 	}
 
 	if len(n.Otherwise) > 0 {
-		b.within(constant.GuardKindBranch, nil, earlier, n.Line, n.Otherwise)
+		b.guardBody(constant.GuardKindBranch, nil, earlier, n.Line, n.Otherwise)
 	}
 }

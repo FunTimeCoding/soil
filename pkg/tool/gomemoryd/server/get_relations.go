@@ -10,13 +10,13 @@ func (s *Server) GetRelations(
 	x context.Context,
 	r server.GetRelationsRequestObject,
 ) (server.GetRelationsResponseObject, error) {
-	relations, e := s.service.ListRelations()
+	relations, e := s.service.ListRelations(x)
 
 	if e != nil {
 		return server.GetRelations500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	hidden, e := s.service.HiddenIdentifiers()
+	hidden, e := s.service.HiddenIdentifiers(x)
 
 	if e != nil {
 		return server.GetRelations500JSONResponse(*s.answer(x, e)), nil

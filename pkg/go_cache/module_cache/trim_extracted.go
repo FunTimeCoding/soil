@@ -37,7 +37,7 @@ func (c *Cache) trimExtracted(
 				return filepath.SkipDir
 			}
 
-			if !d.IsDir() || !strings.Contains(d.Name(), stringsConstant.At) {
+			if !d.IsDir() || !strings.Contains(d.Name(), stringsConstant.Arobase) {
 				return nil
 			}
 

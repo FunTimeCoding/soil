@@ -15,7 +15,7 @@ func (s *Server) list(
 	memoryType := q.GetString(constant.Type, "")
 	tag := q.GetString(constant.Tag, "")
 	scope := q.GetString(constant.Scope, "")
-	memories, e := s.service.ListMemories(memoryType, tag, scope, true)
+	memories, e := s.service.ListMemories(x, memoryType, tag, scope, true)
 
 	if e != nil {
 		return s.answer(x, e)

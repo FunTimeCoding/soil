@@ -53,7 +53,7 @@ func (s *Server) list(
 		f.Limit(int(l))
 	}
 
-	entries, e := s.service.Entries(f)
+	entries, e := s.service.Entries(x, f)
 
 	if e != nil {
 		return s.answer(x, e)

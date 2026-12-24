@@ -1,7 +1,10 @@
 package event
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+)
 
-func (s *Service) RecentCompletions() ([]completion.Completion, error) {
-	return s.store.RecentCompletions()
+func (s *Service) RecentCompletions(x context.Context) ([]completion.Completion, error) {
+	return s.store.RecentCompletions(x)
 }

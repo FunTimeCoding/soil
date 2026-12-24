@@ -14,6 +14,7 @@ func (o *Tester) Daemon() *daemon.Daemon {
 	}
 
 	o.daemon = daemon.New(
+		o.t.Context(),
 		o.option,
 		logger.New(o.t.Context()),
 		o.Reporter,

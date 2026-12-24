@@ -14,7 +14,11 @@ import (
 func TestPreviewReportsLinesTokensAndPieces(t *testing.T) {
 	q := service_tester.New(t)
 	q.Reranker.SetTokenLimit(40)
-	p := q.Service().Preview("results.md", constant.FixtureTableDocument)
+	p := q.Service().Preview(
+		t.Context(),
+		"results.md",
+		constant.FixtureTableDocument,
+	)
 	assert.Integer(t, 40, p.TokenLimit)
 	assert.Count(t, 5, p.Chunks)
 	assert.False(t, p.Chunks[0].Piece)
@@ -26,7 +30,11 @@ func TestPreviewReportsLinesTokensAndPieces(t *testing.T) {
 func TestPreviewCountsEachWindowForEmbedder(t *testing.T) {
 	q := service_tester.New(t)
 	q.Reranker.SetTokenLimit(40)
-	p := q.Service().Preview("alfa.md", "# Alfa\n\none two three four\n")
+	p := q.Service().Preview(
+		t.Context(),
+		"alfa.md",
+		"# Alfa\n\none two three four\n",
+	)
 	assert.Integer(t, 40, p.TokenLimit)
 	assert.Integer(t, math.MaxInt, p.EmbedTokenLimit)
 	assert.Count(t, 1, p.Chunks)

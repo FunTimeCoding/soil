@@ -18,7 +18,7 @@ func Resume(
 		x context.Context,
 		_ mcp.CallToolRequest,
 	) (*mcp.CallToolResult, error) {
-		if e := c.Resume(); e != nil {
+		if e := c.Resume(x); e != nil {
 			return response.Answer(x, r, e)
 		}
 

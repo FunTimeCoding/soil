@@ -15,6 +15,15 @@ func (s *Server) historyEditSubmit(
 		return
 	}
 
-	s.event.MustEditEvent(q.Context(), e.Identifier, q.FormValue(constant.Body))
+	if _, f := s.event.EditEvent(
+		q.Context(),
+		e.Identifier,
+		q.FormValue(constant.Body),
+	); f != nil {
+		s.view.Answer(w, q, s.reporter, f)
+
+		return
+	}
+
 	s.historyRow(w, q)
 }

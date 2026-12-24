@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -9,11 +10,12 @@ import (
 )
 
 func (s *Store) CollectionFacets(
+	x context.Context,
 	collection string,
 	metadata map[string]string,
 	threshold int,
 	keys ...string,
-) []result.Facet {
+) ([]result.Facet, error) {
 	var parts []string
 	var arguments []any
 	parts = append(
@@ -62,15 +64,22 @@ func (s *Store) CollectionFacets(
 		`GROUP BY m.key, m.value
 		ORDER BY m.key, count(*) DESC`,
 	)
-	rows, e := s.database.Query(join.Space(parts...), arguments...)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
+	rows, e := s.database.QueryContext(x, join.Space(parts...), arguments...)
+
+	if e != nil {
+		return nil, e
+	}
+
+	defer errors.LogClose(rows)
 	counts := map[string]map[string]int{}
 
 	for rows.Next() {
 		var key, value string
 		var count int
-		errors.Panic(rows.Scan(&key, &value, &count))
+
+		if f := rows.Scan(&key, &value, &count); f != nil {
+			return nil, f
+		}
 
 		if counts[key] == nil {
 			counts[key] = map[string]int{}
@@ -79,7 +88,10 @@ func (s *Store) CollectionFacets(
 		counts[key][value] = count
 	}
 
-	errors.Panic(rows.Err())
+	if g := rows.Err(); g != nil {
+		return nil, g
+	}
+
 	sorted := make([]string, 0, len(counts))
 
 	for k := range counts {
@@ -100,5 +112,5 @@ func (s *Store) CollectionFacets(
 		r = append(r, f)
 	}
 
-	return r
+	return r, nil
 }

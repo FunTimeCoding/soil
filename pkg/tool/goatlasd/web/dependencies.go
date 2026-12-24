@@ -13,9 +13,9 @@ import (
 
 func (s *Server) dependencies(
 	w http.ResponseWriter,
-	_ *http.Request,
+	q *http.Request,
 ) {
-	v, e := s.service.Dependencies(dependency_filter.New())
+	v, e := s.service.Dependencies(q.Context(), dependency_filter.New())
 	errors.Panic(e)
 	empty := constant.NothingDepends
 

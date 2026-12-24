@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/client"
@@ -9,21 +10,24 @@ import (
 )
 
 func (s *Store) SeedAdminClient(
+	x context.Context,
 	identifier string,
 	secret string,
 	issuer string,
 ) error {
-	if s.ClientExists(identifier) {
-		return nil
-	}
+	seeded, e := s.ClientExists(x, identifier)
 
-	hash, e := bcrypt.GenerateFromPassword([]byte(secret), bcrypt.DefaultCost)
-
-	if e != nil {
+	if e != nil || seeded {
 		return e
 	}
 
-	return s.mapper.Create(
+	hash, f := bcrypt.GenerateFromPassword([]byte(secret), bcrypt.DefaultCost)
+
+	if f != nil {
+		return f
+	}
+
+	return s.database(x).Create(
 		client.New(
 			identifier,
 			string(hash),

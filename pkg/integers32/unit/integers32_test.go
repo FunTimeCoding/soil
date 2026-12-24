@@ -6,6 +6,6 @@ import (
 	"testing"
 )
 
-func TestToString(t *testing.T) {
-	assert.String(t, "1", integers32.ToString(1))
+func TestFormat(t *testing.T) {
+	assert.String(t, "1", integers32.Format(1))
 }

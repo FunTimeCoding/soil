@@ -17,7 +17,7 @@ func (s *Service) pollRequest(
 	due bool,
 	now time.Time,
 ) []error {
-	before, known, e := s.store.Snapshot(k)
+	before, known, e := s.store.Snapshot(x, k)
 
 	if e != nil {
 		return []error{e}
@@ -72,7 +72,7 @@ func (s *Service) pollRequest(
 		events = append(events, request_event.New(v, ""))
 	}
 
-	if g := s.store.SaveSnapshot(after); g != nil {
+	if g := s.store.SaveSnapshot(x, after); g != nil {
 		return []error{g}
 	}
 

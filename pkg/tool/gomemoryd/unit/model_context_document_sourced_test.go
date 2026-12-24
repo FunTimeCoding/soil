@@ -23,7 +23,7 @@ func TestDocumentSourcedMemoryRejectsUpdate(t *testing.T) {
 		},
 	)
 	assert.StringContains(t, "document-sourced", result)
-	m, e := s.Store().GetMemory(identifier)
+	m, e := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, e)
 	assert.String(t, "Document-sourced content.", m.Content)
 }
@@ -37,7 +37,7 @@ func TestDocumentSourcedMemoryRejectsForget(t *testing.T) {
 		map[string]any{constant.MemoryIdentifier: identifier},
 	)
 	assert.StringContains(t, "document-sourced", result)
-	m, e := s.Store().GetMemory(identifier)
+	m, e := s.Store().GetMemory(t.Context(), identifier)
 	assert.NoError(t, e)
 	assert.True(t, m.IsActive)
 }
@@ -64,7 +64,7 @@ func TestGetMemoryGroup(t *testing.T) {
 	o.Content = "parent"
 	o.Description = "cluster parent"
 	o.Type = "reference"
-	parent, e := s.Store().CreateMemory(o, time.Now())
+	parent, e := s.Store().CreateMemory(t.Context(), o, time.Now())
 	assert.NoError(t, e)
 	child := save_option.New()
 	child.Name = "member"
@@ -73,7 +73,7 @@ func TestGetMemoryGroup(t *testing.T) {
 	child.Type = "reference"
 	child.ParentIdentifier = &parent
 	child.Ordinal = 1
-	_, f := s.Store().CreateMemory(child, time.Now())
+	_, f := s.Store().CreateMemory(t.Context(), child, time.Now())
 	assert.NoError(t, f)
 	result := c.MustCallTool(
 		constant.GetMemoryGroup,

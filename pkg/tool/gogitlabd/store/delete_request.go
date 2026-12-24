@@ -1,14 +1,15 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
 	"gorm.io/gorm"
 )
 
-func (s *Store) DeleteRequest(k *watched_request.Key) error {
-	return s.database.Transaction(
+func (s *Store) DeleteRequest(x context.Context, k *watched_request.Key) error {
+	return s.database.WithContext(x).Transaction(
 		func(t *gorm.DB) error {
 			match := "instance = ? AND project = ? AND request = ?"
 

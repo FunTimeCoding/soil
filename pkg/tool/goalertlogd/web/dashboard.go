@@ -14,7 +14,7 @@ func (s *Server) dashboard(
 	r *http.Request,
 ) {
 	if s.view.IsExtendedRequest(r) {
-		s.view.RenderFragment(w, s.topRegion())
+		s.view.RenderFragment(w, s.topRegion(r.Context()))
 
 		return
 	}
@@ -24,12 +24,12 @@ func (s *Server) dashboard(
 		constant.DashboardTitle,
 		constant.DashboardPath,
 		subscription.Query(constant.EventSummary, constant.EventTop),
-		s.summary(),
+		s.summary(r.Context()),
 		html.H2(gomponents.Text("Top 25 Noisy Alerts (Last 7 Days)")),
 		html.Div(
 			html.ID(constant.TopMark),
 			extended.StreamSwap(constant.EventTop),
-			s.topRegion(),
+			s.topRegion(r.Context()),
 		),
 	)
 }

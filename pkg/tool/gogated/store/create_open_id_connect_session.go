@@ -7,16 +7,20 @@ import (
 )
 
 func (s *Store) CreateOpenIDConnectSession(
-	_ context.Context,
+	x context.Context,
 	authorizeCode string,
 	q oauth2.Requester,
 ) error {
 	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime := toRequester(
+	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
 		q,
 	)
 
-	return s.mapper.Create(
+	if e != nil {
+		return e
+	}
+
+	return s.database(x).Create(
 		open_identity_session.New(
 			authorizeCode,
 			requestIdentifier,

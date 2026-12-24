@@ -7,5 +7,5 @@ func (c *Client) PulseImmediate(
 	sessionIdentifier string,
 	body string,
 ) (bool, error) {
-	return c.recordPulse(sessionIdentifier, body)
+	return c.recordPulse(sessionIdentifier, body, true)
 }

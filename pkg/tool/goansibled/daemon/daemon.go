@@ -2,6 +2,7 @@ package daemon
 
 import (
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/provision/metric/success_collector"
 	"github.com/funtimecoding/soil/pkg/provision/server"
 	"github.com/funtimecoding/soil/pkg/system/reaper"
 	"github.com/funtimecoding/soil/pkg/tool/goansibled/model_context"
@@ -16,6 +17,7 @@ type Daemon struct {
 	database       *gorm.DB
 	reaper         *reaper.Reaper
 	runner         *apply_runner.Runner
+	success        *success_collector.Collector
 	inventory      face.Client
 	inventoryGuard *peer.Guard
 	service        *service.Service

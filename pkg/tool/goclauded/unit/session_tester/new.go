@@ -1,7 +1,6 @@
 package session_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/model_context_server"
@@ -17,7 +16,7 @@ func New(
 	s *model_context_server.Server,
 ) *Session {
 	t.Helper()
-	x := context.Background()
+	x := t.Context()
 	restClient, e := client.NewClientWithResponses(
 		s.Address(webConstant.RootPath),
 		client.WithHTTPClient(s.Client()),

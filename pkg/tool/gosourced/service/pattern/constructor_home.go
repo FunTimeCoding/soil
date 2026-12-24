@@ -23,14 +23,14 @@ func constructorHome(
 	}
 
 	structs, receivers := packageStructs(p)
-	target := join.Empty(p.PkgPath, "/", camel.ToSnake(name))
+	target := join.Empty(p.PkgPath, "/", camel.Snake(name))
 	constructor, file := "New", "new.go"
 
 	switch {
 	case len(structs) == 1:
 	case len(receivers) == 0:
 		constructor = join.Empty("New", name)
-		file = join.Empty("new_", camel.ToSnake(name), soil.GoExtension)
+		file = join.Empty("new_", camel.Snake(name), soil.GoExtension)
 	case slices.Contains(receivers, name):
 		return "", "", fmt.Sprintf(
 			"%s carries methods beside other structs in %s - move it out first with extract_type, e.g. to %s",

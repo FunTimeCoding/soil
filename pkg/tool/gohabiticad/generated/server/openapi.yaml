@@ -408,7 +408,20 @@ components:
           type: string
     Stats:
       type: object
-      required: [hp, mp, xp, gp, level, class, points, str, con, int, per]
+      required:
+        [
+          hp,
+          mp,
+          xp,
+          gp,
+          level,
+          class,
+          points,
+          strength,
+          constitution,
+          intelligence,
+          perception,
+        ]
       properties:
         hp:
           type: number
@@ -425,13 +438,13 @@ components:
         points:
           type: integer
           description: Unspent stat points.
-        str:
+        strength:
           type: integer
-        con:
+        constitution:
           type: integer
-        int:
+        intelligence:
           type: integer
-        per:
+        perception:
           type: integer
     GearResult:
       type: object
@@ -449,9 +462,9 @@ components:
           description: All owned gear keys.
     CronResult:
       type: object
-      required: [rolled_over, last_cron]
+      required: [ran, last_cron]
       properties:
-        rolled_over:
+        ran:
           type: boolean
         last_cron:
           type: string

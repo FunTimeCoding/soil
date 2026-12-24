@@ -15,5 +15,5 @@ func (o *Tester) putKernel(
 	o.t.Helper()
 	v := system.New(name, release, 0)
 	v.Kernel = kernel
-	assert.NoError(o.t, o.System().Put(v, packages))
+	assert.NoError(o.t, o.System().Put(o.t.Context(), v, packages))
 }

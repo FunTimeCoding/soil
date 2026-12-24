@@ -10,5 +10,6 @@ func AutoMigrate(
 	d *gorm.DB,
 	tableName string,
 ) {
+	renameCreateTimeColumn(d, tableName)
 	errors.Panic(d.Table(tableName).AutoMigrate(run.Stub()))
 }

@@ -375,6 +375,35 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/references:
+    get:
+      operationId: getReferences
+      description: Every path a visible hand-written memory names in backticks that starts with one of the prefixes, one entry per memory and path. A path is normalized as the memory writes it, joined to the memory's base when it is a bare name, and not checked for existence.
+      parameters:
+      - name: prefix
+        in: query
+        required: true
+        style: form
+        explode: true
+        schema:
+          type: array
+          items:
+            type: string
+      responses:
+        "200":
+          description: The memories naming paths under the prefixes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PathReference"
+        "500":
+          description: Failed to list references.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/references/retarget:
     post:
       operationId: postReferencesRetarget
@@ -826,6 +855,17 @@ components:
         after:
           type: string
         reason:
+          type: string
+    PathReference:
+      type: object
+      required: [identifier, name, path]
+      properties:
+        identifier:
+          type: integer
+          format: int64
+        name:
+          type: string
+        path:
           type: string
     RetargetedMemory:
       type: object

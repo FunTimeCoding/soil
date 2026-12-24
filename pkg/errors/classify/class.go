@@ -1,8 +1,10 @@
 package classify
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/errors/absent"
 	"github.com/funtimecoding/soil/pkg/errors/ambiguous"
+	"github.com/funtimecoding/soil/pkg/errors/caller_left"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/errors/dropped"
@@ -21,6 +23,8 @@ import (
 
 func Class(e error) string {
 	switch {
+	case caller_left.Is(e), errors.Interrupted(e):
+		return constant.CallerLeftClass
 	case suspended.Is(e):
 		return constant.SuspendedClass
 	case absent.Is(e):

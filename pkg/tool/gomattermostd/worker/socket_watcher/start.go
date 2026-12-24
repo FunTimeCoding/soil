@@ -15,7 +15,7 @@ func (w *Watcher) Start(x context.Context) {
 	w.parent = x
 	w.mutex.Unlock()
 	w.selfIdentifier(x)
-	subscriptions, e := w.store.All()
+	subscriptions, e := w.store.All(x)
 
 	if e != nil {
 		w.reporter.CaptureException(e)

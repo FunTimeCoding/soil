@@ -29,7 +29,7 @@ func (s *Service) compiles(
 		return nil
 	}
 
-	result := output.NewResultsWithDirectory(directory)
+	result := output.NewResults(directory)
 
 	for _, root := range roots {
 		g := v.Snapshot(root).Graph()

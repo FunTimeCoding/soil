@@ -6,8 +6,8 @@ import (
 	"slices"
 )
 
-func (s *Service) Watch(context.Context) []error {
-	domains, e := s.ProfileDomains()
+func (s *Service) Watch(x context.Context) []error {
+	domains, e := s.ProfileDomains(x)
 	s.mutex.Lock()
 	defer s.mutex.Unlock()
 

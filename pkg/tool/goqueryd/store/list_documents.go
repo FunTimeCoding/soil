@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
@@ -9,6 +10,7 @@ import (
 )
 
 func (s *Store) ListDocuments(
+	x context.Context,
 	collection string,
 	metadata map[string]string,
 	limit int,
@@ -21,14 +23,14 @@ func (s *Store) ListDocuments(
 	if full {
 		parts = append(
 			parts,
-			`SELECT d.identifier, d.collection, d.path, d.title, d.hash, d.modified_at, c.body
+			`SELECT d.identifier, d.collection, d.path, d.title, d.hash, d.modify_time, c.body
 			FROM document d
 			JOIN content c ON c.hash = d.hash`,
 		)
 	} else {
 		parts = append(
 			parts,
-			`SELECT d.identifier, d.collection, d.path, d.title, d.hash, d.modified_at, ''
+			`SELECT d.identifier, d.collection, d.path, d.title, d.hash, d.modify_time, ''
 			FROM document d`,
 		)
 	}
@@ -42,26 +44,26 @@ func (s *Store) ListDocuments(
 
 	parts = append(parts, `WHERE d.collection = ?`)
 	arguments = append(arguments, collection)
-	parts = append(parts, `ORDER BY d.modified_at DESC`)
+	parts = append(parts, `ORDER BY d.modify_time DESC`)
 
 	if limit > 0 {
 		parts = append(parts, fmt.Sprintf(`LIMIT %d OFFSET %d`, limit, offset))
 	}
 
-	rows, e := s.database.Query(join.Space(parts...), arguments...)
+	rows, e := s.database.QueryContext(x, join.Space(parts...), arguments...)
 
 	if e != nil {
 		return nil, e
 	}
 
-	defer errors.PanicClose(rows)
+	defer errors.LogClose(rows)
 	var u []result.Search
 	var identifiers []int
 
 	for rows.Next() {
 		var r result.Search
 		var identifier int
-		var modifiedAt string
+		var modifyTime string
 
 		if f := rows.Scan(
 			&identifier,
@@ -69,7 +71,7 @@ func (s *Store) ListDocuments(
 			&r.Path,
 			&r.Title,
 			&r.Hash,
-			&modifiedAt,
+			&modifyTime,
 			&r.Body,
 		); f != nil {
 			return nil, f
@@ -86,7 +88,9 @@ func (s *Store) ListDocuments(
 		return nil, e
 	}
 
-	s.enrichMetadata(u, identifiers)
+	if f := s.enrichMetadata(x, u, identifiers); f != nil {
+		return nil, f
+	}
 
 	return u, nil
 }

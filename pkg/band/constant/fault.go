@@ -6,5 +6,5 @@ const (
 	FaultConcurrency         = "Concurrency"
 	FaultQuotaLimit          = "QuotaLimit"
 	FaultEndpointUnavailable = "EndpointUnavailable"
-	FaultTimedOut            = "TimedOut"
+	FaultTimeout             = "TimedOut"
 )

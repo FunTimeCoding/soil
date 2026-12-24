@@ -25,5 +25,5 @@ func (c *Client) User(
 		return nil, e
 	}
 
-	return toUser(&result), nil
+	return importUser(&result), nil
 }

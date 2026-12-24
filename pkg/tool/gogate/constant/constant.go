@@ -16,7 +16,7 @@ const (
 	OpeningFormat       = "Opening gate in your browser - if it does not open: %s"
 	AuthenticatedFormat = "Authenticated as %s"
 	StatusFormat        = "%s - authenticated since %s"
-	LoggedOut           = "Logged out"
+	LogoutConfirmation  = "Logged out"
 	NotAuthenticated    = "Not authenticated"
 	SessionStartLayout  = "2 Jan 15:04"
 )

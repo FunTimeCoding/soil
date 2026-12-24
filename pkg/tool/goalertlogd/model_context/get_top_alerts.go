@@ -38,7 +38,7 @@ func (s *Server) getTopAlerts(
 		w.WithEnd(t)
 	}
 
-	records, f := s.service.TopAlerts(n, w)
+	records, f := s.service.TopAlerts(x, n, w)
 
 	if f != nil {
 		return s.answer(x, f)

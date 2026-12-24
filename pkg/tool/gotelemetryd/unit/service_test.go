@@ -44,7 +44,7 @@ func TestServiceRecordsItsOwnUse(t *testing.T) {
 	e.Detail = map[string]string{"operation": "GetSummary"}
 	before := time.Now().Add(-time.Second)
 	v.Record(t.Context(), e)
-	events, f := v.Query(query_option.New())
+	events, f := v.Query(t.Context(), query_option.New())
 	assert.NoError(t, f)
 	assert.Count(t, 1, events)
 	assert.String(t, "GetSummary", events[0].Tool)

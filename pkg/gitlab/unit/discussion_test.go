@@ -10,7 +10,7 @@ import (
 
 func TestReplyToDiscussionPostsIntoThread(t *testing.T) {
 	s := discussion_server.New(t)
-	n, e := s.Client().ReplyToDiscussion(
+	n, e := s.Client().Reply(
 		t.Context(),
 		7,
 		3,
@@ -58,7 +58,7 @@ func TestDiscussionShapeCheckedBeforeRequest(t *testing.T) {
 		"../../../notes?x=0123456789abcdef0123456",
 		"0123456789abcdef0123456789abcdef012345670",
 	} {
-		_, e := s.Client().ReplyToDiscussion(t.Context(), 7, 3, thread, "x")
+		_, e := s.Client().Reply(t.Context(), 7, 3, thread, "x")
 		assert.True(t, validation.Is(e))
 		assert.True(
 			t,

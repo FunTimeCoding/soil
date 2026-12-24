@@ -13,7 +13,7 @@ func TestHelper(t *testing.T) {
 	assert.String(
 		t,
 		"http://localhost/a",
-		helper.ToWebLink(
+		helper.WebLink(
 			locator.New(webConstant.Localhost).Insecure().Base(
 				constant.Interface,
 			).Path(

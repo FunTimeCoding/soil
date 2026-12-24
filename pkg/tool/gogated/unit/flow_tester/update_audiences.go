@@ -8,6 +8,7 @@ func (o *Tester) UpdateAudiences(
 ) {
 	o.t.Helper()
 	_, e := o.server.Service().UpdateClient(
+		o.t.Context(),
 		clientIdentifier,
 		nil,
 		nil,

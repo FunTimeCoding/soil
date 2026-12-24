@@ -17,7 +17,7 @@ func (s *Service) FinishPasskeyAuthentication(
 	loginSession string,
 	response []byte,
 ) (*user.User, error) {
-	stored, e := s.store.TakePasskeyChallenge(loginSession)
+	stored, e := s.store.TakePasskeyChallenge(x, loginSession)
 
 	if e != nil || stored == "" {
 		return nil, e
@@ -37,7 +37,7 @@ func (s *Service) FinishPasskeyAuthentication(
 	_, c, g := s.webAuthn.ValidatePasskeyLogin(
 		func(_ []byte, handle []byte) (webauthn.User, error) {
 			var h error
-			owner, rows, h = s.passkeyAccount(handle)
+			owner, rows, h = s.passkeyAccount(x, handle)
 
 			if h != nil {
 				if !not_found.Is(h) {
@@ -68,7 +68,7 @@ func (s *Service) FinishPasskeyAuthentication(
 	row := passkey.Matching(rows, c.ID)
 	row.RecordUse(c, time.Now())
 
-	if h := s.store.RecordPasskeyUse(row); h != nil {
+	if h := s.store.RecordPasskeyUse(x, row); h != nil {
 		return nil, h
 	}
 

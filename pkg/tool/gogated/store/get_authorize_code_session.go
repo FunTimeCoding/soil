@@ -9,12 +9,12 @@ import (
 )
 
 func (s *Store) GetAuthorizeCodeSession(
-	_ context.Context,
+	x context.Context,
 	code string,
 	i oauth2.Session,
 ) (oauth2.Requester, error) {
 	var row authorization_code.AuthorizationCode
-	e := s.mapper.Where("signature = ?", code).First(&row).Error
+	e := s.database(x).Where("signature = ?", code).First(&row).Error
 
 	if e != nil {
 		if errors.Is(e, gorm.ErrRecordNotFound) {
@@ -35,7 +35,7 @@ func (s *Store) GetAuthorizeCodeSession(
 		row.RequestTime,
 		i,
 		func(identifier string) (oauth2.Client, error) {
-			return s.getClientInternal(identifier)
+			return s.getClientInternal(x, identifier)
 		},
 	)
 

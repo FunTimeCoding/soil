@@ -11,11 +11,16 @@ func (s *Server) PostBackfill(
 	r server.PostBackfillRequestObject,
 ) (server.PostBackfillResponseObject, error) {
 	var result *backfill_result.Result
+	var e error
 
 	if r.Params.Cold != nil && *r.Params.Cold {
-		result = s.transcript.ColdBackfillAllSessions()
+		result, e = s.transcript.ColdBackfillAllSessions(x)
 	} else {
-		result = s.transcript.BackfillAllSessions()
+		result, e = s.transcript.BackfillAllSessions(x)
+	}
+
+	if e != nil {
+		return server.PostBackfill500JSONResponse(*s.answer(x, e)), nil
 	}
 
 	return server.PostBackfill200JSONResponse{

@@ -11,6 +11,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 
 	if s.daemon == nil {
 		s.daemon = daemon.New(
+			s.t.Context(),
 			s.Option,
 			logger.New(s.t.Context()),
 			s.Reporter,

@@ -2,13 +2,14 @@ package overview
 
 import (
 	"cmp"
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/types/overview_result"
 	"slices"
 )
 
-func (s *Service) Overview(show string) (*overview_result.Result, error) {
-	flags, e := s.flag.Flags(true)
+func (s *Service) Overview(x context.Context, show string) (*overview_result.Result, error) {
+	flags, e := s.flag.Flags(x, true)
 
 	if e != nil {
 		return nil, e

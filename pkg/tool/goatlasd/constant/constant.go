@@ -45,15 +45,15 @@ const (
 	HostKindColumn       = "host_kind"
 	HostIdentifierColumn = "host_identifier"
 	HostNameColumn       = "host_name"
-	SeenColumn           = "seen_at"
+	ObserveTimeColumn    = "observe_time"
 
 	HardwareAddressColumn = "hardware_address"
 	AddressColumn         = "address"
 	HostnameColumn        = "hostname"
 	ReservedColumn        = "reserved"
 
-	StateColumn      = "state"
-	StateStartColumn = "since"
+	StateColumn     = "state"
+	StartTimeColumn = "start_time"
 
 	JobColumn     = "job"
 	PeerColumn    = "peer"
@@ -79,6 +79,10 @@ const (
 	MetricHostLabel  = "host"
 	MetricStateLabel = "state"
 
+	PowerStateMetric = "atlas_power_state"
+	PowerStateHelp   = "The power state a host last announced, 1 for the state it holds"
+	ScrapeWait       = 5 * time.Second
+
 	OutpostTargetFailedFormat = "outpost %s failed: %v\n"
 	OutpostEveryTargetFailed  = "every outpost failed: %s"
 	HostUnknownFormat         = "host not in the inventory: %s"
@@ -98,9 +102,7 @@ const (
 	RetentionArgument = "retention"
 	RetentionUsage    = "Age at which an unseen workload is swept"
 
-	SweepCondition           = "source = ? and seen_at < ?"
-	DependencySweepCondition = "seen_at < ?"
-	HostDependencyCondition  = "host_kind = ? and host_name = ?"
+	HostDependencyCondition = "host_kind = ? and host_name = ?"
 
 	HostCondition      = "host_name = ?"
 	HostKindCondition  = "host_kind = ?"

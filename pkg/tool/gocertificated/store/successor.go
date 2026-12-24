@@ -1,10 +1,13 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
+)
 
-func (s *Store) Successor(serial string) (string, error) {
+func (s *Store) Successor(x context.Context, serial string) (string, error) {
 	var result []record.Record
-	e := s.database.
+	e := s.database.WithContext(x).
 		Where("replaces = ?", serial).
 		Limit(1).
 		Find(&result).Error

@@ -9,7 +9,7 @@ func (s *Server) PostRechunk(
 	x context.Context,
 	_ server.PostRechunkRequestObject,
 ) (server.PostRechunkResponseObject, error) {
-	documents, e := s.service.Rechunk()
+	documents, e := s.service.Rechunk(x)
 
 	if e != nil {
 		return server.PostRechunk500JSONResponse(*s.answer(x, e)), nil

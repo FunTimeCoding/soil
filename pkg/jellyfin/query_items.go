@@ -24,7 +24,7 @@ func queryItems(
 	result := make([]*item.Item, len(out.Items))
 
 	for i := range out.Items {
-		result[i] = toItem(&out.Items[i])
+		result[i] = importItem(&out.Items[i])
 	}
 
 	return result, out.TotalRecordCount, nil

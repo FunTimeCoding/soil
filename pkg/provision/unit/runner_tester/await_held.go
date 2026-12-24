@@ -12,7 +12,7 @@ func (o *Tester) AwaitHeld(count int) []run.Run {
 	deadline := time.Now().Add(5 * time.Second)
 
 	for {
-		recent, e := o.Runs.Recent(count+10, "")
+		recent, e := o.Runs.Recent(o.t.Context(), count+10, "")
 		assert.NoError(o.t, e)
 		var result []run.Run
 

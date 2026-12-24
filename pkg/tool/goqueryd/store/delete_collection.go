@@ -1,59 +1,64 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/errors"
+import (
+	"context"
+	"database/sql"
+)
 
-func (s *Store) DeleteCollection(name string) bool {
-	var exists int
-	errors.Panic(
-		s.database.QueryRow(
-			"SELECT COUNT(*) FROM collection WHERE name = ?",
-			name,
-		).Scan(&exists),
+func (s *Store) DeleteCollection(x context.Context, name string) (bool, error) {
+	deleted := false
+	e := s.transact(
+		x,
+		func(t *sql.Tx) error {
+			var exists int
+
+			if f := t.QueryRowContext(
+				x,
+				"SELECT COUNT(*) FROM collection WHERE name = ?",
+				name,
+			).Scan(&exists); f != nil || exists == 0 {
+				return f
+			}
+
+			hashes, g := collectionHashes(x, t, name)
+
+			if g != nil {
+				return g
+			}
+
+			if _, h := t.ExecContext(
+				x,
+				"DELETE FROM document WHERE collection = ?",
+				name,
+			); h != nil {
+				return h
+			}
+
+			for _, hash := range hashes {
+				if i := dropContent(x, t, hash); i != nil {
+					return i
+				}
+			}
+
+			for _, statement := range []string{
+				"DELETE FROM context WHERE collection = ?",
+				"DELETE FROM source_type_tag WHERE collection = ?",
+				"DELETE FROM collection WHERE name = ?",
+			} {
+				if _, j := t.ExecContext(x, statement, name); j != nil {
+					return j
+				}
+			}
+
+			deleted = true
+
+			return nil
+		},
 	)
 
-	if exists == 0 {
-		return false
+	if e != nil {
+		return false, e
 	}
 
-	rows, e := s.database.Query(
-		`SELECT DISTINCT d.hash FROM document d
-		WHERE d.collection = ?
-		AND NOT EXISTS (
-			SELECT 1 FROM document o
-			WHERE o.hash = d.hash AND o.collection != ?
-		)`,
-		name,
-		name,
-	)
-	errors.Panic(e)
-	defer errors.PanicClose(rows)
-	var orphanedHashes []string
-
-	for rows.Next() {
-		var hash string
-		errors.Panic(rows.Scan(&hash))
-		orphanedHashes = append(orphanedHashes, hash)
-	}
-
-	errors.Panic(rows.Err())
-	_, e = s.database.Exec("DELETE FROM document WHERE collection = ?", name)
-	errors.Panic(e)
-
-	for _, hash := range orphanedHashes {
-		errors.Panic(s.DeleteEmbeddings(hash))
-		_, e = s.database.Exec("DELETE FROM content WHERE hash = ?", hash)
-		errors.Panic(e)
-	}
-
-	_, e = s.database.Exec("DELETE FROM context WHERE collection = ?", name)
-	errors.Panic(e)
-	_, e = s.database.Exec(
-		"DELETE FROM source_type_tag WHERE collection = ?",
-		name,
-	)
-	errors.Panic(e)
-	_, e = s.database.Exec("DELETE FROM collection WHERE name = ?", name)
-	errors.Panic(e)
-
-	return true
+	return deleted, nil
 }

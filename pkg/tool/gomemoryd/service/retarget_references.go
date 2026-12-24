@@ -19,7 +19,7 @@ func (s *Service) RetargetReferences(
 		return nil, unrooted()
 	}
 
-	memories, e := s.ListFullMemories("", constant.AllScope)
+	memories, e := s.ListFullMemories(x, "", constant.AllScope)
 
 	if e != nil {
 		return nil, e

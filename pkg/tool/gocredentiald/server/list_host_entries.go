@@ -32,7 +32,7 @@ func (s *Server) ListHostEntries(
 				Title:      c.Title,
 				User:       c.User,
 				Locator:    c.Locator,
-				ModifiedAt: c.ModifiedAt,
+				ModifyTime: c.ModifyTime,
 			},
 		)
 	}

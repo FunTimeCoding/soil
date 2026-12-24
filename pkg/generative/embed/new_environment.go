@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
 	"github.com/funtimecoding/soil/pkg/generative/openai"
-	"github.com/funtimecoding/soil/pkg/strings"
+	"github.com/funtimecoding/soil/pkg/integers"
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"net/url"
@@ -29,7 +29,7 @@ func NewEnvironment() face.ReachableEmbedder {
 		if u.Port() != "" {
 			options = append(
 				options,
-				ollama.WithPort(strings.MustToInteger(u.Port())),
+				ollama.WithPort(integers.MustParse(u.Port())),
 			)
 		}
 
@@ -38,7 +38,7 @@ func NewEnvironment() face.ReachableEmbedder {
 		l := locator.New(u.Hostname()).Insecure().Path("/v1")
 
 		if u.Port() != "" {
-			l.Port(strings.MustToInteger(u.Port()))
+			l.Port(integers.MustParse(u.Port()))
 		}
 
 		return openai.NewBase(l.String(), model)

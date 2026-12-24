@@ -15,7 +15,7 @@ func (s *Server) GetFailed(
 		collection = *r.Params.Collection
 	}
 
-	failed, e := s.service.Failed(collection)
+	failed, e := s.service.Failed(x, collection)
 
 	if e != nil {
 		return server.GetFailed500JSONResponse(*s.answer(x, e)), nil

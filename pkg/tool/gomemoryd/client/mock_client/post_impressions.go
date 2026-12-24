@@ -29,5 +29,9 @@ func (c *Client) PostImpressions(
 		},
 	)
 
+	if c.ImpressionHook != nil {
+		c.ImpressionHook()
+	}
+
 	return nil
 }

@@ -54,12 +54,20 @@ func TestPeerCollectorReadsGuardsAtScrape(t *testing.T) {
 	assert.Float(
 		t,
 		1,
-		o.Sample(r, constant.PeerUpMetric, map[string]string{"peer": "alfa"}),
+		o.Sample(
+			r,
+			constant.PeerReachableMetric,
+			map[string]string{"peer": "alfa"},
+		),
 	)
 	assert.Float(
 		t,
 		0,
-		o.Sample(r, constant.PeerUpMetric, map[string]string{"peer": "bravo"}),
+		o.Sample(
+			r,
+			constant.PeerReachableMetric,
+			map[string]string{"peer": "bravo"},
+		),
 	)
 	assert.Float(
 		t,

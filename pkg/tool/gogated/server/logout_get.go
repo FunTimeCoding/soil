@@ -12,6 +12,7 @@ func (s *Server) logoutGet(
 	q := r.URL.Query()
 	clientIdentifier := q.Get(webConstant.ClientIdentifierParameter)
 	back, e := s.service.PostLogoutLocator(
+		r.Context(),
 		clientIdentifier,
 		q.Get(webConstant.PostLogoutLocatorParameter),
 	)
@@ -37,7 +38,7 @@ func (s *Server) logoutGet(
 			return
 		}
 
-		s.renderLoggedOut(w, "You are already logged out.")
+		s.renderLogout(w, "You are already logged out.")
 
 		return
 	}

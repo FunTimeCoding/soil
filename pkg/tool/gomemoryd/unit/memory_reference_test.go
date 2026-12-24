@@ -148,7 +148,7 @@ func TestBareNameUnderBaseResolves(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		memory_reference_tester.CheckUnder("See `real.md` first.", "doc"),
+		memory_reference_tester.CheckBases("See `real.md` first.", "doc"),
 	)
 }
 
@@ -161,7 +161,7 @@ func TestDeadBareNameUnderBaseIsReported(t *testing.T) {
 				"Referenced path does not exist",
 			),
 		},
-		memory_reference_tester.CheckUnder("See `gone.md` first.", "doc"),
+		memory_reference_tester.CheckBases("See `gone.md` first.", "doc"),
 	)
 }
 
@@ -169,7 +169,7 @@ func TestBareNameTriesEveryBase(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		memory_reference_tester.CheckUnder(
+		memory_reference_tester.CheckBases(
 			"See `real.go` and `real.md`.",
 			"doc",
 			"pkg",
@@ -186,7 +186,7 @@ func TestHeadingUnderBaseIsChecked(t *testing.T) {
 				"Referenced heading does not exist - nearest: #usage (\"Usage\"), #real (\"Real\")",
 			),
 		},
-		memory_reference_tester.CheckUnder("See `real.md#usages` first.", "doc"),
+		memory_reference_tester.CheckBases("See `real.md#usages` first.", "doc"),
 	)
 }
 
@@ -199,7 +199,7 @@ func TestDeadBaseIsReported(t *testing.T) {
 				"Referenced path does not exist",
 			),
 		},
-		memory_reference_tester.CheckUnder("Nothing cited.", "doc/gone"),
+		memory_reference_tester.CheckBases("Nothing cited.", "doc/gone"),
 	)
 }
 
@@ -207,7 +207,7 @@ func TestIdentifierUnderBaseIsNotPath(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		memory_reference_tester.CheckUnder(
+		memory_reference_tester.CheckBases(
 			"Call `w.poll`, `response.Fail` and `v.Detail`.",
 			"doc",
 		),

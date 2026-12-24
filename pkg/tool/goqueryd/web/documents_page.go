@@ -28,6 +28,7 @@ func (s *Server) documentsPage(
 	}
 
 	outcome, f := s.service.ListDocuments(
+		q.Context(),
 		name,
 		metadata,
 		constant.DocumentPageSize+1,

@@ -22,7 +22,7 @@ func TestFixRefusedWhenReachedPackageChangesBeforeCommit(t *testing.T) {
 			"package bravo\n",
 		)
 	}
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	m.RunDefault(o, r)
 	assert.String(
 		t,
@@ -50,7 +50,7 @@ func TestFixCommitsPastChangeOutsideReach(t *testing.T) {
 			"package delta\n\nfunc Other() string {\n\treturn \"changed\"\n}\n",
 		)
 	}
-	m.RunDefault(o, output.NewResultsWithDirectory(directory))
+	m.RunDefault(o, output.NewResults(directory))
 	assert.String(
 		t,
 		"package alfa\n\nfunc SendMessage() string {\n\treturn \"x\"\n}\n",
@@ -70,7 +70,7 @@ func TestFixRefusedWhenReplacingModuleChangesBeforeCommit(t *testing.T) {
 	o.CommitHook = func() {
 		system_tester.New(t).Write(user, "user/extra.go", "package user\n")
 	}
-	m.RunDefault(o, output.NewResultsWithDirectory(library))
+	m.RunDefault(o, output.NewResults(library))
 	assert.String(
 		t,
 		"package user\n\nimport \"other.test/lib/alfa\"\n\nfunc Use() string {\n\treturn alfa.SendMsg()\n}\n",

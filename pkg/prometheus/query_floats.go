@@ -2,8 +2,8 @@ package prometheus
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/floats"
 	"github.com/funtimecoding/soil/pkg/prometheus/parse"
-	"github.com/funtimecoding/soil/pkg/strings"
 	"time"
 )
 
@@ -20,7 +20,7 @@ func (c *Client) QueryFloats(
 	}
 
 	for _, r := range parse.Generic(v.Value) {
-		value, f := strings.ParseFloat(r.Value)
+		value, f := floats.Parse(r.Value)
 
 		if f != nil {
 			return nil, f

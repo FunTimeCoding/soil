@@ -10,7 +10,7 @@ func (f *Filter) Options(page int64) *gitlab.ListProjectMergeRequestsOptions {
 		State:        new(f.State),
 		OrderBy:      new(f.Order),
 		Sort:         new(constant.Descending),
-		UpdatedAfter: f.UpdatedAfter,
+		UpdatedAfter: f.UpdateStart,
 		Draft:        f.Draft,
 		Page:         page,
 		PerPage:      int64(f.Limit),

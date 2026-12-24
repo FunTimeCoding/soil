@@ -23,7 +23,7 @@ func (s *Service) MatchPattern(
 	pattern string,
 ) (*output.Results, *result.Match, error) {
 	v := s.workspace.Refresh()
-	r := output.NewResultsWithDirectory(directory)
+	r := output.NewResults(directory)
 	specification, e := match.Parse(pattern)
 
 	if e != nil {

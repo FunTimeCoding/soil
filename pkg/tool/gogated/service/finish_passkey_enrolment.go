@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/notation"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/constant"
@@ -11,12 +12,13 @@ import (
 )
 
 func (s *Service) FinishPasskeyEnrolment(
+	x context.Context,
 	userIdentifier string,
 	enrolment string,
 	name string,
 	response []byte,
 ) (*passkey.Passkey, error) {
-	stored, e := s.store.TakePasskeyEnrolment(enrolment, userIdentifier)
+	stored, e := s.store.TakePasskeyEnrolment(x, enrolment, userIdentifier)
 
 	if e != nil {
 		return nil, e
@@ -28,7 +30,7 @@ func (s *Service) FinishPasskeyEnrolment(
 
 	var session webauthn.SessionData
 	notation.MustDecode(stored, &session, false)
-	u, f := s.enrollingUser(userIdentifier)
+	u, f := s.enrollingUser(x, userIdentifier)
 
 	if f != nil {
 		return nil, f
@@ -54,7 +56,7 @@ func (s *Service) FinishPasskeyEnrolment(
 		time.Now(),
 	)
 
-	if i := s.store.CreatePasskey(result); i != nil {
+	if i := s.store.CreatePasskey(x, result); i != nil {
 		return nil, i
 	}
 

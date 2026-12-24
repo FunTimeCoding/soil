@@ -10,7 +10,7 @@ func (s *Server) GetAuthorities(
 	x context.Context,
 	_ server.GetAuthoritiesRequestObject,
 ) (server.GetAuthoritiesResponseObject, error) {
-	result, e := s.service.Authorities()
+	result, e := s.service.Authorities(x)
 
 	if e != nil {
 		return server.GetAuthorities500JSONResponse(*s.answer(x, e)), nil

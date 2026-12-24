@@ -1,9 +1,12 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/passkey"
+)
 
-func (s *Store) RecordPasskeyUse(p *passkey.Passkey) error {
-	return s.mapper.Model(passkey.Stub()).Where(
+func (s *Store) RecordPasskeyUse(x context.Context, p *passkey.Passkey) error {
+	return s.database(x).Model(passkey.Stub()).Where(
 		map[string]any{"identifier": p.Identifier},
 	).Updates(
 		map[string]any{

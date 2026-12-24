@@ -19,7 +19,7 @@ func exportHelper(
 	dryRun bool,
 ) bool {
 	exported := exportedName(name)
-	file := fmt.Sprintf("%s.go", camel.ToSnake(exported))
+	file := fmt.Sprintf("%s.go", camel.Snake(exported))
 
 	if dryRun {
 		fmt.Printf("%s -> %s.%s\n", name, path.Base(targetPath), exported)

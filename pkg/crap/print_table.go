@@ -31,7 +31,7 @@ func printTable(
 		row := []string{
 			mark(e.Score, o.Threshold),
 			fmt.Sprintf(constant.ScoreFormat, e.Score),
-			integers.ToString(e.Function.Complexity),
+			integers.Format(e.Function.Complexity),
 			fmt.Sprintf(constant.CoverageFormat, e.Coverage),
 		}
 

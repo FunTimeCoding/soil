@@ -1,6 +1,7 @@
 package label
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) Light(
+	x context.Context,
 	sessionIdentifier string,
 	toggle string,
 	lit bool,
@@ -21,12 +23,14 @@ func (s *Service) Light(
 
 	if lit {
 		old, e = s.store.AddLabel(
+			x,
 			sessionIdentifier,
 			constant.AllowLabel,
 			toggle,
 		)
 	} else {
 		old, e = s.store.RemoveLabel(
+			x,
 			sessionIdentifier,
 			constant.AllowLabel,
 			toggle,
@@ -38,6 +42,7 @@ func (s *Service) Light(
 	}
 
 	return s.record(
+		x,
 		sessionIdentifier,
 		constant.WebActor,
 		"",
