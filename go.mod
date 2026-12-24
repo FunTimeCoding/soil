@@ -17,10 +17,10 @@ require (
 	github.com/andybalholm/cascadia v1.3.5
 	github.com/andybrewer/mack v0.0.0-20251024001139-afd410b36447
 	github.com/andygrunwald/go-jira v1.17.0
-	github.com/anthropics/anthropic-sdk-go/v2 v2.26.0
+	github.com/anthropics/anthropic-sdk-go/v2 v2.27.0
 	github.com/apenella/go-ansible/v2 v2.5.0
 	github.com/bmatcuk/doublestar/v4 v4.10.7
-	github.com/chromedp/cdproto v0.162.4
+	github.com/chromedp/cdproto v0.162.6
 	github.com/chromedp/chromedp v0.24.8
 	github.com/coder/websocket v1.8.17
 	github.com/coreos/go-oidc/v3 v3.22.0
@@ -42,8 +42,8 @@ require (
 	github.com/go-git/go-git/v5 v5.19.5
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/go-ldap/ldap/v3 v3.4.15
-	github.com/go-openapi/runtime v0.34.1
-	github.com/go-openapi/strfmt v0.28.1
+	github.com/go-openapi/runtime v0.36.0
+	github.com/go-openapi/strfmt v0.28.2
 	github.com/go-telegram/bot v1.32.0
 	github.com/go-test/deep v1.2.0
 	github.com/go-webauthn/webauthn v0.18.2
@@ -53,7 +53,7 @@ require (
 	github.com/google/licensecheck v0.3.1
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
-	github.com/gpustack/gguf-parser-go v0.31.1
+	github.com/gpustack/gguf-parser-go v0.32.0
 	github.com/grafana/grafana-openapi-client-go v0.0.0-20261218130331-7b8a66d1106c
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/hupe1980/go-tiktoken v0.0.10
@@ -69,7 +69,7 @@ require (
 	github.com/nwaples/rardecode/v2 v2.4.6
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/ollama/ollama v0.40.25
-	github.com/openai/openai-go/v4 v4.15.0
+	github.com/openai/openai-go/v4 v4.16.1
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
 	github.com/openbao/openbao/api/v2 v2.7.1
 	github.com/openvex/go-vex v0.2.10
@@ -77,7 +77,7 @@ require (
 	github.com/pkg/sftp v1.13.13
 	github.com/prometheus/alertmanager v0.35.1
 	github.com/prometheus/client_golang v1.25.0
-	github.com/prometheus/common v0.74.0
+	github.com/prometheus/common v0.75.0
 	github.com/prometheus/prometheus v0.317.0
 	github.com/refraction-networking/utls v1.8.2
 	github.com/sashabaranov/go-openai v1.44.0
@@ -94,7 +94,7 @@ require (
 	github.com/ulikunitz/xz v0.5.18
 	github.com/whilp/git-urls v1.0.0
 	github.com/yuin/goldmark/v2 v2.2.1
-	gitlab.com/gitlab-org/api/client-go/v3 v3.70.0
+	gitlab.com/gitlab-org/api/client-go/v3 v3.72.0
 	go.uber.org/goleak v1.3.0
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.62.0
@@ -177,38 +177,38 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
-	github.com/go-openapi/analysis v1.0.4 // indirect
+	github.com/go-openapi/analysis v1.0.5 // indirect
 	github.com/go-openapi/core/json v0.0.5 // indirect
 	github.com/go-openapi/errors v0.22.9 // indirect
-	github.com/go-openapi/go-yaml v0.0.6 // indirect
+	github.com/go-openapi/go-yaml v0.0.8 // indirect
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
-	github.com/go-openapi/loads v0.26.1 // indirect
-	github.com/go-openapi/runtime/server-middleware v0.34.1 // indirect
+	github.com/go-openapi/loads v0.27.0 // indirect
+	github.com/go-openapi/runtime/server-middleware v0.36.0 // indirect
 	github.com/go-openapi/spec v1.0.4 // indirect
 	github.com/go-openapi/swag v0.30.0 // indirect
 	github.com/go-openapi/swag/cmdutils v0.30.0 // indirect
-	github.com/go-openapi/swag/conv v0.30.1 // indirect
-	github.com/go-openapi/swag/fileutils v0.30.1 // indirect
-	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-	github.com/go-openapi/swag/loading v0.30.1 // indirect
-	github.com/go-openapi/swag/mangling v0.30.1 // indirect
+	github.com/go-openapi/swag/conv v0.31.0 // indirect
+	github.com/go-openapi/swag/fileutils v0.31.0 // indirect
+	github.com/go-openapi/swag/jsonutils v0.31.0 // indirect
+	github.com/go-openapi/swag/loading v0.31.0 // indirect
+	github.com/go-openapi/swag/mangling v0.31.0 // indirect
 	github.com/go-openapi/swag/netutils v0.30.0 // indirect
-	github.com/go-openapi/swag/pools v0.30.1 // indirect
-	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
-	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-	github.com/go-openapi/swag/yamlutils v0.30.1 // indirect
-	github.com/go-openapi/validate v1.0.6 // indirect
+	github.com/go-openapi/swag/pools v0.31.0 // indirect
+	github.com/go-openapi/swag/stringutils v0.31.0 // indirect
+	github.com/go-openapi/swag/typeutils v0.31.0 // indirect
+	github.com/go-openapi/swag/yamlutils v0.31.0 // indirect
+	github.com/go-openapi/validate v1.1.0 // indirect
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.5 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/go-webauthn/x v0.3.1 // indirect
 	github.com/go-webgpu/goffi v0.6.10 // indirect
 	github.com/goccy/go-yaml v1.19.2 // indirect
 	github.com/godbus/dbus/v5 v5.2.4 // indirect
 	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
-	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
 	github.com/google/gnostic-models v0.7.1 // indirect
@@ -292,10 +292,10 @@ require (
 	github.com/standard-webhooks/standard-webhooks/libraries v0.0.1 // indirect
 	github.com/stretchr/objx v0.8.0 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
-	github.com/tidwall/gjson v1.20.7 // indirect
-	github.com/tidwall/match v1.1.1 // indirect
-	github.com/tidwall/pretty v1.3.0 // indirect
-	github.com/tidwall/sjson v1.2.7 // indirect
+	github.com/tidwall/gjson v1.21.2 // indirect
+	github.com/tidwall/match v1.2.0 // indirect
+	github.com/tidwall/pretty v1.3.1 // indirect
+	github.com/tidwall/sjson v1.2.12 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/tklauser/go-sysconf v0.4.0 // indirect
 	github.com/tklauser/numcpus v0.12.0 // indirect
