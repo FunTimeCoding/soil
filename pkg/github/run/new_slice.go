@@ -1,6 +1,6 @@
 package run
 
-import "github.com/google/go-github/v93/github"
+import "github.com/google/go-github/v94/github"
 
 func NewSlice(v []*github.WorkflowRun) []*Run {
 	var result []*Run

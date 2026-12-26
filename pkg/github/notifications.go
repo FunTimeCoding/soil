@@ -3,7 +3,7 @@ package github
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 func (c *Client) Notifications(x context.Context) ([]*github.Notification, error) {

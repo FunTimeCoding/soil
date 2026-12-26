@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/github/container"
 	"github.com/funtimecoding/soil/pkg/github/image"
 	"github.com/funtimecoding/soil/pkg/github/release"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 type PackageClient interface {
@@ -31,8 +31,14 @@ type PackageClient interface {
 		repository string,
 		name string,
 	)
-	MustPackageVersions(x context.Context, packageName string) []*image.Image
-	MustPackages(x context.Context, user string) []*container.Container
+	MustPackageVersions(
+		x context.Context,
+		packageName string,
+	) []*image.Image
+	MustPackages(
+		x context.Context,
+		user string,
+	) []*container.Container
 	MustReleases(
 		x context.Context,
 		namespace string,
@@ -43,8 +49,14 @@ type PackageClient interface {
 		owner string,
 		repository string,
 	) []*github.RepositoryTag
-	PackageVersions(x context.Context, packageName string) ([]*image.Image, error)
-	Packages(x context.Context, user string) ([]*container.Container, error)
+	PackageVersions(
+		x context.Context,
+		packageName string,
+	) ([]*image.Image, error)
+	Packages(
+		x context.Context,
+		user string,
+	) ([]*container.Container, error)
 	Releases(
 		x context.Context,
 		namespace string,

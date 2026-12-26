@@ -4,7 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/github/issue"
 	"github.com/funtimecoding/soil/pkg/github/pull_request"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 type IssueClient interface {

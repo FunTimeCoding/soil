@@ -2,7 +2,7 @@ package github
 
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
 func NewServer(

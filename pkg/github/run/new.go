@@ -3,7 +3,7 @@ package run
 import (
 	"github.com/funtimecoding/soil/pkg/github/repository"
 	monitorConstant "github.com/funtimecoding/soil/pkg/monitor/constant"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 	"time"
 )
 

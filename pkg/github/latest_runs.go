@@ -4,10 +4,13 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/github/refusal"
 	"github.com/funtimecoding/soil/pkg/github/run"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 )
 
-func (c *Client) LatestRuns(x context.Context, owner, repo string) ([]*run.Run, error) {
+func (c *Client) LatestRuns(
+	x context.Context,
+	owner, repo string,
+) ([]*run.Run, error) {
 	page, _, e := c.client.Actions.ListRepositoryWorkflowRuns(
 		x,
 		owner,
