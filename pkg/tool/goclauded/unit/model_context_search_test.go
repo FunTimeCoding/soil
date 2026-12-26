@@ -56,7 +56,7 @@ func TestReadConversationTool(t *testing.T) {
 		constant.ReadConversation,
 		map[string]any{
 			constant.Session: "bravo",
-			constant.Around:  "a1",
+			constant.Block:   "a1",
 			constant.Count:   1,
 		},
 	)
@@ -77,7 +77,7 @@ func TestReadConversationToolUnknownBlock(t *testing.T) {
 	a.Announce("reading")
 	message, e := a.Client.CallToolError(
 		constant.ReadConversation,
-		map[string]any{constant.Session: "bravo", constant.Around: "nope"},
+		map[string]any{constant.Session: "bravo", constant.Block: "nope"},
 	)
 	assert.NoError(t, e)
 	assert.StringContains(t, "no block nope in conversation bravo", message)

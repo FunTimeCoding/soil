@@ -16,5 +16,10 @@ func (s *Service) RemoveDeviceLabel(
 		return e
 	}
 
-	return s.store.RemoveLabel(netboxConstant.DeviceAddress, d.Identifier, key)
+	return s.store.RemoveLabel(
+		x,
+		netboxConstant.DeviceAddress,
+		d.Identifier,
+		key,
+	)
 }

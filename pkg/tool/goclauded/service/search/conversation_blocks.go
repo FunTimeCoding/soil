@@ -2,7 +2,7 @@ package search
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/block"
 )
 
 func (s *Service) ConversationBlocks(

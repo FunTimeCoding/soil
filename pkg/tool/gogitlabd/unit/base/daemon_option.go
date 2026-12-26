@@ -4,13 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	goclauded "github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 )
 
 func (s *Server) daemonOption() *option.Gitlab {
 	result := option.New()
 	result.Inventory = s.Inventory()
-	result.Client = func(i *instance.Instance) (face.GitLabClient, error) {
+	result.Client = func(i *gitlab_instance.Instance) (face.GitLabClient, error) {
 		return s.Instance(i.Name), nil
 	}
 	result.LitePath = s.Path

@@ -8,19 +8,21 @@ import (
 )
 
 func (c *Client) Namespaces(x context.Context, f *filter.Filter) ([]*namespace.Namespace, error) {
+	if f != nil && !f.ContainsCluster(c.cluster) {
+		return nil, nil
+	}
+
+	v, e := list.Namespace(c.client, x)
+
+	if e != nil {
+		return nil, e
+	}
+
 	var result []*namespace.Namespace
 
-	for _, l := range c.selectClients(f) {
-		v, e := list.Namespace(l.client, x)
-
-		if e != nil {
-			return nil, e
-		}
-
-		for _, n := range v {
-			if f == nil || f.ContainsNamespace(n.Name) {
-				result = append(result, namespace.New(&n, l.cluster))
-			}
+	for _, n := range v {
+		if f == nil || f.ContainsNamespace(n.Name) {
+			result = append(result, namespace.New(&n, c.cluster))
 		}
 	}
 

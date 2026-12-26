@@ -2,7 +2,7 @@ package usage
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/types"
@@ -48,7 +48,7 @@ func tableNames(
 		return result, nil
 	}
 
-	all, broken, _, e := load.Lenient(
+	all, broken, _, e := package_loader.Lenient(
 		directory,
 		v.Tags(directory),
 		sortedKeys(paths)...)

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -56,10 +55,7 @@ func TestFailingStoreIsAnsweredAndReported(t *testing.T) {
 	o := base.New(t)
 	c := o.GeneratedClient()
 	o.Daemon().Close()
-	r, e := c.GetSummaryWithResponse(
-		context.Background(),
-		&client.GetSummaryParams{},
-	)
+	r, e := c.GetSummaryWithResponse(t.Context(), &client.GetSummaryParams{})
 	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.NotNil(t, r.JSON500)

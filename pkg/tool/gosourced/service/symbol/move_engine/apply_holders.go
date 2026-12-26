@@ -4,8 +4,8 @@ import (
 	"github.com/dave/dst"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
@@ -15,7 +15,7 @@ import (
 
 func applyHolders(
 	r *output.Results,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	plan *relocation.Plan,
 ) error {
 	selectors := slices.SortedFunc(
@@ -25,7 +25,7 @@ func applyHolders(
 
 	for _, s := range selectors {
 		field := plan.Holders[s]
-		owner, file := lookup.FindOwningFile(plan.All, s.Pos())
+		owner, file := symbol_locator.FindOwningFile(plan.All, s.Pos())
 
 		if file == nil {
 			continue

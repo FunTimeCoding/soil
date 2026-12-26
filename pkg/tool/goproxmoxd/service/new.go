@@ -8,13 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	proxmoxFace "github.com/funtimecoding/soil/pkg/proxmox/face"
 	ssh "github.com/funtimecoding/soil/pkg/ssh/face"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 )
 
 func New(
-	p *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[proxmoxFace.ProxmoxClient]],
-	shells *pool.Pool[instance.Instance, *instance.Instance, ssh.SSHClient],
-	i *instance.Inventory,
+	p *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, *instance_client.Client[proxmoxFace.ProxmoxClient]],
+	shells *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, ssh.SSHClient],
+	i *proxmox_instance.Inventory,
 	l *logger.Logger,
 	r face.Reporter,
 ) *Service {

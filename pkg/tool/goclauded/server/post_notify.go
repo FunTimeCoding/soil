@@ -3,8 +3,8 @@ package server
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
@@ -21,7 +21,7 @@ func (s *Server) PostNotify(
 	)
 
 	if e != nil {
-		if refusal.Is(e) {
+		if validation.Is(e) {
 			return server.PostNotify400JSONResponse(*error_response.New(e)), nil
 		}
 

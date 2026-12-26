@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
@@ -13,7 +12,7 @@ func TestDeleteResource(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddPod(pod.New("default", "nginx", "Running"))
 	e := s.Service().DeleteResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		"pods",
 		"nginx",
@@ -21,7 +20,7 @@ func TestDeleteResource(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	result, f := s.Service().ListResources(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
@@ -32,7 +31,7 @@ func TestDeleteResource(t *testing.T) {
 func TestDeleteResourceNotFound(t *testing.T) {
 	s := service_tester.New(t)
 	e := s.Service().DeleteResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		"pods",
 		"nonexistent",

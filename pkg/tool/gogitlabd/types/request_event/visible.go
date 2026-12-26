@@ -9,7 +9,7 @@ func Visible(
 	var result []*event.Event
 
 	for _, e := range v {
-		if e.Writer != "" && e.Writer == callsign {
+		if e.Callsign != "" && e.Callsign == callsign {
 			continue
 		}
 

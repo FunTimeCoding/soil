@@ -8,7 +8,7 @@ import (
 	sentryFace "github.com/funtimecoding/soil/pkg/errors/sentry/face"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/interrupt"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/cluster_set"
 	kubernetesFace "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/amtool"
 	prometheusConstant "github.com/funtimecoding/soil/pkg/prometheus/constant"
@@ -19,7 +19,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserve"
 	gobserveConstant "github.com/funtimecoding/soil/pkg/tool/gobserve/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserve/log_check/option"
-	observeClient "github.com/funtimecoding/soil/pkg/tool/gobserved/client"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/client"
 	observeFace "github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 )
 
@@ -31,10 +31,10 @@ func main() {
 			c := gobserve.NewClients()
 			c.Sentry = func() sentryFace.SentryClient { return sentry.NewEnvironment() }
 			c.Kubernetes = func() kubernetesFace.KubernetesClient {
-				return client.NewEnvironment()
+				return cluster_set.NewEnvironment()
 			}
 			c.Opsgenie = func() *opsgenie.Client { return common.Opsgenie() }
-			c.Observe = func() observeFace.Client { return observeClient.NewEnvironment() }
+			c.Observe = func() observeFace.Client { return client.NewEnvironment() }
 			l := option.New()
 			l.Containers = environment.Slice(
 				prometheusConstant.LokiContainerEnvironment,

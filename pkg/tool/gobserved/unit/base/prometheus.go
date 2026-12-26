@@ -4,10 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
-func (s *Server) prometheus(i *instance.Instance) (face.PrometheusClient, error) {
+func (s *Server) prometheus(i *observability_instance.Instance) (face.PrometheusClient, error) {
 	if s.Metric != nil && s.Metric.Has(i.Name) {
 		return s.Metric.Instance(i.Name), nil
 	}

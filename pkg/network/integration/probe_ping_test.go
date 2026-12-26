@@ -3,7 +3,6 @@
 package integration
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/network/constant"
 	"github.com/funtimecoding/soil/pkg/network/probe"
@@ -12,7 +11,7 @@ import (
 
 func TestPingLoopbackAnswers(t *testing.T) {
 	r, e := probe.New(constant.ProbeTimeout).Ping(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 		2,
 	)

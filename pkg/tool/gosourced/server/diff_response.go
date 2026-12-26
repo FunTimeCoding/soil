@@ -2,12 +2,12 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/diff_report"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/report"
 )
 
 func diffResponse(
-	r *report.Report,
+	r *diff_report.Report,
 	includeText bool,
 ) server.DiffResponse {
 	result := server.DiffResponse{

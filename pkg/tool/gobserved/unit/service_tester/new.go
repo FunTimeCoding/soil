@@ -7,9 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/grafana/mock_client"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/grafana_connection"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/grafana_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/prometheus_connection"
 	"testing"
 )
 
@@ -24,7 +24,7 @@ func New(t *testing.T) *Tester {
 	c.AddDatasource(constant.FixtureLoki, grafanaConstant.LokiType, false)
 	g := grafana_connection.New(fixture.Path(systemConstant.GrafanaPath))
 	g.Owned = true
-	i := instance.New(constant.FixtureInstance)
+	i := observability_instance.New(constant.FixtureInstance)
 	i.Grafana = g
 	i.Prometheus = prometheus_connection.New(constant.FixtureAddress)
 

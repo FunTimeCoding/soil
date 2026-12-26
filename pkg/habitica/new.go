@@ -8,19 +8,14 @@ import (
 )
 
 func New(
-	host string,
+	l *locator.Locator,
 	userIdentifier string,
 	token string,
 ) *Client {
-	errors.ExitMissing(host, "host")
 	errors.ExitMissing(userIdentifier, "user")
 	errors.ExitMissing(token, "token")
 
 	return &Client{
-		basic: basic.New(
-			locator.New(host).Base(constant.Base),
-			userIdentifier,
-			token,
-		),
+		basic: basic.New(l.Base(constant.Base), userIdentifier, token),
 	}
 }

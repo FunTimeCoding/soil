@@ -16,5 +16,5 @@ func (s *Service) DeviceLabels(
 		return nil, e
 	}
 
-	return s.store.Labels(netboxConstant.DeviceAddress, d.Identifier)
+	return s.store.Labels(x, netboxConstant.DeviceAddress, d.Identifier)
 }

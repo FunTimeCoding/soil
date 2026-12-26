@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/service_tester"
 	"testing"
 )
@@ -20,7 +20,7 @@ func TestTwoSessionsRenameInOneModuleWithoutRefusing(t *testing.T) {
 	} {
 		go func() {
 			r, e := o.Symbol.Rename(
-				turn.WithSession(t.Context(), rename[0]),
+				turn_scheduler.WithSession(t.Context(), rename[0]),
 				o.Directory,
 				"example/pkg/alfa",
 				rename[1],

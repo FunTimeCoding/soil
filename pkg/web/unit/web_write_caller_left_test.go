@@ -38,6 +38,20 @@ func TestEncodeToClientThatLeftIsNotCaptured(t *testing.T) {
 	)
 }
 
+func TestWriteBytesPastItsDeadlineIsNotCaptured(t *testing.T) {
+	assert.Integer(
+		t,
+		0,
+		write_tester.Captured(
+			t,
+			failing_writer.DeadlinePassed(),
+			func(w http.ResponseWriter) {
+				web.WriteBytes(w, http.StatusOK, []byte("alfa"))
+			},
+		),
+	)
+}
+
 func TestWriteBytesFaultIsStillCaptured(t *testing.T) {
 	assert.Integer(
 		t,

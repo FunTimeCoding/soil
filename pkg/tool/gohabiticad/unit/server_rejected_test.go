@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gohabiticad/generated/client"
@@ -13,7 +12,7 @@ func TestInvalidStatIsAnsweredAsBadRequest(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = validation.New("%q is not a valid Stat.", "bravo")
 	r, e := s.GeneratedClient().AllocateStatWithResponse(
-		context.Background(),
+		t.Context(),
 		client.AllocateStatParamsStat("bravo"),
 	)
 	assert.NoError(t, e)

@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 )
 
 func (s *Service) RenameModule(
@@ -31,7 +31,7 @@ func (s *Service) RenameModule(
 		func(
 			v *view.View,
 			d string,
-			out *sink.Sink,
+			out *change_sink.Sink,
 		) (*output.Results, error) {
 			return renameModuleBody(
 				v,

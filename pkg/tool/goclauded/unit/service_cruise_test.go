@@ -2,8 +2,8 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/delivery_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
@@ -220,7 +220,7 @@ func TestCruiseTakesOnOrOff(t *testing.T) {
 	for _, refused := range []string{"15", "default", "On", "sometimes", ""} {
 		assert.True(
 			t,
-			refusal.Is(s.Cruise.Set(t.Context(), "session-1", refused)),
+			validation.Is(s.Cruise.Set(t.Context(), "session-1", refused)),
 		)
 	}
 }

@@ -6,6 +6,12 @@ import (
 )
 
 func (d *Daemon) Close() {
+	if d.atlas != nil {
+		d.endpoints.Close()
+		d.atlasGuard.Close()
+		d.atlas.Close()
+	}
+
 	d.observer.Close()
 	d.modelContext.Close()
 	d.guard.Close()

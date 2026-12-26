@@ -15,5 +15,5 @@ const (
 	BatchMaximumHold = 30 * time.Minute
 	BatchInterval    = 30 * time.Second
 
-	BatchPulseFormat = "sprout: %d decisions answered - decision_status has them"
+	BatchPulseFormat = "decisions: %d answered - decision_status has them"
 )

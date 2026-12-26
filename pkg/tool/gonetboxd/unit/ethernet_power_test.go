@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -11,7 +10,7 @@ import (
 )
 
 func TestInterfaceEthernetPowerShowsOnInterfaceList(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedInterface(s.Source.SeedDevice("alfa"), "bravo")
 	c := s.GeneratedClient()
@@ -37,10 +36,7 @@ func TestInterfaceEthernetPowerShowsOnInterfaceList(t *testing.T) {
 func TestDeleteMissingCableNotFound(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = not_found.New("cable", "7")
-	response, e := s.GeneratedClient().DeleteCableWithResponse(
-		context.Background(),
-		7,
-	)
+	response, e := s.GeneratedClient().DeleteCableWithResponse(t.Context(), 7)
 	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNotFound, response.StatusCode())
 	assert.Count(t, 0, s.Reporter.Events())

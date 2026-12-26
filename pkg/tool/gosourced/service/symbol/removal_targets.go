@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/removal"
 	"go/ast"
 	"go/types"
@@ -34,7 +34,7 @@ func removalTargets(
 	}
 
 	for _, m := range removals {
-		o, _, e := lookup.FindDeclaration(
+		o, _, e := symbol_locator.FindDeclaration(
 			all,
 			m.PackagePath,
 			m.Name,
@@ -62,7 +62,7 @@ func removalTargets(
 		}
 
 		seen[f.FullName()] = true
-		owner, file := lookup.FindOwningFile(all, f.Pos())
+		owner, file := symbol_locator.FindOwningFile(all, f.Pos())
 		declaration := functionDeclaration(file, f.Pos())
 
 		if declaration == nil || declaration.Body == nil {

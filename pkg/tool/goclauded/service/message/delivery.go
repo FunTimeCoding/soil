@@ -1,8 +1,8 @@
 package message
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 )
 
 func delivery(
@@ -15,6 +15,6 @@ func delivery(
 	case constant.DeliveryQueued, constant.DeliveryImmediate:
 		return d, nil
 	default:
-		return "", refusal.New(constant.DeliveryUnknown)
+		return "", validation.New(constant.DeliveryUnknown)
 	}
 }

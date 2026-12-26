@@ -2,7 +2,6 @@ package unit
 
 import (
 	"bufio"
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	soil "github.com/funtimecoding/soil/pkg/constant"
@@ -28,7 +27,7 @@ func TestModelContextServerLegacyProtocol(t *testing.T) {
 	defer errors.PanicClose(outputWriter)
 	done := make(chan error)
 	go func() {
-		done <- s.Listen(context.Background(), inputReader, outputWriter)
+		done <- s.Listen(t.Context(), inputReader, outputWriter)
 	}()
 	_, e := fmt.Fprintln(inputWriter, constant.ModernDiscoverRequest)
 	assert.NoError(t, e)

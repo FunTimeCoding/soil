@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"testing"
 )
 
@@ -16,16 +16,20 @@ func TestOptionCarriesBothFactories(t *testing.T) {
 }
 
 func TestHypervisorWithoutCredentialsIsRefused(t *testing.T) {
-	alfa := instance.Instance{Name: "alfa", Host: "alfa.example"}
+	alfa := proxmox_instance.Instance{Name: "alfa", Host: "alfa.example"}
 	_, e := option.BuildHypervisor(&alfa)
 	assert.True(t, validation.Is(e))
-	bravo := instance.Instance{Name: "bravo", Token: "bravo", Secret: "secret"}
+	bravo := proxmox_instance.Instance{
+		Name:   "bravo",
+		Token:  "bravo",
+		Secret: "secret",
+	}
 	_, f := option.BuildHypervisor(&bravo)
 	assert.True(t, validation.Is(f))
 }
 
 func TestHypervisorWithTokenIsBuilt(t *testing.T) {
-	alfa := instance.Instance{
+	alfa := proxmox_instance.Instance{
 		Name:   "alfa",
 		Host:   "alfa.example",
 		Token:  "alfa",
@@ -38,13 +42,13 @@ func TestHypervisorWithTokenIsBuilt(t *testing.T) {
 }
 
 func TestShellWithoutCredentialsIsNotConfigured(t *testing.T) {
-	alfa := instance.Instance{Name: "alfa", Host: "alfa.example"}
+	alfa := proxmox_instance.Instance{Name: "alfa", Host: "alfa.example"}
 	_, e := option.BuildShell(&alfa)
 	assert.True(t, not_configured.Is(e))
 }
 
 func TestShellBuildsWithoutConnecting(t *testing.T) {
-	alfa := instance.Instance{
+	alfa := proxmox_instance.Instance{
 		Name:        "alfa",
 		Host:        "127.0.0.1",
 		SSHUser:     "alfa",

@@ -8,12 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 )
 
 func New(
 	v *service.Service,
-	i *instance.Inventory,
+	i *proxmox_instance.Inventory,
 	n *selection.Selection,
 	r face.Reporter,
 	t face.Recorder,

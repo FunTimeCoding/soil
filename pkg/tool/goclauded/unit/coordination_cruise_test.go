@@ -73,4 +73,5 @@ func TestCruiseToolRefusesMinutes(t *testing.T) {
 		map[string]any{constant.Grace: "20"},
 	)
 	assert.StringContains(t, "cruise is on or off", answer)
+	assert.Count(t, 0, s.Reporter.Events())
 }

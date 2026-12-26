@@ -7,9 +7,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/tool_call"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/label_change"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/transcript_cache"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/label_change"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/external/transcript_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/usage_result"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/coverage_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/usage_tester"
@@ -20,7 +20,7 @@ import (
 )
 
 func TestCoverageComputeWindows(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		[]*tool_call.Call{
 			coverage_tester.Call(
 				"mcp__alfa__list_items",
@@ -55,7 +55,7 @@ func TestCoverageComputeWindows(t *testing.T) {
 }
 
 func TestCoverageComputeRetiredName(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		[]*tool_call.Call{
 			coverage_tester.Call("mcp__alfa__old_name", "2026-08-20T10:00:00Z"),
 		},
@@ -75,7 +75,7 @@ func TestCoverageComputeRetiredName(t *testing.T) {
 }
 
 func TestCoverageComputeConfiguredOnly(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		nil,
 		map[string][]string{},
 		map[string]string{},
@@ -90,7 +90,7 @@ func TestCoverageComputeConfiguredOnly(t *testing.T) {
 }
 
 func TestCoverageComputeIgnoresOtherTools(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		[]*tool_call.Call{
 			coverage_tester.Call("Bash", "2026-08-20T10:00:00Z"),
 			coverage_tester.Call(constant.ReadTool, "2026-08-20T10:00:00Z"),
@@ -105,7 +105,7 @@ func TestCoverageComputeIgnoresOtherTools(t *testing.T) {
 }
 
 func TestCoverageComputeAliasFold(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		[]*tool_call.Call{
 			coverage_tester.Call(
 				"mcp__alfa__list_items",
@@ -132,7 +132,7 @@ func TestCoverageComputeAliasFold(t *testing.T) {
 }
 
 func TestCoverageComputeUnconfiguredObserved(t *testing.T) {
-	servers := coverage.Compute(
+	servers := tool_coverage.Compute(
 		[]*tool_call.Call{
 			coverage_tester.Call("mcp__gone__old_tool", "2026-08-20T10:00:00Z"),
 		},

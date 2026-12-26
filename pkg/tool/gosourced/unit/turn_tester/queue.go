@@ -1,12 +1,9 @@
 package turn_tester
 
-import (
-	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
-)
+import "github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 
 func (o *Tester) Queue(
-	s *turn.Scheduler,
+	s *turn_scheduler.Scheduler,
 	session string,
 	name string,
 	granted chan<- string,
@@ -14,7 +11,7 @@ func (o *Tester) Queue(
 	o.t.Helper()
 	queued := s.Waiting()
 	go func() {
-		g, e := s.Take(context.Background(), session)
+		g, e := s.Take(o.t.Context(), session)
 
 		if e != nil {
 			granted <- e.Error()

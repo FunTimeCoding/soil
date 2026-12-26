@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/literals"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/matcher"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/match"
@@ -40,7 +40,7 @@ func (s *Service) MatchPattern(
 		return nil, nil, f
 	}
 
-	declaration, _, g := lookup.FindDeclaration(
+	declaration, _, g := symbol_locator.FindDeclaration(
 		all,
 		packagePath,
 		symbol,
@@ -67,7 +67,7 @@ func (s *Service) MatchPattern(
 
 	isAnchor := func(o types.Object) bool {
 		for _, target := range targets {
-			if lookup.SameObject(o, target) {
+			if symbol_locator.SameObject(o, target) {
 				return true
 			}
 		}
@@ -78,7 +78,7 @@ func (s *Service) MatchPattern(
 		specification,
 		symbol,
 		anchorPackage(declaration, receiver),
-		lookup.PackageNames(all),
+		symbol_locator.PackageNames(all),
 	)
 	var patternNode ast.Node = specification.Statement
 	call := expressionCall(specification, symbol)
@@ -92,8 +92,11 @@ func (s *Service) MatchPattern(
 	matched := 0
 	var entries []*pattern_site.Entry
 
-	for _, reference := range lookup.ObjectReferences(all, isAnchor) {
-		file := lookup.SyntaxFile(reference.Package, reference.Ident.Pos())
+	for _, reference := range symbol_locator.ObjectReferences(all, isAnchor) {
+		file := symbol_locator.SyntaxFile(
+			reference.Package,
+			reference.Ident.Pos(),
+		)
 
 		if file == nil {
 			continue

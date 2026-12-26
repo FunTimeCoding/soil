@@ -6,14 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/source/types/resolve_reference"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -27,7 +27,7 @@ func (s *Service) extractTypeBody(
 	targetPackagePath string,
 	targetFile string,
 	create bool,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -46,7 +46,7 @@ func (s *Service) extractTypeBody(
 			loaded []*packages.Package,
 			_ *token.FileSet,
 		) []types.Object {
-			p := lookup.FindPackage(loaded, packagePath)
+			p := symbol_locator.FindPackage(loaded, packagePath)
 
 			if p == nil {
 				return nil
@@ -66,7 +66,7 @@ func (s *Service) extractTypeBody(
 		return nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil {
 		return commit.FailValidation(
@@ -97,7 +97,7 @@ func (s *Service) extractTypeBody(
 		return commit.FailValidation(r, message)
 	}
 
-	target := lookup.FindPackage(all, targetPackagePath)
+	target := symbol_locator.FindPackage(all, targetPackagePath)
 
 	if target == nil && !create {
 		return commit.FailValidation(

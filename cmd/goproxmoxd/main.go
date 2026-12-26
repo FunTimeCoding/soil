@@ -15,7 +15,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd"
 	goproxmoxdConstant "github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/option"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 )
 
 func main() {
@@ -31,11 +31,11 @@ func main() {
 			o := option.New()
 			o.Read(a)
 			o.Metric.Address = a.MetricAddress()
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[proxmox_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 
-			if e := instance.ValidateIndexes(o.Inventory); e != nil {
+			if e := proxmox_instance.ValidateIndexes(o.Inventory); e != nil {
 				system.Exitf(1, "%s\n", e)
 			}
 

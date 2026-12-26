@@ -20,7 +20,7 @@ func (s *Server) GetSessionWindow(
 	blocks, e := s.search.ReadConversation(
 		x,
 		r.Identifier,
-		r.Params.Around,
+		r.Params.Block,
 		count,
 	)
 
@@ -33,7 +33,7 @@ func (s *Server) GetSessionWindow(
 			*error_response.New(
 				not_found.Format(
 					"no block %s in conversation %s",
-					r.Params.Around,
+					r.Params.Block,
 					r.Identifier,
 				),
 			),

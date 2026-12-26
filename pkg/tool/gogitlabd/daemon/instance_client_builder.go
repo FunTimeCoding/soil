@@ -9,15 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 )
 
 func instanceClientBuilder(
 	o *option.Gitlab,
 	l *logger.Logger,
 	r face.Reporter,
-) func(*instance.Instance) (*instance_client.Client[gitlabFace.GitLabClient], error) {
-	return func(i *instance.Instance) (*instance_client.Client[gitlabFace.GitLabClient], error) {
+) func(*gitlab_instance.Instance) (*instance_client.Client[gitlabFace.GitLabClient], error) {
+	return func(i *gitlab_instance.Instance) (*instance_client.Client[gitlabFace.GitLabClient], error) {
 		c, e := o.Client(i)
 
 		if e != nil {

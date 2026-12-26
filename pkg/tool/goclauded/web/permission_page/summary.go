@@ -2,10 +2,10 @@ package permission_page
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/permission"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/permission_report"
 )
 
-func Summary(r *permission.Report) []string {
+func Summary(r *permission_report.Report) []string {
 	return []string{
 		fmt.Sprintf("last %d days", r.Days),
 		fmt.Sprintf("%d sessions", r.Sessions),

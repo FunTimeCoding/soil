@@ -10,8 +10,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
-	searchMigrate "github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/decision_queue"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
@@ -26,8 +24,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/startup"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/session_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
+	searchMigrate "github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/session_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/finding_observer"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/seed_watcher"
@@ -50,7 +50,7 @@ func (d *Daemon) build(
 	i := search_index.New(d.searchDatabase)
 	m := metric.New(y)
 	d.label = label.New(s, n)
-	d.message = message.New(s, n, d.stop, o.Clock, m, l)
+	d.message = message.New(s, n, o.Clock, m, l)
 	d.cruise = cruise.New(s, n, o.Clock)
 
 	if o.ChannelAlways {

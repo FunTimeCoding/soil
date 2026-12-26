@@ -1,11 +1,11 @@
 package web
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/permission"
+import "github.com/funtimecoding/soil/pkg/tool/goclauded/domain/permission_report"
 
 func permissionRow(
-	r *permission.Report,
+	r *permission_report.Report,
 	blocker string,
-) *permission.Row {
+) *permission_report.Row {
 	for _, w := range r.Rows {
 		if w.Blocker == blocker {
 			return w

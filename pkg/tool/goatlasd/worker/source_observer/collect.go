@@ -13,4 +13,8 @@ func (o *Observer) Collect(m chan<- prometheus.Metric) {
 	for source, count := range o.workloads {
 		m <- gauge(o.workloadCount, count, source)
 	}
+
+	for source, count := range o.endpoints {
+		m <- gauge(o.endpointCount, count, source)
+	}
 }

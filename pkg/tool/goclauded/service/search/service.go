@@ -1,8 +1,8 @@
 package search
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
 	"sync/atomic"
 )
 

@@ -1,11 +1,11 @@
 package commit
 
-import "github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+import "github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 
 func RootSink(
-	outs []*sink.Sink,
+	outs []*change_sink.Sink,
 	root string,
-) *sink.Sink {
+) *change_sink.Sink {
 	for _, o := range outs {
 		if o.Root() == root {
 			return o

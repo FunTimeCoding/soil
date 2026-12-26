@@ -3,7 +3,7 @@ package move_engine
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/token"
 	"golang.org/x/tools/go/packages"
@@ -42,7 +42,7 @@ func planConstraints(
 	}
 
 	for name, lines := range result {
-		file := lookup.FindSyntaxFile(
+		file := symbol_locator.FindSyntaxFile(
 			set,
 			target,
 			filepath.Join(moveDirectory, name),

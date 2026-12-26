@@ -14,7 +14,7 @@ func AssertNotBlockedContains(
 	t.Helper()
 
 	for _, c := range results.Entries {
-		if !c.Fixed && !c.Planned && strings.Contains(c.Text, substring) {
+		if c.Blocked() && strings.Contains(c.Text, substring) {
 			t.Errorf("blocked result containing %q: %s", substring, c.Text)
 		}
 	}

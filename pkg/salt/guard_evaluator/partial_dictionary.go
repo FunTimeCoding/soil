@@ -6,10 +6,10 @@ func partialDictionary(
 	known map[string]any,
 	collected []string,
 ) *value.Value {
-	result := value.FromAny(map[string]any{})
+	result := value.Import(map[string]any{})
 
 	for key, item := range known {
-		result.Entries[key] = value.FromAny(item)
+		result.Entries[key] = value.Import(item)
 	}
 
 	result.Partial = true

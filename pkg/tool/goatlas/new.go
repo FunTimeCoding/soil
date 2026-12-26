@@ -19,6 +19,7 @@ func New(
 	result.AddCommand(listHosts(c, t))
 	result.AddCommand(listLeases(c, t))
 	result.AddCommand(listDependencies(c, t))
+	result.AddCommand(listCertificateEndpoints(c, t))
 
 	return result
 }

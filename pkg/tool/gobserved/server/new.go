@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 )
@@ -21,7 +21,7 @@ func New(
 	l *log.Service,
 	o *overview.Service,
 	h *reader.Reader,
-	i *instance.Inventory,
+	i *observability_instance.Inventory,
 	r face.Reporter,
 	t face.Recorder,
 ) *Server {

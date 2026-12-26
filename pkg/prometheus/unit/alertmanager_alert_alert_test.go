@@ -13,7 +13,7 @@ import (
 )
 
 func TestAlert(t *testing.T) {
-	actual := alert.New(
+	actual := alert.Import(
 		&models.GettableAlert{
 			Fingerprint: new(stringsConstant.UpperAlfa),
 			Status:      &models.AlertStatus{State: new(constant.ActiveState)},

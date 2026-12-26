@@ -2,7 +2,7 @@ package symbol
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 )
@@ -35,7 +35,7 @@ func checkMemberCollision(
 		}
 	}
 
-	if lookup.StructField(named, targetName) != nil {
+	if symbol_locator.StructField(named, targetName) != nil {
 		return conflict.Format(
 			"field %s already exists on %s in %s",
 			targetName,

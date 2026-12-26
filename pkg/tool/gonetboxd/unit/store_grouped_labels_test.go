@@ -9,15 +9,21 @@ import (
 
 func TestGroupedLabelsGroupsByObject(t *testing.T) {
 	s := store_tester.New(t)
-	_, e := s.SetLabel("dcim.device", 7, "owner", "admin")
+	_, e := s.SetLabel(t.Context(), "dcim.device", 7, "owner", "admin")
 	errors.Panic(e)
-	_, e = s.SetLabel("dcim.device", 7, "backup", "nightly")
+	_, e = s.SetLabel(t.Context(), "dcim.device", 7, "backup", "nightly")
 	errors.Panic(e)
-	_, e = s.SetLabel("dcim.device", 9, "owner", "operations")
+	_, e = s.SetLabel(t.Context(), "dcim.device", 9, "owner", "operations")
 	errors.Panic(e)
-	_, e = s.SetLabel("virtualization.virtualmachine", 7, "owner", "web")
+	_, e = s.SetLabel(
+		t.Context(),
+		"virtualization.virtualmachine",
+		7,
+		"owner",
+		"web",
+	)
 	errors.Panic(e)
-	grouped, f := s.GroupedLabels("dcim.device", []int64{7, 9})
+	grouped, f := s.GroupedLabels(t.Context(), "dcim.device", []int64{7, 9})
 	errors.Panic(f)
 	assert.Integer(t, 2, len(grouped))
 	assert.Integer(t, 2, len(grouped[7]))
@@ -29,11 +35,11 @@ func TestGroupedLabelsGroupsByObject(t *testing.T) {
 
 func TestGroupedLabelsSkipsUnrequestedObjects(t *testing.T) {
 	s := store_tester.New(t)
-	_, e := s.SetLabel("dcim.device", 7, "owner", "admin")
+	_, e := s.SetLabel(t.Context(), "dcim.device", 7, "owner", "admin")
 	errors.Panic(e)
-	_, e = s.SetLabel("dcim.device", 9, "owner", "operations")
+	_, e = s.SetLabel(t.Context(), "dcim.device", 9, "owner", "operations")
 	errors.Panic(e)
-	grouped, f := s.GroupedLabels("dcim.device", []int64{7})
+	grouped, f := s.GroupedLabels(t.Context(), "dcim.device", []int64{7})
 	errors.Panic(f)
 	assert.Integer(t, 1, len(grouped))
 	assert.Integer(t, 0, len(grouped[9]))
@@ -41,9 +47,9 @@ func TestGroupedLabelsSkipsUnrequestedObjects(t *testing.T) {
 
 func TestGroupedLabelsEmptyRequest(t *testing.T) {
 	s := store_tester.New(t)
-	_, e := s.SetLabel("dcim.device", 7, "owner", "admin")
+	_, e := s.SetLabel(t.Context(), "dcim.device", 7, "owner", "admin")
 	errors.Panic(e)
-	grouped, f := s.GroupedLabels("dcim.device", nil)
+	grouped, f := s.GroupedLabels(t.Context(), "dcim.device", nil)
 	errors.Panic(f)
 	assert.Integer(t, 0, len(grouped))
 }

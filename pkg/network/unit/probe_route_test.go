@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/network/constant"
 	"github.com/funtimecoding/soil/pkg/network/probe"
@@ -10,7 +9,7 @@ import (
 
 func TestRouteLoopbackSourceAndInterface(t *testing.T) {
 	r, e := probe.New(constant.ProbeTimeout).Route(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 	)
 	assert.NoError(t, e)

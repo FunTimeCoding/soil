@@ -26,7 +26,7 @@ func (s *Service) SearchPosts(
 				return nil, e
 			}
 
-			result := post.NewSlice(post.FromList(list, true))
+			result := post.NewSlice(post.Ordered(list, true))
 
 			if f := s.mattermost.Enrich(y, result); f != nil {
 				return nil, f

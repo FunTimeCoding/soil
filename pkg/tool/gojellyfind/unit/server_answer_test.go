@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/jellyfin/mock_client"
@@ -12,10 +11,7 @@ import (
 
 func TestUnknownItemIsAnsweredNotFound(t *testing.T) {
 	s := base.New(t)
-	r, e := s.GeneratedClient().GetItemWithResponse(
-		context.Background(),
-		"charlie",
-	)
+	r, e := s.GeneratedClient().GetItemWithResponse(t.Context(), "charlie")
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, r.JSON404)
 	assert.String(t, "item not found: charlie", r.JSON404.Error)
@@ -30,7 +26,7 @@ func TestRejectedCommandIsAnsweredAsBadRequest(t *testing.T) {
 	)
 	s := base.New(t, base.WithSource(m))
 	r, e := s.GeneratedClient().PlaybackCommandWithResponse(
-		context.Background(),
+		t.Context(),
 		"delta",
 		client.PlaybackCommandJSONRequestBody{Command: "Alfa"},
 	)
@@ -43,7 +39,7 @@ func TestRejectedCommandIsAnsweredAsBadRequest(t *testing.T) {
 func TestPlayWithoutItemsIsAnsweredAsBadRequest(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().PlayWithResponse(
-		context.Background(),
+		t.Context(),
 		"delta",
 		client.PlayJSONRequestBody{ItemIds: []string{}},
 	)
@@ -56,7 +52,7 @@ func TestPlayWithoutItemsIsAnsweredAsBadRequest(t *testing.T) {
 func TestVolumeOutOfRangeIsAnsweredAsBadRequest(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().SetVolumeWithResponse(
-		context.Background(),
+		t.Context(),
 		"delta",
 		client.SetVolumeJSONRequestBody{Level: 101},
 	)

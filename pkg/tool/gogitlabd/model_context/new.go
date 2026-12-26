@@ -8,12 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 )
 
 func New(
 	v *service.Service,
-	i *instance.Inventory,
+	i *gitlab_instance.Inventory,
 	n *selection.Selection,
 	r face.Reporter,
 	t face.Recorder,

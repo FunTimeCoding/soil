@@ -2,8 +2,8 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument"
 )
 
@@ -36,7 +36,7 @@ func (s *Server) GetTimeline(
 	var result []server.TimelineEntry
 
 	for _, e := range merged {
-		description := timeline.FormatDescription(e)
+		description := timeline_entry.FormatDescription(e)
 		entry := server.TimelineEntry{
 			Timestamp: e.Timestamp,
 			Kind:      e.Kind,

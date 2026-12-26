@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/context_load"
 	"gorm.io/gorm/clause"
 )
@@ -11,7 +12,6 @@ func (s *Store) SaveContextLoads(x context.Context, loads []context_load.Load) e
 		return nil
 	}
 
-	return s.database.WithContext(x).Clauses(clause.OnConflict{DoNothing: true}).Create(
-		&loads,
-	).Error
+	return s.database.WithContext(x).Clauses(clause.OnConflict{DoNothing: true}).
+		CreateInBatches(&loads, constant.InsertBatch).Error
 }

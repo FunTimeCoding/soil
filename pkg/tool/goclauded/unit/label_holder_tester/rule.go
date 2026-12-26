@@ -1,8 +1,8 @@
 package label_holder_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/client/label_holder"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/label_holder"
 	"time"
 )
 

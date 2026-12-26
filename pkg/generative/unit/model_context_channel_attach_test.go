@@ -16,7 +16,12 @@ func TestChannelAttachKnocksOnceWhenSessionAnswers(t *testing.T) {
 	var s *channel.Server
 	s = channel_tester.NewChannelServer(t).WithSink(k).WithSleep(
 		func(_ time.Duration) {
-			channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa)
+			channel_tester.Confirm(
+				t.Context(),
+				s,
+				s.Nonce(),
+				stringsConstant.UpperAlfa,
+			)
 		},
 	)
 	s.Connected()
@@ -30,7 +35,12 @@ func TestChannelAttachCarriesNonceItWillAccept(t *testing.T) {
 	var s *channel.Server
 	s = channel_tester.NewChannelServer(t).WithSink(k).WithSleep(
 		func(_ time.Duration) {
-			channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa)
+			channel_tester.Confirm(
+				t.Context(),
+				s,
+				s.Nonce(),
+				stringsConstant.UpperAlfa,
+			)
 		},
 	)
 	s.Connected()
@@ -46,7 +56,12 @@ func TestChannelAttachStillKnocksWhenCallsignIsUnresolved(t *testing.T) {
 	var s *channel.Server
 	s = channel_tester.NewChannelServer(t).WithSink(k).WithSleep(
 		func(_ time.Duration) {
-			channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa)
+			channel_tester.Confirm(
+				t.Context(),
+				s,
+				s.Nonce(),
+				stringsConstant.UpperAlfa,
+			)
 		},
 	)
 	s.Connected()
@@ -62,7 +77,12 @@ func TestChannelAttachWaitsMinuteBeforeKnockingAgain(t *testing.T) {
 	s = channel_tester.NewChannelServer(t).WithSink(k).WithSleep(
 		func(d time.Duration) {
 			waits = append(waits, d)
-			channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa)
+			channel_tester.Confirm(
+				t.Context(),
+				s,
+				s.Nonce(),
+				stringsConstant.UpperAlfa,
+			)
 		},
 	)
 	s.Connected()
@@ -81,7 +101,12 @@ func TestChannelAttachBackoffDoublesToMaximum(t *testing.T) {
 			waits = append(waits, d)
 
 			if len(waits) == 6 {
-				channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa)
+				channel_tester.Confirm(
+					t.Context(),
+					s,
+					s.Nonce(),
+					stringsConstant.UpperAlfa,
+				)
 			}
 		},
 	)

@@ -13,7 +13,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/store"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 )
 
 func (o *Tester) Service() *service.Service {
@@ -27,7 +27,7 @@ func (o *Tester) Service() *service.Service {
 	i := o.Inventory()
 	p := pool.New(
 		i,
-		func(i *instance.Instance) (*instance_client.Client[face.GitLabClient], error) {
+		func(i *gitlab_instance.Instance) (*instance_client.Client[face.GitLabClient], error) {
 			c := o.instances[i.Name]
 
 			return instance_client.New[face.GitLabClient](

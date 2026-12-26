@@ -3,13 +3,13 @@ package server
 import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/inventory"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func (s *Server) resolve(
 	explicit *string,
 	part string,
-	has func(*instance.Instance) bool,
+	has func(*observability_instance.Instance) bool,
 ) (string, error) {
 	var names []string
 

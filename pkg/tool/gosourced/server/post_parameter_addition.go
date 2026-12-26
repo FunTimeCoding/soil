@@ -4,8 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/concern_text"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/convert"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/generated/server"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
@@ -44,10 +44,10 @@ func (s *Server) PostParameterAddition(
 		return server.PostParameterAddition500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	if refused := concern_text.Unfixed(result.Entries); len(refused) > 0 {
+	if refused := result.Blocked(); len(refused) > 0 {
 		return server.PostParameterAddition400JSONResponse(
 			*error_response.New(
-				validation.New("%s", concern_text.Join(refused)),
+				validation.New("%s", convert.ConcernText(refused)),
 			),
 		), nil
 	}

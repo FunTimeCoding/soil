@@ -2,8 +2,9 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
@@ -20,7 +21,13 @@ func (s *Server) DeleteSession(
 	result, e := s.session.DeleteSession(x, r.Identifier, confirm)
 
 	if e != nil {
-		if refusal.Is(e) {
+		if not_found.Is(e) {
+			return server.DeleteSession404JSONResponse(
+				*error_response.New(e),
+			), nil
+		}
+
+		if conflict.Is(e) {
 			return server.DeleteSession409JSONResponse(
 				*error_response.New(e),
 			), nil

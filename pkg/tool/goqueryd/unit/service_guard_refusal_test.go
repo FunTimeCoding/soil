@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -40,7 +39,7 @@ func TestMaintenanceReportsUnexpectedEmbeddingFailure(t *testing.T) {
 	m := q.Embedder
 	m.FailEmbedding(errors.New("embedder exploded"))
 	r := q.Reporter
-	l := logger.New(context.Background())
+	l := logger.New(t.Context())
 	v := q.Service()
 	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	assert.Count(t, 0, r.Events())
@@ -67,7 +66,7 @@ func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	m := q.Embedder
 	m.FailEmbedding(validation.New("input too long"))
 	r := q.Reporter
-	l := logger.New(context.Background())
+	l := logger.New(t.Context())
 	v := q.Service()
 	directory := t.TempDir()
 	system.SaveFile(filepath.Join(directory, "alfa.md"), "# Alfa\n\nzulu.\n")

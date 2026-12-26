@@ -3,7 +3,7 @@ package symbol
 import (
 	"github.com/dave/dst"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"go/ast"
 	"go/token"
 	"golang.org/x/tools/go/packages"
@@ -11,7 +11,7 @@ import (
 
 func decorated(
 	set *token.FileSet,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	owner *packages.Package,
 	file *ast.File,
 	node ast.Node,

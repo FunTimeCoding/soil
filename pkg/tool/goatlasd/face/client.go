@@ -27,6 +27,9 @@ type Client interface {
 		x context.Context,
 		f *dependency_filter.Filter,
 	) ([]client.Dependency, error)
+	ListCertificateEndpoints(
+		x context.Context,
+	) ([]client.CertificateEndpoint, error)
 	AnnouncePowerState(
 		x context.Context,
 		host string,

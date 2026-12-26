@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/event_query"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/event_query"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/completion_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"

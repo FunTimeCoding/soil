@@ -16,5 +16,5 @@ func NewSilence(
 ) *silence.Silence {
 	m := NewMatcher(matcherName, matcherValue, *equal, *regex)
 
-	return silence.NewFromMatchers(start, end, []*models.Matcher{m})
+	return silence.New(start, end, []*models.Matcher{m})
 }

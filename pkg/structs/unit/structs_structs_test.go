@@ -16,10 +16,10 @@ func TestPrimary(t *testing.T) {
 	assert.Integer(t, 1, v.NumField())
 
 	for f := range v.Fields() {
-		n := notation_tag.FromField(f)
+		n := notation_tag.Parse(f)
 		assert.String(t, "name", n.Key())
 		assert.False(t, n.OmitEmpty())
-		r := relational_tag.FromField(f)
+		r := relational_tag.Parse(f)
 		assert.True(t, r.Primary())
 		assert.True(t, !r.Nullable())
 	}
@@ -33,10 +33,10 @@ func TestOmit(t *testing.T) {
 	assert.Integer(t, 1, v.NumField())
 
 	for f := range v.Fields() {
-		n := notation_tag.FromField(f)
+		n := notation_tag.Parse(f)
 		assert.String(t, "age", n.Key())
 		assert.True(t, n.OmitEmpty())
-		r := relational_tag.FromField(f)
+		r := relational_tag.Parse(f)
 		assert.False(t, r.Primary())
 		assert.True(t, !r.Nullable())
 	}
@@ -50,7 +50,7 @@ func TestOmitZero(t *testing.T) {
 	assert.Integer(t, 1, v.NumField())
 
 	for f := range v.Fields() {
-		n := notation_tag.FromField(f)
+		n := notation_tag.Parse(f)
 		assert.String(t, "age", n.Key())
 		assert.False(t, n.OmitEmpty())
 		assert.True(t, n.OmitZero())
@@ -65,10 +65,10 @@ func TestNotNullDefault(t *testing.T) {
 	assert.Integer(t, 1, v.NumField())
 
 	for f := range v.Fields() {
-		n := notation_tag.FromField(f)
+		n := notation_tag.Parse(f)
 		assert.String(t, "mail", n.Key())
 		assert.False(t, n.OmitEmpty())
-		r := relational_tag.FromField(f)
+		r := relational_tag.Parse(f)
 		assert.False(t, r.Primary())
 		assert.True(t, !r.Nullable())
 		assert.String(t, "jdoe@example.org", r.Default())
@@ -83,6 +83,6 @@ func TestSkip(t *testing.T) {
 	assert.Integer(t, 1, v.NumField())
 
 	for field := range v.Fields() {
-		assert.Nil(t, notation_tag.FromField(field))
+		assert.Nil(t, notation_tag.Parse(field))
 	}
 }

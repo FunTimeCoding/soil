@@ -3,7 +3,6 @@ package service_tester
 import (
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/peer"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
@@ -16,7 +15,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/startup"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
 	"github.com/prometheus/client_golang/prometheus"
@@ -46,6 +45,7 @@ type Tester struct {
 	searchDatabase *sql.DB
 	memoryGuard    *peer.Guard
 	queryGuard     *peer.Guard
-	stop           *stopper.Stopper
+	stop           chan struct{}
+	stopOnce       sync.Once
 	closeOnce      sync.Once
 }

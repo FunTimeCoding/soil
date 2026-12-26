@@ -19,7 +19,7 @@ func TestRelayedAnswerLeavesPeerUp(t *testing.T) {
 		"lima",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()

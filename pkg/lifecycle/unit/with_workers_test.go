@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
@@ -18,7 +17,7 @@ func TestOneCallTakesEveryWorkerInOrder(t *testing.T) {
 		mock_drainer.New("d", &log),
 		mock_worker.New("b", &log),
 	}
-	l := lifecycle.New(logger.New(context.Background())).WithWorkers(workers...)
+	l := lifecycle.New(logger.New(t.Context())).WithWorkers(workers...)
 	l.Run(t.Context())
 	assert.Strings(t, []string{"start:a", "start:d", "start:b"}, log)
 	log = nil

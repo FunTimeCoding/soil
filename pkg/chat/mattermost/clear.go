@@ -21,7 +21,7 @@ func (c *Client) Clear(
 			return deleted, e
 		}
 
-		posts := post.FromList(page, false)
+		posts := post.Ordered(page, false)
 
 		if len(posts) == 0 {
 			return deleted, nil

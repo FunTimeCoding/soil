@@ -6,14 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/connection"
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"net"
 	"strconv"
 	"strings"
 )
 
 func failure(
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	e error,
 ) error {
 	c, okay := errors.AsType[*command.CommandError](e)

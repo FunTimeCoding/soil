@@ -5,7 +5,7 @@ import (
 	"github.com/dave/dst"
 	"github.com/dave/dst/decorator"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/match"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
@@ -16,7 +16,7 @@ func buildReplacement(
 	source string,
 	querySymbol string,
 	qualifiers map[string]string,
-	set *decoration.Set,
+	set *syntax_decoration.Set,
 	p *packages.Package,
 	bindings map[string]ast.Expr,
 	anchor ast.Node,

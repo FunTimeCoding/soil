@@ -5,13 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	prometheusFace "github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"time"
 )
 
 func New(
-	a *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.AlertmanagerClient]],
-	p *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]],
+	a *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[prometheusFace.AlertmanagerClient]],
+	p *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]],
 	clock func() time.Time,
 	userDetail face.UserDetail,
 	known face.KnownUsers,

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
@@ -28,7 +27,7 @@ func TestPollCountsFailuresPerSource(t *testing.T) {
 	w := source_observer.New(
 		v.Service.Collect,
 		constant.FixtureInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		metric.New(y),
 		r,
 	)
@@ -42,6 +41,7 @@ func TestPollCountsFailuresPerSource(t *testing.T) {
 				`
 # HELP atlas_collect_failures_total Cycles a source failed to collect or save
 # TYPE atlas_collect_failures_total counter
+atlas_collect_failures_total{source="gateway"} 1
 atlas_collect_failures_total{source="gopnsensed"} 0
 atlas_collect_failures_total{source="goprocessd"} 0
 atlas_collect_failures_total{source="kubernetes"} 1
@@ -51,7 +51,7 @@ atlas_collect_failures_total{source="netbox"} 0
 			"atlas_collect_failures_total",
 		),
 	)
-	assert.Count(t, 1, r.Events())
+	assert.Count(t, 2, r.Events())
 }
 
 func TestPollReportsNothingForAwayPeer(t *testing.T) {
@@ -66,7 +66,7 @@ func TestPollReportsNothingForAwayPeer(t *testing.T) {
 	w := source_observer.New(
 		v.Service.Collect,
 		constant.FixtureInterval,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		metric.New(prometheus.NewRegistry()),
 		r,
 	)

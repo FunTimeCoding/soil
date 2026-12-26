@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/lint/types/move_set"
 	"github.com/funtimecoding/soil/pkg/lint/types/symbol_move"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/sink_operation"
 	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"path/filepath"
@@ -17,9 +17,9 @@ func (s *Service) retargetDocuments(
 	x context.Context,
 	directory string,
 	l *layer.Layer,
-	outs []*sink.Sink,
+	outs []*change_sink.Sink,
 	r *output.Results,
-) []*sink.Sink {
+) []*change_sink.Sink {
 	var renames []*sink_operation.Operation
 	var symbols []*symbol_move.Move
 
@@ -54,7 +54,7 @@ func (s *Service) retargetDocuments(
 		out := RootSink(result, root)
 
 		if out == nil {
-			out = sink.New(root, l)
+			out = change_sink.New(root, l)
 			result = append(result, out)
 		}
 

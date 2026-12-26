@@ -4,7 +4,7 @@ import "github.com/funtimecoding/soil/pkg/watch/digest/event"
 
 func New(
 	e *event.Event,
-	writer string,
+	callsign string,
 ) *Event {
-	return &Event{Event: e, Writer: writer}
+	return &Event{Event: e, Callsign: callsign}
 }

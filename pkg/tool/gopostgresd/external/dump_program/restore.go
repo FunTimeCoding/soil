@@ -3,13 +3,13 @@ package dump_program
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"slices"
 )
 
 func (p *Program) Restore(
 	x context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	database string,
 	path string,
 	clean bool,

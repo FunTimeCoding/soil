@@ -9,7 +9,7 @@ import (
 func (s *Service) SendPulse(
 	x context.Context,
 	sessionIdentifier string,
-	fromName string,
+	sender string,
 	body string,
 	requested constant.Delivery,
 ) (bool, error) {
@@ -19,7 +19,7 @@ func (s *Service) SendPulse(
 		return false, e
 	}
 
-	if fromName == "" {
+	if sender == "" {
 		if f := entryRefusal(constant.QueuePulse, body); f != nil {
 			return false, f
 		}
@@ -32,7 +32,7 @@ func (s *Service) SendPulse(
 	var entry *queue.Entry
 	delivered := false
 
-	if fromName == "" {
+	if sender == "" {
 		callsign, g := s.store.SessionCallsign(x, sessionIdentifier)
 
 		if g != nil {
@@ -58,7 +58,7 @@ func (s *Service) SendPulse(
 	if i := s.store.SendPulse(
 		x,
 		sessionIdentifier,
-		fromName,
+		sender,
 		body,
 		entry,
 	); i != nil {

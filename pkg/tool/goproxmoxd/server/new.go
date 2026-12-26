@@ -4,14 +4,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 )
 
 func New(
 	v *service.Service,
-	i *instance.Inventory,
+	i *proxmox_instance.Inventory,
 	r face.Reporter,
 	t face.Recorder,
 ) *Server {

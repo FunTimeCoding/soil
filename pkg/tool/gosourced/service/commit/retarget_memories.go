@@ -11,12 +11,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/types/symbol_move"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/retarget_report"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 )
 
 func (s *Service) retargetMemories(
 	x context.Context,
-	outs []*sink.Sink,
+	outs []*change_sink.Sink,
 	dryRun bool,
 	r *output.Results,
 ) {

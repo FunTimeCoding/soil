@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd"
 	gobanddConstant "github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
@@ -30,7 +30,7 @@ func main() {
 			o := option.New()
 			o.Metric.Address = a.MetricAddress()
 			o.Read(a)
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[band_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 

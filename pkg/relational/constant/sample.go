@@ -28,6 +28,7 @@ const (
 	FixtureEventTime        = "SELECT happened_at FROM event WHERE name = ?"
 )
 
+const FixtureSynchronous = "PRAGMA synchronous"
 const (
 	FixtureCreateParent = "CREATE TABLE parent (identifier integer PRIMARY KEY)"
 	FixtureCreateChild  = "CREATE TABLE child (parent integer REFERENCES parent(identifier))"

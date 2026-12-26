@@ -19,7 +19,7 @@ func TestGuardCountsOutcomesByClass(t *testing.T) {
 		"echo",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -48,7 +48,7 @@ func TestGuardCountsCallsAnsweredDuringOutage(t *testing.T) {
 		"foxtrot",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -63,7 +63,7 @@ func TestGuardLeavesAbandonedCallUncounted(t *testing.T) {
 		"golf",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()

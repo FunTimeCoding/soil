@@ -3,20 +3,20 @@ package pattern
 import (
 	"bytes"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"os"
 )
 
 func writeChanged(
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	resolver *resolve.Names,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (map[string]bool, error) {
 	result := map[string]bool{}
 
 	for filename, file := range decorations.Files {
-		content, e := decoration.Restored(
+		content, e := syntax_decoration.Restored(
 			resolver,
 			decorations.PackagePaths[file],
 			map[string]string{},

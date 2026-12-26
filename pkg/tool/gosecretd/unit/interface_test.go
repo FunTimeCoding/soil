@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/unit/base"
@@ -12,7 +11,7 @@ import (
 func TestShowOfMissingSecretIsNotFound(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().ShowSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.ShowSecretParams{Path: "alfa/missing"},
 	)
 	assert.NoError(t, e)
@@ -24,7 +23,7 @@ func TestPutAndRevealOverInterface(t *testing.T) {
 	s := base.New(t)
 	c := s.GeneratedClient()
 	p, e := c.PutSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.PutSecretParams{Path: "alfa/bravo"},
 		client.PutSecretJSONRequestBody{
 			Values: map[string]string{"CHARLIE": "delta-value"},
@@ -33,7 +32,7 @@ func TestPutAndRevealOverInterface(t *testing.T) {
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"CHARLIE"}, p.JSON200.Keys)
 	r, f := c.RevealSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.RevealSecretParams{Path: "alfa/bravo", Key: "CHARLIE"},
 	)
 	assert.NoError(t, f)
@@ -48,13 +47,13 @@ func TestRemoveOverInterfaceLeavesKeyUnrevealable(t *testing.T) {
 		map[string]string{"CHARLIE": "delta-value", "ECHO": "foxtrot-value"},
 	)
 	d, e := c.DeleteSecretValueWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretValueParams{Path: "alfa/bravo", Key: "ECHO"},
 	)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"CHARLIE"}, d.JSON200.Keys)
 	r, f := c.RevealSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.RevealSecretParams{Path: "alfa/bravo", Key: "ECHO"},
 	)
 	assert.NoError(t, f)
@@ -64,7 +63,7 @@ func TestRemoveOverInterfaceLeavesKeyUnrevealable(t *testing.T) {
 func TestRemoveFromMissingSecretIsNotFound(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().DeleteSecretValueWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretValueParams{Path: "alfa/missing", Key: "ECHO"},
 	)
 	assert.NoError(t, e)
@@ -74,7 +73,7 @@ func TestRemoveFromMissingSecretIsNotFound(t *testing.T) {
 func TestPutWithoutValuesIsRefused(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().PutSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.PutSecretParams{Path: "alfa/bravo"},
 		client.PutSecretJSONRequestBody{Values: map[string]string{}},
 	)

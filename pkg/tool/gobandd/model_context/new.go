@@ -8,12 +8,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 )
 
 func New(
 	s *service.Service,
-	i *instance.Inventory,
+	i *band_instance.Inventory,
 	n *selection.Selection,
 	r face.Reporter,
 	t face.Recorder,

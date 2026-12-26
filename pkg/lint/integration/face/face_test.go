@@ -31,7 +31,7 @@ func TestWorkspaceSeesInterfaceBehindItsImporter(t *testing.T) {
 	o := face_tester.New(t)
 	assert.True(
 		t,
-		face.FromSnapshot(o.Workspace, o.Loaded).Implements(
+		face.New(o.Loaded, face.WithWorkspace(o.Workspace)).Implements(
 			o.Method("MarshalText"),
 		),
 	)

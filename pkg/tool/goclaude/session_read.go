@@ -23,7 +23,7 @@ func sessionRead(c *command_context.Context) *cobra.Command {
 				return
 			}
 
-			parameters := &client.GetSessionWindowParams{Around: arguments[1]}
+			parameters := &client.GetSessionWindowParams{Block: arguments[1]}
 
 			if count > 0 {
 				parameters.Count = &count

@@ -45,6 +45,23 @@ func (e PowerStateAnnouncementState) Valid() bool {
 	}
 }
 
+// CertificateEndpoint defines model for CertificateEndpoint.
+type CertificateEndpoint struct {
+	// Certificate The certificate the endpoint should present; absent when none is known to fill it.
+	Certificate          *string `json:"certificate,omitempty"`
+	CertificateNamespace *string `json:"certificateNamespace,omitempty"`
+
+	// ObserveTime When the source last reported the endpoint.
+	ObserveTime time.Time `json:"observe_time"`
+	Port        int       `json:"port"`
+
+	// Source Where the endpoint is declared, such as gateway for the Gateways' listeners.
+	Source string `json:"source"`
+
+	// Target The name to dial and to verify the certificate against; a wildcard listener gives one name routed through it.
+	Target string `json:"target"`
+}
+
 // Dependency defines model for Dependency.
 type Dependency struct {
 	HostIdentifier *int64 `json:"hostIdentifier,omitempty"`
@@ -165,6 +182,9 @@ type AnnouncePowerStateJSONRequestBody = PowerStateAnnouncement
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
+	// (GET /api/certificate-endpoints)
+	ListCertificateEndpoints(w http.ResponseWriter, r *http.Request)
+
 	// (GET /api/dependencies)
 	ListDependencies(w http.ResponseWriter, r *http.Request, params ListDependenciesParams)
 
@@ -192,6 +212,20 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListCertificateEndpoints operation middleware
+func (siw *ServerInterfaceWrapper) ListCertificateEndpoints(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListCertificateEndpoints(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // ListDependencies operation middleware
 func (siw *ServerInterfaceWrapper) ListDependencies(w http.ResponseWriter, r *http.Request) {
@@ -509,10 +543,46 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/leases", wrapper.ListLeases)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/hosts", wrapper.ListHosts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/dependencies", wrapper.ListDependencies)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/certificate-endpoints", wrapper.ListCertificateEndpoints)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/power-states", wrapper.ListPowerStates)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/power-states/{host}", wrapper.AnnouncePowerState)
 
 	return m
+}
+
+type ListCertificateEndpointsRequestObject struct {
+}
+
+type ListCertificateEndpointsResponseObject interface {
+	VisitListCertificateEndpointsResponse(w http.ResponseWriter) error
+}
+
+type ListCertificateEndpoints200JSONResponse []CertificateEndpoint
+
+func (response ListCertificateEndpoints200JSONResponse) VisitListCertificateEndpointsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListCertificateEndpoints500JSONResponse ErrorResponse
+
+func (response ListCertificateEndpoints500JSONResponse) VisitListCertificateEndpointsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type ListDependenciesRequestObject struct {
@@ -769,6 +839,9 @@ func (response ListWorkloads500JSONResponse) VisitListWorkloadsResponse(w http.R
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (GET /api/certificate-endpoints)
+	ListCertificateEndpoints(ctx context.Context, request ListCertificateEndpointsRequestObject) (ListCertificateEndpointsResponseObject, error)
+
 	// (GET /api/dependencies)
 	ListDependencies(ctx context.Context, request ListDependenciesRequestObject) (ListDependenciesResponseObject, error)
 
@@ -825,6 +898,30 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// ListCertificateEndpoints operation middleware
+func (sh *strictHandler) ListCertificateEndpoints(w http.ResponseWriter, r *http.Request) {
+	var request ListCertificateEndpointsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListCertificateEndpoints(ctx, request.(ListCertificateEndpointsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListCertificateEndpoints")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListCertificateEndpointsResponseObject); ok {
+		if err := validResponse.VisitListCertificateEndpointsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // ListDependencies operation middleware
@@ -991,31 +1088,35 @@ func (sh *strictHandler) ListWorkloads(w http.ResponseWriter, r *http.Request, p
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

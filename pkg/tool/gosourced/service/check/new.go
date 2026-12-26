@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"runtime/debug"
 	"time"
 )
@@ -30,7 +30,7 @@ func New(
 		commit:         c,
 		workspace:      w,
 		indexDirectory: indexDirectory,
-		turns:          turn.New(constant.CheckBound),
+		turns:          turn_scheduler.New(constant.CheckBound),
 		documents:      document_cache.New(),
 		resolved:       resolvedCache(r),
 		source:         source,

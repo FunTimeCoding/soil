@@ -388,7 +388,7 @@ type PermissionRow struct {
 // PulseEntry defines model for PulseEntry.
 type PulseEntry struct {
 	Body      string  `json:"body"`
-	From      *string `json:"from,omitempty"`
+	Sender    *string `json:"sender,omitempty"`
 	Timestamp string  `json:"timestamp"`
 }
 
@@ -761,8 +761,8 @@ type GetSessionToolContextParams struct {
 
 // GetSessionWindowParams defines parameters for GetSessionWindow.
 type GetSessionWindowParams struct {
-	Around string `form:"around" json:"around"`
-	Count  *int   `form:"count,omitempty" json:"count,omitempty"`
+	Block string `form:"block" json:"block"`
+	Count *int   `form:"count,omitempty" json:"count,omitempty"`
 }
 
 // GetTimelineParams defines parameters for GetTimeline.
@@ -3749,7 +3749,7 @@ func NewGetSessionWindowRequest(server string, identifier string, params *GetSes
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "around", params.Around, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "block", params.Block, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
 			for _, qp := range strings.Split(queryFrag, "&") {
@@ -5621,6 +5621,8 @@ type DeleteSessionResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *DeletionResult
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -5630,6 +5632,11 @@ type DeleteSessionResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r DeleteSessionResponse) GetJSON200() *DeletionResult {
 	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteSessionResponse) GetJSON404() *Error {
+	return r.JSON404
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -8168,6 +8175,13 @@ func ParseDeleteSessionResponse(rsp *http.Response) (*DeleteSessionResponse, err
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Error

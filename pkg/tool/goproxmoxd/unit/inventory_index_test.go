@@ -3,15 +3,15 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/inventory"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"testing"
 )
 
 func TestInventoryRejectsSharedIndex(t *testing.T) {
-	e := instance.ValidateIndexes(
-		inventory.New[instance.Instance](
-			instance.Instance{Name: "first", Index: 0},
-			instance.Instance{Name: "second", Index: 0},
+	e := proxmox_instance.ValidateIndexes(
+		inventory.New[proxmox_instance.Instance](
+			proxmox_instance.Instance{Name: "first", Index: 0},
+			proxmox_instance.Instance{Name: "second", Index: 0},
 		),
 	)
 	assert.Error(t, e)
@@ -19,19 +19,21 @@ func TestInventoryRejectsSharedIndex(t *testing.T) {
 }
 
 func TestInventoryAcceptsDistinctIndexes(t *testing.T) {
-	i := inventory.New[instance.Instance](
-		instance.Instance{Name: "first", Index: 0},
-		instance.Instance{Name: "second", Index: 1},
+	i := inventory.New[proxmox_instance.Instance](
+		proxmox_instance.Instance{Name: "first", Index: 0},
+		proxmox_instance.Instance{Name: "second", Index: 1},
 	)
-	assert.NoError(t, instance.ValidateIndexes(i))
-	assert.Integer(t, 1, instance.Index(i, "second"))
+	assert.NoError(t, proxmox_instance.ValidateIndexes(i))
+	assert.Integer(t, 1, proxmox_instance.Index(i, "second"))
 }
 
 func TestInventorySingleInstanceNeedsNoIndex(t *testing.T) {
 	assert.NoError(
 		t,
-		instance.ValidateIndexes(
-			inventory.New[instance.Instance](instance.Instance{Name: "only"}),
+		proxmox_instance.ValidateIndexes(
+			inventory.New[proxmox_instance.Instance](
+				proxmox_instance.Instance{Name: "only"},
+			),
 		),
 	)
 }

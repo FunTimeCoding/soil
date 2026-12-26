@@ -4,6 +4,7 @@ import (
 	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/proof_key"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/stored_request"
 )
 
 func (s *Store) CreatePKCERequestSession(
@@ -11,26 +12,11 @@ func (s *Store) CreatePKCERequestSession(
 	signature string,
 	q oauth2.Requester,
 ) error {
-	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
-		q,
-	)
+	r, e := stored_request.New(signature, q)
 
 	if e != nil {
 		return e
 	}
 
-	return s.database(x).Create(
-		proof_key.New(
-			signature,
-			requestIdentifier,
-			clientIdentifier,
-			scopes,
-			grantedScopes,
-			grantedAudiences,
-			session,
-			form,
-			requestTime,
-		),
-	).Error
+	return s.database(x).Create(proof_key.New(r)).Error
 }

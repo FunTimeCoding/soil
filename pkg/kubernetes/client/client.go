@@ -8,12 +8,10 @@ import (
 )
 
 type Client struct {
-	clients       map[string]*Client
 	cluster       string
 	configuration *rest.Config
 	client        kubernetes.Interface
 	metric        *versioned.Clientset
 	dynamic       dynamic.Interface
 	autoCleanup   bool
-	Verbose       bool
 }

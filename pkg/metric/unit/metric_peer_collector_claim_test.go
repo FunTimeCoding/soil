@@ -19,7 +19,7 @@ func TestPeerCollectorClaimsItsGuards(t *testing.T) {
 		"oscar",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()

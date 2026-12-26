@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument"
 	"github.com/mark3labs/mcp-go/mcp"
 	"strings"
@@ -68,7 +68,7 @@ func (s *Server) history(
 	var lines []string
 
 	for _, e := range merged {
-		lines = append(lines, timeline.Format(e))
+		lines = append(lines, timeline_entry.Format(e))
 	}
 
 	return response.Success(join.NewLine(lines))

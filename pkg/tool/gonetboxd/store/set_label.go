@@ -1,15 +1,19 @@
 package store
 
-import "github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
+import (
+	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
+)
 
 func (s *Store) SetLabel(
+	x context.Context,
 	objectType string,
 	objectIdentifier int64,
 	key string,
 	value string,
 ) (*label.Label, error) {
 	result := label.Stub()
-	e := s.database.
+	e := s.database.WithContext(x).
 		Where(
 			"object_type = ? AND object_identifier = ? AND key = ?",
 			objectType,

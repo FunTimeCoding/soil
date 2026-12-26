@@ -24,15 +24,7 @@ func (s *Store) GetOpenIDConnectSession(
 		return nil, e
 	}
 
-	return fromRequester(
-		row.RequestIdentifier,
-		row.ClientIdentifier,
-		row.Scopes,
-		row.GrantedScopes,
-		row.GrantedAudiences,
-		row.Session,
-		row.Form,
-		row.RequestTime,
+	return row.Requester(
 		q.GetSession(),
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(x, identifier)

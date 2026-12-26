@@ -6,11 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/ast"
 	"go/token"
 	"os"
@@ -23,7 +23,7 @@ func (s *Service) renamePackageBody(
 	directory string,
 	packagePath string,
 	newName string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -40,7 +40,7 @@ func (s *Service) renamePackageBody(
 		return nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil || len(p.GoFiles) == 0 {
 		p = findTestPackage(all, packagePath)
@@ -71,7 +71,11 @@ func (s *Service) renamePackageBody(
 		)
 	}
 
-	moveDirectory, e := lookup.TargetDirectory(p, nil, targetPackagePath)
+	moveDirectory, e := symbol_locator.TargetDirectory(
+		p,
+		nil,
+		targetPackagePath,
+	)
 
 	if e != nil {
 		return commit.FailValidation(r, e.Error())
@@ -99,7 +103,7 @@ func (s *Service) renamePackageBody(
 	sourceDirectory := filepath.Dir(p.GoFiles[0])
 	modified := make(map[string]*ast.File)
 	renamePackageClauses(all, set, sourceDirectory, oldName, modified)
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = commit.RetargetImports(
 		r,
 		decorations,
@@ -128,7 +132,7 @@ func (s *Service) renamePackageBody(
 	names := resolve.NewNames(all)
 	names.Override(targetPackagePath, newName)
 
-	if e := decoration.Restore(decorations, names, nil, out); e != nil {
+	if e := syntax_decoration.Restore(decorations, names, nil, out); e != nil {
 		return nil, e
 	}
 

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
@@ -10,7 +9,7 @@ import (
 )
 
 func TestPowerCableShowsOnOutletList(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDevice("alfa")
 	s.Source.SeedDevice("bravo")
@@ -52,7 +51,7 @@ func TestPowerCableShowsOnOutletList(t *testing.T) {
 }
 
 func TestUnpluggedOutletListedWithoutConnection(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDevice("alfa")
 	c := s.GeneratedClient()
@@ -69,7 +68,7 @@ func TestUnpluggedOutletListedWithoutConnection(t *testing.T) {
 }
 
 func TestPowerCableToMissingPortNotFound(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDevice("alfa")
 	s.Source.SeedDevice("bravo")

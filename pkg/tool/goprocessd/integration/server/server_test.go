@@ -1,7 +1,6 @@
 package server
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
@@ -26,32 +25,32 @@ func TestListShowsAllProcesses(t *testing.T) {
 
 func TestClientReachesSocket(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
-	assert.NoError(t, s.Client.Reachable(context.Background()))
+	assert.NoError(t, s.Client.Reachable(t.Context()))
 }
 
 func TestRestartProcess(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.Wait(t, "alfa", s.Running)
 }
 
 func TestStopProcess(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
-	assert.NoError(t, s.Client.StopProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.StopProcess(t.Context(), "alfa"))
 	s.Wait(t, "", s.Running)
 }
 
 func TestStartStoppedProcess(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
-	assert.NoError(t, s.Client.StopProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.StopProcess(t.Context(), "alfa"))
 	s.Wait(t, "", s.Running)
-	assert.NoError(t, s.Client.StartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.StartProcess(t.Context(), "alfa"))
 	s.Wait(t, "alfa", s.Running)
 }
 
 func TestUnknownProcessIsNotFound(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
-	x := context.Background()
+	x := t.Context()
 	assert.True(t, not_found.Is(s.Client.RestartProcess(x, "nonexistent")))
 	assert.True(t, not_found.Is(s.Client.StopProcess(x, "nonexistent")))
 	assert.True(t, not_found.Is(s.Client.StartProcess(x, "nonexistent")))
@@ -63,7 +62,7 @@ func TestUnknownProcessIsNotFound(t *testing.T) {
 func TestRestartAllLeavesEveryProcessRunning(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\nbravo: sleep 60\n", "")
 	s.Wait(t, "alfa,bravo", s.Running)
-	count, e := s.Client.RestartAll(context.Background())
+	count, e := s.Client.RestartAll(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 2, count)
 	s.Wait(t, "alfa,bravo", s.Running)
@@ -74,9 +73,9 @@ func TestRestartAllLeavesEveryProcessRunning(t *testing.T) {
 func TestSecondWaveIsConflict(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\nbravo: sleep 60\n", "")
 	s.Wait(t, "alfa,bravo", s.Running)
-	_, e := s.Client.RestartAll(context.Background())
+	_, e := s.Client.RestartAll(t.Context())
 	assert.NoError(t, e)
-	_, f := s.Client.RestartAll(context.Background())
+	_, f := s.Client.RestartAll(t.Context())
 	assert.True(t, conflict.Is(f))
 	s.Wait(t, "alfa,bravo", s.Running)
 }
@@ -84,9 +83,9 @@ func TestSecondWaveIsConflict(t *testing.T) {
 func TestRestartingEveryProcessOneByOneLeavesThemRunning(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\nbravo: sleep 60\n", "")
 	s.Wait(t, "alfa,bravo", s.Running)
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.Wait(t, "alfa,bravo", s.Running)
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "bravo"))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "bravo"))
 	s.Wait(t, "alfa,bravo", s.Running)
 	time.Sleep(time.Second)
 	assert.String(t, "alfa,bravo", s.Running())
@@ -95,21 +94,21 @@ func TestRestartingEveryProcessOneByOneLeavesThemRunning(t *testing.T) {
 func TestReloadProcfileAddsNewEntry(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
 	s.WriteProcfile("alfa: sleep 60\nbravo: sleep 60\n")
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.Wait(t, "alfa,bravo", s.Running)
 }
 
 func TestReloadProcfileRemovesEntry(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\nbravo: sleep 60\n", "")
 	s.WriteProcfile("alfa: sleep 60\n")
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.Wait(t, "alfa", s.Names)
 }
 
 func TestReloadProcfileChangedCommand(t *testing.T) {
 	s := base.New(t, "alfa: sleep 60\n", "")
 	s.WriteProcfile("alfa: sleep 120\n")
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.Wait(t, "alfa", s.Running)
 }
 
@@ -118,7 +117,7 @@ func TestReloadProcfileUnchangedLeavesProcessRunning(t *testing.T) {
 	s := base.New(t, entry, "")
 	s.Wait(t, "alfa", s.Running)
 	assert.Integer(t, 1, base.LaunchCount(t, marker))
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.Wait(t, "alfa", s.Running)
 	time.Sleep(300 * time.Millisecond)
 	assert.Integer(t, 1, base.LaunchCount(t, marker))
@@ -129,7 +128,7 @@ func TestReloadProcfileRemovingOneLeavesOthersRunning(t *testing.T) {
 	s := base.New(t, fmt.Sprintf("%sbravo: sleep 60\n", entry), "")
 	s.Wait(t, "alfa,bravo", s.Running)
 	s.WriteProcfile(entry)
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.Wait(t, "alfa", s.Running)
 	time.Sleep(300 * time.Millisecond)
 	assert.Integer(t, 1, base.LaunchCount(t, marker))
@@ -143,8 +142,8 @@ func TestReloadEnvironment(t *testing.T) {
 	)
 	s.WaitLog(t, "original", "alfa")
 	s.WriteEnvrc("export TEST_VALUE=updated\n")
-	assert.NoError(t, s.Client.ReloadEnvironment(context.Background()))
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.ReloadEnvironment(t.Context()))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.WaitLog(t, "updated", "alfa")
 }
 
@@ -157,8 +156,8 @@ func TestReloadEnvironmentRemovesVanishedExport(t *testing.T) {
 	)
 	s.WaitLog(t, "removed=ghost", "alfa")
 	s.WriteEnvrc("export TEST_OTHER=1\n")
-	assert.NoError(t, s.Client.ReloadEnvironment(context.Background()))
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.ReloadEnvironment(t.Context()))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.WaitLog(t, "removed=gone", "alfa")
 }
 
@@ -170,7 +169,7 @@ func TestLogCapturesOutput(t *testing.T) {
 func TestLogShowsCurrentGenerationAfterRestart(t *testing.T) {
 	s := base.New(t, "alfa: sh -c 'echo mark && sleep 60'\n", "")
 	s.WaitLog(t, "mark", "alfa")
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.WaitLog(t, "mark", "alfa")
 	l := s.Log("alfa", false)
 	text := join.NewLine(l.Lines)
@@ -182,7 +181,7 @@ func TestLogShowsCurrentGenerationAfterRestart(t *testing.T) {
 func TestLogAllShowsEveryGeneration(t *testing.T) {
 	s := base.New(t, "alfa: sh -c 'echo mark && sleep 60'\n", "")
 	s.WaitLog(t, "mark", "alfa")
-	assert.NoError(t, s.Client.RestartProcess(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.RestartProcess(t.Context(), "alfa"))
 	s.WaitLog(t, "mark", "alfa")
 	text := join.NewLine(s.Log("alfa", true).Lines)
 	assert.Integer(t, 2, strings.Count(text, "mark"))
@@ -192,7 +191,7 @@ func TestLogAllShowsEveryGeneration(t *testing.T) {
 func TestLogClearDiscardsHistory(t *testing.T) {
 	s := base.New(t, "alfa: sh -c 'echo mark && sleep 60'\n", "")
 	s.WaitLog(t, "mark", "alfa")
-	assert.NoError(t, s.Client.ClearLog(context.Background(), "alfa"))
+	assert.NoError(t, s.Client.ClearLog(t.Context(), "alfa"))
 	assert.Count(t, 0, s.Log("alfa", true).Lines)
 }
 
@@ -200,7 +199,7 @@ func TestReloadProcfileKeepsLogHistory(t *testing.T) {
 	s := base.New(t, "alfa: sh -c 'echo mark && sleep 60'\n", "")
 	s.WaitLog(t, "mark", "alfa")
 	s.WriteProcfile("alfa: sh -c 'echo mark && sleep 120'\n")
-	assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+	assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	s.WaitLog(t, "mark", "alfa")
 	s.Wait(
 		t,
@@ -250,7 +249,7 @@ func TestStatusDuringReloadProcfile(t *testing.T) {
 			s.WriteProcfile("alfa: sleep 60\nbravo: sleep 60\n")
 		}
 
-		assert.NoError(t, s.Client.ReloadProcfile(context.Background()))
+		assert.NoError(t, s.Client.ReloadProcfile(t.Context()))
 	}
 
 	close(stop)

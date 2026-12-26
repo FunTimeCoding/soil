@@ -14,7 +14,7 @@ func TestPeerIsAwaitedUntilItAnswers(t *testing.T) {
 	calls := 0
 	e := peer.Await(
 		t.Context(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		"alpha",
 		"http://server.test:8080",
 		func(context.Context) error {
@@ -37,7 +37,7 @@ func TestAwaitingPeerStopsWhenCallerStops(t *testing.T) {
 	start := time.Now()
 	e := peer.Await(
 		x,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		"bravo",
 		"http://server.test:8080",
 		func(context.Context) error {

@@ -38,6 +38,13 @@ const (
 
 	TemporaryRedirectHint = "scratch belongs under tmp/_session/<callsign>-<date>/ in the repository, where a later session can find it; the system temp is shared with every process and wiped on reboot"
 
+	PerlCommand       = "perl"
+	PerlArgumentFlags = "eEIMmx"
+	PerlEditFlag      = 'i'
+	OptionTerminator  = "--"
+	LongOptionPrefix  = "--"
+	PerlEditHint      = "perl -i rewrites without checking that each pattern hit what you meant; goreplace makes the same edit all or none and prints the difference: <<<<<<< SEARCH 4 replaces exactly four occurrences, and with no FILE argument <<<<<<< FILE <path> lines cover several files in one call"
+
 	MktempCommand         = "mktemp"
 	MktempPrefixOption    = "-t"
 	MktempDirectoryOption = "-p"
@@ -70,7 +77,7 @@ var (
 
 var TemporaryDirectories = []string{"/tmp/", "/private/tmp/"}
 
-const SingleReplacementReason = "a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements in one file, use goreplace (search/replace blocks on stdin, all or none)"
+const SingleReplacementReason = "a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements, repeated occurrences (<<<<<<< SEARCH N) or several files (<<<<<<< FILE <path>), use goreplace - search/replace blocks on stdin, all or none"
 
 var (
 	PythonReplaceCall  = regexp.MustCompile(`\.replace\(`)

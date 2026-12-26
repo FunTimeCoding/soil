@@ -21,8 +21,8 @@ func Pulses(pulses []pulse.Pulse) gomponents.Node {
 	for _, p := range pulses {
 		from := "→"
 
-		if p.FromName != "" {
-			from = fmt.Sprintf("%s →", p.FromName)
+		if p.Sender != "" {
+			from = fmt.Sprintf("%s →", p.Sender)
 		}
 
 		lines = append(

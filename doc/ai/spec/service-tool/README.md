@@ -32,8 +32,9 @@ split only along consistency boundaries (`daemon.md`, Stores).
 
 goaudit holds every daemon to this layout through `missing_service`,
 `mixed_service`, `service_imports_mapper`, `run_builds_clock`,
-`run_builds_client`, `daemon_not_closed` and `missing_service_mount`, and
-checks `surface_holds_daemon` everywhere.
+`run_builds_client`, `daemon_not_closed`, `missing_service_mount` and
+`stray_package` (a top-level package outside `../package-taxonomy.md`'s
+roles), and checks `surface_holds_daemon` everywhere.
 
 ## Flags and the option
 
@@ -93,7 +94,7 @@ func Run(
 			&o.Web,
 			r,
 			d.Mount,
-		).WithMiddleware(d.Recovery(r)),
+		).WithMiddleware(m.Traffic, d.Recovery(r)),
 	).Serve(x)
 }
 ```
@@ -115,9 +116,9 @@ registers none. A guard with tokens serves `route:/api/reachable` itself
 (`error-handling/infrastructure.md`, Peers).
 
 The recovery middleware is the web package's `d.Recovery(r)` where the daemon
-has one, and `web.RecoveryMiddleware(r)` otherwise (`web.md`). A plain REST
-server also adds `.WithProtected()` for read and write timeouts. A second
-listener is a named `option.Web` on the option, such as `o.Metric`, whose
+has one, and `web.RecoveryMiddleware(r)` otherwise (`web.md`).
+`.WithProtected()` adds read and write limits (`../lifecycle.md`, Timeouts). A
+second listener is a named `option.Web` on the option, such as `o.Metric`, whose
 server mounts its own routes.
 
 ## Mount

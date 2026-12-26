@@ -16,5 +16,5 @@ func (s *Service) VirtualLabels(
 		return nil, e
 	}
 
-	return s.store.Labels(netboxConstant.VirtualMachineAddress, m.Identifier)
+	return s.store.Labels(x, netboxConstant.VirtualMachineAddress, m.Identifier)
 }

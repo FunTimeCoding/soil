@@ -3,7 +3,7 @@ package conversation_page
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/block"
 	"github.com/funtimecoding/soil/pkg/web/component/highlight"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"

@@ -3,6 +3,7 @@ package model_context_session
 import (
 	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/generative/model_context_session/rejection_authorizer"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"net/http"
 )
@@ -18,7 +19,11 @@ func Open(
 		nil,
 	).Connect(
 		x,
-		&mcp.StreamableClientTransport{Endpoint: endpoint, HTTPClient: c},
+		&mcp.StreamableClientTransport{
+			Endpoint:     endpoint,
+			HTTPClient:   c,
+			OAuthHandler: rejection_authorizer.New(),
+		},
 		nil,
 	)
 }

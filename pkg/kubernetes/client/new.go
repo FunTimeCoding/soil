@@ -1,37 +1,33 @@
 package client
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
-	"github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration"
+	"github.com/funtimecoding/soil/pkg/kubernetes/client/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/client/metrics"
+	"k8s.io/client-go/rest"
 )
 
 func New(
-	configurationPath string,
-	clusters []string,
-) *Client {
-	current, e := client_configuration.CurrentContext(configurationPath)
-	errors.Panic(e)
-	result, e := FromConfiguration(
-		client_configuration.New(configurationPath),
-		current,
-	)
-	errors.Panic(e)
+	configuration *rest.Config,
+	cluster string,
+	o ...Option,
+) (*Client, error) {
+	d, e := client.NewDynamic(configuration)
 
-	if len(clusters) == 0 {
-		names, f := client_configuration.Contexts(configurationPath)
-		errors.Panic(f)
-		clusters = client_configuration.DropExtended(names)
+	if e != nil {
+		return nil, e
 	}
 
-	for _, l := range clusters {
-		c, f := NewContext(configurationPath, l)
-
-		if f != nil {
-			continue
-		}
-
-		result.clients[l] = c
+	result := &Client{
+		cluster:       cluster,
+		configuration: configuration,
+		client:        client.New(configuration),
+		metric:        metrics.New(configuration),
+		dynamic:       d,
 	}
 
-	return result
+	for _, p := range o {
+		p(result)
+	}
+
+	return result, nil
 }

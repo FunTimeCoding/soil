@@ -12,7 +12,7 @@ func NewSlice(
 	var result []*Silence
 
 	for _, s := range v {
-		result = append(result, New(s, link))
+		result = append(result, Import(s, link))
 	}
 
 	return result

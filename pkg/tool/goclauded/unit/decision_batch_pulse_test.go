@@ -16,7 +16,7 @@ func TestSettledAnswerPulsesItsSessionOnce(t *testing.T) {
 	assert.Count(t, 0, s.Service.PulseInputs(t.Context()))
 	assert.Strings(
 		t,
-		[]string{"sprout: 1 decisions answered - decision_status has them"},
+		[]string{"decisions: 1 answered - decision_status has them"},
 		s.Pulsed("session-alfa"),
 	)
 	assert.Count(t, 0, s.Service.PulseInputs(t.Context()))

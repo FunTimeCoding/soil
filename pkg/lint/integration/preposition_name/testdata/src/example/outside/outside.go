@@ -2,6 +2,7 @@ package outside
 
 import (
 	"example/flagged"
+	"io"
 	"strings"
 	"time"
 )
@@ -33,6 +34,12 @@ func (s *Store) ItemByName(name string) *flagged.Item {
 
 func (i *Item) AtCapacity() bool {
 	return i.ForSale
+}
+
+func (i *Item) WriteTo(w io.Writer) (int64, error) {
+	n, e := io.WriteString(w, i.Name)
+
+	return int64(n), e
 }
 
 func AddToList(

@@ -28,7 +28,7 @@ func (c *Client) Thread(
 
 	var posts []*model.Post
 
-	for i, o := range post.FromList(list, true) {
+	for i, o := range post.Ordered(list, true) {
 		if i == 0 {
 			continue
 		}

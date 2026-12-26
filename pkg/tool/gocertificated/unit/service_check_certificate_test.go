@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
@@ -14,7 +13,7 @@ func TestCheckCertificateTransportChainVerifiedAndMatched(t *testing.T) {
 	v, c := service_tester.New(t).Served()
 	s := endpoint_server.New(t, c, "", "")
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -40,7 +39,7 @@ func TestCheckCertificateMailUpgradeRead(t *testing.T) {
 	v, c := service_tester.New(t).Served()
 	s := endpoint_server.New(t, c, constant.UpgradeMail, "")
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -56,7 +55,7 @@ func TestCheckCertificateDatabaseUpgradeRead(t *testing.T) {
 	v, c := service_tester.New(t).Served()
 	s := endpoint_server.New(t, c, constant.UpgradeDatabase, "")
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -76,7 +75,7 @@ func TestCheckCertificateMailOfferMissingFailure(t *testing.T) {
 		constant.FixtureRefusalOffer,
 	)
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -96,7 +95,7 @@ func TestCheckCertificateMailUpgradeRefusedFailure(t *testing.T) {
 		constant.FixtureRefusalAnswer,
 	)
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -119,7 +118,7 @@ func TestCheckCertificateDatabaseRefusalFailure(t *testing.T) {
 		constant.FixtureRefusalAnswer,
 	)
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureLocalHost,
@@ -133,7 +132,7 @@ func TestCheckCertificateForeignNameUnverified(t *testing.T) {
 	v, c := service_tester.New(t).Served()
 	s := endpoint_server.New(t, c, "", "")
 	r, e := v.CheckCertificate(
-		context.Background(),
+		t.Context(),
 		"127.0.0.1",
 		s.Port(),
 		constant.FixtureForeignDomain,
@@ -147,18 +146,30 @@ func TestCheckCertificateForeignNameUnverified(t *testing.T) {
 
 func TestCheckCertificateUnknownUpgradeRefused(t *testing.T) {
 	v, _ := service_tester.New(t).Served()
-	_, e := v.CheckCertificate(
-		context.Background(),
-		"127.0.0.1",
-		443,
-		"",
-		"imap",
-	)
+	_, e := v.CheckCertificate(t.Context(), "127.0.0.1", 443, "", "imap")
 	assert.True(t, validation.Is(e))
 }
 
 func TestCheckCertificatePortInvalidRefused(t *testing.T) {
 	v, _ := service_tester.New(t).Served()
-	_, e := v.CheckCertificate(context.Background(), "127.0.0.1", 0, "", "")
+	_, e := v.CheckCertificate(t.Context(), "127.0.0.1", 0, "", "")
 	assert.True(t, validation.Is(e))
+}
+
+func TestCheckCertificateLeafAloneUnverified(t *testing.T) {
+	v, c := service_tester.New(t).Served()
+	c.Certificate = c.Certificate[:1]
+	s := endpoint_server.New(t, c, "", "")
+	r, e := v.CheckCertificate(
+		t.Context(),
+		"127.0.0.1",
+		s.Port(),
+		constant.FixtureLocalHost,
+		"",
+	)
+	assert.NoError(t, e)
+	assert.Count(t, 1, r.Chain)
+	assert.False(t, r.InternalVerified)
+	assert.StringContains(t, "unknown authority", r.InternalFailure)
+	assert.FatalNotNil(t, r.Record)
 }

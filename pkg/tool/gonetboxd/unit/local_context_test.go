@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
@@ -10,7 +9,7 @@ import (
 )
 
 func TestDeviceLocalContextRoundTrip(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDevice("bravo")
 	c := s.GeneratedClient()
@@ -35,7 +34,7 @@ func TestDeviceLocalContextRoundTrip(t *testing.T) {
 }
 
 func TestDeviceLocalContextUnchangedByOtherUpdate(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDevice("bravo")
 	c := s.GeneratedClient()
@@ -62,7 +61,7 @@ func TestDeviceLocalContextUnchangedByOtherUpdate(t *testing.T) {
 }
 
 func TestVirtualMachineLocalContextRoundTrip(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedVirtualMachine("charlie")
 	c := s.GeneratedClient()

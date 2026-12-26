@@ -1,7 +1,7 @@
 package move_engine
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -16,7 +16,7 @@ func MovedObjects(
 	symbols []string,
 	filePath string,
 ) []types.Object {
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil {
 		return nil
@@ -29,7 +29,7 @@ func MovedObjects(
 			full = filepath.Join(directory, filePath)
 		}
 
-		file := lookup.FindSyntaxFile(set, p, full)
+		file := symbol_locator.FindSyntaxFile(set, p, full)
 
 		if file == nil {
 			return nil

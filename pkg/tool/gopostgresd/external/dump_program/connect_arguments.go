@@ -1,12 +1,12 @@
 package dump_program
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"strconv"
 )
 
 func connectArguments(
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	database string,
 ) []string {
 	return []string{

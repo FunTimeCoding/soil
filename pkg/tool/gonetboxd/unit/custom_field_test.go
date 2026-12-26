@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -11,7 +10,7 @@ import (
 )
 
 func TestVirtualMachineCustomFieldRoundTrip(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedVirtualMachine("charlie")
 	c := s.GeneratedClient()
@@ -48,7 +47,7 @@ func TestVirtualMachineCustomFieldRoundTrip(t *testing.T) {
 }
 
 func TestAnsibleInventoryGroupsByPlaybook(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedVirtualMachine("charlie")
 	s.Source.SeedVirtualMachine("delta")
@@ -87,7 +86,7 @@ func TestAnsibleInventoryGroupsByPlaybook(t *testing.T) {
 func TestCustomFieldOnMissingChoiceSetIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().CreateCustomFieldWithResponse(
-		context.Background(),
+		t.Context(),
 		client.CreateCustomFieldRequest{Name: "bravo", ChoiceSet: new("alfa")},
 	)
 	assert.NoError(t, e)

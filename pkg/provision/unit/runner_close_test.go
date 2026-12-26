@@ -19,7 +19,7 @@ import (
 func TestLifecycleClosesNeverStartedRunner(t *testing.T) {
 	var setup atomic.Bool
 	l := lifecycle.New(
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 	).WithWorker(runner_tester.SetupProbe(t.Context(), &setup))
 	start := time.Now()
 	l.Close()
@@ -36,7 +36,7 @@ func TestClosingRunnerEndsItsSetup(t *testing.T) {
 				return false
 			},
 		},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	r.Start(t.Context())

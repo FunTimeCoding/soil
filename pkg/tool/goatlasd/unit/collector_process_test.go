@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/process_collector"
@@ -17,7 +16,7 @@ func TestProcessCollectsOnlyRunningEntries(t *testing.T) {
 	collector_tester.AddProcess(f, "goflightd", false)
 	collector_tester.AddProcess(f, "goqueryd", true)
 	v, e := process_collector.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
-		context.Background(),
+		t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.NoError(t, e)
@@ -33,7 +32,7 @@ func TestProcessCollectsOnConfiguredMachine(t *testing.T) {
 		f,
 		peer_tester.NewGuard(t, f),
 		constant.FixtureVirtualMachineNode,
-	).Collect(context.Background(), host_index_tester.NewIndex())
+	).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.String(t, "echo", v[0].HostName)
 	assert.String(t, "virtualization.virtualmachine", v[0].HostKind)
@@ -44,7 +43,7 @@ func TestProcessRefusesUnknownMachine(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
 	_, e := process_collector.New(f, peer_tester.NewGuard(t, f), "nowhere").Collect(
-		context.Background(),
+		t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.Error(t, e)
@@ -54,7 +53,7 @@ func TestProcessCarriesNoScope(t *testing.T) {
 	f := collector_tester.New(t).ProcessClient()
 	collector_tester.AddProcess(f, "gosublimed", true)
 	v, e := process_collector.New(f, peer_tester.NewGuard(t, f), "delta").Collect(
-		context.Background(),
+		t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.NoError(t, e)

@@ -4,7 +4,6 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/note"
-	"time"
 )
 
 func (s *Service) CreateMergeRequestNote(
@@ -31,7 +30,5 @@ func (s *Service) CreateMergeRequestNote(
 		return nil, e
 	}
 
-	s.writers.Remember(result.Identifier, callsign, time.Now())
-
-	return result, nil
+	return result, s.recordSessionNote(x, instance, result.Identifier, callsign)
 }

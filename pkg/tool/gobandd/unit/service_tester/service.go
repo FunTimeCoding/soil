@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 )
 
@@ -23,7 +23,7 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	p := pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*instance_client.Client[face.BandClient], error) {
+		func(i *band_instance.Instance) (*instance_client.Client[face.BandClient], error) {
 			c := o.instances[i.Name]
 
 			return instance_client.New[face.BandClient](

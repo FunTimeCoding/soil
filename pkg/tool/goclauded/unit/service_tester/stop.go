@@ -1,5 +1,5 @@
 package service_tester
 
 func (t *Tester) Stop() {
-	t.stop.Close()
+	t.stopOnce.Do(func() { close(t.stop) })
 }

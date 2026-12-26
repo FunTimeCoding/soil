@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/vfs/layer"
 )
 
@@ -20,7 +20,7 @@ func (s *Service) attempt(
 	operation func(
 		*view.View,
 		string,
-		*sink.Sink,
+		*change_sink.Sink,
 	) (*output.Results, error),
 ) (*output.Results, error) {
 	v := s.workspace.Refresh()
@@ -32,11 +32,11 @@ func (s *Service) attempt(
 
 	l := layer.New(s.workspace.Trees(), candidates...)
 	roots := []string{directory}
-	var captures []*sink.Sink
+	var captures []*change_sink.Sink
 	var reached []*concern.Concern
 
 	for _, other := range s.reaching(v, directory, packagePaths) {
-		capture := sink.New(other, l)
+		capture := change_sink.New(other, l)
 		r, e := operation(v, other, capture)
 
 		if e != nil {
@@ -63,7 +63,7 @@ func (s *Service) attempt(
 		captures = append(captures, capture)
 	}
 
-	out := sink.New(directory, l)
+	out := change_sink.New(directory, l)
 	r, e := operation(v, directory, out)
 
 	if e != nil || HasUnfixed(r) {
@@ -82,7 +82,7 @@ func (s *Service) attempt(
 		x,
 		directory,
 		l,
-		append([]*sink.Sink{out}, captures...),
+		append([]*change_sink.Sink{out}, captures...),
 		r,
 	)
 

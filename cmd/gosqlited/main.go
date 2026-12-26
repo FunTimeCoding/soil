@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited"
 	gosqlitedConstant "github.com/funtimecoding/soil/pkg/tool/gosqlited/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/sqlite_instance"
 )
 
 func main() {
@@ -24,7 +24,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Read(a)
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[sqlite_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 			o.BackupDirectory = a.GetString(

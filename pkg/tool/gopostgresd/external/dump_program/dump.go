@@ -3,13 +3,13 @@ package dump_program
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"slices"
 )
 
 func (p *Program) Dump(
 	x context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	path string,
 ) error {
 	_, e := p.run(

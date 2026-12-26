@@ -10,6 +10,10 @@ import (
 )
 
 func (c *Client) Pods(x context.Context, f *filter.Filter) ([]*pod.Pod, error) {
+	if f != nil && !f.ContainsCluster(c.cluster) {
+		return nil, nil
+	}
+
 	namespaces := []string{v1.NamespaceAll}
 
 	if f != nil && len(f.Namespaces) > 0 {
@@ -18,16 +22,14 @@ func (c *Client) Pods(x context.Context, f *filter.Filter) ([]*pod.Pod, error) {
 
 	var result []*pod.Pod
 
-	for _, l := range c.selectClients(f) {
-		for _, n := range namespaces {
-			v, e := list.Pod(l.client, x, n, constant.NodeAll)
+	for _, n := range namespaces {
+		v, e := list.Pod(c.client, x, n, constant.NodeAll)
 
-			if e != nil {
-				return nil, e
-			}
-
-			result = append(result, pod.NewSlice(v, l.cluster)...)
+		if e != nil {
+			return nil, e
 		}
+
+		result = append(result, pod.NewSlice(v, c.cluster)...)
 	}
 
 	return result, nil

@@ -2,7 +2,7 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/conversation"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/conversation"
 )
 
 func searchConversation(

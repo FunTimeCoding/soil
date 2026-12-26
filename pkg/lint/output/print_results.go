@@ -30,7 +30,7 @@ func PrintResults(
 	for _, c := range sorted {
 		line := FormatConcern(c)
 
-		if !c.Fixed && !c.Planned {
+		if c.Blocked() {
 			hasBlocked = true
 			console.Line(line)
 

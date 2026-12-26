@@ -12,7 +12,7 @@ func TestPrepositionNameFlagsTable(t *testing.T) {
 		testutil.PrepareTestPackage(t, "testdata/src/example"),
 		preposition_name.Check,
 	)
-	testutil.AssertBlocked(t, results, 58)
+	testutil.AssertBlocked(t, results, 65)
 
 	for _, text := range []string{
 		`OwnedBy carries "by"`,
@@ -32,6 +32,12 @@ func TestPrepositionNameFlagsTable(t *testing.T) {
 		`releaseFromList carries "from"`,
 		`OpenedAt carries "at"`,
 		`ShippedAt carries "at"`,
+		`AddToList carries "to"`,
+		`HeightToWidth carries "to"`,
+		`FromName carries "from"`,
+		`NewFromName carries "from"`,
+		`PanicOnError carries "on"`,
+		`FatalOnZero carries "on"`,
 	} {
 		testutil.AssertBlockedContains(t, results, text)
 	}
@@ -45,18 +51,22 @@ func TestPrepositionNameLeavesBoundaries(t *testing.T) {
 	)
 
 	for _, name := range []string{
-		"AddToList ",
-		"HeightToWidth ",
-		"FromName ",
-		"NewFromName ",
-		"PanicOnError ",
 		"OrdersPerDay ",
-		"FatalOnZero ",
 		"TestItemByNameForEmptyStore ",
 		"ClientByName ",
 	} {
 		testutil.AssertNotBlockedContains(t, results, name)
 	}
+}
+
+func TestPrepositionNameSparesOnlyForeignInterfaces(t *testing.T) {
+	results := testutil.AnalyzeFaces(
+		t,
+		testutil.PrepareTestPackage(t, "testdata/src/example"),
+		preposition_name.Check,
+	)
+	testutil.AssertNotBlockedContains(t, results, "WriteTo ")
+	testutil.AssertLineBlocked(t, results, "outside.go", 25)
 }
 
 func TestPrepositionNameFlagsStatesAndMoments(t *testing.T) {
@@ -169,6 +179,7 @@ func TestPrepositionNameSparesWithOnlyInOptionShapes(t *testing.T) {
 		"WithLabelText ",
 		"WithAisle ",
 		"WithCrate ",
+		"WithDepth ",
 	} {
 		testutil.AssertNotBlockedContains(t, results, name)
 	}

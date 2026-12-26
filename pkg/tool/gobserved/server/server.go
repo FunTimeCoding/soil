@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"net/http"
 )
 
@@ -19,7 +19,7 @@ type Server struct {
 	log           *log.Service
 	overview      *overview.Service
 	history       *reader.Reader
-	inventory     *instance.Inventory
+	inventory     *observability_instance.Inventory
 	reporter      face.Reporter
 	interfaceTree http.Handler
 }

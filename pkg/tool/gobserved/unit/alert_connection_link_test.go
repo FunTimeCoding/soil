@@ -4,13 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"go.yaml.in/yaml/v4"
 	"testing"
 )
 
 func TestInstanceConnectionReadsEndpointAndLink(t *testing.T) {
-	var i instance.Instance
+	var i observability_instance.Instance
 	errors.Panic(yaml.Unmarshal([]byte(constant.FixtureInventoryEntry), &i))
 	assert.String(t, "alertmanager-operated.observability", i.Alertmanager.Host)
 	assert.Integer(t, 9093, i.Alertmanager.Port)
@@ -22,7 +22,7 @@ func TestInstanceConnectionReadsEndpointAndLink(t *testing.T) {
 }
 
 func TestInstancePrometheusReadsOwnAndFavourites(t *testing.T) {
-	var i instance.Instance
+	var i observability_instance.Instance
 	errors.Panic(yaml.Unmarshal([]byte(constant.FixtureInventoryEntry), &i))
 	assert.String(t, "prometheus-operated.observability", i.Prometheus.Host)
 	assert.Strings(t, []string{"tango"}, i.Prometheus.Own)

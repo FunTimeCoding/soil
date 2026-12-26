@@ -23,7 +23,7 @@ func (s *Service) EnrichedSessions(
 	for _, i := range sessions {
 		result = append(
 			result,
-			enriched_session.FromStore(i, i.LastSeen.After(cutoff)),
+			enriched_session.New(i, i.LastSeen.After(cutoff)),
 		)
 	}
 

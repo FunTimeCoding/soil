@@ -43,7 +43,7 @@ database, then hands `store.New(d)` to its services
 
 ```go
 d := relational.Open(l, o.PostgresLocator, o.LitePath)
-migrate.AutoMigrate(d)
+migrate.AutoMigrate(d.WithContext(x))
 ```
 
 The openers log which backend they opened, so call sites don't.
@@ -96,7 +96,7 @@ the query and passes in the record to fill. From
 var result system.System
 
 if e := relational.FetchOne(
-	s.database.Where(map[string]any{"name": name}),
+	s.database.WithContext(x).Where(map[string]any{"name": name}),
 	&result,
 	constant.SystemKind,
 	name,
@@ -150,16 +150,16 @@ own code.
 An upsert with `clause.OnConflict` lists every payload column in `DoUpdates`;
 a column missing there is written on the first insert and never updated after.
 From `pkg/web/authorization/known_user/store/record.go`, where the subject is
-the conflict and the name and time seen are the payload:
+the conflict and the name and last visit are the payload:
 
 ```go
-return s.mapper.Clauses(
+return s.mapper.WithContext(x).Clauses(
 	clause.OnConflict{
 		Columns: []clause.Column{{Name: constant.KnownUserSubjectColumn}},
 		DoUpdates: clause.AssignmentColumns(
 			[]string{
 				constant.KnownUserNameColumn,
-				constant.KnownUserSeenColumn,
+				constant.KnownUserLastVisitColumn,
 			},
 		),
 	},

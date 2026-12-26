@@ -11,7 +11,7 @@ func New(
 ) *Message {
 	var messageType string
 	result := &Message{
-		Time:   time.FromUnixNanoString(e[0]),
+		Time:   time.MustParseUnixNano(e[0]),
 		Stream: labels[constant.LokiStreamLabel],
 		Labels: labels,
 	}

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/unit/service_tester"
@@ -33,7 +32,7 @@ func TestUpwardReconcileOnlyPromotes(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithNetbox())
 	o.ReconcileFloor()
 	v := o.Service()
-	p, e := v.Reconcile(context.Background(), "alfa", false, false)
+	p, e := v.Reconcile(t.Context(), "alfa", false, false)
 	assert.NoError(t, e)
 	assert.Count(t, 1, p.Changes)
 	assert.String(t, "alfa", p.Changes[0].Name)
@@ -48,7 +47,7 @@ func TestFullReconcileAlsoDemotesAndWrites(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithNetbox())
 	o.ReconcileFloor()
 	v := o.Service()
-	p, e := v.Reconcile(context.Background(), "alfa", true, true)
+	p, e := v.Reconcile(t.Context(), "alfa", true, true)
 	assert.NoError(t, e)
 	assert.Count(t, 2, p.Changes)
 	assert.String(t, "alfa", p.Changes[0].Name)
@@ -64,6 +63,6 @@ func TestFullReconcileAlsoDemotesAndWrites(t *testing.T) {
 func TestReconcileWithoutSwitchIsNotConfigured(t *testing.T) {
 	o := service_tester.New(t)
 	o.ReconcileFloor()
-	_, e := o.Service().Reconcile(context.Background(), "alfa", true, false)
+	_, e := o.Service().Reconcile(t.Context(), "alfa", true, false)
 	assert.True(t, not_configured.Is(e))
 }

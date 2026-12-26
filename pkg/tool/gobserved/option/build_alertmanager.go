@@ -4,11 +4,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/prometheus/alertmanager"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
-func BuildAlertmanager() func(*instance.Instance) (face.AlertmanagerClient, error) {
-	return func(i *instance.Instance) (face.AlertmanagerClient, error) {
+func BuildAlertmanager() func(*observability_instance.Instance) (face.AlertmanagerClient, error) {
+	return func(i *observability_instance.Instance) (face.AlertmanagerClient, error) {
 		c := i.Alertmanager
 
 		if c == nil {

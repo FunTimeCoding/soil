@@ -1,7 +1,6 @@
 package bidi_server
 
 import (
-	"context"
 	"github.com/coder/websocket/wsjson"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
 )
@@ -20,7 +19,7 @@ func (s *Server) Emit(
 	}
 
 	if e := wsjson.Write(
-		context.Background(),
+		s.t.Context(),
 		connection,
 		message.NewEvent(method, parameters),
 	); e != nil {

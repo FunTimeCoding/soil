@@ -3,11 +3,11 @@ package catalog
 import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/sqlite_instance"
 )
 
 func New(
-	p *pool.Pool[instance.Instance, *instance.Instance, face.Connection],
+	p *pool.Pool[sqlite_instance.Instance, *sqlite_instance.Instance, face.Connection],
 ) *Service {
 	return &Service{pool: p}
 }

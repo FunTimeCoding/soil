@@ -19,6 +19,7 @@ func (s *Service) SetVirtualLabel(
 	}
 
 	return s.store.SetLabel(
+		x,
 		netboxConstant.VirtualMachineAddress,
 		m.Identifier,
 		key,

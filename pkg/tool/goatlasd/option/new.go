@@ -2,6 +2,7 @@ package option
 
 import (
 	kubernetesClient "github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/cluster_set"
 	kubernetesConstant "github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	kubernetes "github.com/funtimecoding/soil/pkg/kubernetes/face"
 	netboxClient "github.com/funtimecoding/soil/pkg/tool/gonetboxd/client"
@@ -22,7 +23,7 @@ func New() *Atlas {
 				return c
 			}
 
-			return kubernetesClient.NewEnvironment()
+			return cluster_set.NewEnvironment()
 		},
 	}
 }

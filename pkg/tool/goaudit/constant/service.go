@@ -21,6 +21,8 @@ const (
 	UnmeasuredPeersText         = "run.go serves a registry but never hands the daemon's workers to its Peers - see error-handling/infrastructure.md, Peers"
 	DroppedRecorderKey          = "dropped_recorder"
 	DroppedRecorderText         = "the daemon's New takes a recorder but builds no %s.New with it - see service-tool/daemon.md, Surfaces"
+	StrayPackageKey             = "stray_package"
+	StrayPackageText            = "top-level package %s fits none of the roles - see package-taxonomy.md, Roles"
 	ServerDirectory             = "server"
 	GeneratedDirectory          = "generated"
 	StrictConstructor           = "NewStrictHandler"
@@ -56,5 +58,30 @@ var (
 		"ticker",
 		"web",
 	}
-	Surfaces = []string{"server", "model_context", "web"}
+	Surfaces     = []string{"server", "model_context", "web"}
+	PackageRoles = []string{
+		"client",
+		"constant",
+		"convert",
+		"daemon",
+		"domain",
+		"example",
+		"external",
+		"face",
+		"generated",
+		"integration",
+		"metric",
+		"migrate",
+		"model",
+		"model_context",
+		"option",
+		"server",
+		"service",
+		"store",
+		"types",
+		"unit",
+		"web",
+		"webhook",
+		"worker",
+	}
 )

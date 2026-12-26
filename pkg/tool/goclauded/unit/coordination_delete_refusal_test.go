@@ -24,3 +24,16 @@ func TestDeletingSessionWithTranscriptNeedsConfirmation(t *testing.T) {
 	)
 	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
+
+func TestDeletingUnknownSessionIsNotFound(t *testing.T) {
+	s := base.New(t)
+	r, e := s.RESTClient().DeleteSessionWithResponse(
+		t.Context(),
+		"ghost",
+		&client.DeleteSessionParams{},
+	)
+	assert.NoError(t, e)
+	assert.Integer(t, http.StatusNotFound, r.StatusCode())
+	assert.String(t, "session not found: ghost", r.JSON404.Error)
+	assert.Count(t, 0, s.Reporter.Events())
+}

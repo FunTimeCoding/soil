@@ -5,12 +5,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func (d *Daemon) addInstance(
 	o *option.Observe,
-	i *instance.Instance,
+	i *observability_instance.Instance,
 	l *logger.Logger,
 	r face.Reporter,
 ) {

@@ -24,7 +24,7 @@ func (t *Transport) refuse(
 	text := fmt.Sprintf("proxmox %s %s: %s", q.Method, q.URL.Path, reason)
 
 	switch {
-	case r.StatusCode == http.StatusBadRequest && fromCaller(q.Context()):
+	case r.StatusCode == http.StatusBadRequest && callerMarked(q.Context()):
 		return validation.New("%s%s", text, parameters(r.Body))
 	case r.StatusCode == http.StatusForbidden:
 		return fmt.Errorf(

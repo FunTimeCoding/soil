@@ -2,7 +2,7 @@ package move_engine
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
 	"path"
@@ -33,7 +33,7 @@ func Prepare(
 		return message
 	}
 
-	moveDirectory, e := lookup.TargetDirectory(
+	moveDirectory, e := symbol_locator.TargetDirectory(
 		plan.Source,
 		plan.Target,
 		plan.TargetPackagePath,

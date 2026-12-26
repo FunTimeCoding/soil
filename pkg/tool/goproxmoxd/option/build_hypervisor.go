@@ -4,11 +4,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/proxmox"
 	"github.com/funtimecoding/soil/pkg/proxmox/face"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"time"
 )
 
-func BuildHypervisor(i *instance.Instance) (face.ProxmoxClient, error) {
+func BuildHypervisor(i *proxmox_instance.Instance) (face.ProxmoxClient, error) {
 	var o []proxmox.Option
 
 	if i.User != "" && i.Password != "" {

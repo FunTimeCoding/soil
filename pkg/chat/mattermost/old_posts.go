@@ -29,7 +29,7 @@ func (c *Client) oldPosts(
 			break
 		}
 
-		for _, v := range post.NewSlice(post.FromList(page, false)) {
+		for _, v := range post.NewSlice(post.Ordered(page, false)) {
 			if position >= keep || v.Create.Before(cutoff) {
 				result = append(result, v)
 

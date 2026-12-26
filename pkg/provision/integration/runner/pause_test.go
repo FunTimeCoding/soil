@@ -1,7 +1,6 @@
 package runner
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
@@ -80,7 +79,7 @@ func TestPauseNeedsReason(t *testing.T) {
 func TestRunnerWithoutPauseStoreRefusesPause(t *testing.T) {
 	r := runner.New(
 		runner_option.Option{},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer r.Close()

@@ -6,14 +6,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/types/resolve_reference"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"go/token"
 )
 
 func decorateQualifiers(
 	r *output.Results,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	set *token.FileSet,
 	qualifiers []resolve_reference.Reference,
 	oldName string,
@@ -31,7 +31,7 @@ func decorateQualifiers(
 				true,
 			),
 		)
-		file := lookup.FindSyntaxFile(set, f.Package, position.Filename)
+		file := symbol_locator.FindSyntaxFile(set, f.Package, position.Filename)
 
 		if file == nil {
 			continue

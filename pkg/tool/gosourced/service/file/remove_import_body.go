@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/parser"
 	"go/token"
 	"path/filepath"
@@ -17,7 +17,7 @@ func removeImportBody(
 	directory string,
 	filePath string,
 	importPath string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	fullPath := filePath
@@ -33,7 +33,7 @@ func removeImportBody(
 		return nil, e
 	}
 
-	if !decoration.RemoveImport(file, importPath) {
+	if !syntax_decoration.RemoveImport(file, importPath) {
 		r.AddConcern(
 			concern.NewFile(
 				constant.ConcernValidation,
@@ -46,7 +46,7 @@ func removeImportBody(
 		return r, nil
 	}
 
-	e = decoration.WriteFile(file, fullPath, out)
+	e = syntax_decoration.WriteFile(file, fullPath, out)
 
 	if e != nil {
 		return nil, e

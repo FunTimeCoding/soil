@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 )
 
 func New(
@@ -23,6 +23,6 @@ func New(
 		memory:    m,
 		guard:     g,
 		reporter:  r,
-		turns:     turn.New(constant.TurnBound),
+		turns:     turn_scheduler.New(constant.TurnBound),
 	}
 }

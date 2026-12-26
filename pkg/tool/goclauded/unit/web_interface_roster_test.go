@@ -168,3 +168,35 @@ func TestDetailPageTurnsCruiseOff(t *testing.T) {
 	assert.NoError(t, e)
 	assert.Duration(t, 0, *setting.Grace)
 }
+
+func TestToggleRefusalOnFormIsNotReported(t *testing.T) {
+	s := base.New(t)
+	s.Store.EnsureSession("session-1")
+	s.Submit(
+		session_page.ActionPath("session-1", constant.ToggleAction),
+		url.Values{
+			constant.ToggleField: {"python3"},
+			constant.ToggleState: {constant.ToggleChecked},
+		},
+		false,
+	)
+	assert.Count(t, 0, s.Reporter.Events())
+}
+
+func TestToggleStoreFailureInPlaceIsReported(t *testing.T) {
+	s := base.New(t)
+	s.Store.EnsureSession("session-1")
+	assert.NoError(
+		t,
+		s.Store.Store.Database(t.Context()).Exec("DROP TABLE event").Error,
+	)
+	s.Submit(
+		session_page.ActionPath("session-1", constant.ToggleAction),
+		url.Values{
+			constant.ToggleField: {"curl"},
+			constant.ToggleState: {constant.ToggleChecked},
+		},
+		true,
+	)
+	assert.Count(t, 1, s.Reporter.Events())
+}

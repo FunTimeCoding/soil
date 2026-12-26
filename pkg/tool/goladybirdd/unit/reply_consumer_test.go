@@ -24,7 +24,7 @@ func TestReplyConsumerCloseCancelsReplyInFlight(t *testing.T) {
 
 			return x.Err()
 		},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	w.Start(t.Context())

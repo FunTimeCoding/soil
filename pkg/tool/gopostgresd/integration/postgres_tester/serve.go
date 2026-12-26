@@ -13,19 +13,19 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 )
 
 func (o *Tester) Serve(
 	container string,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	directory string,
 ) (*client.ClientWithResponses, *memory.Memory) {
 	o.t.Helper()
 	p := option.New()
-	p.Inventory = inventory.New[instance.Instance](*i)
+	p.Inventory = inventory.New[postgres_instance.Instance](*i)
 	p.BackupDirectory = directory
 	p.Dump = dump_program.New(
 		"podman",

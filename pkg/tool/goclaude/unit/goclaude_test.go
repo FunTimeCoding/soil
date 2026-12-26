@@ -48,7 +48,7 @@ func TestWrappedCommandsBlocked(t *testing.T) {
 	)
 	assert.String(
 		t,
-		"a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements in one file, use goreplace (search/replace blocks on stdin, all or none)",
+		"a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements, repeated occurrences (<<<<<<< SEARCH N) or several files (<<<<<<< FILE <path>), use goreplace - search/replace blocks on stdin, all or none",
 		guard.BlockReason(
 			"linux",
 			"timeout 5 python3 - <<'EOF'\np='notes.md'\ns=open(p).read()\ns=s.replace('old text','new text')\nopen(p,'w').write(s)\nEOF",
@@ -87,7 +87,7 @@ func TestPipInstallBlocked(t *testing.T) {
 func TestSinglePythonReplacementBlocked(t *testing.T) {
 	assert.String(
 		t,
-		"a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements in one file, use goreplace (search/replace blocks on stdin, all or none)",
+		"a single python search-and-replace in one file is an Edit call - use the Edit tool; for several replacements, repeated occurrences (<<<<<<< SEARCH N) or several files (<<<<<<< FILE <path>), use goreplace - search/replace blocks on stdin, all or none",
 		guard.BlockReason(
 			"linux",
 			"python3 - <<'EOF'\np='notes.md'\ns=open(p).read()\ns=s.replace('old text','new text')\nopen(p,'w').write(s)\nEOF",

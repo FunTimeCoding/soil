@@ -24,6 +24,7 @@ type Client struct {
 	ToolCalls      map[string][]client.ToolCallEntry
 	WindowBlocks   []client.WindowBlock
 	ToolContext    []client.ToolContextResult
+	Searches       map[string]*client.SearchResponse
 	UsageMissing   bool
 	Failure        error
 	failures       map[string]error

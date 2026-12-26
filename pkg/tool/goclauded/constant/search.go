@@ -27,7 +27,7 @@ const (
 
 const (
 	Session = "session"
-	Around  = "around"
+	Block   = "block"
 	Count   = "count"
 )
 

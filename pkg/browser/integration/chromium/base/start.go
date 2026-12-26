@@ -11,7 +11,7 @@ import (
 func (s *Stack) Start(x context.Context) {
 	s.T.Helper()
 	s.process = run.New().Open(
-		context.Background(),
+		context.WithoutCancel(x),
 		braveConstant.BravePath,
 		"--headless=new",
 		fmt.Sprintf("--remote-debugging-port=%d", s.Port),

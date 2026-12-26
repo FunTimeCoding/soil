@@ -4,13 +4,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/inventory"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 	"testing"
 )
 
 func TestInventoryRefusesUnscopedPublicHost(t *testing.T) {
-	e := inventory.New[instance.Instance](
-		instance.Instance{Name: "bravo", Host: "https://gitlab.com"},
+	e := inventory.New[gitlab_instance.Instance](
+		gitlab_instance.Instance{Name: "bravo", Host: "https://gitlab.com"},
 	).Validate()
 	assert.True(t, validation.Is(e))
 	assert.String(
@@ -23,8 +23,8 @@ func TestInventoryRefusesUnscopedPublicHost(t *testing.T) {
 func TestInventoryAllowsScopedPublicHost(t *testing.T) {
 	assert.NoError(
 		t,
-		inventory.New[instance.Instance](
-			instance.Instance{
+		inventory.New[gitlab_instance.Instance](
+			gitlab_instance.Instance{
 				Name:     "bravo",
 				Host:     "gitlab.com",
 				Projects: []int64{42},
@@ -36,8 +36,8 @@ func TestInventoryAllowsScopedPublicHost(t *testing.T) {
 func TestInventoryAllowsUnscopedSelfHostedInstance(t *testing.T) {
 	assert.NoError(
 		t,
-		inventory.New[instance.Instance](
-			instance.Instance{Name: "alfa", Host: "gitlab.example"},
+		inventory.New[gitlab_instance.Instance](
+			gitlab_instance.Instance{Name: "alfa", Host: "gitlab.example"},
 		).Validate(),
 	)
 }

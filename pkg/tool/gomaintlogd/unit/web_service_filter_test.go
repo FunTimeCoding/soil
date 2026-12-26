@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
@@ -11,7 +10,7 @@ import (
 
 func TestEntriesFilterOverRest(t *testing.T) {
 	c := base.New(t).GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	system1 := "worker1"
 	system2 := "worker2"
 	service1 := "nginx"
@@ -73,7 +72,7 @@ func TestEntriesFilterOverRest(t *testing.T) {
 func TestEntriesRefuseLimitOfZeroOverRest(t *testing.T) {
 	c := base.New(t).GeneratedClient()
 	r, e := c.GetEntriesWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetEntriesParams{Limit: new(0)},
 	)
 	assert.NoError(t, e)

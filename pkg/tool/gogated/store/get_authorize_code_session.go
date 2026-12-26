@@ -24,15 +24,7 @@ func (s *Store) GetAuthorizeCodeSession(
 		return nil, e
 	}
 
-	r, e := fromRequester(
-		row.RequestIdentifier,
-		row.ClientIdentifier,
-		row.Scopes,
-		row.GrantedScopes,
-		row.GrantedAudiences,
-		row.Session,
-		row.Form,
-		row.RequestTime,
+	r, e := row.Requester(
 		i,
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(x, identifier)

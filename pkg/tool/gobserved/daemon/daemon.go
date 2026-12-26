@@ -14,7 +14,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/web"
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/store"
@@ -22,11 +22,11 @@ import (
 )
 
 type Daemon struct {
-	inventory    *instance.Inventory
+	inventory    *observability_instance.Inventory
 	selection    *selection.Selection
-	prometheus   *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.PrometheusClient]]
-	alertmanager *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.AlertmanagerClient]]
-	loki         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.LokiClient]]
+	prometheus   *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[face.PrometheusClient]]
+	alertmanager *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[face.AlertmanagerClient]]
+	loki         *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[face.LokiClient]]
 	metric       *metric.Service
 	log          *log.Service
 	alert        *alert.Service

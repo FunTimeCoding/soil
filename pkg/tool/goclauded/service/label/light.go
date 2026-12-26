@@ -2,9 +2,8 @@ package label
 
 import (
 	"context"
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"slices"
 )
 
@@ -15,7 +14,7 @@ func (s *Service) Light(
 	lit bool,
 ) (string, error) {
 	if !slices.Contains(constant.AllowToggles, toggle) {
-		return "", refusal.New(fmt.Sprintf("no toggle %q", toggle))
+		return "", validation.New("no toggle %q", toggle)
 	}
 
 	var old []string

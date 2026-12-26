@@ -22,7 +22,8 @@ func scriptWords(call *syntax.CallExpr) []*syntax.Word {
 	for i, w := range call.Args[1 : len(call.Args)-1] {
 		flag := w.Lit()
 
-		if strings.HasPrefix(flag, "-") && !strings.HasPrefix(flag, "--") &&
+		if strings.HasPrefix(flag, "-") &&
+			!strings.HasPrefix(flag, constant.LongOptionPrefix) &&
 			strings.Contains(flag, "c") {
 			return call.Args[i+2 : i+3]
 		}

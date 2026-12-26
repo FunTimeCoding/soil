@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/label_change"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/label_change"
 	"slices"
 )
 

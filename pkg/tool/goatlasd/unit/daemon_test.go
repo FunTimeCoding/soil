@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -24,7 +23,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	d := daemon.New(
 		t.Context(),
 		o,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 		mock_recorder.New(),
 		prometheus.NewRegistry(),

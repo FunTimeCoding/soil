@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/reported"
@@ -16,15 +15,15 @@ func TestClientReadsDaemon(t *testing.T) {
 	m := mock_client.New()
 	m.SeedDevice("alfa")
 	c := client_tester.New(t, m)
-	v, e := c.GetDevice(context.Background(), "alfa")
+	v, e := c.GetDevice(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.String(t, "alfa", v.Name)
-	assert.NoError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {
 	_, e := client_tester.New(t, mock_client.New()).GetDevice(
-		context.Background(),
+		t.Context(),
 		"alfa",
 	)
 	assert.True(t, not_found.Is(e))
@@ -33,7 +32,7 @@ func TestClientAnswersUnknownDeviceAsNotFound(t *testing.T) {
 func TestClientAnswersRejectedCreateAsValidation(t *testing.T) {
 	m := mock_client.New()
 	m.Fail(m.CreateSite, validation.New("slug: exists"))
-	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
+	_, e := client_tester.New(t, m).CreateSite(t.Context(), "alfa")
 	assert.True(t, validation.Is(e))
 	assert.StringContains(t, "slug: exists", e.Error())
 }
@@ -41,7 +40,7 @@ func TestClientAnswersRejectedCreateAsValidation(t *testing.T) {
 func TestClientAnswersRefusedTokenAsReported(t *testing.T) {
 	m := mock_client.New()
 	m.Fail(m.CreateSite, unexpected.Format("netbox status 403: no permission"))
-	_, e := client_tester.New(t, m).CreateSite(context.Background(), "alfa")
+	_, e := client_tester.New(t, m).CreateSite(t.Context(), "alfa")
 	assert.True(t, reported.Is(e))
 	assert.StringContains(t, "netbox status 403: no permission", e.Error())
 }

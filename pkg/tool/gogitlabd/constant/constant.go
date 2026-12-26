@@ -17,7 +17,7 @@ const (
 	WatchInterval     = time.Minute
 	SweepInterval     = time.Hour
 	RosterWindow      = 24 * time.Hour
-	WriterWindow      = time.Hour
+	SessionNoteWindow = time.Hour
 	PendingRetryLimit = 15 * time.Minute
 	RosterPeer        = "goclauded"
 	CommitPrefix      = 8

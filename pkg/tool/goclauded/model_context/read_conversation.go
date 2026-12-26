@@ -19,7 +19,7 @@ func (s *Server) readConversation(
 		return s.answer(x, e)
 	}
 
-	blocks, e := s.search.ReadConversation(x, a.Session, a.Around, int(a.Count))
+	blocks, e := s.search.ReadConversation(x, a.Session, a.Block, int(a.Count))
 
 	if e != nil {
 		return s.answer(x, e)
@@ -28,7 +28,7 @@ func (s *Server) readConversation(
 	if len(blocks) == 0 {
 		return response.Fail(
 			"no block %s in conversation %s",
-			a.Around,
+			a.Block,
 			a.Session,
 		)
 	}
@@ -44,7 +44,7 @@ func (s *Server) readConversation(
 			b.Identifier,
 		)
 
-		if b.Identifier == a.Around {
+		if b.Identifier == a.Block {
 			header = join.Space(header, "<- hit")
 		}
 

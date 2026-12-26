@@ -12,13 +12,13 @@ import (
 
 func Comment(
 	n *note.Note,
-	writer string,
+	callsign string,
 	at time.Time,
 ) *request_event.Event {
 	author := n.Author
 
-	if writer != "" {
-		author = writer
+	if callsign != "" {
+		author = callsign
 	}
 
 	if n.Create != nil {
@@ -32,6 +32,6 @@ func Comment(
 			join.Empty(author, ": ", digest.Excerpt(n.Body)),
 			at,
 		),
-		writer,
+		callsign,
 	)
 }

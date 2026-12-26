@@ -48,7 +48,12 @@ func (s *Service) PollWatches(x context.Context) []error {
 		)
 	}
 
-	s.writers.Prune(now.Add(-constant.WriterWindow))
+	if f := s.store.PruneSessionNotes(
+		x,
+		now.Add(-constant.SessionNoteWindow),
+	); f != nil {
+		result = append(result, f)
+	}
 
 	return result
 }

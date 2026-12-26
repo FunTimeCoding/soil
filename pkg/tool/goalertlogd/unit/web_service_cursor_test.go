@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
@@ -14,7 +13,7 @@ func TestAlertsAfterPagesFiveByDefault(t *testing.T) {
 	s.SeedAlerts()
 	s.SeedUnreachable(10)
 	r, e := s.GeneratedClient().GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{After: new(0)},
 	)
 	assert.NoError(t, e)
@@ -28,7 +27,7 @@ func TestAlertsAfterCapsLimit(t *testing.T) {
 	s.SeedAlerts()
 	s.SeedUnreachable(30)
 	r, e := s.GeneratedClient().GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{After: new(0), Limit: new(100)},
 	)
 	assert.NoError(t, e)
@@ -39,7 +38,7 @@ func TestAlertsByIdentifierReturnsOnesThatExist(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
 	r, e := s.GeneratedClient().GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{Identifier: new([]int{2, 99})},
 	)
 	assert.NoError(t, e)
@@ -51,7 +50,7 @@ func TestAlertsByIdentifierReturnsOnesThatExist(t *testing.T) {
 func TestStatusNamesLatestIdentifier(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
-	r, e := s.GeneratedClient().GetStatusWithResponse(context.Background())
+	r, e := s.GeneratedClient().GetStatusWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 2, r.JSON200.LatestIdentifier)
 }

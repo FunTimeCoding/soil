@@ -32,7 +32,7 @@ func checkRenamedMethod(
 
 	modules := workspaceModules(all)
 
-	for _, i := range face.FromSnapshot(snapshot, all).Satisfied(f) {
+	for _, i := range face.New(all, face.WithWorkspace(snapshot)).Satisfied(f) {
 		if _, declares := i.Methods[f.Name()]; declares &&
 			inWorkspace(modules, i.Package) {
 			concern_line.Add(

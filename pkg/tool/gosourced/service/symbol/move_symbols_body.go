@@ -5,13 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/source/types/resolve_reference"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/move_engine"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -27,7 +27,7 @@ func (s *Service) moveSymbolsBody(
 	targetPackagePath string,
 	targetFile string,
 	create bool,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -69,7 +69,7 @@ func (s *Service) moveSymbolsBody(
 		return nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil {
 		return commit.FailValidation(
@@ -85,7 +85,7 @@ func (s *Service) moveSymbolsBody(
 			full = filepath.Join(directory, filePath)
 		}
 
-		file := lookup.FindSyntaxFile(set, p, full)
+		file := symbol_locator.FindSyntaxFile(set, p, full)
 
 		if file == nil {
 			return commit.FailValidation(
@@ -137,7 +137,7 @@ func (s *Service) moveSymbolsBody(
 	}
 
 	move_engine.FlipReferenced(entries, references)
-	target := lookup.FindPackage(all, targetPackagePath)
+	target := symbol_locator.FindPackage(all, targetPackagePath)
 
 	if target == nil && !create {
 		return commit.FailValidation(

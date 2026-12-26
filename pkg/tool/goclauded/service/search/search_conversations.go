@@ -3,7 +3,7 @@ package search
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/conversation"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/conversation"
 )
 
 func (s *Service) SearchConversations(

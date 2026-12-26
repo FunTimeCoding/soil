@@ -12,6 +12,15 @@ const (
 	UpstreamHelp   = "Calls to upstream hosts by response code, or failure kind when no response arrived"
 	IdentityLabel  = "identity"
 
+	TrafficRequestMetric = "served_request_duration_seconds"
+	TrafficRequestHelp   = "Requests served by route pattern and response code, streams left out"
+	TrafficOpenedMetric  = "served_streams_opened_total"
+	TrafficOpenedHelp    = "Event streams and WebSockets opened by route pattern"
+	TrafficOpenMetric    = "served_streams_open"
+	TrafficOpenHelp      = "Event streams and WebSockets open now by route pattern"
+	RouteLabel           = "route"
+	UnmatchedRoute       = "unmatched"
+
 	PeerReachableMetric = "peer_reachable"
 	PeerReachableHelp   = "Whether a guarded peer answers: 0 while it is in an outage"
 	PeerCallsMetric     = "peer_calls_total"

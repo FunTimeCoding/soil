@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
@@ -18,7 +17,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 	c := s.GeneratedClient()
 
 	for range 2 {
-		r, e := c.GetListsWithResponse(context.Background(), nil)
+		r, e := c.GetListsWithResponse(t.Context(), nil)
 		assert.NoError(t, e)
 		assert.NotNil(t, r.JSON503)
 	}
@@ -29,7 +28,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 func TestRefusedTokenIsAnsweredAsForbiddenWithoutCapture(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = forbidden.Format("linkace: %s", "Unauthenticated.")
-	r, e := s.GeneratedClient().GetTagsWithResponse(context.Background(), nil)
+	r, e := s.GeneratedClient().GetTagsWithResponse(t.Context(), nil)
 	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON403)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -42,7 +41,7 @@ func TestRejectedLinkIsAnsweredAsBadRequestWithoutCapture(t *testing.T) {
 		"The url field is required.",
 	)
 	r, e := s.GeneratedClient().AddLinkWithResponse(
-		context.Background(),
+		t.Context(),
 		client.AddLinkJSONRequestBody{Link: "not a url"},
 	)
 	assert.NoError(t, e)
@@ -54,7 +53,7 @@ func TestTakenTagNameIsAnsweredAsConflictWithoutCapture(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = conflict.Format("linkace: %s", "The tag already exists.")
 	r, e := s.GeneratedClient().CreateTagWithResponse(
-		context.Background(),
+		t.Context(),
 		client.CreateTagJSONRequestBody{Name: "deploy"},
 	)
 	assert.NoError(t, e)

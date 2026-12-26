@@ -24,7 +24,7 @@ func TestSealObserverReportsUnsealedStore(t *testing.T) {
 	y := prometheus.NewRegistry()
 	owned := seal_observer.New(
 		service_tester.New(t).Service().Status,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer owned.Close()
@@ -48,7 +48,7 @@ func TestSealObserverReportsSealedStore(t *testing.T) {
 	o.Source.Seal()
 	owned := seal_observer.New(
 		o.Service().Status,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer owned.Close()
@@ -67,7 +67,7 @@ func TestSealObserverReportsUnreachableStore(t *testing.T) {
 	o.Source.FailHealth(errors.New("connection refused"))
 	owned := seal_observer.New(
 		o.Service().Status,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer owned.Close()
@@ -113,7 +113,7 @@ func TestSealObserverCloseCancelsTickInFlight(t *testing.T) {
 
 			return nil, x.Err()
 		},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	w.Start(t.Context())

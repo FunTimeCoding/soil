@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
 	"github.com/funtimecoding/soil/pkg/notation"
@@ -13,7 +12,7 @@ import (
 )
 
 func TestUpdateDeviceRoleRenames(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	s.Source.SeedDeviceRole("alfa")
 	c := s.GeneratedClient()
@@ -34,7 +33,7 @@ func TestUpdateDeviceRoleWithoutNameKeepsRole(t *testing.T) {
 	s := base.New(t)
 	s.Source.SeedDeviceRole("alfa")
 	updated, e := s.GeneratedClient().UpdateDeviceRoleWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateDeviceRoleRequest{},
 	)
@@ -46,7 +45,7 @@ func TestUpdateDeviceRoleWithoutNameKeepsRole(t *testing.T) {
 func TestUpdateMissingDeviceRoleNotFound(t *testing.T) {
 	s := base.New(t)
 	updated, e := s.GeneratedClient().UpdateDeviceRoleWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateDeviceRoleRequest{Name: new("bravo")},
 	)

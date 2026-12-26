@@ -5,8 +5,8 @@ import (
 	"github.com/dave/dst/decorator"
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/parser"
 	"go/token"
 	"path/filepath"
@@ -17,7 +17,7 @@ func addImportBody(
 	filePath string,
 	importPath string,
 	alias string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	fullPath := filePath
@@ -33,8 +33,8 @@ func addImportBody(
 		return nil, e
 	}
 
-	decoration.AddImport(file, importPath, alias)
-	e = decoration.WriteFile(file, fullPath, out)
+	syntax_decoration.AddImport(file, importPath, alias)
+	e = syntax_decoration.WriteFile(file, fullPath, out)
 
 	if e != nil {
 		return nil, e

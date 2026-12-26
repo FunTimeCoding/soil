@@ -29,11 +29,8 @@ func TestValidateName(t *testing.T) {
 	kubernetes.ValidateName(stringsConstant.LowerAlfa)
 }
 
-func TestFromConfiguration(t *testing.T) {
-	c, e := client.FromConfiguration(
-		&rest.Config{Host: "https://127.0.0.1:1"},
-		"test",
-	)
+func TestNewBuildsEveryPart(t *testing.T) {
+	c, e := client.New(&rest.Config{Host: "https://127.0.0.1:1"}, "test")
 	assert.NoError(t, e)
 	assert.NoError(t, c.Validate())
 	assert.String(t, "test", c.Cluster())

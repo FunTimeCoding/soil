@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	systemConstant "github.com/funtimecoding/soil/pkg/system/constant"
@@ -20,10 +19,7 @@ func TestOutpostCollectsDeployedService(t *testing.T) {
 		systemConstant.ServiceOriginVendor,
 		"https://apt.example.test",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd.service", v[0].Name)
@@ -40,10 +36,7 @@ func TestOutpostRefusesBaseSystem(t *testing.T) {
 		systemConstant.ServiceOriginSystem,
 		"mirror+file:/etc/apt/mirrors/debian.list",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }
@@ -57,10 +50,7 @@ func TestOutpostRefusesSynthesizedUnit(t *testing.T) {
 		systemConstant.ServiceOriginLocal,
 		"",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 0, v)
 }
@@ -74,10 +64,7 @@ func TestOutpostResolvesByHardwareAddress(t *testing.T) {
 		systemConstant.ServiceOriginLocal,
 		"/run/systemd/generator/percona-postgresql.service",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "echo", v[0].HostName)
@@ -92,10 +79,7 @@ func TestOutpostRefusesUnknownHost(t *testing.T) {
 		systemConstant.ServiceOriginVendor,
 		"x",
 	)
-	_, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	_, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.Error(t, e)
 }
 
@@ -110,10 +94,7 @@ func TestOutpostCarriesPackageAndVersion(t *testing.T) {
 		"goagentd",
 		"0.11.154",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "goagentd", v[0].Package)
@@ -129,10 +110,7 @@ func TestOutpostWithoutPackageCarriesNone(t *testing.T) {
 		systemConstant.ServiceOriginVendor,
 		"https://apt.example.test",
 	)
-	v, e := c.Outpost(f).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	v, e := c.Outpost(f).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.NoError(t, e)
 	assert.Count(t, 1, v)
 	assert.String(t, "", v[0].Package)
@@ -153,7 +131,7 @@ func TestOutpostCollectsPastFailedTarget(t *testing.T) {
 		"0.11.154",
 	)
 	v, e := c.Outpost(dead, alive).Collect(
-		context.Background(),
+		t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.NoError(t, e)
@@ -165,9 +143,6 @@ func TestOutpostFailsWhenEveryTargetFails(t *testing.T) {
 	c := collector_tester.New(t)
 	dead := c.OutpostClient(constant.FixtureVirtualMachineNode, nil)
 	dead.Failure = unexpected.Format("dial %s: refused", "alfa")
-	_, e := c.Outpost(dead).Collect(
-		context.Background(),
-		host_index_tester.NewIndex(),
-	)
+	_, e := c.Outpost(dead).Collect(t.Context(), host_index_tester.NewIndex())
 	assert.Error(t, e)
 }

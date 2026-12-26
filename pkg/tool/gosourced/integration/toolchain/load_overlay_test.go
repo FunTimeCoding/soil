@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"path/filepath"
 	"testing"
 )
@@ -18,7 +18,7 @@ func TestPackagesLoadsOverlay(t *testing.T) {
 		"alfa/alfa.go",
 		"package alfa\n\nfunc Alfa() {}\n",
 	)
-	all, _, f := load.Packages(
+	all, _, f := package_loader.Packages(
 		root,
 		nil,
 		map[string][]byte{

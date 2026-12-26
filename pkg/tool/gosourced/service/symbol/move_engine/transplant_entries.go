@@ -2,7 +2,7 @@ package move_engine
 
 import (
 	"github.com/dave/dst"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
 	"go/token"
@@ -11,7 +11,7 @@ import (
 )
 
 func transplantEntries(
-	d *decoration.Set,
+	d *syntax_decoration.Set,
 	source *packages.Package,
 	entries []*relocation.Entry,
 ) []dst.Decl {

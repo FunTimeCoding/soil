@@ -1,7 +1,6 @@
 package integration
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/identity"
 	"github.com/funtimecoding/soil/pkg/instrument"
@@ -16,7 +15,7 @@ import (
 func TestEntrypointPanicIsReported(t *testing.T) {
 	if os.Getenv(constant.FixtureChildEnvironment) != "" {
 		i := instrument.New(
-			context.Background(),
+			t.Context(),
 			identity.New(
 				stringsConstant.LowerAlfa,
 				stringsConstant.LowerAlfa,

@@ -5,10 +5,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
-func BuildPrometheus(i *instance.Instance) (face.PrometheusClient, error) {
+func BuildPrometheus(i *observability_instance.Instance) (face.PrometheusClient, error) {
 	c := i.Prometheus
 
 	if c == nil {

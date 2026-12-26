@@ -22,7 +22,7 @@ func TestSuspendedFailureIsCountedNotOutage(t *testing.T) {
 		"papa",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithSuspension(d)
 	defer g.Close()
@@ -42,7 +42,7 @@ func TestAwakeFailureStaysOutage(t *testing.T) {
 		"quebec",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithSuspension(switchable_suspension.New())
 	defer g.Close()

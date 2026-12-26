@@ -54,6 +54,11 @@ func New(
 		web:          web.New(s, r),
 	}
 	m.Registry().MustRegister(result.observer)
+
+	if o.Atlas != nil {
+		result.addAtlas(o, l, r, m)
+	}
+
 	result.server = server.New(result.service, r, t)
 
 	return result

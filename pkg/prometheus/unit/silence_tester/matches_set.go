@@ -13,13 +13,13 @@ func MatchesSet(
 	labels models.LabelSet,
 ) bool {
 	now := time.Now()
-	s := silence.NewFromMatchers(
+	s := silence.New(
 		new(now.Add(-1*time.Hour)),
 		new(now.Add(1*time.Hour)),
 		matchers,
 	)
 
 	return len(
-		matcher.Matches(s, []*alert.Alert{alert.NewFromLabels(labels)}, now),
+		matcher.Matches(s, []*alert.Alert{alert.New(labels)}, now),
 	) > 0
 }

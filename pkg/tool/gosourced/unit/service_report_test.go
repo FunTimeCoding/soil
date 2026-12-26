@@ -2,15 +2,15 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/report"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/revision"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/diff_report"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_revision"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/report_tester"
 	"testing"
 )
 
 func TestReportSeparatesBodyAndSignatureChanges(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -18,7 +18,7 @@ func TestReportSeparatesBodyAndSignatureChanges(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -39,8 +39,8 @@ func TestReportSeparatesBodyAndSignatureChanges(t *testing.T) {
 }
 
 func TestReportIgnoresLayout(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -48,7 +48,7 @@ func TestReportIgnoresLayout(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -65,8 +65,8 @@ func TestReportIgnoresLayout(t *testing.T) {
 }
 
 func TestReportFollowsPackageMovedWhole(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa/alfa.go": []byte(
@@ -77,7 +77,7 @@ func TestReportFollowsPackageMovedWhole(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"bravo/bravo.go": []byte(
@@ -101,8 +101,8 @@ func TestReportFollowsPackageMovedWhole(t *testing.T) {
 }
 
 func TestReportFindsRenameByShape(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -110,7 +110,7 @@ func TestReportFindsRenameByShape(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -123,8 +123,8 @@ func TestReportFindsRenameByShape(t *testing.T) {
 }
 
 func TestReportMarksMoveThatChanged(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa/limit.go": []byte(
@@ -132,7 +132,7 @@ func TestReportMarksMoveThatChanged(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"bravo/limit.go": []byte(
@@ -149,8 +149,8 @@ func TestReportMarksMoveThatChanged(t *testing.T) {
 }
 
 func TestReportListsAddedAndRemoved(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -158,7 +158,7 @@ func TestReportListsAddedAndRemoved(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -175,8 +175,8 @@ func TestReportListsAddedAndRemoved(t *testing.T) {
 }
 
 func TestReportPairsAmbiguousNameByItsPackage(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa/tank.go": []byte(
@@ -193,7 +193,7 @@ func TestReportPairsAmbiguousNameByItsPackage(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"bravo/tank.go": []byte(
@@ -224,8 +224,8 @@ func TestReportPairsAmbiguousNameByItsPackage(t *testing.T) {
 }
 
 func TestReportPairsAmbiguousTypeByItsMethods(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa/tank.go": []byte(
@@ -236,7 +236,7 @@ func TestReportPairsAmbiguousTypeByItsMethods(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"bravo/tank.go": []byte(

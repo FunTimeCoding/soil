@@ -3,7 +3,7 @@ package view
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/source/index"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -28,10 +28,10 @@ func wholeLoad(
 		}
 	}
 
-	return load.Reached(
+	return package_loader.Reached(
 		directory,
 		snapshot.Graph().Tags,
-		load.ReachedPaths(snapshot.Graph(), reachable),
+		package_loader.ReachedPaths(snapshot.Graph(), reachable),
 		patterns...,
 	)
 }

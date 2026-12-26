@@ -5,6 +5,7 @@ import "github.com/funtimecoding/soil/pkg/kubernetes/client/client_configuration
 func NewContext(
 	configurationPath string,
 	cluster string,
+	o ...Option,
 ) (*Client, error) {
 	c, e := client_configuration.NewContext(configurationPath, cluster)
 
@@ -12,11 +13,5 @@ func NewContext(
 		return nil, e
 	}
 
-	result, f := FromConfiguration(c, cluster)
-
-	if f != nil {
-		return nil, f
-	}
-
-	return result, nil
+	return New(c, cluster, o...)
 }

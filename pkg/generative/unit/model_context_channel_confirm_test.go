@@ -12,6 +12,7 @@ func TestChannelConfirmRejectsWrongNonce(t *testing.T) {
 	assert.True(
 		t,
 		channel_tester.Confirm(
+			t.Context(),
 			s,
 			"not-the-nonce",
 			stringsConstant.UpperAlfa,
@@ -22,7 +23,10 @@ func TestChannelConfirmRejectsWrongNonce(t *testing.T) {
 
 func TestChannelConfirmRequiresCallsign(t *testing.T) {
 	s := channel_tester.NewChannelServer(t)
-	assert.True(t, channel_tester.Confirm(s, s.Nonce(), "").IsError)
+	assert.True(
+		t,
+		channel_tester.Confirm(t.Context(), s, s.Nonce(), "").IsError,
+	)
 	assert.False(t, s.Opened())
 }
 
@@ -32,6 +36,7 @@ func TestChannelConfirmRejectsCallsignMismatch(t *testing.T) {
 	assert.True(
 		t,
 		channel_tester.Confirm(
+			t.Context(),
 			s,
 			s.Nonce(),
 			stringsConstant.UpperBravo,
@@ -45,7 +50,12 @@ func TestChannelConfirmOpensWhenCallsignMatchesResolved(t *testing.T) {
 	s.Resolve(stringsConstant.UpperAlfa)
 	assert.False(
 		t,
-		channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa).IsError,
+		channel_tester.Confirm(
+			t.Context(),
+			s,
+			s.Nonce(),
+			stringsConstant.UpperAlfa,
+		).IsError,
 	)
 	assert.True(t, s.Opened())
 }
@@ -54,12 +64,18 @@ func TestChannelConfirmAdoptsCallsignWhenUnresolved(t *testing.T) {
 	s := channel_tester.NewChannelServer(t)
 	assert.False(
 		t,
-		channel_tester.Confirm(s, s.Nonce(), stringsConstant.UpperAlfa).IsError,
+		channel_tester.Confirm(
+			t.Context(),
+			s,
+			s.Nonce(),
+			stringsConstant.UpperAlfa,
+		).IsError,
 	)
 	assert.True(t, s.Opened())
 	assert.True(
 		t,
 		channel_tester.Confirm(
+			t.Context(),
 			s,
 			s.Nonce(),
 			stringsConstant.UpperBravo,

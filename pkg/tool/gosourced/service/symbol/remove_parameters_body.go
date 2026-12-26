@@ -3,10 +3,10 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/removal"
 	"go/ast"
 )
@@ -15,7 +15,7 @@ func (s *Service) removeParametersBody(
 	v *view.View,
 	directory string,
 	removals []*removal.Parameter,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	var paths []string
@@ -58,7 +58,7 @@ func (s *Service) removeParametersBody(
 		return r, nil
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = applyRemovals(set, decorations, targets, calls, locals, r)
 
 	if e != nil {
@@ -66,7 +66,7 @@ func (s *Service) removeParametersBody(
 	}
 
 	reportLeftovers(all, set, targets, calls, locals, removed, r)
-	e = decoration.Restore(decorations, resolve.NewNames(all), nil, out)
+	e = syntax_decoration.Restore(decorations, resolve.NewNames(all), nil, out)
 
 	if e != nil {
 		return nil, e

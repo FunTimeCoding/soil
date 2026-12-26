@@ -10,13 +10,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/server"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 )
 
 type Daemon struct {
-	inventory    *instance.Inventory
-	pool         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[bandFace.BandClient]]
+	inventory    *band_instance.Inventory
+	pool         *pool.Pool[band_instance.Instance, *band_instance.Instance, *instance_client.Client[bandFace.BandClient]]
 	selection    *selection.Selection
 	netbox       face.Client
 	netboxGuard  *peer.Guard

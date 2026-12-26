@@ -70,6 +70,15 @@ func (s *Server) register() {
 	)
 	s.server.AddTool(
 		mcp.NewTool(
+			constant.ListCertificateEndpoints,
+			mcp.WithDescription(
+				"List every name and port that presents a certificate, as the gateways' listeners declare them, each with the cert-manager certificate it should present; a wildcard listener is listed under one name routed through it",
+			),
+		),
+		mcp.NewTypedToolHandler(s.ListCertificateEndpoints),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
 			constant.ListDependencies,
 			mcp.WithDescription(
 				"List each daemon's peers: the target it dials, the device or virtual machine that target resolves to, and whether that host rests - asleep or not active in NetBox - so the peer's absence is expected. With a host, what loses a peer while that machine is down",

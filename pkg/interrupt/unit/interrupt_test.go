@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/interrupt"
 	"os"
@@ -73,7 +72,7 @@ func TestStoppedBeforeGraceEndsNeverExits(t *testing.T) {
 
 func TestUnsignalledContextStaysLiveUntilStopped(t *testing.T) {
 	x, stop := interrupt.Watch(
-		context.Background(),
+		t.Context(),
 		make(chan os.Signal),
 		time.Hour,
 		func(int) { t.Fatal("exited without a signal") },

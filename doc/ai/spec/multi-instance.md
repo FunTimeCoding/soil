@@ -13,14 +13,19 @@ plumbing is `pkg/inventory/`; gobserved is one to copy, and
 
 ## The instance type
 
-The daemon's `<path>/types/instance/` package holds the instance struct, as
-`go:pkg/tool/gobserved/types/instance.Instance` does. Credentials live in
-the instance rather than in environment variables, so each instance
-authenticates on its own. `InstanceName()` and `InstanceHost()` on the pointer
-receiver make it an inventory entry, `InstanceHost()` returning what
-`list_instances` shows. An optional `Validate() error` runs per instance at
-load. The package also declares the alias the rest of the daemon writes as
-`*instance.Inventory`:
+The daemon's `<path>/types/<upstream>_instance/` package holds the instance
+struct, named for what it is an instance of - the upstream's own library name
+where soil has one: `go:pkg/tool/gopostgresd/types/postgres_instance.Instance`,
+`go:pkg/tool/gobserved/types/observability_instance.Instance` for a stack of
+four parts, `go:pkg/provision/types/downstream_instance.Instance`. A bare
+`instance.Instance` says nothing at the use site, and two daemons' instances
+could not meet in one file without aliases. Credentials live in the instance
+rather than in environment variables, so each instance authenticates on its
+own. `InstanceName()` and `InstanceHost()` on the pointer receiver make it an
+inventory entry, `InstanceHost()` returning what `list_instances` shows. An
+optional `Validate() error` runs per instance at load. The package also
+declares the alias the rest of the daemon writes as
+`*postgres_instance.Inventory`:
 
 ```go
 type Inventory = inventory.Inventory[Instance, *Instance]

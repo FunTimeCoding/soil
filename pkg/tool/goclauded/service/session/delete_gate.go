@@ -2,8 +2,9 @@ package session
 
 import (
 	"context"
-	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
+	"github.com/funtimecoding/soil/pkg/errors/not_found"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 )
 
@@ -19,29 +20,25 @@ func (s *Service) deleteGate(
 	}
 
 	if !found {
-		return nil, refusal.New(
-			fmt.Sprintf("session not found: %s", identifier),
-		)
+		return nil, not_found.New(constant.SessionKind, identifier)
 	}
 
-	empty, f := s.EmptyRefusal(x, r)
+	reason, f := s.RetentionReason(x, r)
 
 	if f != nil {
 		return nil, f
 	}
 
-	if empty == nil {
+	if reason == "" {
 		return r, nil
 	}
 
 	if confirm == "" {
-		return nil, refusal.New(
-			fmt.Sprintf("%s, confirmation required", empty.Error()),
-		)
+		return nil, conflict.Format("%s, confirmation required", reason)
 	}
 
 	if confirm != s.DeleteHash(x, identifier) {
-		return nil, refusal.New("confirmation does not match this session")
+		return nil, conflict.Format("confirmation does not match this session")
 	}
 
 	return r, nil

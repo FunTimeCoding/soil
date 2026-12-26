@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
 	"k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -12,7 +11,7 @@ func TestRolloutRestart(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddDeployment("default", "nginx", 1, 1)
 	e := s.Service().RolloutRestart(
-		context.Background(),
+		t.Context(),
 		"test",
 		"deployment",
 		"nginx",
@@ -20,7 +19,7 @@ func TestRolloutRestart(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	deployment, f := s.Clientset.AppsV1().Deployments("default").Get(
-		context.Background(),
+		t.Context(),
 		"nginx",
 		v1.GetOptions{},
 	)
@@ -33,7 +32,7 @@ func TestRolloutRestart(t *testing.T) {
 func TestRolloutRestartUnsupportedType(t *testing.T) {
 	s := service_tester.New(t)
 	e := s.Service().RolloutRestart(
-		context.Background(),
+		t.Context(),
 		"test",
 		"service",
 		"nginx",

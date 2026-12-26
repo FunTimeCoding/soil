@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
 	"testing"
@@ -24,7 +23,7 @@ func TestCertificates(t *testing.T) {
 		time.Now().Add(28*24*time.Hour),
 		true,
 	)
-	result, e := s.Service().Certificates(context.Background(), "test")
+	result, e := s.Service().Certificates(t.Context(), "test")
 	assert.NoError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "sentry-tls", result[0].Name)
@@ -54,7 +53,7 @@ func TestCertificatesSortedByExpiry(t *testing.T) {
 		time.Now().Add(30*24*time.Hour),
 		true,
 	)
-	result, e := s.Service().Certificates(context.Background(), "test")
+	result, e := s.Service().Certificates(t.Context(), "test")
 	assert.NoError(t, e)
 	assert.String(t, "expiring-soon", result[0].Name)
 	assert.String(t, "medium", result[1].Name)

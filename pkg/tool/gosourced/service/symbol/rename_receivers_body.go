@@ -6,13 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/receiver_plan"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/receiver_rename"
 )
 
@@ -21,16 +21,21 @@ func renameReceiversBody(
 	directory string,
 	packagePath string,
 	renames []*receiver_rename.Rename,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
-	all, set, e := load.Packages(directory, v.Tags(directory), nil, packagePath)
+	all, set, e := package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		packagePath,
+	)
 
 	if e != nil {
 		return nil, e
 	}
 
-	declaring := lookup.FindPackage(all, packagePath)
+	declaring := symbol_locator.FindPackage(all, packagePath)
 
 	if declaring == nil {
 		r.AddConcern(
@@ -55,7 +60,7 @@ func renameReceiversBody(
 		return r, nil
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 
 	for _, p := range planned {
 		if f := renameReceiver(decorations, all, set, p, r); f != nil {
@@ -63,7 +68,7 @@ func renameReceiversBody(
 		}
 	}
 
-	e = decoration.Restore(decorations, resolve.NewNames(all), nil, out)
+	e = syntax_decoration.Restore(decorations, resolve.NewNames(all), nil, out)
 
 	if e != nil {
 		return nil, e

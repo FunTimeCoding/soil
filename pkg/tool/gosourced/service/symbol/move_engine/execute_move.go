@@ -6,11 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/ast"
 	"path/filepath"
 	"sort"
@@ -19,7 +19,7 @@ import (
 func executeMove(
 	r *output.Results,
 	plan *relocation.Plan,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	for _, entry := range plan.Entries {
 		if !entry.Flipped {
@@ -38,7 +38,7 @@ func executeMove(
 		)
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 
 	for _, entry := range plan.Entries {
 		if _, e := decorations.DecorateFile(
@@ -51,7 +51,7 @@ func executeMove(
 	}
 
 	for ident, name := range plan.Renames {
-		owner, file := lookup.FindOwningFile(plan.All, ident.Pos())
+		owner, file := symbol_locator.FindOwningFile(plan.All, ident.Pos())
 
 		if file == nil {
 			continue
@@ -245,7 +245,7 @@ func executeMove(
 
 	for _, filename := range restoredNames {
 		file := decorations.Files[filename]
-		e := decoration.RestoreFile(
+		e := syntax_decoration.RestoreFile(
 			plan.Resolver,
 			decorations.PackagePaths[file],
 			decorations.Aliases[file],

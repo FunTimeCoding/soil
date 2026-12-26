@@ -3,13 +3,13 @@ package mock_dump
 import (
 	"context"
 	relationalConstant "github.com/funtimecoding/soil/pkg/relational/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"os"
 )
 
 func (p *Program) Dump(
 	_ context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	path string,
 ) error {
 	p.Dumped = append(p.Dumped, i.Name)

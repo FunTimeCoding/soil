@@ -39,6 +39,7 @@ func (s *Service) Devices(
 	}
 
 	grouped, e := s.store.GroupedLabels(
+		x,
 		netboxConstant.DeviceAddress,
 		identifiers,
 	)

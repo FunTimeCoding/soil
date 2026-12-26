@@ -34,7 +34,7 @@ func (r *run) runFix(o *option.Fix) error {
 
 	loaded, fileSet := r.remembered(o.Root, patterns)
 	snapshot := r.indexSnapshot(o)
-	faces := face.FromSnapshot(snapshot, loaded)
+	faces := face.New(loaded, face.WithWorkspace(snapshot))
 	violations := FindViolations(loaded, reported, faces)
 
 	if len(o.Scopes) > 0 {

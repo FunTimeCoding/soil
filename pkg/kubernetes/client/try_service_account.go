@@ -9,5 +9,5 @@ func TryServiceAccount(cluster string) (*Client, error) {
 		return nil, e
 	}
 
-	return FromConfiguration(configuration, cluster)
+	return New(configuration, cluster)
 }

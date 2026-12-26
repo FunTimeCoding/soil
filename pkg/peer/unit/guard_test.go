@@ -21,7 +21,7 @@ func TestGuardPassesCallsThroughWhilePeerAnswers(t *testing.T) {
 		"charlie",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -45,7 +45,7 @@ func TestOutageFailsFastWithoutReachingPeer(t *testing.T) {
 		"delta",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -69,7 +69,7 @@ func TestRefusalIsReportedOnceAndPeerStaysUp(t *testing.T) {
 		"india",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -88,7 +88,7 @@ func TestAttemptLeavesEveryRefusalToCaller(t *testing.T) {
 		"juliett",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -117,7 +117,7 @@ func TestGuardProbesUntilPeerReturns(t *testing.T) {
 		"foxtrot",
 		"http://server.test:8080",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	g.Start(t.Context())
@@ -152,7 +152,7 @@ func TestCallerThatStopsLeavesPeerUp(t *testing.T) {
 		"golf",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -169,7 +169,7 @@ func TestCallerThatStopsHearsCallerLeftUnreported(t *testing.T) {
 		"hotel",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()

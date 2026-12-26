@@ -23,7 +23,7 @@ func TestPeerCollectorReadsAndClaimsSourcedPeer(t *testing.T) {
 		"charlie",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		e,
 	)
 	defer g.Close()

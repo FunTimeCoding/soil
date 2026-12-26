@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"net"
+	"net/http"
 	"sync"
 	"testing"
 	"time"
@@ -29,4 +30,6 @@ type Server struct {
 	mounted        face.Mountable
 	closed         sync.Once
 	shutdown       time.Duration
+	writeTimeout   time.Duration
+	middleware     []func(http.Handler) http.Handler
 }

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/network/constant"
@@ -13,7 +12,7 @@ import (
 func TestResolveAddressAtServer(t *testing.T) {
 	s := name_server.New(t)
 	r, e := probe.New(constant.ProbeTimeout).Resolve(
-		context.Background(),
+		t.Context(),
 		constant.FixtureDomainName,
 		"a",
 		s.Address(),
@@ -28,7 +27,7 @@ func TestResolveAddressAtServer(t *testing.T) {
 func TestResolveTextAtServer(t *testing.T) {
 	s := name_server.New(t)
 	r, e := probe.New(constant.ProbeTimeout).Resolve(
-		context.Background(),
+		t.Context(),
 		constant.FixtureDomainName,
 		constant.KindText,
 		s.Address(),
@@ -40,7 +39,7 @@ func TestResolveTextAtServer(t *testing.T) {
 func TestResolveUnknownNameFailure(t *testing.T) {
 	s := name_server.New(t)
 	r, e := probe.New(constant.ProbeTimeout).Resolve(
-		context.Background(),
+		t.Context(),
 		"nonexistent.example.",
 		constant.KindAddress,
 		s.Address(),
@@ -52,7 +51,7 @@ func TestResolveUnknownNameFailure(t *testing.T) {
 
 func TestResolveUnknownKindRefused(t *testing.T) {
 	_, e := probe.New(constant.ProbeTimeout).Resolve(
-		context.Background(),
+		t.Context(),
 		constant.FixtureDomainName,
 		"bogus",
 		"",
@@ -62,7 +61,7 @@ func TestResolveUnknownKindRefused(t *testing.T) {
 
 func TestResolveDefaultServerSystem(t *testing.T) {
 	r, e := probe.New(constant.ProbeTimeout).Resolve(
-		context.Background(),
+		t.Context(),
 		"localhost",
 		constant.KindAddress,
 		"",

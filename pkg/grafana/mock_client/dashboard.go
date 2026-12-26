@@ -24,7 +24,7 @@ func (c *Client) Dashboard(
 		return nil, not_found.New(constant.DashboardKind, identifier)
 	}
 
-	return dashboard.FromFull(
+	return dashboard.Import(
 		&models.DashboardFullWithMeta{
 			Dashboard: model,
 			Meta: &models.DashboardMeta{

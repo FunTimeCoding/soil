@@ -8,12 +8,13 @@ import (
 )
 
 func Confirm(
+	x context.Context,
 	s *channel.Server,
 	nonce string,
 	callsign string,
 ) *mcp.CallToolResult {
 	result, e := s.ConfirmChannel(
-		context.Background(),
+		x,
 		mcp.CallToolRequest{},
 		argument.ConfirmChannel{Nonce: nonce, Callsign: callsign},
 	)

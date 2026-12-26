@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
@@ -29,6 +30,7 @@ func TestDeleteRefusesWithoutConfirmation(t *testing.T) {
 		"session has a transcript, confirmation required",
 		e.Error(),
 	)
+	assert.True(t, conflict.Is(e))
 	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 
@@ -42,6 +44,7 @@ func TestDeleteRejectsStaleConfirmation(t *testing.T) {
 	_, e := s.Session.DeleteSession(t.Context(), "doomed", stale)
 	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
+	assert.True(t, conflict.Is(e))
 	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 
@@ -58,6 +61,7 @@ func TestDeleteRejectsForeignConfirmation(t *testing.T) {
 	)
 	assert.Error(t, e)
 	assert.String(t, "confirmation does not match this session", e.Error())
+	assert.True(t, conflict.Is(e))
 	assert.NotNil(t, s.Store.GetSession("doomed"))
 }
 

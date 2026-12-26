@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomaintlogd/unit/base"
@@ -11,7 +10,7 @@ import (
 
 func TestWebService(t *testing.T) {
 	c := base.New(t).GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	system := "worker1"
 	service := "nginx"
 	description := "nginx was unresponsive"

@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd"
 	gopostgresdConstant "github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 )
 
 func main() {
@@ -26,7 +26,7 @@ func main() {
 			o := option.New()
 			o.Metric.Address = a.MetricAddress()
 			o.Read(a)
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[postgres_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 			o.BackupDirectory = a.GetString(

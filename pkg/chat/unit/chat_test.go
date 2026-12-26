@@ -47,7 +47,7 @@ func TestDecode(t *testing.T) {
 	assert.Any(t, &model.Post{Id: "alfa"}, post.Decode(e))
 }
 
-func TestFromList(t *testing.T) {
+func TestOrdered(t *testing.T) {
 	bravo := &model.Post{Id: "bravo", CreateAt: 3000}
 	alfa := &model.Post{Id: "alfa", CreateAt: 2000}
 	parent := &model.Post{Id: "parent", CreateAt: 1000}
@@ -59,8 +59,8 @@ func TestFromList(t *testing.T) {
 			"parent": parent,
 		},
 	}
-	assert.Any(t, []*model.Post{bravo, alfa}, post.FromList(l, false))
-	assert.Any(t, []*model.Post{alfa, bravo}, post.FromList(l, true))
+	assert.Any(t, []*model.Post{bravo, alfa}, post.Ordered(l, false))
+	assert.Any(t, []*model.Post{alfa, bravo}, post.Ordered(l, true))
 }
 
 func TestPost(t *testing.T) {

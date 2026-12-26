@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goladybirdd/unit/cleaner_tester"
@@ -13,7 +12,7 @@ func TestCleanerCleansClosedSiteInBackgroundTab(t *testing.T) {
 	o := cleaner_tester.New(t)
 	o.Closed("alfa", "https://a.example/page")
 	o.Due()
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Strings(t, []string{"https://a.example/"}, o.Client.Cleared())
 	assert.Integer(t, 0, o.Client.Intercepts())
 	tabs, e := o.Client.Tree(t.Context())
@@ -24,7 +23,7 @@ func TestCleanerCleansClosedSiteInBackgroundTab(t *testing.T) {
 func TestCleanerWaitsForDelay(t *testing.T) {
 	o := cleaner_tester.New(t)
 	o.Closed("alfa", "https://a.example/page")
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Count(t, 0, o.Client.Cleared())
 }
 
@@ -39,7 +38,7 @@ func TestCleanerSparesKeptAndOpenSites(t *testing.T) {
 		"https://b.example/other",
 	)
 	o.Due()
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Strings(t, []string{"https://a.example/"}, o.Client.Cleared())
 }
 
@@ -48,7 +47,7 @@ func TestCleanerCalledOffWhenSiteReopened(t *testing.T) {
 	o.Closed("alfa", "https://a.example/")
 	o.Opened("charlie", "https://a.example/again")
 	o.Due()
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Count(t, 0, o.Client.Cleared())
 }
 
@@ -58,9 +57,9 @@ func TestCleanerCleansTabClosedWithoutEvent(t *testing.T) {
 		tab_tracker_tester.Load("alfa", "https://a.example/page"),
 	)
 	o.Opened("bravo", "https://b.example/")
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	o.Due()
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Strings(t, []string{"https://a.example/"}, o.Client.Cleared())
 }
 
@@ -70,7 +69,7 @@ func TestCleanerVisitsProfileCookiePaths(t *testing.T) {
 	o.Whitelist.CookiePath("old.example", "/deep")
 	o.Closed("alfa", "https://a.example/")
 	o.Due()
-	assert.Count(t, 0, o.Service().Sweep(context.Background()))
+	assert.Count(t, 0, o.Service().Sweep(t.Context()))
 	assert.Strings(
 		t,
 		[]string{

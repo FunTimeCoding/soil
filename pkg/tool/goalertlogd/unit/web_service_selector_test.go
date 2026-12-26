@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
@@ -13,7 +12,7 @@ func TestAlertsRefuseTwoSelectors(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
 	r, e := s.GeneratedClient().GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{Name: new("HighMemory"), After: new(0)},
 	)
 	assert.NoError(t, e)
@@ -29,7 +28,7 @@ func TestAlertsRefuseTwoSelectors(t *testing.T) {
 func TestAlertsRefuseNoSelector(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{},
 	)
 	assert.NoError(t, e)

@@ -1,8 +1,8 @@
 package transcript
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+import "github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
 
-func (s *Service) Coverage() []*coverage.Server {
+func (s *Service) Coverage() []*tool_coverage.Server {
 	s.reports.RLock()
 	held := s.heldCoverage
 	s.reports.RUnlock()

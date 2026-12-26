@@ -4,8 +4,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/receiver_plan"
 	"go/token"
@@ -13,13 +13,13 @@ import (
 )
 
 func renameReceiver(
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	all []*packages.Package,
 	set *token.FileSet,
 	p *receiver_plan.Plan,
 	r *output.Results,
 ) error {
-	owner, file := lookup.FindOwningFile(all, p.Method.Pos())
+	owner, file := symbol_locator.FindOwningFile(all, p.Method.Pos())
 
 	if file == nil {
 		return validation.New("no file holds %s", p.Label)

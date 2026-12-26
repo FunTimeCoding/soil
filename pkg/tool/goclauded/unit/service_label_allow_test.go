@@ -3,8 +3,8 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"testing"
 )
@@ -91,7 +91,7 @@ func TestLightRefusesUnknownToggle(t *testing.T) {
 	s := service_tester.New(t)
 	s.Check("session-1")
 	_, e := s.Label.Light(t.Context(), "session-1", "python3", true)
-	assert.True(t, refusal.Is(e))
+	assert.True(t, validation.Is(e))
 	assert.String(t, "", s.Labelled(constant.AllowLabel))
 }
 

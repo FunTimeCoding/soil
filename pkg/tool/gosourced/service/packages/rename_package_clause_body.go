@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/ast"
 	"go/token"
 	"path/filepath"
@@ -19,7 +19,7 @@ func (s *Service) renamePackageClauseBody(
 	directory string,
 	packagePath string,
 	newName string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -36,7 +36,7 @@ func (s *Service) renamePackageClauseBody(
 		return nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil {
 		return commit.FailValidation(
@@ -81,7 +81,7 @@ func (s *Service) renamePackageClauseBody(
 		oldName,
 		modified,
 	)
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 
 	if e := decorateModified(decorations, set, all, modified); e != nil {
 		return nil, e
@@ -105,7 +105,7 @@ func (s *Service) renamePackageClauseBody(
 	names := resolve.NewNames(all)
 	names.Override(packagePath, newName)
 
-	if e := decoration.Restore(decorations, names, nil, out); e != nil {
+	if e := syntax_decoration.Restore(decorations, names, nil, out); e != nil {
 		return nil, e
 	}
 

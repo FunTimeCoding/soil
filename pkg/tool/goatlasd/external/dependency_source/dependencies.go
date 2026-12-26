@@ -28,5 +28,5 @@ func (s *Source) Dependencies(
 		)
 	}
 
-	return FromVector(v), nil
+	return Import(v), nil
 }

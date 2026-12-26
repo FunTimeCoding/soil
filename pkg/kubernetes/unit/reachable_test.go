@@ -10,18 +10,18 @@ import (
 	kubernetes "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/client-go/kubernetes/fake"
+	"k8s.io/client-go/rest"
 	"testing"
 )
 
 func TestAnsweringClusterIsReachable(t *testing.T) {
-	assert.NoError(
-		t,
-		client.FromInterface(
-			fake.NewClientset(),
-			constant.ServiceAccountCluster,
-		).
-			Reachable(t.Context()),
+	c, e := client.New(
+		&rest.Config{Host: constant.FixtureHost},
+		constant.ServiceAccountCluster,
+		client.WithClientset(fake.NewClientset()),
 	)
+	assert.NoError(t, e)
+	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestRefusedVersionIsForbidden(t *testing.T) {

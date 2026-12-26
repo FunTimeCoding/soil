@@ -17,7 +17,7 @@ func TestConversationsSearchResults(t *testing.T) {
 	assert.StringContains(t, `class="search-result"`, page)
 	assert.StringContains(t, "2 hits", page)
 	assert.StringContains(t, `<mark class="highlight">legacy</mark>`, page)
-	assert.StringContains(t, "/conversations/delta/hits?around=u1", page)
+	assert.StringContains(t, "/conversations/delta/hits?block=u1", page)
 }
 
 func TestConversationsSearchAddressRestoresSearch(t *testing.T) {
@@ -72,7 +72,7 @@ func TestConversationsHitAddressRestoresSearchAndHits(t *testing.T) {
 	s.Tick()
 	page := s.ContextServer.Body(
 		t,
-		"/conversations/delta/hits?query=pin&kind=message&around=a1",
+		"/conversations/delta/hits?query=pin&kind=message&block=a1",
 	)
 	markup_tester.New(t).AssertCount(1, page, "#sidebar-entries .search-result")
 	markup_tester.New(t).AssertCount(1, page, "#panel #block-a1.search-current")
@@ -99,7 +99,7 @@ func TestConversationsHitsPanel(t *testing.T) {
 	s.Tick()
 	page := s.ContextServer.Body(
 		t,
-		"/conversations/delta/hits?query=pin+go&kind=message&kind=call&around=a1",
+		"/conversations/delta/hits?query=pin+go&kind=message&kind=call&block=a1",
 	)
 	assert.StringContains(t, `id="block-a1"`, page)
 	assert.StringContains(

@@ -18,7 +18,7 @@ func (s *Service) checkMovedInterfaces(
 	entries []*relocation.Entry,
 	typeName string,
 ) string {
-	faces := face.FromSnapshot(v.Snapshot(directory), all)
+	faces := face.New(all, face.WithWorkspace(v.Snapshot(directory)))
 
 	for _, entry := range entries {
 		f := entry.Object.(*types.Func)

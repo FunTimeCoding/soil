@@ -14,11 +14,21 @@ import (
 func New(
 	l *logger.Logger,
 	path string,
+	options ...Option,
 ) *sql.DB {
+	p := &parameters{}
+
+	for _, o := range options {
+		o(p)
+	}
+
 	l.Structured(constant.LiteMessage)
 	system.MakeDirectory(filepath.Dir(path))
 	result := sql.OpenDB(
-		connector.New(Driver(), join.Empty(path, constant.LiteFileParameters)),
+		connector.New(
+			Driver(),
+			join.Empty(path, constant.LiteFileParameters, p.synchronous),
+		),
 	)
 	zone.Normalize(result)
 

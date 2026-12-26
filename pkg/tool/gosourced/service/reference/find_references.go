@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result/references"
 )
 
@@ -24,13 +24,18 @@ func (s *Service) FindReferences(
 		pattern = goModConstant.AllPackages
 	}
 
-	all, set, e := load.Packages(directory, v.Tags(directory), nil, pattern)
+	all, set, e := package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		pattern,
+	)
 
 	if e != nil {
 		return nil, nil, e
 	}
 
-	declaration, _, e := lookup.FindDeclaration(
+	declaration, _, e := symbol_locator.FindDeclaration(
 		all,
 		packagePath,
 		symbol,

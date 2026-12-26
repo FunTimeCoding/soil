@@ -25,7 +25,7 @@ func find(
 
 	word := spokenWord(o)
 
-	if word == "" || exempt(o, faces) {
+	if word == "" || exempt(o, faces, modulePath(p)) {
 		return nil
 	}
 

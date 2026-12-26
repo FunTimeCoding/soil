@@ -5,11 +5,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/postgres"
 	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"net/url"
 )
 
-func BuildClient(i *instance.Instance) (face.PostgresClient, error) {
+func BuildClient(i *postgres_instance.Instance) (face.PostgresClient, error) {
 	result, e := postgres.New(
 		fmt.Sprintf(
 			"%s?%s",

@@ -16,7 +16,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard_set"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func New(
@@ -25,7 +25,7 @@ func New(
 	g *log.Service,
 	h *reader.Reader,
 	v *dashboard_set.Set,
-	i *instance.Inventory,
+	i *observability_instance.Inventory,
 	n *selection.Selection,
 	r face.Reporter,
 	t face.Recorder,

@@ -13,7 +13,7 @@ func MatchesWindow(
 	now time.Time,
 ) bool {
 	s := NewSilence(&start, &end, "alertname", "HighCPU", new(true), new(false))
-	a := alert.NewFromLabels(models.LabelSet{"alertname": "HighCPU"})
+	a := alert.New(models.LabelSet{"alertname": "HighCPU"})
 
 	return len(matcher.Matches(s, []*alert.Alert{a}, now)) > 0
 }

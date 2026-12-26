@@ -26,14 +26,21 @@ func (s *Server) Serve(setup func(*guard.Mux)) {
 	p, n := s.claim()
 
 	if s.certificate != nil {
-		n = tls.NewListener(n, s.certificate.Configuration())
+		c := s.certificate.Configuration()
+		c.NextProtos = []string{"h2", "http/1.1"}
+		n = tls.NewListener(n, c)
 	}
 
 	v := server.New(identity.Example(), s.web, memory.New(), setup).
-		WithListener(n)
+		WithListener(n).
+		WithMiddleware(s.middleware...)
 
 	if s.shutdown > 0 {
 		v.WithShutdownTimeout(s.shutdown)
+	}
+
+	if s.writeTimeout > 0 {
+		v.WithProtected().WithWriteTimeout(s.writeTimeout)
 	}
 
 	b := lifecycle.New(logger.New(s.t.Context())).WithServer(v)

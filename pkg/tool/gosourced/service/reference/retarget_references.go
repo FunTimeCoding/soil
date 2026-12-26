@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 )
 
 func (s *Service) RetargetReferences(
@@ -45,7 +45,7 @@ func (s *Service) RetargetReferences(
 		func(
 			_ *view.View,
 			d string,
-			out *sink.Sink,
+			out *change_sink.Sink,
 		) (*output.Results, error) {
 			for _, m := range moves {
 				out.Relocate(modulePath(d, m.Old), modulePath(d, m.New))

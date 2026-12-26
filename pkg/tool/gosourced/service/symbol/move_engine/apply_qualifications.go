@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/token"
 	"sort"
@@ -13,7 +13,7 @@ import (
 
 func ApplyQualifications(
 	r *output.Results,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	set *token.FileSet,
 	qualifications map[string]*relocation.FileQualification,
 	targetPackagePath string,

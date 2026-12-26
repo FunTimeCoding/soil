@@ -7,14 +7,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/habitica"
 	"github.com/funtimecoding/soil/pkg/habitica/face"
 	"github.com/funtimecoding/soil/pkg/habitica/mock_client"
-	"github.com/funtimecoding/soil/pkg/habitica/unit/habitica_tester"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/upstream_server"
 	"net/http"
 	"testing"
 )
 
 func TestHabiticaClientAndItsMockShareFace(t *testing.T) {
-	c := habitica.New("habitica.example", "alfa-user", "bravo-token")
+	c := habitica.New(
+		locator.New("habitica.example"),
+		"alfa-user",
+		"bravo-token",
+	)
 	defer c.Close()
 	m := mock_client.New()
 	faces := []face.HabiticaClient{c, m}
@@ -29,7 +33,7 @@ func TestRefusedUserReadReturnsError(t *testing.T) {
 			`{"success":false,"error":"NotAuthorized","message":"token expired"}`,
 		),
 	)
-	c := habitica.FromBasic(habitica_tester.New(t, s.URL))
+	c := habitica.New(locator.NewOrigin(s.URL), "alfa-user", "bravo-token")
 	defer c.Close()
 	g, e := c.UserGear(t.Context())
 	assert.True(t, unexpected.Is(e))
@@ -42,7 +46,7 @@ func TestRefusedUserReadReturnsError(t *testing.T) {
 
 func TestCancelledCallerNeverReachesHabitica(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"success":true}`))
-	c := habitica.FromBasic(habitica_tester.New(t, s.URL))
+	c := habitica.New(locator.NewOrigin(s.URL), "alfa-user", "bravo-token")
 	defer c.Close()
 	x, cancel := context.WithCancel(t.Context())
 	cancel()

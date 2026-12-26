@@ -4,7 +4,6 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
 	"github.com/funtimecoding/soil/pkg/gitlab/note"
-	"time"
 )
 
 func (s *Service) Reply(
@@ -33,7 +32,14 @@ func (s *Service) Reply(
 		return nil, e
 	}
 
-	s.writers.Remember(result.Identifier, callsign, time.Now())
+	if f := s.recordSessionNote(
+		x,
+		instance,
+		result.Identifier,
+		callsign,
+	); f != nil {
+		return result, f
+	}
 
 	if !resolve {
 		return result, nil

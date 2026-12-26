@@ -3,13 +3,13 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/rename_plan"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/symbol_rename"
 	"go/token"
 	"go/types"
@@ -22,7 +22,7 @@ func (s *Service) renameBody(
 	directory string,
 	packagePath string,
 	renames []*symbol_rename.Rename,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	all, set, e := v.ReferenceLoad(
@@ -36,7 +36,7 @@ func (s *Service) renameBody(
 			var result []types.Object
 
 			for _, n := range renames {
-				d, _, f := lookup.FindDeclaration(
+				d, _, f := symbol_locator.FindDeclaration(
 					loaded,
 					packagePath,
 					n.OldName,
@@ -68,7 +68,7 @@ func (s *Service) renameBody(
 	var planned []*rename_plan.Plan
 
 	for _, n := range renames {
-		d, _, f := lookup.FindDeclaration(
+		d, _, f := symbol_locator.FindDeclaration(
 			all,
 			packagePath,
 			n.OldName,
@@ -93,7 +93,7 @@ func (s *Service) renameBody(
 		return r, nil
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 
 	for _, p := range planned {
 		if f := renameReferences(decorations, all, set, p, r); f != nil {
@@ -101,7 +101,7 @@ func (s *Service) renameBody(
 		}
 	}
 
-	e = decoration.Restore(decorations, resolve.NewNames(all), nil, out)
+	e = syntax_decoration.Restore(decorations, resolve.NewNames(all), nil, out)
 
 	if e != nil {
 		return nil, e

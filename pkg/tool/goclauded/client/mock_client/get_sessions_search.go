@@ -7,7 +7,18 @@ import (
 
 func (c *Client) GetSessionsSearch(
 	_ context.Context,
-	_ *client.GetSessionsSearchParams,
+	p *client.GetSessionsSearchParams,
 ) (*client.SearchResponse, error) {
-	return &client.SearchResponse{}, c.Failure
+	c.mutex.Lock()
+	defer c.mutex.Unlock()
+
+	if c.Failure != nil {
+		return nil, c.Failure
+	}
+
+	if r, okay := c.Searches[p.Query]; okay {
+		return r, nil
+	}
+
+	return &client.SearchResponse{}, nil
 }

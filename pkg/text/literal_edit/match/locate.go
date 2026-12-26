@@ -15,6 +15,20 @@ func Locate(
 	var failures []string
 
 	for _, b := range blocks {
+		if b.Count > 0 {
+			matches, failure := counted(content, b)
+
+			if failure != "" {
+				failures = append(failures, failure)
+
+				continue
+			}
+
+			result = append(result, matches...)
+
+			continue
+		}
+
 		m, failure := region(content, b)
 
 		if failure != "" {

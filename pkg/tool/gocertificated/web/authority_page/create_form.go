@@ -20,7 +20,7 @@ func CreateForm(
 		Select(
 			constant.KindParameter,
 			"Kind",
-			choice.FromValues(
+			choice.NewSlice(
 				[]string{
 					string(server.AuthorityKindRoot),
 					string(server.AuthorityKindIntermediate),

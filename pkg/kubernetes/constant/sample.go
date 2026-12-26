@@ -1,5 +1,6 @@
 package constant
 
+const FixtureHost = "https://kubernetes.test"
 const FixtureConfiguration = `apiVersion: v1
 kind: Config
 clusters:

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/unit/service_tester"
@@ -12,7 +11,7 @@ func TestSameNamedGuestIsNeverReconciled(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithNetbox())
 	o.AmbiguousFloor()
 	v := o.Service()
-	p, e := v.Reconcile(context.Background(), "alfa", true, true)
+	p, e := v.Reconcile(t.Context(), "alfa", true, true)
 	assert.NoError(t, e)
 	assert.Strings(t, []string{"alfa"}, p.Ambiguous)
 	assert.Count(t, 0, p.Changes)

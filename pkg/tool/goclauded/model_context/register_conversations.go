@@ -11,7 +11,7 @@ func (s *Server) registerConversations() {
 		mcp.NewTool(
 			constant.SearchConversations,
 			mcp.WithDescription(
-				"Search every Claude Code conversation in the harbor for literal text - case-insensitive substrings, not meaning (goqueryd searches by meaning). A conversation matches when each term appears somewhere in it; results group by conversation, newest hit first, with up to three snippets each, blocks holding every term first. Searches messages by default; kinds adds edits and tool calls. Tool results are not searched. Read around a hit with read_conversation, passing the conversation's session and the hit's identifier.",
+				"Search every Claude Code conversation in the harbor for literal text - case-insensitive substrings, not meaning (goqueryd searches by meaning). A conversation matches when each term appears somewhere in it; results group by conversation, newest hit first, with up to three snippets each, blocks holding every term first. Searches messages by default; kinds adds edits and tool calls. Tool results are not searched. Read around a hit with read_conversation, passing the conversation's session and the hit's identifier as block.",
 			),
 			mcp.WithString(
 				generativeConstant.ParameterQuery,
@@ -50,7 +50,7 @@ func (s *Server) registerConversations() {
 				),
 			),
 			mcp.WithString(
-				constant.Around,
+				constant.Block,
 				mcp.Required(),
 				mcp.Description("Block identifier of the hit to read around"),
 			),

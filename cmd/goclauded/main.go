@@ -16,10 +16,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded"
 	goclaudedConstant "github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/external/transcript_cache"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/external/transcript_sweep"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/transcript_cache"
 	gomemorydConstant "github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 )
 
@@ -45,7 +45,9 @@ func main() {
 				soil.CurrentDirectory,
 			)
 			o.Home = system.Home()
-			o.Sources = func() []string { return sweep.SourceDirectories(o.Home) }
+			o.Sources = func() []string {
+				return transcript_sweep.SourceDirectories(o.Home)
+			}
 			o.Credential = func(y context.Context) *credential.Credential {
 				return utilization.ReadCredential(y, o.Home)
 			}

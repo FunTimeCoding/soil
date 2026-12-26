@@ -3,16 +3,16 @@ package event
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/time/window"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/event_query"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/argument"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/event_query"
 	"time"
 )
 
 func (s *Service) Timeline(
 	x context.Context,
 	a argument.Timeline,
-) ([]*timeline.Entry, error) {
+) ([]*timeline_entry.Entry, error) {
 	fetch := a.Limit + a.Offset
 	w := window.Whole()
 
@@ -53,17 +53,10 @@ func (s *Service) Timeline(
 	}
 
 	aliases := s.resolveAliases(x, sessionIDs)
-	var entries []*timeline.Entry
+	var entries []*timeline_entry.Entry
 
 	for _, v := range events {
-		entry := timeline.FromEvent(
-			v.Identifier,
-			v.SessionIdentifier,
-			v.Kind,
-			v.Actor,
-			v.Metadata,
-			v.CreateTime,
-		)
+		entry := timeline_entry.New(&v)
 		entry.Alias = aliases[v.SessionIdentifier]
 		entry.Full = a.Full
 		entries = append(entries, entry)
@@ -73,5 +66,5 @@ func (s *Service) Timeline(
 		entries = append(entries, s.memory.FetchVersions(x, a.Start, fetch)...)
 	}
 
-	return timeline.Merge(entries, a.Limit, a.Offset), nil
+	return timeline_entry.Merge(entries, a.Limit, a.Offset), nil
 }

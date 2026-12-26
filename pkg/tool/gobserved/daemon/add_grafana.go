@@ -9,12 +9,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func (d *Daemon) addGrafana(
 	o *option.Observe,
-	i *instance.Instance,
+	i *observability_instance.Instance,
 	l *logger.Logger,
 	r face.Reporter,
 ) {

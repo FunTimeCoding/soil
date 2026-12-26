@@ -19,7 +19,7 @@ import (
 )
 
 func TestPeerCollectorReadsGuardsAtScrape(t *testing.T) {
-	l := logger.New(context.Background())
+	l := logger.New(t.Context())
 	up := peer.New(
 		"alfa",
 		"http://server.test:8080",

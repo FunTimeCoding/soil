@@ -2,7 +2,7 @@ package reference
 
 import (
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result/location"
 	"go/token"
 	"go/types"
@@ -18,10 +18,10 @@ func referenceLocations(
 	excludeFile string,
 ) []*location.Location {
 	var locations []*location.Location
-	references := lookup.ObjectReferences(
+	references := symbol_locator.ObjectReferences(
 		all,
 		func(o types.Object) bool {
-			return lookup.SameObject(o, declaration)
+			return symbol_locator.SameObject(o, declaration)
 		},
 	)
 

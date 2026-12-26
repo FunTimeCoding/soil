@@ -6,4 +6,6 @@ type Certificate struct {
 	Ready     bool
 	Issuing   bool
 	Issuer    string
+	Secret    string
+	Hosts     []string
 }

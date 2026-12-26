@@ -3,11 +3,11 @@ package packages
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"path"
 )
 
@@ -16,7 +16,7 @@ func (s *Service) renamePackageFollow(
 	directory string,
 	packagePath string,
 	newName string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	all, set, e := v.ImportersLoad(directory, packagePath, true)
@@ -25,7 +25,7 @@ func (s *Service) renamePackageFollow(
 		return nil, e
 	}
 
-	oldName := lookup.ImportedName(all, packagePath)
+	oldName := symbol_locator.ImportedName(all, packagePath)
 	qualifiers, taken := collectPackageQualifiers(
 		all,
 		set,
@@ -39,7 +39,7 @@ func (s *Service) renamePackageFollow(
 	}
 
 	targetPackagePath := path.Join(path.Dir(packagePath), newName)
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = commit.RetargetImports(
 		r,
 		decorations,
@@ -62,5 +62,5 @@ func (s *Service) renamePackageFollow(
 	names := resolve.NewNames(all)
 	names.Override(targetPackagePath, newName)
 
-	return r, decoration.Restore(decorations, names, nil, out)
+	return r, syntax_decoration.Restore(decorations, names, nil, out)
 }

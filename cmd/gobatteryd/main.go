@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd"
 	gobatterydConstant "github.com/funtimecoding/soil/pkg/tool/gobatteryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobatteryd/types/nut_instance"
 )
 
 func main() {
@@ -26,7 +26,7 @@ func main() {
 			o := option.New()
 			o.Metric.Address = a.MetricAddress()
 			o.Verbose = a.GetBoolean(argumentConstant.Verbose)
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[nut_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 			gobatteryd.Run(x, o, s)

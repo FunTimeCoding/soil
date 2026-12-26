@@ -39,5 +39,5 @@ func Run(
 			WithDefaultCertificate(),
 	).WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
-	).WithWorker(d.Stopper()).Serve(x)
+	).Serve(x)
 }

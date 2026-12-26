@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
@@ -12,9 +11,7 @@ import (
 func TestListedRoleCarriesVirtualMachineFlag(t *testing.T) {
 	s := base.New(t)
 	s.Source.SeedVirtualMachineRole("golf")
-	response, e := s.GeneratedClient().ListDeviceRolesWithResponse(
-		context.Background(),
-	)
+	response, e := s.GeneratedClient().ListDeviceRolesWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.Count(t, 1, *response.JSON200)
 	assert.True(t, (*response.JSON200)[0].VirtualMachine)
@@ -23,7 +20,7 @@ func TestListedRoleCarriesVirtualMachineFlag(t *testing.T) {
 func TestMissingDeviceIsNotFoundWithoutSentry(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().GetDeviceWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 	)
 	assert.NoError(t, e)
@@ -34,7 +31,7 @@ func TestMissingDeviceIsNotFoundWithoutSentry(t *testing.T) {
 func TestMissingVirtualMachineIsNotFoundWithoutSentry(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().GetVirtualMachineWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 	)
 	assert.NoError(t, e)
@@ -45,7 +42,7 @@ func TestMissingVirtualMachineIsNotFoundWithoutSentry(t *testing.T) {
 func TestUpdateMissingVirtualMachineIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().UpdateVirtualMachineWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateVirtualMachineRequest{Role: new("bravo")},
 	)
@@ -57,7 +54,7 @@ func TestUpdateMissingVirtualMachineIsNotFound(t *testing.T) {
 func TestInterfacesOfMissingDeviceAreNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().ListInterfacesWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 	)
 	assert.NoError(t, e)
@@ -68,7 +65,7 @@ func TestInterfacesOfMissingDeviceAreNotFound(t *testing.T) {
 func TestTunnelTerminationOnMissingDeviceIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().CreateDeviceTunnelTerminationWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.CreateTunnelTerminationRequest{
 			Interface: "bravo",
@@ -84,7 +81,7 @@ func TestTunnelTerminationOnMissingDeviceIsNotFound(t *testing.T) {
 func TestLabelOfMissingDeviceIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().RemoveDeviceLabelWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		"bravo",
 	)
@@ -96,7 +93,7 @@ func TestLabelOfMissingDeviceIsNotFound(t *testing.T) {
 func TestVirtualMachineTagOnMissingMachineIsNotFound(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().AddVirtualTagWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		"bravo",
 	)

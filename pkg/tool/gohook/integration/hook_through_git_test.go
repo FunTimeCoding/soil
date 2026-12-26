@@ -24,6 +24,7 @@ func TestPreCommitThroughGitRefusesFixer(t *testing.T) {
 	repository_tester.Open(clone).Write("a.go", "package a\n")
 	repository_tester.Command(t.Context(), clone, "add", "a.go")
 	r := gohook_tester.Attempt(
+		t.Context(),
 		clone,
 		nil,
 		"commit",
@@ -48,6 +49,7 @@ func TestPreCommitThroughGitRefusesFixer(t *testing.T) {
 		t,
 		0,
 		gohook_tester.Attempt(
+			t.Context(),
 			clone,
 			nil,
 			"commit",
@@ -66,6 +68,7 @@ func TestCommitMessageThroughGitReceivesArgument(t *testing.T) {
 	repository_tester.Open(clone).Write("b.go", "package b\n")
 	repository_tester.Command(t.Context(), clone, "add", "b.go")
 	r := gohook_tester.Attempt(
+		t.Context(),
 		clone,
 		nil,
 		"commit",
@@ -79,6 +82,7 @@ func TestCommitMessageThroughGitReceivesArgument(t *testing.T) {
 		t,
 		0,
 		gohook_tester.Attempt(
+			t.Context(),
 			clone,
 			nil,
 			"commit",
@@ -97,6 +101,7 @@ func TestSkipVariableThroughGit(t *testing.T) {
 		t,
 		1,
 		gohook_tester.Attempt(
+			t.Context(),
 			clone,
 			nil,
 			"commit",
@@ -109,6 +114,7 @@ func TestSkipVariableThroughGit(t *testing.T) {
 		t,
 		0,
 		gohook_tester.Attempt(
+			t.Context(),
 			clone,
 			map[string]string{constant.SkipEnvironment: constant.SkipValue},
 			"commit",
@@ -131,7 +137,11 @@ func TestPrePushThroughGitFiltersByPath(t *testing.T) {
 	)
 	repository_tester.Open(clone).Write("doc/x.md", "x\n")
 	repository_tester.Open(clone).Commit(t.Context(), "doc only")
-	assert.Integer(t, 0, gohook_tester.Attempt(clone, nil, "push", "-q").Exit)
+	assert.Integer(
+		t,
+		0,
+		gohook_tester.Attempt(t.Context(), clone, nil, "push", "-q").Exit,
+	)
 	assert.True(t, system.FileExists(filepath.Join(clone, "ran-doc")))
 	assert.False(t, system.FileExists(filepath.Join(clone, "ran-pkg")))
 }

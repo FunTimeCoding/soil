@@ -5,12 +5,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 )
 
 func (s *Service) addParametersBody(
@@ -18,7 +18,7 @@ func (s *Service) addParametersBody(
 	directory string,
 	additions []*addition.Parameter,
 	imports []string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 	var paths []string
@@ -59,7 +59,7 @@ func (s *Service) addParametersBody(
 		return r, nil
 	}
 
-	names := lookup.PackageNames(typing)
+	names := symbol_locator.PackageNames(typing)
 	targets := additionTargets(
 		v.Snapshot(directory),
 		all,
@@ -81,14 +81,14 @@ func (s *Service) addParametersBody(
 		return r, nil
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = applyAdditions(set, decorations, targets, calls, r)
 
 	if e != nil {
 		return nil, e
 	}
 
-	e = decoration.Restore(decorations, resolve.NewNames(all), nil, out)
+	e = syntax_decoration.Restore(decorations, resolve.NewNames(all), nil, out)
 
 	if e != nil {
 		return nil, e

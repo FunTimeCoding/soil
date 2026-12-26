@@ -2,14 +2,14 @@ package move_engine
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/token"
 	"go/types"
 	"path/filepath"
 )
 
 func resymbolExports(
-	out *sink.Sink,
+	out *change_sink.Sink,
 	set *token.FileSet,
 	flipped []types.Object,
 ) {

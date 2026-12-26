@@ -3,7 +3,7 @@ package transcript
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/external/transcript_sweep"
 )
 
 func (s *Service) SyncChanged(
@@ -11,7 +11,7 @@ func (s *Service) SyncChanged(
 	identifier string,
 	sourcePath string,
 ) {
-	if sourcePath != "" && sweep.SyncFile(sourcePath, s.harbor) {
+	if sourcePath != "" && transcript_sweep.SyncFile(sourcePath, s.harbor) {
 		s.logger.Structured(
 			"source_file_shrunk",
 			constant.Identifier,

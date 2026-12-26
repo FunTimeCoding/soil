@@ -24,6 +24,6 @@ func IsViolation(
 
 	return element_format.IsMultiLineViolation(
 		fileSet,
-		element_format.FromCall(call),
+		element_format.Call(call),
 	)
 }

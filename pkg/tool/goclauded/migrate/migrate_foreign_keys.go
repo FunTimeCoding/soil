@@ -71,12 +71,12 @@ func migrateForeignKeys(d *gorm.DB) {
 			identifier INTEGER PRIMARY KEY AUTOINCREMENT,
 			session_identifier TEXT NOT NULL
 				REFERENCES session(identifier) ON DELETE CASCADE,
-			from_name TEXT,
+			sender TEXT,
 			body TEXT,
 			consumed NUMERIC,
 			create_time DATETIME
 		)`,
-		"identifier, session_identifier, from_name, body, consumed, create_time",
+		"identifier, session_identifier, sender, body, consumed, create_time",
 	)
 	addForeignKeys(
 		d,

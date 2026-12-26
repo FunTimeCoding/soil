@@ -1,7 +1,6 @@
 package collector_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/lease_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/model/lease"
@@ -13,7 +12,7 @@ import (
 func (o *Tester) CollectLeases(f *mock_client.Client) []*lease.Lease {
 	o.t.Helper()
 	result, e := lease_collector.New(f, peer_tester.NewGuard(o.t, f)).Collect(
-		context.Background(),
+		o.t.Context(),
 		host_index_tester.NewIndex(),
 	)
 	assert.NoError(o.t, e)

@@ -48,7 +48,7 @@ func TestPaceEndsWithItsContext(t *testing.T) {
 	r := requester_tester.New(t, s.URL).WithPace(time.Hour)
 	_, e := r.Bytes(t.Context(), request.Get("/items"))
 	assert.NoError(t, e)
-	x, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	x, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
 	defer cancel()
 	_, e = r.Bytes(x, request.Get("/items"))
 	assert.True(t, errors.Deadline(e))

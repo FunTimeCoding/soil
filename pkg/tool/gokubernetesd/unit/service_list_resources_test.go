@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
@@ -14,7 +13,7 @@ func TestListResources(t *testing.T) {
 	s.AddPod(pod.New("default", "nginx", "Running"))
 	s.AddPod(pod.New("default", "redis", "Running").WithRestarts(5))
 	result, e := s.Service().ListResources(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
@@ -30,7 +29,7 @@ func TestListResourcesWithRestarts(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddPod(pod.New("default", "flaky", "Running").WithRestarts(47))
 	result, e := s.Service().ListResources(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
@@ -43,7 +42,7 @@ func TestListResourcesWithRestarts(t *testing.T) {
 func TestListResourcesEmpty(t *testing.T) {
 	s := service_tester.New(t)
 	result, e := s.Service().ListResources(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)
@@ -54,7 +53,7 @@ func TestListResourcesEmpty(t *testing.T) {
 func TestListResourcesUnknownCluster(t *testing.T) {
 	s := service_tester.New(t)
 	_, e := s.Service().ListResources(
-		context.Background(),
+		t.Context(),
 		"nonexistent",
 		request.List{ResourceType: "pods", Namespace: "default"},
 	)

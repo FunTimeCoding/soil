@@ -61,10 +61,13 @@ func (s *Service) pollRequest(
 				continue
 			}
 
-			events = append(
-				events,
-				request_change.Comment(n, s.writers.Writer(n.Identifier), now),
-			)
+			callsign, h := s.noteCallsign(x, k.Instance, n.Identifier)
+
+			if h != nil {
+				return []error{h}
+			}
+
+			events = append(events, request_change.Comment(n, callsign, now))
 		}
 	}
 

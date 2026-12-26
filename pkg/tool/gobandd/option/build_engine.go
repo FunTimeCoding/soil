@@ -5,10 +5,10 @@ import (
 	bandConstant "github.com/funtimecoding/soil/pkg/band/constant"
 	"github.com/funtimecoding/soil/pkg/band/face"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 )
 
-func BuildEngine(i *instance.Instance) (face.BandClient, error) {
+func BuildEngine(i *band_instance.Instance) (face.BandClient, error) {
 	if i.Host == "" || i.Password == "" {
 		return nil, validation.New(
 			"band instance %s needs a host and a password",

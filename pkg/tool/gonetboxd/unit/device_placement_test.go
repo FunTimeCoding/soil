@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/unit/base"
@@ -16,7 +15,7 @@ func TestDeviceTypeRoleAndSiteUpdated(t *testing.T) {
 	s.Source.SeedDeviceRole("charlie")
 	s.Source.SeedSite("delta")
 	updated, e := s.GeneratedClient().UpdateDeviceWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateDeviceRequest{
 			Type: new("bravo"),
@@ -35,7 +34,7 @@ func TestUnknownDeviceTypeNotFound(t *testing.T) {
 	s := base.New(t)
 	s.Source.SeedDevice("alfa")
 	updated, e := s.GeneratedClient().UpdateDeviceWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateDeviceRequest{Type: new("bravo")},
 	)

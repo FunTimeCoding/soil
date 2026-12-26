@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/metric"
@@ -18,6 +19,7 @@ import (
 )
 
 func New(
+	x context.Context,
 	o *option.Netbox,
 	l *logger.Logger,
 	r face.Reporter,
@@ -25,7 +27,7 @@ func New(
 	m *metric.Metric,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
-	migrate.AutoMigrate(d)
+	migrate.AutoMigrate(d.WithContext(x))
 	c := o.Source(m.Upstream(constant.Identity))
 	g := peer.New(constant.NetBoxPeer, c.Address(), c, l, r)
 	result := &Daemon{

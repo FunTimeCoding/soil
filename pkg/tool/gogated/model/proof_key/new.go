@@ -1,28 +1,7 @@
 package proof_key
 
-import "time"
+import "github.com/funtimecoding/soil/pkg/tool/gogated/model/stored_request"
 
-func New(
-	signature string,
-	requestIdentifier string,
-	clientIdentifier string,
-	scopes string,
-	grantedScopes string,
-	grantedAudiences string,
-	session string,
-	form string,
-	requestTime time.Time,
-) *Key {
-	return &Key{
-		Signature:         signature,
-		RequestIdentifier: requestIdentifier,
-		ClientIdentifier:  clientIdentifier,
-		Scopes:            scopes,
-		GrantedScopes:     grantedScopes,
-		GrantedAudiences:  grantedAudiences,
-		Session:           session,
-		Form:              form,
-		Active:            true,
-		RequestTime:       requestTime,
-	}
+func New(r *stored_request.Request) *Key {
+	return &Key{Request: *r}
 }

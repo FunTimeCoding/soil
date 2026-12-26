@@ -5,8 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/migrate"
 	"path/filepath"
 	"testing"
 )

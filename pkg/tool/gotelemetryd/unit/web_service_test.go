@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/generated/client"
@@ -14,7 +13,7 @@ import (
 func TestWebService(t *testing.T) {
 	o := base.New(t)
 	c := o.GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	post, e := c.PostEventWithResponse(
 		x,
 		client.PostEventJSONRequestBody{
@@ -56,7 +55,7 @@ func TestWebService(t *testing.T) {
 func TestIngestOperationNotRecorded(t *testing.T) {
 	o := base.New(t)
 	c := o.GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	_, e := c.PostEventWithResponse(
 		x,
 		client.PostEventJSONRequestBody{

@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/removal"
 	"go/token"
@@ -26,7 +26,10 @@ func removalCalls(
 				continue
 			}
 
-			owner, file := lookup.FindOwningFile(all, reference.Ident.Pos())
+			owner, file := symbol_locator.FindOwningFile(
+				all,
+				reference.Ident.Pos(),
+			)
 
 			if file == nil {
 				continue

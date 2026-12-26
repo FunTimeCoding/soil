@@ -7,13 +7,13 @@ import (
 	postgresFace "github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/relational/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/face"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"time"
 )
 
 func New(
-	i *instance.Inventory,
-	p *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[postgresFace.PostgresClient]],
+	i *postgres_instance.Inventory,
+	p *pool.Pool[postgres_instance.Instance, *postgres_instance.Instance, *instance_client.Client[postgresFace.PostgresClient]],
 	s *backup.Store,
 	d face.Dump,
 	clock func() time.Time,

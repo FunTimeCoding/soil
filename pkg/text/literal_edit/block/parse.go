@@ -3,7 +3,6 @@ package block
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/text/constant"
-	"slices"
 	"strings"
 )
 
@@ -19,11 +18,18 @@ func Parse(input string) ([]*Block, error) {
 			continue
 		}
 
-		if !slices.Contains(constant.Openings, lines[i]) {
+		marker, count, okay := opening(lines[i])
+
+		if !okay {
 			return nil, fmt.Errorf(constant.StrayText, i+1, lines[i])
 		}
 
-		b := &Block{Number: len(result) + 1, Opening: lines[i]}
+		b := &Block{Number: len(result) + 1, Opening: marker, Count: count}
+
+		if b.Opening == constant.SearchMarker && lines[i] != marker && count < 1 {
+			return nil, fmt.Errorf(constant.CountBelowOne, b.Number)
+		}
+
 		next, e := b.head(lines, i+1)
 
 		if e != nil {

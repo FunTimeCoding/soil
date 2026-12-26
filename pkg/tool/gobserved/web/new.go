@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
@@ -21,7 +21,7 @@ func New(
 	o *overview.Service,
 	h *reader.Reader,
 	n face.EventNotifier,
-	i *instance.Inventory,
+	i *observability_instance.Inventory,
 	r face.Reporter,
 ) *Server {
 	var instances []string

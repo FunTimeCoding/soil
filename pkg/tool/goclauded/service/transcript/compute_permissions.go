@@ -5,16 +5,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/permission/policy"
 	"github.com/funtimecoding/soil/pkg/generative/anthropic/claude/permission/scratch"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/permission"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/permission_report"
 	"strings"
 	"time"
 )
 
-func (s *Service) computePermissions(days int) (*permission.Report, error) {
+func (s *Service) computePermissions(days int) (*permission_report.Report, error) {
 	cut := s.clock().Add(-time.Duration(days) * 24 * time.Hour)
 	rules := map[string][]*allowlist.Rule{}
 	additional := map[string][]string{}
-	var prompts []*permission.Prompt
+	var prompts []*permission_report.Prompt
 	sessions := 0
 
 	for _, e := range s.Sessions() {
@@ -36,7 +36,7 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 				continue
 			}
 
-			p := permission.NewPrompt(
+			p := permission_report.NewPrompt(
 				e.Identifier,
 				when,
 				c.Detail,
@@ -88,5 +88,5 @@ func (s *Service) computePermissions(days int) (*permission.Report, error) {
 		}
 	}
 
-	return permission.Compute(prompts, sessions, days), nil
+	return permission_report.Compute(prompts, sessions, days), nil
 }

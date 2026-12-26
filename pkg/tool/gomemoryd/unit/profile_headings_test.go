@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/client/profile_heading"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/domain/profile_text"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/memory_record"
@@ -26,11 +27,14 @@ func TestProfileHeadingsReadBackServedTiers(t *testing.T) {
 		true,
 	)
 	assert.NoError(t, f)
-	always := profile_text.Headings(result.Text, constant.AlwaysSectionHeading)
+	always := profile_heading.Headings(
+		result.Text,
+		constant.AlwaysSectionHeading,
+	)
 	assert.Count(t, 1, always)
 	assert.Integer(t, int(standing.Identifier), int(always[0].Identifier))
 	assert.String(t, "standing rule", always[0].Name)
-	relevant := profile_text.Headings(
+	relevant := profile_heading.Headings(
 		result.Text,
 		constant.RelevantSectionHeading,
 	)
@@ -53,7 +57,7 @@ func TestProfileHeadingsSkipIndexTier(t *testing.T) {
 	assert.Count(
 		t,
 		0,
-		profile_text.Headings(result.Text, constant.IndexSectionHeading),
+		profile_heading.Headings(result.Text, constant.IndexSectionHeading),
 	)
 }
 
@@ -65,7 +69,10 @@ func TestProfileHeadingKeepsParenthesesAndDropsTags(t *testing.T) {
 	m.Tags = []string{"always", "inner"}
 	result := profile.NewResult([]memory_record.Memory{*m}, nil, nil, nil, nil)
 	result.Text = profile_text.Render(result)
-	always := profile_text.Headings(result.Text, constant.AlwaysSectionHeading)
+	always := profile_heading.Headings(
+		result.Text,
+		constant.AlwaysSectionHeading,
+	)
 	assert.Count(t, 1, always)
 	assert.Integer(t, 12, int(always[0].Identifier))
 	assert.String(t, "rule (draft)", always[0].Name)

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/unit/base"
@@ -12,19 +11,19 @@ import (
 func TestViewLifecycle(t *testing.T) {
 	c := base.New(t).GeneratedClient()
 	created, e := c.CreateViewWithResponse(
-		context.Background(),
+		t.Context(),
 		client.CreateViewJSONRequestBody{Title: "notes", Content: "alfa"},
 	)
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, created.JSON200)
 	assert.Integer(t, 1, created.JSON200.ViewId)
 	assert.String(t, "notes", created.JSON200.Title)
-	list, e := c.GetViewsWithResponse(context.Background())
+	list, e := c.GetViewsWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, list.JSON200)
 	assert.Count(t, 1, *list.JSON200)
 	edited, e := c.EditViewWithResponse(
-		context.Background(),
+		t.Context(),
 		1,
 		client.EditViewJSONRequestBody{OldString: "alfa", NewString: "bravo"},
 	)
@@ -32,14 +31,14 @@ func TestViewLifecycle(t *testing.T) {
 	assert.FatalNotNil(t, edited.JSON200)
 	assert.FatalNotNil(t, edited.JSON200.Text)
 	assert.String(t, "bravo", *edited.JSON200.Text)
-	read, e := c.GetViewWithResponse(context.Background(), 1)
+	read, e := c.GetViewWithResponse(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, read.JSON200)
 	assert.Integer(t, 1, read.JSON200.ViewId)
-	closed, e := c.CloseViewWithResponse(context.Background(), 1)
+	closed, e := c.CloseViewWithResponse(t.Context(), 1)
 	assert.NoError(t, e)
 	assert.Integer(t, http.StatusNoContent, closed.StatusCode())
-	list, e = c.GetViewsWithResponse(context.Background())
+	list, e = c.GetViewsWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.FatalNotNil(t, list.JSON200)
 	assert.Count(t, 0, *list.JSON200)

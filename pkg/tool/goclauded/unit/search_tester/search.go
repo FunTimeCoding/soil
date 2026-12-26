@@ -2,8 +2,8 @@ package search_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/conversation"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/conversation"
 	"testing"
 )
 

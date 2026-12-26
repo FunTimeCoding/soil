@@ -3,7 +3,7 @@ package view
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"slices"
@@ -25,10 +25,10 @@ func (v *View) ImportersLoad(
 	}
 
 	if v.full {
-		return load.Reached(
+		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
-			load.ReachedPaths(g, reach),
+			package_loader.ReachedPaths(g, reach),
 			goModConstant.AllPackages,
 		)
 	}
@@ -53,13 +53,17 @@ func (v *View) ImportersLoad(
 	patterns = slices.Compact(slices.Sorted(slices.Values(patterns)))
 
 	if 2*len(patterns) > len(units) {
-		return load.Reached(
+		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
-			load.ReachedPaths(g, reach),
+			package_loader.ReachedPaths(g, reach),
 			goModConstant.AllPackages,
 		)
 	}
 
-	return load.Packages(directory, v.Tags(directory), nil, patterns...)
+	return package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		patterns...)
 }

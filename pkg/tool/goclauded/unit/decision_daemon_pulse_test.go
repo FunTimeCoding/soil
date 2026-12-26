@@ -36,7 +36,7 @@ func TestDaemonPulsesSettledAnswersOnItsTick(t *testing.T) {
 	s.Tick()
 	pending := s.Store.PendingQueue(
 		a.UUID,
-		"sprout: 1 decisions answered - decision_status has them",
+		"decisions: 1 answered - decision_status has them",
 	)
 	assert.Integer(t, 1, int(pending))
 }

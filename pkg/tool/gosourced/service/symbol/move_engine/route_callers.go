@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
 	"go/token"
@@ -53,7 +53,7 @@ func RouteCallers(
 				)
 			}
 
-			file := lookup.SyntaxFile(f.Package, f.Ident.Pos())
+			file := symbol_locator.SyntaxFile(f.Package, f.Ident.Pos())
 			path, _ := astutil.PathEnclosingInterval(
 				file,
 				f.Ident.Pos(),

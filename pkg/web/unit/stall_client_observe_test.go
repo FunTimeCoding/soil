@@ -48,7 +48,7 @@ func TestStallClientObservesDefaultPort(t *testing.T) {
 	o := observation_tester.New()
 	p := stall_client.New().Observe(o.Histogram).Build()
 	defer p.Close()
-	x, cancel := context.WithCancel(context.Background())
+	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	_, e := requester_tester.New(t, "https://charlie.example/").
 		WithClient(p.ExchangeClient()).
@@ -80,12 +80,12 @@ func TestStallClientObservesTimeoutAndCancel(t *testing.T) {
 	defer s.Close()
 	p := stall_client.New().Observe(o.Histogram).Build()
 	defer p.Close()
-	x, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+	x, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
 	defer cancel()
 	r := requester_tester.New(t, s.URL).WithClient(p.ExchangeClient())
 	_, e := r.Exchange(x, request.Get(constant.RootPath))
 	assert.Error(t, e)
-	y, stop := context.WithCancel(context.Background())
+	y, stop := context.WithCancel(t.Context())
 	time.AfterFunc(100*time.Millisecond, stop)
 	_, e = r.Exchange(y, request.Get(constant.RootPath))
 	assert.Error(t, e)

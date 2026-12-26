@@ -18,6 +18,7 @@ type Service struct {
 	netbox          netbox.Client
 	netboxGuard     *peer.Guard
 	collectors      []atlas.Collector
+	endpoints       []atlas.EndpointCollector
 	lease           *lease_collector.Collector
 	retention       time.Duration
 	metric          *metric.Metric

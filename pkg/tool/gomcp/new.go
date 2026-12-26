@@ -28,6 +28,7 @@ func New(t *terminal.Terminal) *cobra.Command {
 	)
 	result.AddCommand(listCommand(t, o))
 	result.AddCommand(callCommand(t, o))
+	result.AddCommand(authenticateCommand(t, o))
 
 	return result
 }

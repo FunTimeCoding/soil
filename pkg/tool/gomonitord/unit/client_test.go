@@ -24,7 +24,7 @@ func TestClientClaimsReleasesAndStreams(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	x, cancel := context.WithCancel(context.Background())
+	x, cancel := context.WithCancel(t.Context())
 	t.Cleanup(cancel)
 	events := make(chan []client.Claim, 8)
 	ended := make(chan error, 1)
@@ -56,7 +56,7 @@ func TestListenReportsUnreachableDaemon(t *testing.T) {
 		bearer.New(generativeConstant.ModelContextTestToken),
 	)
 	defer c.Close()
-	x, cancel := context.WithTimeout(context.Background(), time.Second)
+	x, cancel := context.WithTimeout(t.Context(), time.Second)
 	t.Cleanup(cancel)
 	_, e := c.Listen(x)
 	assert.NotNil(t, connection.Classify(e))
@@ -69,6 +69,6 @@ func TestListenRefusesUnknownToken(t *testing.T) {
 		bearer.New("bogus"),
 	)
 	defer c.Close()
-	_, e := c.Listen(context.Background())
+	_, e := c.Listen(t.Context())
 	assert.StringContains(t, "stream status: 401", e.Error())
 }

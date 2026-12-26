@@ -4,10 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/pool"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosqlited/option"
-	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gosqlited/types/sqlite_instance"
 )
 
-func (o *Tester) connections() *pool.Pool[instance.Instance, *instance.Instance, face.Connection] {
+func (o *Tester) connections() *pool.Pool[sqlite_instance.Instance, *sqlite_instance.Instance, face.Connection] {
 	o.t.Helper()
 
 	if o.pool != nil {

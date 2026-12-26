@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"golang.org/x/tools/go/packages"
 	"path/filepath"
 )
@@ -19,7 +19,7 @@ func restoreExtracted(
 	directory string,
 	file *dst.File,
 	path string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) error {
 	restorer := decorator.NewRestorerWithImports(
 		constant.StandalonePath,

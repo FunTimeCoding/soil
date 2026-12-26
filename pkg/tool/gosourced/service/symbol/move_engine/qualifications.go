@@ -2,7 +2,7 @@ package move_engine
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/token"
 	"maps"
@@ -22,7 +22,7 @@ func Qualifications(
 		q, exists := result[position.Filename]
 
 		if !exists {
-			file := lookup.FindSyntaxFile(
+			file := symbol_locator.FindSyntaxFile(
 				fileSet,
 				f.Reference.Package,
 				position.Filename,
@@ -75,7 +75,7 @@ func Qualifications(
 		}
 
 		if at := shadowedSite(q, targetPackagePath); at != token.NoPos {
-			return nil, lookup.TakenMessage(fileSet, q.Name.Local, at)
+			return nil, symbol_locator.TakenMessage(fileSet, q.Name.Local, at)
 		}
 	}
 

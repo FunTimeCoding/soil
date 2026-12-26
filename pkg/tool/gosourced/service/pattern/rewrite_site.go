@@ -5,7 +5,7 @@ import (
 	"github.com/dave/dst"
 	"github.com/dave/dst/dstutil"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/literal"
 	"go/token"
 	"go/types"
@@ -13,7 +13,7 @@ import (
 )
 
 func rewriteSite(
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	set *token.FileSet,
 	structure *types.Struct,
 	site *literal.Site,
@@ -71,7 +71,7 @@ func rewriteSite(
 
 	old := decorations.DecoratedNode(site.Package, site.Outer)
 
-	if old == nil || decoration.HasDecorations(old) {
+	if old == nil || syntax_decoration.HasDecorations(old) {
 		return "comments inside", nil
 	}
 

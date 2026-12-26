@@ -6,13 +6,7 @@ import (
 )
 
 func (c *Client) Reachable(x context.Context) error {
-	for _, l := range c.selectClients(nil) {
-		_, e := l.client.Discovery().ServerVersionWithContext(x)
+	_, e := c.client.Discovery().ServerVersionWithContext(x)
 
-		if e != nil {
-			return refusal.Classify(e)
-		}
-	}
-
-	return nil
+	return refusal.Classify(e)
 }

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
@@ -12,7 +11,7 @@ import (
 func TestApplyResource(t *testing.T) {
 	s := service_tester.New(t)
 	result, e := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
@@ -25,13 +24,13 @@ func TestApplyResource(t *testing.T) {
 func TestApplyResourceAlreadyExists(t *testing.T) {
 	s := service_tester.New(t)
 	_, f := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
 	assert.NoError(t, f)
 	_, e := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
@@ -41,13 +40,13 @@ func TestApplyResourceAlreadyExists(t *testing.T) {
 func TestApplyResourceOverride(t *testing.T) {
 	s := service_tester.New(t)
 	_, f := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{Manifest: constant.FixtureManifest, Namespace: "default"},
 	)
 	assert.NoError(t, f)
 	result, e := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{
 			Manifest:  constant.FixtureManifest,
@@ -62,7 +61,7 @@ func TestApplyResourceOverride(t *testing.T) {
 func TestApplyResourceDryRun(t *testing.T) {
 	s := service_tester.New(t)
 	result, e := s.Service().ApplyResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Apply{
 			Manifest:  constant.FixtureManifest,

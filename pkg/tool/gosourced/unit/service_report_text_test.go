@@ -2,14 +2,14 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/report"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/revision"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/diff_report"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_revision"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/revision_tester"
 	"testing"
 )
 
 func TestReportTextKeepsSourceAsWritten(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod": []byte("module example.org/root\n"),
 			"alfa.go": []byte(
@@ -30,8 +30,8 @@ func TestReportTextKeepsSourceAsWritten(t *testing.T) {
 }
 
 func TestReportTextShowsAddedWholeAndRemovedByItsFirstLine(t *testing.T) {
-	r := report.New(
-		revision.New(
+	r := diff_report.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -39,7 +39,7 @@ func TestReportTextShowsAddedWholeAndRemovedByItsFirstLine(t *testing.T) {
 				),
 			},
 		),
-		revision.New(
+		symbol_revision.New(
 			map[string][]byte{
 				"go.mod": []byte("module example.org/root\n"),
 				"alfa.go": []byte(
@@ -51,11 +51,11 @@ func TestReportTextShowsAddedWholeAndRemovedByItsFirstLine(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{"func Foxtrot() string {", "\treturn \"golf\"", "}"},
-		report.EntryText(r.Entries[0]),
+		diff_report.EntryText(r.Entries[0]),
 	)
 	assert.Strings(
 		t,
 		[]string{"func Echo() int {"},
-		report.EntryText(r.Entries[1]),
+		diff_report.EntryText(r.Entries[1]),
 	)
 }

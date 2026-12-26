@@ -2,10 +2,10 @@ package transcript
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/permission"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/permission_report"
 )
 
-func (s *Service) Permissions(days int) (*permission.Report, error) {
+func (s *Service) Permissions(days int) (*permission_report.Report, error) {
 	if days != constant.PermissionWindowDays {
 		return s.computePermissions(days)
 	}

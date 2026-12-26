@@ -27,15 +27,16 @@ func main() {
 				"Print what would change without writing",
 			)
 			a.Parse()
-			path := a.RequiredPositional(0, "FILE")
 			input, e := io.ReadAll(os.Stdin)
 			errors.Panic(e)
-			f := goreplace.Run(
-				path,
-				string(input),
-				a.GetBoolean(argumentConstant.DryRun),
-				os.Stdout,
-			)
+			dryRun := a.GetBoolean(argumentConstant.DryRun)
+			var f error
+
+			if path := a.PositionalFallback(0, ""); path != "" {
+				f = goreplace.Run(path, string(input), dryRun, os.Stdout)
+			} else {
+				f = goreplace.RunFiles(string(input), dryRun, os.Stdout)
+			}
 
 			if f != nil {
 				terminal.New(s).Exitf("%s\n", f)

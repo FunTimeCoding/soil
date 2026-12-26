@@ -1,7 +1,7 @@
 package symbol
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 	"golang.org/x/tools/go/packages"
 )
@@ -11,7 +11,7 @@ func widensInterface(
 	additions []*addition.Parameter,
 ) bool {
 	for _, a := range additions {
-		d, _, e := lookup.FindDeclaration(
+		d, _, e := symbol_locator.FindDeclaration(
 			all,
 			a.PackagePath,
 			a.Name,

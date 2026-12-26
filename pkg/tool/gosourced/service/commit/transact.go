@@ -6,8 +6,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 )
 
 func (s *Service) Transact(
@@ -19,7 +19,7 @@ func (s *Service) Transact(
 	operation func(
 		*view.View,
 		string,
-		*sink.Sink,
+		*change_sink.Sink,
 	) (*output.Results, error),
 ) (*output.Results, error) {
 	if dryRun {
@@ -33,7 +33,7 @@ func (s *Service) Transact(
 		)
 	}
 
-	g, e := s.turns.Take(x, turn.Session(x))
+	g, e := s.turns.Take(x, turn_scheduler.Session(x))
 
 	if e != nil {
 		return nil, e

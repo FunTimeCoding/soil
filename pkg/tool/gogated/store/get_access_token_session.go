@@ -28,15 +28,7 @@ func (s *Store) GetAccessTokenSession(
 		return nil, oauth2.ErrInactiveToken
 	}
 
-	return fromRequester(
-		row.RequestIdentifier,
-		row.ClientIdentifier,
-		row.Scopes,
-		row.GrantedScopes,
-		row.GrantedAudiences,
-		row.Session,
-		row.Form,
-		row.RequestTime,
+	return row.Requester(
 		i,
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(x, identifier)

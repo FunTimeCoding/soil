@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/client_tester"
@@ -73,7 +72,7 @@ func TestChannelPosts(t *testing.T) {
 		},
 	)
 	posts, e := r.Client.GetChannelPosts(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.UnixMilli(1000)},
 	)

@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"github.com/funtimecoding/soil/pkg/web"
 	"net/http"
 )
@@ -15,7 +15,7 @@ func New(
 	c *catalog.Service,
 	q *query.Service,
 	b *backup.Service,
-	i *instance.Inventory,
+	i *postgres_instance.Inventory,
 	r face.Reporter,
 	t face.Recorder,
 ) *Server {

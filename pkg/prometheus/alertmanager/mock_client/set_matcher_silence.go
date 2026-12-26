@@ -36,7 +36,7 @@ func (c *Client) SetMatcherSilence(
 
 	start := time.Now()
 	end := start.Add(d)
-	s := silence.NewFromMatchers(&start, &end, matchers)
+	s := silence.New(&start, &end, matchers)
 	s.Identifier = alert
 	s.Rule = alert
 	s.Author = author

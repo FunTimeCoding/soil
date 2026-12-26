@@ -1,6 +1,7 @@
 package web
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/session_page"
 	"net/http"
@@ -19,6 +20,12 @@ func (s *Server) sessionToggleSubmit(
 	)
 
 	if s.view.IsExtendedRequest(q) {
+		if refused != nil && classify.Reportable(refused) {
+			s.view.Answer(w, q, s.reporter, refused)
+
+			return
+		}
+
 		s.togglesFragment(w, q, identifier, refused)
 
 		return

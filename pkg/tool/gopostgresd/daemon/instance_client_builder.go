@@ -9,15 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 )
 
 func instanceClientBuilder(
 	o *option.Postgres,
 	l *logger.Logger,
 	r face.Reporter,
-) func(*instance.Instance) (*instance_client.Client[postgresFace.PostgresClient], error) {
-	return func(i *instance.Instance) (*instance_client.Client[postgresFace.PostgresClient], error) {
+) func(*postgres_instance.Instance) (*instance_client.Client[postgresFace.PostgresClient], error) {
+	return func(i *postgres_instance.Instance) (*instance_client.Client[postgresFace.PostgresClient], error) {
 		c, e := o.Client(i)
 
 		if e != nil {

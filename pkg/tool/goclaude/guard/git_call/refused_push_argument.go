@@ -11,7 +11,7 @@ func refusedPushArgument(argument string) bool {
 		return true
 	}
 
-	if strings.HasPrefix(argument, "--") {
+	if strings.HasPrefix(argument, constant.LongOptionPrefix) {
 		name, _, _ := strings.Cut(argument, "=")
 
 		return slices.Contains(constant.GitRefusedPushOptions, name)

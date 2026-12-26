@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -28,7 +27,7 @@ import (
 
 func TestStopDrainerFirstAndOnce(t *testing.T) {
 	var log []string
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithWorker(mock_worker.New("a", &log)).
 		WithWorker(mock_drainer.New("d", &log)).
 		WithWorker(mock_worker.New("b", &log))
@@ -40,7 +39,7 @@ func TestStopDrainerFirstAndOnce(t *testing.T) {
 
 func TestStopInterruptsHeldDrainerAtGrace(t *testing.T) {
 	var log []string
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithGrace(constant.InterruptMargin + 10*time.Millisecond).
 		WithWorker(mock_drainer.New("d", &log).Hold())
 	l.Run(t.Context())
@@ -77,7 +76,7 @@ func TestDrainIgnoresPlainWorker(t *testing.T) {
 
 func TestCloseReturnsAfterIgnoredInterrupt(t *testing.T) {
 	var log []string
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithGrace(constant.InterruptMargin).
 		WithWorker(mock_drainer.New("d", &log).Hold().Ignore())
 	l.Run(t.Context())
@@ -91,7 +90,7 @@ func TestCloseReturnsAfterIgnoredInterrupt(t *testing.T) {
 
 func TestDrainersShareOneDeadline(t *testing.T) {
 	var log []string
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithGrace(constant.InterruptMargin + 500*time.Millisecond).
 		WithWorker(mock_drainer.New("a", &log).Hold()).
 		WithWorker(mock_drainer.New("b", &log).Hold())
@@ -113,7 +112,7 @@ func TestServerShutdownCountsAgainstGrace(t *testing.T) {
 	release := make(chan struct{})
 	defer close(release)
 	p, n := system.ClaimPort()
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithGrace(constant.InterruptMargin + 3*time.Second).
 		WithWorker(mock_drainer.New("d", &log).Hold()).
 		WithServer(

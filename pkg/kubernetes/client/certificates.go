@@ -33,10 +33,32 @@ func (c *Client) Certificates(x context.Context) ([]certificate.Certificate, err
 			return nil, f
 		}
 
+		secret, _, h := unstructured.NestedString(
+			item.Object,
+			constant.SpecField,
+			constant.CertificateSecretField,
+		)
+
+		if h != nil {
+			return nil, h
+		}
+
+		hosts, _, i := unstructured.NestedStringSlice(
+			item.Object,
+			constant.SpecField,
+			constant.CertificateHostsField,
+		)
+
+		if i != nil {
+			return nil, i
+		}
+
 		r := certificate.Certificate{
 			Name:      item.GetName(),
 			Namespace: item.GetNamespace(),
 			Issuer:    issuer,
+			Secret:    secret,
+			Hosts:     hosts,
 		}
 		conditions, _, g := unstructured.NestedSlice(
 			item.Object,

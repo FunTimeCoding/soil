@@ -45,5 +45,17 @@ func (o *Tester) Service() *service.Service {
 		o.Clock,
 	)
 
+	if o.atlas != nil {
+		a := peer.New(
+			o.atlas.Address(),
+			o.atlas.Address(),
+			o.atlas,
+			logger.New(o.t.Context()),
+			o.Reporter,
+		)
+		o.t.Cleanup(a.Close)
+		o.service.WithAtlas(o.atlas, a)
+	}
+
 	return o.service
 }

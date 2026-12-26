@@ -2,7 +2,7 @@ package view
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"strings"
@@ -20,7 +20,7 @@ func (v *View) LenientDependentPackages(
 		return nil, nil, token.NewFileSet(), nil
 	}
 
-	loaded, broken, set, e := load.Lenient(
+	loaded, broken, set, e := package_loader.Lenient(
 		directory,
 		v.Tags(directory),
 		patterns...)
@@ -29,7 +29,7 @@ func (v *View) LenientDependentPackages(
 		return loaded, broken, set, e
 	}
 
-	reached := load.ReachedPaths(g, paths)
+	reached := package_loader.ReachedPaths(g, paths)
 	var reachable []*packages.Package
 
 	for _, p := range broken {

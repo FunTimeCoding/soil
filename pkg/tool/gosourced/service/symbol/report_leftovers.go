@@ -3,7 +3,7 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/removal"
 	"go/ast"
@@ -97,7 +97,7 @@ func reportLeftovers(
 	}
 
 	for _, l := range locals {
-		_, file := lookup.FindOwningFile(
+		_, file := symbol_locator.FindOwningFile(
 			[]*packages.Package{l.Owner},
 			l.Statement.Pos(),
 		)

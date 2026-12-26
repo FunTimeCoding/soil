@@ -15,7 +15,6 @@ const (
 	SyncPackage        = "sync"
 	TimePackage        = "time"
 	ErrorType          = "error"
-	NewSegment         = "new"
 	DisposesCondition  = "disposes"
 	ReleasesCondition  = "releases"
 	WrapsCondition     = "wraps"

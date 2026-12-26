@@ -4,13 +4,13 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/types/backup"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"time"
 )
 
 func (s *Service) written(
 	x context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	guard *peer.Guard,
 	path string,
 ) (*backup.Backup, error) {

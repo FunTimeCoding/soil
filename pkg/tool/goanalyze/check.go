@@ -21,6 +21,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/redundant_type_name"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/restricted_call"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/restricted_literal"
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/root_context"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/route_guard"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/stray_comment"
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/stray_constant"
@@ -56,6 +57,7 @@ func check(
 	forbidden_call.Check(p, results)
 	restricted_call.Check(p, results)
 	restricted_literal.Check(p, results)
+	root_context.Check(p, results)
 	route_guard.Check(p, results)
 	error_answer.Check(p, results)
 	forbidden_import.Check(p, results)

@@ -42,12 +42,12 @@ func New(
 	}
 
 	if p.inventory != nil {
-		result.Services = fromParts(t, p.inventory, peer, result.Reporter)
+		result.Services = assemble(t, p.inventory, peer, result.Reporter)
 
 		return result
 	}
 
-	result.Services = fromParts(t, inventory.New(), peer, result.Reporter)
+	result.Services = assemble(t, inventory.New(), peer, result.Reporter)
 	result.Workspace.UseIndex(IndexDirectory())
 
 	return result

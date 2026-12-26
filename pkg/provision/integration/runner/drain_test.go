@@ -1,7 +1,6 @@
 package runner
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	lifecycleConstant "github.com/funtimecoding/soil/pkg/lifecycle/constant"
@@ -73,7 +72,7 @@ func TestStopTwice(t *testing.T) {
 func TestLifecycleWaitsForApplyWithinGrace(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithHeld())
 	s.AwaitApply(1)
-	l := lifecycle.New(logger.New(context.Background())).WithWorker(s.Runner)
+	l := lifecycle.New(logger.New(t.Context())).WithWorker(s.Runner)
 	start := time.Now()
 	time.AfterFunc(200*time.Millisecond, s.Release)
 	l.Close()
@@ -85,7 +84,7 @@ func TestLifecycleWaitsForApplyWithinGrace(t *testing.T) {
 func TestLifecycleInterruptsApplyAtGrace(t *testing.T) {
 	s := runner_tester.New(t, runner_tester.WithSleeper())
 	s.AwaitApply(1)
-	l := lifecycle.New(logger.New(context.Background())).WithGrace(
+	l := lifecycle.New(logger.New(t.Context())).WithGrace(
 		lifecycleConstant.InterruptMargin + 200*time.Millisecond,
 	).WithWorker(s.Runner)
 	start := time.Now()

@@ -4,10 +4,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/loki"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
-func BuildLoki(i *instance.Instance) (face.LokiClient, error) {
+func BuildLoki(i *observability_instance.Instance) (face.LokiClient, error) {
 	c := i.Loki
 
 	if c == nil {

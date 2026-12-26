@@ -2,8 +2,8 @@ package store
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/event_query"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/event_query"
 )
 
 func (s *Store) Events(x context.Context, q *event_query.Query) ([]event.Event, error) {

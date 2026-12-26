@@ -24,15 +24,7 @@ func (s *Store) GetRefreshTokenSession(
 		return nil, e
 	}
 
-	result, f := fromRequester(
-		row.RequestIdentifier,
-		row.ClientIdentifier,
-		row.Scopes,
-		row.GrantedScopes,
-		row.GrantedAudiences,
-		row.Session,
-		row.Form,
-		row.RequestTime,
+	result, f := row.Requester(
 		i,
 		func(identifier string) (oauth2.Client, error) {
 			return s.getClientInternal(x, identifier)

@@ -5,11 +5,11 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 )
 
 func renameModuleBody(
@@ -19,7 +19,7 @@ func renameModuleBody(
 	newModulePath string,
 	force bool,
 	dryRun bool,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -39,7 +39,7 @@ func renameModuleBody(
 		)
 	}
 
-	all, set, e := load.Packages(
+	all, set, e := package_loader.Packages(
 		directory,
 		v.Tags(directory),
 		nil,
@@ -76,7 +76,7 @@ func renameModuleBody(
 		return r, nil
 	}
 
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = commit.RetargetImports(
 		r,
 		decorations,
@@ -98,7 +98,7 @@ func renameModuleBody(
 		}
 	}
 
-	e = decoration.Restore(decorations, names, nil, out)
+	e = syntax_decoration.Restore(decorations, names, nil, out)
 
 	if e != nil {
 		return nil, e

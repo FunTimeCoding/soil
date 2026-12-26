@@ -7,12 +7,14 @@ import (
 )
 
 func (c *Client) DeleteEvent(x context.Context, f *filter.Filter) error {
-	for _, l := range c.selectClients(f) {
-		for _, n := range f.Namespaces {
-			for _, a := range f.Names {
-				if e := delete_operation.Event(l.client, x, n, a); e != nil {
-					return e
-				}
+	if !f.ContainsCluster(c.cluster) {
+		return nil
+	}
+
+	for _, n := range f.Namespaces {
+		for _, a := range f.Names {
+			if e := delete_operation.Event(c.client, x, n, a); e != nil {
+				return e
 			}
 		}
 	}

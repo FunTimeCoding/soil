@@ -28,6 +28,17 @@ every package; one is introduced when its criterion is met, not before.
 | `<path>/client/` | the daemon's own client, for its tool and other daemons |
 | `<path>/generated/` | oapi-codegen output, never edited by hand |
 | `<path>/example/` | runnable usage, entered from `cmd/example/` (`example.md`) |
+| `<path>/option/` | the daemon's configuration, built from its flags (`service-tool/README.md`) |
+| `<path>/migrate/` | what a start does to the database, before the store is built |
+| `<path>/unit/` | the unit tests and their testers |
+| `<path>/integration/` | the integration tests, against real tools or services |
+
+A daemon's top level holds these and nothing else: goaudit reports any other
+package as `stray_package`, from the list in
+`go:pkg/tool/goaudit/constant.PackageRoles`. A daemon still moving into them
+names what it keeps under `stray_package` in its repository's goaudit
+configuration (`go:pkg/tool/goaudit/constant.ConfigurationPaths`), so the
+remainder is written down where the check reads it.
 
 `<path>/types/`, `<path>/domain/`, `<path>/external/` and `<path>/worker/` are
 category directories: no code of their own, one sub-package per concept, even

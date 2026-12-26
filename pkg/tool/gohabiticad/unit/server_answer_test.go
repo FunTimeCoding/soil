@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/forbidden"
@@ -16,7 +15,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 	c := s.GeneratedClient()
 
 	for range 2 {
-		r, e := c.GetStatsWithResponse(context.Background())
+		r, e := c.GetStatsWithResponse(t.Context())
 		assert.NoError(t, e)
 		assert.NotNil(t, r.JSON503)
 	}
@@ -27,7 +26,7 @@ func TestOutageIsAnsweredAsUnavailableWithoutCapture(t *testing.T) {
 func TestExpiredTokenIsAnsweredAsForbiddenWithoutCapture(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = forbidden.Format("habitica: %s", "token expired")
-	r, e := s.GeneratedClient().GetTasksWithResponse(context.Background(), nil)
+	r, e := s.GeneratedClient().GetTasksWithResponse(t.Context(), nil)
 	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON403)
 	assert.Count(t, 0, s.Reporter.Events())
@@ -36,7 +35,7 @@ func TestExpiredTokenIsAnsweredAsForbiddenWithoutCapture(t *testing.T) {
 func TestConflictingCronIsAnsweredAsConflict(t *testing.T) {
 	s := base.New(t)
 	s.Source.Failure = conflict.Format("habitica: %s", "cron already run")
-	r, e := s.GeneratedClient().RunCronWithResponse(context.Background())
+	r, e := s.GeneratedClient().RunCronWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.NotNil(t, r.JSON409)
 	assert.Count(t, 0, s.Reporter.Events())

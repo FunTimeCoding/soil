@@ -17,7 +17,7 @@ func (s *Service) Device(
 		return nil, nil, e
 	}
 
-	labels, e := s.store.Labels(netboxConstant.DeviceAddress, d.Identifier)
+	labels, e := s.store.Labels(x, netboxConstant.DeviceAddress, d.Identifier)
 
 	if e != nil {
 		return nil, nil, e

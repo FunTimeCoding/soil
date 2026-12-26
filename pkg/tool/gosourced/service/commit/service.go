@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"sync"
 )
 
@@ -18,5 +18,5 @@ type Service struct {
 	memory     face.Client
 	guard      *peer.Guard
 	reporter   soilFace.Reporter
-	turns      *turn.Scheduler
+	turns      *turn_scheduler.Scheduler
 }

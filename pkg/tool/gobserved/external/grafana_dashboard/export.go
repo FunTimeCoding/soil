@@ -29,7 +29,7 @@ func Export(
 	var dropped []string
 
 	for _, p := range panels {
-		kept, notes := fromPanel(p)
+		kept, notes := importPanel(p)
 		dropped = append(dropped, notes...)
 
 		if kept != nil {

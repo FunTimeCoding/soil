@@ -12,7 +12,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/option"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
 	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
 	"time"
@@ -39,7 +38,6 @@ func New(
 		memoryGuard: peer.New(constant.MemoryPeer, m.Address(), m, l, r),
 		query:       q,
 		queryGuard:  peer.New(constant.QueryPeer, q.Address(), q, l, r),
-		stop:        stopper.New(),
 		logger:      l,
 	}
 

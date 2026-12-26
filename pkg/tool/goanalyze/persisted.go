@@ -15,6 +15,9 @@ func persisted(
 	loaded := resolve.PreferTestVariants(raw)
 
 	return loaded,
-		face.FromSnapshot(handle, loaded),
-		unclosed_resource.FromSnapshot(handle, loaded)
+		face.New(loaded, face.WithWorkspace(handle)),
+		unclosed_resource.NewSummaries(
+			loaded,
+			unclosed_resource.WithWorkspace(handle),
+		)
 }

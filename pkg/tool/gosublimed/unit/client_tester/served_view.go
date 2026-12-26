@@ -1,7 +1,6 @@
 package client_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/unit/base"
@@ -15,7 +14,7 @@ func ServedView(
 	t.Helper()
 	result := base.New(t).GeneratedClient()
 	_, e := result.CreateViewWithResponse(
-		context.Background(),
+		t.Context(),
 		client.CreateViewJSONRequestBody{Title: "notes", Content: content},
 	)
 	assert.NoError(t, e)

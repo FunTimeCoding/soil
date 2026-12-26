@@ -1,10 +1,6 @@
 package stopping
 
-import (
-	"context"
-	"github.com/funtimecoding/soil/pkg/web/stopping/stopping_key"
-	"net/http"
-)
+import "net/http"
 
 func Middleware(done <-chan struct{}) func(http.Handler) http.Handler {
 	return func(n http.Handler) http.Handler {
@@ -13,12 +9,7 @@ func Middleware(done <-chan struct{}) func(http.Handler) http.Handler {
 				w http.ResponseWriter,
 				q *http.Request,
 			) {
-				n.ServeHTTP(
-					w,
-					q.WithContext(
-						context.WithValue(q.Context(), stopping_key.Key{}, done),
-					),
-				)
+				n.ServeHTTP(w, q.WithContext(WithDone(q.Context(), done)))
 			},
 		)
 	}

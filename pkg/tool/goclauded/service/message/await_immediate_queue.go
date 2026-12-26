@@ -3,6 +3,7 @@ package message
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"time"
 )
 
@@ -34,7 +35,7 @@ func (s *Service) AwaitImmediateQueue(
 			return nil, nil
 		case <-x.Done():
 			return nil, nil
-		case <-s.stop.Done():
+		case <-stopping.Done(x):
 			return nil, nil
 		}
 	}

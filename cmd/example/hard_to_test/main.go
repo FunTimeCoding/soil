@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/brave"
@@ -11,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
 	"github.com/funtimecoding/soil/pkg/git"
 	"github.com/funtimecoding/soil/pkg/gitlab"
+	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client"
 	"github.com/funtimecoding/soil/pkg/kubernetes/markup"
 	"github.com/funtimecoding/soil/pkg/project"
@@ -50,7 +50,9 @@ func main() {
 	client.MustNewContext("", "")
 	client.NewServiceAccount("")
 	chromium.NewCombined("")
-	brave.OpenProfileLink(context.Background(), "", "", "")
+	x, stop := interrupt.Context()
+	defer stop()
+	brave.OpenProfileLink(x, "", "", "")
 	page.PrintBody(response.Body{})
 	strings.PrintTrim("")
 	project.TemporaryPath("")

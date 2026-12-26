@@ -24,5 +24,5 @@ func (c *Client) postFeedPage(
 		return nil, wrapError(r, e)
 	}
 
-	return post.FromList(list, true), nil
+	return post.Ordered(list, true), nil
 }

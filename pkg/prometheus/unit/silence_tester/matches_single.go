@@ -25,6 +25,6 @@ func MatchesSingle(
 	)
 
 	return len(
-		matcher.Matches(s, []*alert.Alert{alert.NewFromLabels(labels)}, now),
+		matcher.Matches(s, []*alert.Alert{alert.New(labels)}, now),
 	) > 0
 }

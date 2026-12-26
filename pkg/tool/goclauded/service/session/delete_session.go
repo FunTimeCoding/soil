@@ -4,7 +4,7 @@ import (
 	"context"
 	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/sweep"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/external/transcript_sweep"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/deletion_result"
 	"os"
 	"path/filepath"
@@ -43,7 +43,7 @@ func (s *Service) DeleteSession(
 	}
 
 	s.client.Delete(identifier)
-	result.Sources = sweep.DeleteSource(s.sources(), identifier)
+	result.Sources = transcript_sweep.DeleteSource(s.sources(), identifier)
 
 	if g := s.store.DeleteSession(y, identifier); g != nil {
 		return nil, g

@@ -21,7 +21,7 @@ func TestClaimedGuardReportsOnlyFaultRefusals(t *testing.T) {
 		"kilo",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -46,7 +46,7 @@ func TestUnclaimedGuardReportsEveryRefusal(t *testing.T) {
 		"lima",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -65,7 +65,7 @@ func TestClaimedSupervisorReportsOnlyFaultRefusals(t *testing.T) {
 	h := connection_supervisor.New(
 		"mike",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	h.Claim()

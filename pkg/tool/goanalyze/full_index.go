@@ -3,7 +3,6 @@ package goanalyze
 import (
 	"github.com/funtimecoding/soil/pkg/lint/analyzer/unclosed_resource"
 	"github.com/funtimecoding/soil/pkg/lint/face"
-	"github.com/funtimecoding/soil/pkg/lint/fact"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"golang.org/x/tools/go/packages"
@@ -24,6 +23,6 @@ func fullIndex(
 		face.New(loaded, face.WithIndex(snapshot)),
 		unclosed_resource.NewSummaries(
 			slices.Concat(loaded, reached),
-			index.Externals[*fact.Summary](snapshot, unclosed_resource.Kind())...,
+			unclosed_resource.WithIndex(snapshot),
 		)
 }

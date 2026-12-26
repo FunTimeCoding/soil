@@ -2,7 +2,7 @@ package packages
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/types/resolve_reference"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -36,7 +36,11 @@ func collectPackageQualifiers(
 
 				if shadow != nil &&
 					shadow.Parent() != types.Universe {
-					return nil, lookup.TakenMessage(set, newName, ident.Pos())
+					return nil, symbol_locator.TakenMessage(
+						set,
+						newName,
+						ident.Pos(),
+					)
 				}
 			}
 

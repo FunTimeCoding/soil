@@ -26,10 +26,20 @@ func unique(
 		lines = append(lines, fmt.Sprint(lineNumber(content, o)))
 	}
 
-	return 0, fmt.Sprintf(
+	result := fmt.Sprintf(
 		constant.Ambiguous,
 		b.Number,
 		len(offsets),
 		strings.Join(lines, constant.LineSeparator),
 	)
+
+	if b.Opening == constant.SearchMarker {
+		result = fmt.Sprintf(
+			constant.HintFormat,
+			result,
+			fmt.Sprintf(constant.CountHint, len(offsets)),
+		)
+	}
+
+	return 0, result
 }

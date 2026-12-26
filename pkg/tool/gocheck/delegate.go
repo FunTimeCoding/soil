@@ -40,5 +40,5 @@ func Delegate(x context.Context, o *option.Check) (*check_result.Result, bool, e
 		return nil, false, e
 	}
 
-	return fromResponse(r), true, nil
+	return importResult(r), true, nil
 }

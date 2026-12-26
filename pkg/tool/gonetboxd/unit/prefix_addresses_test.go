@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -27,7 +26,7 @@ func TestPrefixAddressesNameWhatHoldsEach(t *testing.T) {
 	)
 	m.SeedHostAddress("delta", "198.51.100.1/32", "dcim.interface", 3)
 	v, e := client_tester.New(t, m).ListPrefixAddresses(
-		context.Background(),
+		t.Context(),
 		"192.0.2.0/24",
 	)
 	assert.NoError(t, e)
@@ -45,7 +44,7 @@ func TestPrefixAddressesRefuseNonCidrBeforeNetBox(t *testing.T) {
 	m := mock_client.New()
 	m.Failure = unavailable.Format("netbox down")
 	_, e := client_tester.New(t, m).ListPrefixAddresses(
-		context.Background(),
+		t.Context(),
 		"192.0.2.0",
 	)
 	assert.True(t, validation.Is(e))
@@ -78,17 +77,17 @@ func TestDaemonMockListsPrefixLikeDaemon(t *testing.T) {
 	m.SeedHostAddress("alfa", "192.0.2.5/32", "dcim.interface", 1)
 	m.SeedHostAddress("bravo", "192.0.2.130/32", "dcim.interface", 2)
 	daemon := client_tester.New(t, m)
-	every, e := daemon.ListPrefixAddresses(context.Background(), "192.0.2.0/24")
+	every, e := daemon.ListPrefixAddresses(t.Context(), "192.0.2.0/24")
 	assert.NoError(t, e)
 	mock := gonetboxdMock.New()
 	mock.AddressList = every
 
 	for _, c := range []face.Client{daemon, mock} {
-		v, f := c.ListPrefixAddresses(context.Background(), "192.0.2.128/25")
+		v, f := c.ListPrefixAddresses(t.Context(), "192.0.2.128/25")
 		assert.NoError(t, f)
 		assert.Count(t, 1, v)
 		assert.String(t, "bravo", *v[0].Device)
-		_, g := c.ListPrefixAddresses(context.Background(), "bravo")
+		_, g := c.ListPrefixAddresses(t.Context(), "bravo")
 		assert.True(t, validation.Is(g))
 	}
 }

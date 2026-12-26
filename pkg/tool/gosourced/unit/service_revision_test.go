@@ -2,13 +2,13 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/revision"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_revision"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/revision_tester"
 	"testing"
 )
 
 func TestRevisionQualifiesImportedAndOwnReferences(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod": []byte("module example.org/alfa\n"),
 			"bravo/bravo.go": []byte(
@@ -31,7 +31,7 @@ func TestRevisionQualifiesImportedAndOwnReferences(t *testing.T) {
 }
 
 func TestRevisionKeepsLocalsUnqualified(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod": []byte("module example.org/alfa\n"),
 			"alfa.go": []byte(
@@ -52,7 +52,7 @@ func TestRevisionKeepsLocalsUnqualified(t *testing.T) {
 }
 
 func TestRevisionKeysMethodsByReceiver(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod": []byte("module example.org/alfa\n"),
 			"alfa.go": []byte(
@@ -75,7 +75,7 @@ func TestRevisionKeysMethodsByReceiver(t *testing.T) {
 }
 
 func TestRevisionCountsIotaPositions(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod": []byte("module example.org/alfa\n"),
 			"alfa.go": []byte(
@@ -91,7 +91,7 @@ func TestRevisionCountsIotaPositions(t *testing.T) {
 }
 
 func TestRevisionDistinguishesRepeatedNames(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod":  []byte("module example.org/alfa\n"),
 			"alfa.go": []byte("package alfa\n\nfunc init() {}\n"),
@@ -112,7 +112,7 @@ func TestRevisionDistinguishesRepeatedNames(t *testing.T) {
 }
 
 func TestRevisionReportsUnparsedFiles(t *testing.T) {
-	r := revision.New(
+	r := symbol_revision.New(
 		map[string][]byte{
 			"go.mod":    []byte("module example.org/alfa\n"),
 			"alfa.go":   []byte("package alfa\n\nconst Bravo = 1\n"),

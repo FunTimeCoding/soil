@@ -11,14 +11,14 @@ import (
 	ssh "github.com/funtimecoding/soil/pkg/ssh/face"
 	netbox "github.com/funtimecoding/soil/pkg/tool/gonetboxd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/floor"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"sync"
 )
 
 type Service struct {
-	inventory   *instance.Inventory
-	pool        *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.ProxmoxClient]]
-	shells      *pool.Pool[instance.Instance, *instance.Instance, ssh.SSHClient]
+	inventory   *proxmox_instance.Inventory
+	pool        *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, *instance_client.Client[face.ProxmoxClient]]
+	shells      *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, ssh.SSHClient]
 	netbox      netbox.Client
 	netboxGuard *peer.Guard
 	logger      *logger.Logger

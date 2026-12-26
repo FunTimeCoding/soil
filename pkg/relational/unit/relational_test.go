@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"database/sql"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
@@ -32,7 +31,7 @@ func TestConstant(t *testing.T) {
 
 func TestNewCreatesParentAndAppliesParameters(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "nested", soil.TestDatabase)
-	d := connection.New(logger.New(context.Background()), p)
+	d := connection.New(logger.New(t.Context()), p)
 	defer func() { soilErrors.Panic(d.Close()) }()
 	var enabled int
 	soilErrors.Panic(d.QueryRow("PRAGMA foreign_keys").Scan(&enabled))
@@ -64,7 +63,7 @@ func TestNewMemoryIsolatesCalls(t *testing.T) {
 
 func TestNewCreatesParentDirectory(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "nested", soil.TestDatabase)
-	m := lite.New(logger.New(context.Background()), path)
+	m := lite.New(logger.New(t.Context()), path)
 	defer relational.CloseMapper(m)
 	assert.True(t, system.FileExists(path))
 }

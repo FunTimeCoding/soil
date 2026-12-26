@@ -1,7 +1,6 @@
 package refusal_tester
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/netbox/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -19,7 +18,7 @@ func Create(
 	m.Fail(m.CreateSite, refusal)
 	s := base.New(t, service_tester.WithClient(m))
 	response, e := s.GeneratedClient().CreateSiteWithResponse(
-		context.Background(),
+		t.Context(),
 		client.CreateSiteJSONRequestBody{Name: "alfa"},
 	)
 	assert.NoError(t, e)

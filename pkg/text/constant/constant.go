@@ -1,6 +1,9 @@
 package constant
 
-import soil "github.com/funtimecoding/soil/pkg/constant"
+import (
+	soil "github.com/funtimecoding/soil/pkg/constant"
+	"regexp"
+)
 
 const (
 	NoLimit int = -1
@@ -88,12 +91,25 @@ const (
 	FirstLineAbsent     = "its first line does not occur either"
 	WhitespaceOnly      = "it matches when whitespace is ignored - check indentation and trailing spaces"
 	Ambiguous           = "block %d: search matches %d times, at lines %s - add surrounding lines until it is unique"
+	CountHint           = "or open it with <<<<<<< SEARCH %d to replace every one"
+	CountMismatch       = "block %d: search expected %d times, matches %d, at lines %s"
+	CountBelowOne       = "block %d: a count is at least 1"
 	Overlap             = "blocks %d and %d overlap at line %d"
 	AnchorRemoved       = "block %d: its anchor at line %d is inside block %d, which changes it"
 	LineSeparator       = ", "
 )
 
 var (
-	Openings = []string{SearchMarker, SpanMarker, AppendMarker, PrependMarker}
-	Closings = []string{ExclusiveEndMarker, InclusiveEndMarker, OpenEndMarker}
+	CountedSearch = regexp.MustCompile(`^<<<<<<< SEARCH (\d+)$`)
+	Openings      = []string{
+		SearchMarker,
+		SpanMarker,
+		AppendMarker,
+		PrependMarker,
+	}
+	Closings = []string{
+		ExclusiveEndMarker,
+		InclusiveEndMarker,
+		OpenEndMarker,
+	}
 )

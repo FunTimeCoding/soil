@@ -1,7 +1,7 @@
 package service
 
-import "github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+import "github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 
 func (s *Service) index(name string) int {
-	return instance.Index(s.inventory, name)
+	return proxmox_instance.Index(s.inventory, name)
 }

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
@@ -15,7 +14,7 @@ func TestStoreFaultCarriesItsOwnText(t *testing.T) {
 	c := s.GeneratedClient()
 	s.Daemon().Close()
 	r, e := c.GetAlertsWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAlertsParams{Name: new("HighMemory")},
 	)
 	assert.NoError(t, e)

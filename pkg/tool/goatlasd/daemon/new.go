@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/label_collector"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/listener_collector"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/external/pod_collector"
 	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/metric"
@@ -75,7 +76,7 @@ func New(
 		result.lease,
 		o.Retention,
 		m,
-	)
+	).WithEndpoint(listener_collector.New(k, kg, l))
 	result.powerStates = power_state_collector.New(result.service.PowerStates)
 	result.dependencies = dependency_collector.New(
 		func(y context.Context) ([]*dependency.Dependency, error) {

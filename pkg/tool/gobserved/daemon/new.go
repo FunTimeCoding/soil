@@ -25,7 +25,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/overview"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/web"
 	"github.com/funtimecoding/soil/pkg/web/authorization/access_token"
 	"github.com/funtimecoding/soil/pkg/web/authorization/known_user/migrate"
@@ -39,7 +39,7 @@ func New(
 	r face.Reporter,
 	t face.Recorder,
 ) *Daemon {
-	errors.Panic(instance.CheckReads(o.Inventory))
+	errors.Panic(observability_instance.CheckReads(o.Inventory))
 	p := pool.New(o.Inventory, prometheusBuilder(o, l, r))
 	a := pool.New(o.Inventory, alertmanagerBuilder(o, l, r))
 	k := pool.New(o.Inventory, lokiBuilder(o, l, r))

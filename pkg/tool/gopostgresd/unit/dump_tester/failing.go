@@ -2,7 +2,7 @@ package dump_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/external/dump_program"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"path/filepath"
 	"testing"
 )
@@ -12,7 +12,7 @@ func Failing(
 	stderr string,
 ) error {
 	t.Helper()
-	i := instance.Instance{
+	i := postgres_instance.Instance{
 		Name:     "alfa",
 		Host:     "server.test",
 		Port:     5432,

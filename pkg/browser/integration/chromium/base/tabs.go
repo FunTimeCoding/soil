@@ -1,7 +1,6 @@
 package base
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/browser/chromium/tab"
 	"github.com/funtimecoding/soil/pkg/browser/constant"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -15,10 +14,7 @@ func (s *Stack) tabs() []*tab.Tab {
 	r := requester.New(locator.New("localhost").Port(s.Port).Insecure()).
 		WithClient(s.pool.ExchangeClient())
 	defer r.Close()
-	b, e := r.Bytes(
-		context.Background(),
-		request.Get(constant.ChromiumNotationPath),
-	)
+	b, e := r.Bytes(s.T.Context(), request.Get(constant.ChromiumNotationPath))
 	errors.Panic(e)
 	var result []*tab.Tab
 	notation.MustDecode(string(b), &result, true)

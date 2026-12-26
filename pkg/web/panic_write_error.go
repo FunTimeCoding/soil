@@ -11,7 +11,8 @@ func PanicWriteError(e error) {
 		return
 	}
 
-	if f := connection.Classify(e); f != nil && f.Kind == errorsConstant.Dropped {
+	if f := connection.Classify(e); f != nil &&
+		(f.Kind == errorsConstant.Dropped || f.Kind == errorsConstant.Timeout) {
 		panic(caller_left.New(e))
 	}
 

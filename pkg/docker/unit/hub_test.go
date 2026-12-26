@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/docker/constant"
 	"github.com/funtimecoding/soil/pkg/docker/unit/hub_tester"
@@ -78,6 +77,6 @@ func TestRequestWeWroteBadlyStaysUnexpected(t *testing.T) {
 
 func TestReachableReadsProbeImage(t *testing.T) {
 	s := upstream_server.New(t, upstream_server.WithAnswer(`{"name":"alpine"}`))
-	assert.NoError(t, hub_tester.New(t, s.URL).Reachable(context.Background()))
+	assert.NoError(t, hub_tester.New(t, s.URL).Reachable(t.Context()))
 	assert.String(t, "/v2/repositories/library/alpine", s.Last().URL.Path)
 }

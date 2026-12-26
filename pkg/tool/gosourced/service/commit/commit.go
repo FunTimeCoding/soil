@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/module_graph"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"slices"
 )
@@ -18,12 +18,12 @@ func (s *Service) commit(
 	directory string,
 	roots []string,
 	packagePaths []string,
-	outs []*sink.Sink,
+	outs []*change_sink.Sink,
 	r *output.Results,
 ) (*output.Results, error) {
 	if !slices.ContainsFunc(
 		outs,
-		func(o *sink.Sink) bool {
+		func(o *change_sink.Sink) bool {
 			return !o.Empty()
 		},
 	) {

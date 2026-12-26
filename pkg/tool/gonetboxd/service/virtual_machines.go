@@ -32,6 +32,7 @@ func (s *Service) VirtualMachines(x context.Context) (
 	}
 
 	grouped, e := s.store.GroupedLabels(
+		x,
 		netboxConstant.VirtualMachineAddress,
 		identifiers,
 	)

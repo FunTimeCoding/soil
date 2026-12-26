@@ -47,7 +47,7 @@ func TestRestSessionWindow(t *testing.T) {
 	r, e := c.GetSessionWindowWithResponse(
 		t.Context(),
 		"charlie",
-		&client.GetSessionWindowParams{Around: "c2"},
+		&client.GetSessionWindowParams{Block: "c2"},
 	)
 	assert.NoError(t, e)
 	assert.Integer(t, 200, r.StatusCode())
@@ -57,7 +57,7 @@ func TestRestSessionWindow(t *testing.T) {
 	missing, e := c.GetSessionWindowWithResponse(
 		t.Context(),
 		"charlie",
-		&client.GetSessionWindowParams{Around: "nope"},
+		&client.GetSessionWindowParams{Block: "nope"},
 	)
 	assert.NoError(t, e)
 	assert.Integer(t, 404, missing.StatusCode())

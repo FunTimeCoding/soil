@@ -1,7 +1,7 @@
 package cruise_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/cruise_reading"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/cruise_reading"
 	"time"
 )
 

@@ -8,7 +8,7 @@ import (
 func (t *Tester) Close() {
 	t.closeOnce.Do(
 		func() {
-			t.stop.Close()
+			t.Stop()
 			t.memoryGuard.Close()
 			t.queryGuard.Close()
 			errors.PanicClose(t.searchDatabase)

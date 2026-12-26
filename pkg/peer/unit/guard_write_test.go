@@ -15,7 +15,7 @@ func TestWriteOfCallerGoneStillRuns(t *testing.T) {
 		"hotel",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()
@@ -32,7 +32,7 @@ func TestGuardedWriteOfCallerGoneHandsBackValue(t *testing.T) {
 		"india",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer g.Close()

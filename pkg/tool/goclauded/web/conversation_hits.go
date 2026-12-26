@@ -33,7 +33,7 @@ func (s *Server) conversationHits(
 		blocks,
 		matching,
 		query,
-		q.URL.Query().Get(constant.Around),
+		q.URL.Query().Get(constant.Block),
 	)
 
 	if s.view.IsExtendedRequest(q) {

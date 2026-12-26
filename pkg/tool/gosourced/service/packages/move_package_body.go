@@ -6,11 +6,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"os"
 	"path"
 	"path/filepath"
@@ -22,7 +22,7 @@ func (s *Service) movePackageBody(
 	directory string,
 	packagePath string,
 	targetPackagePath string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, error) {
 	r := output.NewResults(directory)
 
@@ -59,7 +59,7 @@ func (s *Service) movePackageBody(
 		return nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil || len(p.GoFiles) == 0 {
 		p = findTestPackage(all, packagePath)
@@ -79,7 +79,11 @@ func (s *Service) movePackageBody(
 		)
 	}
 
-	moveDirectory, e := lookup.TargetDirectory(p, nil, targetPackagePath)
+	moveDirectory, e := symbol_locator.TargetDirectory(
+		p,
+		nil,
+		targetPackagePath,
+	)
 
 	if e != nil {
 		return commit.FailValidation(r, e.Error())
@@ -93,7 +97,7 @@ func (s *Service) movePackageBody(
 	}
 
 	sourceDirectory := filepath.Dir(p.GoFiles[0])
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	e = commit.RetargetImports(
 		r,
 		decorations,
@@ -109,7 +113,7 @@ func (s *Service) movePackageBody(
 
 	names := resolve.NewNames(all)
 	names.Override(targetPackagePath, p.Types.Name())
-	e = decoration.Restore(decorations, names, nil, out)
+	e = syntax_decoration.Restore(decorations, names, nil, out)
 
 	if e != nil {
 		return nil, e

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/source/imports"
 	"github.com/funtimecoding/soil/pkg/strings/camel"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
@@ -26,7 +26,7 @@ func SymbolEntries(
 	var result []*relocation.Entry
 
 	for _, symbol := range symbols {
-		o, _, e := lookup.FindDeclaration(all, packagePath, symbol, "")
+		o, _, e := symbol_locator.FindDeclaration(all, packagePath, symbol, "")
 
 		if e != nil {
 			return nil, e.Error()

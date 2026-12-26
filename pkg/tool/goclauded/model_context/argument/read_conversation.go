@@ -2,6 +2,6 @@ package argument
 
 type ReadConversation struct {
 	Session string  `json:"session"`
-	Around  string  `json:"around"`
+	Block   string  `json:"block"`
 	Count   float64 `json:"count"`
 }

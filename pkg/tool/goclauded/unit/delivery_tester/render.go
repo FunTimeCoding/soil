@@ -1,7 +1,7 @@
 package delivery_tester
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/delivery_renderer"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/delivery_renderer"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/message"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"time"

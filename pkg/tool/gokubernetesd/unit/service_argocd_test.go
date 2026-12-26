@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
 	"testing"
@@ -11,7 +10,7 @@ func TestArgocdApplications(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddArgoApp("sentry", "sentry", "Synced", "Healthy")
 	s.AddArgoApp("bot", "bot", "OutOfSync", "Degraded")
-	result, e := s.Service().ArgocdApplications(context.Background(), "test")
+	result, e := s.Service().ArgocdApplications(t.Context(), "test")
 	assert.NoError(t, e)
 	assert.Count(t, 2, result)
 	assert.String(t, "bot", result[0].Name)
@@ -25,7 +24,7 @@ func TestArgocdApplicationDetail(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddArgoApp("model-context", "model-context", "Synced", "Healthy")
 	result, e := s.Service().ArgocdApplication(
-		context.Background(),
+		t.Context(),
 		"test",
 		"model-context",
 		false,

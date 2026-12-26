@@ -4,7 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/unit/service_tester"
 	"go.uber.org/goleak"
@@ -24,7 +24,7 @@ func TestDaemonHandsOneGuardPerHostWithoutNetbox(t *testing.T) {
 }
 
 func TestHostWithoutPasswordIsRefusedNotFatal(t *testing.T) {
-	i := instance.Instance{Name: "alfa", Host: "alfa.example"}
+	i := band_instance.Instance{Name: "alfa", Host: "alfa.example"}
 	_, e := option.BuildEngine(&i)
 	assert.True(t, validation.Is(e))
 }

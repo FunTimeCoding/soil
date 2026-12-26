@@ -161,7 +161,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 		mock_recorder.New(),
 		prometheus.NewRegistry(),
 	)
-	workers := append(d.Workers(), d.Stopper())
+	workers := d.Workers()
 
 	for _, w := range workers {
 		w.Start(t.Context())

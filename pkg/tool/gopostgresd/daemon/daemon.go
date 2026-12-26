@@ -11,13 +11,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/backup"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/catalog"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/service/query"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/web"
 )
 
 type Daemon struct {
-	inventory    *instance.Inventory
-	pool         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.PostgresClient]]
+	inventory    *postgres_instance.Inventory
+	pool         *pool.Pool[postgres_instance.Instance, *postgres_instance.Instance, *instance_client.Client[face.PostgresClient]]
 	selection    *selection.Selection
 	catalog      *catalog.Service
 	query        *query.Service

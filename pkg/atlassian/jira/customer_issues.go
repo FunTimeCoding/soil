@@ -24,7 +24,7 @@ func (c *Client) CustomerIssues(
 		return nil, e
 	}
 
-	list := issues.FromResponseScheme(r)
+	list := issues.Import(r)
 	var result []*customer.Issue
 
 	for _, i := range customer.NewSlice(v.Values) {

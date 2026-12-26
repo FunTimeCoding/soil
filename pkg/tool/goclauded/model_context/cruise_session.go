@@ -4,7 +4,6 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -30,10 +29,6 @@ func (s *Server) cruiseSession(
 
 	if grace := q.GetString(constant.Grace, ""); grace != "" {
 		if g := s.cruise.Set(x, sessionIdentifier, grace); g != nil {
-			if refusal.Is(g) {
-				return response.Fail(g.Error())
-			}
-
 			return s.answer(x, g)
 		}
 	}

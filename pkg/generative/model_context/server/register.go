@@ -10,11 +10,13 @@ func (s *Server) register(
 	pattern string,
 	h http.Handler,
 ) {
+	limited := crossOriginMiddleware(limitWrites(h))
+
 	if s.openAuthentication {
-		g.ChallengedMount(pattern, crossOriginMiddleware(h), s.challenge())
+		g.ChallengedMount(pattern, limited, s.challenge())
 
 		return
 	}
 
-	g.TokenMount(pattern, crossOriginMiddleware(h))
+	g.TokenMount(pattern, limited)
 }

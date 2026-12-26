@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/connection"
@@ -23,7 +22,7 @@ func TestProbeReachesGuardedDaemon(t *testing.T) {
 		WithClient(s.Client()).
 		WithAuthorizer(bearer.New("alfa"))
 	t.Cleanup(r.Close)
-	assert.NoError(t, reachable_probe.Probe(context.Background(), r))
+	assert.NoError(t, reachable_probe.Probe(t.Context(), r))
 }
 
 func TestProbeFailsOnWrongToken(t *testing.T) {
@@ -32,7 +31,7 @@ func TestProbeFailsOnWrongToken(t *testing.T) {
 		WithClient(s.Client()).
 		WithAuthorizer(bearer.New("bravo"))
 	t.Cleanup(r.Close)
-	e := reachable_probe.Probe(context.Background(), r)
+	e := reachable_probe.Probe(t.Context(), r)
 	assert.Error(t, e)
 	assert.StringContains(t, "401", e.Error())
 }
@@ -41,7 +40,7 @@ func TestProbeFailsWithoutToken(t *testing.T) {
 	s := guarded_server.New(t)
 	r := requester.New(locator.NewOrigin(s.URL)).WithClient(s.Client())
 	t.Cleanup(r.Close)
-	assert.Error(t, reachable_probe.Probe(context.Background(), r))
+	assert.Error(t, reachable_probe.Probe(t.Context(), r))
 }
 
 func TestProbeAsksOnceWhenUnavailable(t *testing.T) {
@@ -51,7 +50,7 @@ func TestProbeAsksOnceWhenUnavailable(t *testing.T) {
 	)
 	r := requester.New(locator.NewOrigin(s.URL))
 	t.Cleanup(r.Close)
-	e := reachable_probe.Probe(context.Background(), r)
+	e := reachable_probe.Probe(t.Context(), r)
 	assert.True(t, unavailable.Is(e))
 	assert.Integer(t, 1, s.Count())
 }
@@ -60,8 +59,5 @@ func TestProbeClassifiesRefusedDial(t *testing.T) {
 	r := requester.New(locator.NewOrigin(outage_tester.New(t).RefusedAddress()))
 	t.Cleanup(r.Close)
 	var f *connection.Failure
-	assert.True(
-		t,
-		errors.As(reachable_probe.Probe(context.Background(), r), &f),
-	)
+	assert.True(t, errors.As(reachable_probe.Probe(t.Context(), r), &f))
 }

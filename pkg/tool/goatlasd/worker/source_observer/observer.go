@@ -18,6 +18,8 @@ type Observer struct {
 	mutex         sync.Mutex
 	leases        map[string]int
 	workloads     map[string]int
+	endpoints     map[string]int
 	leaseCount    *prometheus.Desc
 	workloadCount *prometheus.Desc
+	endpointCount *prometheus.Desc
 }

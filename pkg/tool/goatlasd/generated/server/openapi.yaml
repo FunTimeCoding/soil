@@ -109,6 +109,24 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/certificate-endpoints:
+    get:
+      operationId: listCertificateEndpoints
+      responses:
+        "200":
+          description: Every name and port that presents a certificate, as each source last reported it, ordered by name then port.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CertificateEndpoint"
+        "500":
+          description: The endpoint store could not be read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/power-states:
     get:
       operationId: listPowerStates
@@ -320,6 +338,31 @@ components:
           type: string
           format: date-time
           description: When the caller last reported the peer.
+    CertificateEndpoint:
+      type: object
+      required:
+      - source
+      - target
+      - port
+      - observe_time
+      properties:
+        source:
+          type: string
+          description: Where the endpoint is declared, such as gateway for the Gateways' listeners.
+        target:
+          type: string
+          description: The name to dial and to verify the certificate against; a wildcard listener gives one name routed through it.
+        port:
+          type: integer
+        certificate:
+          type: string
+          description: The certificate the endpoint should present; absent when none is known to fill it.
+        certificateNamespace:
+          type: string
+        observe_time:
+          type: string
+          format: date-time
+          description: When the source last reported the endpoint.
     Error:
       type: object
       required: [error]

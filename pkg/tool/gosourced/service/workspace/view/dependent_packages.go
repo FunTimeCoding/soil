@@ -1,7 +1,7 @@
 package view
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 )
@@ -14,10 +14,10 @@ func (v *View) DependentPackages(
 	patterns, wide := dependentPatterns(g, packagePaths, v.full)
 
 	if wide {
-		return load.Reached(
+		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
-			load.ReachedPaths(g, packagePaths),
+			package_loader.ReachedPaths(g, packagePaths),
 			patterns...,
 		)
 	}
@@ -26,5 +26,9 @@ func (v *View) DependentPackages(
 		return nil, token.NewFileSet(), nil
 	}
 
-	return load.Packages(directory, v.Tags(directory), nil, patterns...)
+	return package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		patterns...)
 }

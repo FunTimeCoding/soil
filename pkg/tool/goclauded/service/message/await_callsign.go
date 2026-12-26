@@ -2,6 +2,7 @@ package message
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"time"
 )
 
@@ -33,7 +34,7 @@ func (s *Service) AwaitCallsign(
 			return "", nil
 		case <-x.Done():
 			return "", nil
-		case <-s.stop.Done():
+		case <-stopping.Done(x):
 			return "", nil
 		}
 	}

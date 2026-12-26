@@ -3,13 +3,13 @@ package session
 import (
 	soilFace "github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/label"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/message"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/session_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/session_cache"
 	"time"
 )
 

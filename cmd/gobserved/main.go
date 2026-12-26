@@ -12,7 +12,7 @@ import (
 	gobservedConstant "github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/option"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/dashboard"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func main() {
@@ -32,7 +32,7 @@ func main() {
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.Metric.Address = a.MetricAddress()
 			o.Alertmanager = option.BuildAlertmanager()
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[observability_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 

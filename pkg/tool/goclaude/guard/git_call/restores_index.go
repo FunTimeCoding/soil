@@ -9,7 +9,7 @@ func restoresIndex(options []string) bool {
 	staged := false
 
 	for _, o := range options {
-		short := !strings.HasPrefix(o, "--")
+		short := !strings.HasPrefix(o, constant.LongOptionPrefix)
 
 		if o == constant.GitWorktreeOption ||
 			short && strings.ContainsRune(o, constant.GitWorktreeShort) {

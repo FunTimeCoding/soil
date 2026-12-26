@@ -8,6 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/interrupt"
 	"github.com/funtimecoding/soil/pkg/system/environment"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/client"
+	goatlasdConstant "github.com/funtimecoding/soil/pkg/tool/goatlasd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated"
 	gocertificatedConstant "github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
@@ -41,6 +44,11 @@ func main() {
 			o.SecretPath = environment.Required(
 				gocertificatedConstant.SecretPathEnvironment,
 			)
+
+			if environment.Exists(goatlasdConstant.HostEnvironment) {
+				o.Atlas = func() face.Client { return client.NewEnvironment() }
+			}
+
 			gocertificated.Run(x, o, s)
 		},
 	)

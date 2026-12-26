@@ -1,7 +1,7 @@
 package web
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/history_page"
 	"net/http"
 )
@@ -16,14 +16,7 @@ func (s *Server) historyRow(
 		return
 	}
 
-	entry := timeline.FromEvent(
-		e.Identifier,
-		e.SessionIdentifier,
-		e.Kind,
-		e.Actor,
-		e.Metadata,
-		e.CreateTime,
-	)
+	entry := timeline_entry.New(e)
 	entry.Full = true
 	s.view.RenderFragment(w, history_page.Row(entry, true))
 }

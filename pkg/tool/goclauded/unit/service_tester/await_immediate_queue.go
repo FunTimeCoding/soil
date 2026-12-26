@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
+	"github.com/funtimecoding/soil/pkg/web/stopping"
 	"time"
 )
 
@@ -14,7 +15,7 @@ func (o *Tester) AwaitImmediateQueue(
 	hold time.Duration,
 ) []queue.Entry {
 	drained, e := o.Message.AwaitImmediateQueue(
-		x,
+		stopping.WithDone(x, o.stop),
 		sessionIdentifier,
 		callsign,
 		hold,

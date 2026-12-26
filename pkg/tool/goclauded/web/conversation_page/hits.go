@@ -1,7 +1,7 @@
 package conversation_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/block"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/block"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 	"strings"
@@ -11,7 +11,7 @@ func Hits(
 	blocks []*block.Block,
 	matching map[string]bool,
 	query string,
-	around string,
+	blockIdentifier string,
 ) gomponents.Node {
 	terms := strings.Fields(query)
 	var result []gomponents.Node
@@ -19,7 +19,12 @@ func Hits(
 	for _, b := range blocks {
 		result = append(
 			result,
-			hitBlock(b, terms, matching[b.Identifier], b.Identifier == around),
+			hitBlock(
+				b,
+				terms,
+				matching[b.Identifier],
+				b.Identifier == blockIdentifier,
+			),
 		)
 	}
 

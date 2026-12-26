@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -26,7 +25,7 @@ import (
 func TestRunWorkerStartOrder(t *testing.T) {
 	var log []string
 	owned := lifecycle.New(
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 	).WithWorker(mock_worker.New("a", &log)).WithWorker(
 		mock_worker.New("b", &log),
 	).WithWorker(
@@ -42,7 +41,7 @@ func TestRunWorkerStartOrder(t *testing.T) {
 
 func TestStopWorkerReverseOrder(t *testing.T) {
 	var log []string
-	l := lifecycle.New(logger.New(context.Background())).
+	l := lifecycle.New(logger.New(t.Context())).
 		WithWorker(mock_worker.New("a", &log)).
 		WithWorker(mock_worker.New("b", &log)).
 		WithWorker(mock_worker.New("c", &log))
@@ -56,18 +55,18 @@ func TestStopWorkerReverseOrder(t *testing.T) {
 }
 
 func TestRunEmpty(t *testing.T) {
-	owned := lifecycle.New(logger.New(context.Background()))
+	owned := lifecycle.New(logger.New(t.Context()))
 	defer owned.Close()
 	owned.Run(t.Context())
 }
 
 func TestStopEmpty(t *testing.T) {
-	lifecycle.New(logger.New(context.Background())).Close()
+	lifecycle.New(logger.New(t.Context())).Close()
 }
 
 func TestRunServerResponds(t *testing.T) {
 	p, n := system.ClaimPort()
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(""),
@@ -91,7 +90,7 @@ func TestRunServerResponds(t *testing.T) {
 
 func TestRunServerVersion(t *testing.T) {
 	p, n := system.ClaimPort()
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(""),
@@ -119,7 +118,7 @@ func TestRunServerVersion(t *testing.T) {
 
 func TestStopServerShutsDown(t *testing.T) {
 	p, n := system.ClaimPort()
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(""),
@@ -135,7 +134,7 @@ func TestStopServerShutsDown(t *testing.T) {
 
 func TestRunServerMiddleware(t *testing.T) {
 	p := system.FindUnusedPort(19300)
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(fmt.Sprintf(":%d", p)),
@@ -172,7 +171,7 @@ func TestRunMixedOrder(t *testing.T) {
 	var log []string
 	p, n := system.ClaimPort()
 	l := lifecycle.New(
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 	).WithWorker(mock_worker.New("a", &log)).WithServer(
 		server.New(
 			identity.Example(),

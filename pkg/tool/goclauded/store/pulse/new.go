@@ -2,12 +2,12 @@ package pulse
 
 func New(
 	sessionIdentifier string,
-	fromName string,
+	sender string,
 	body string,
 ) *Pulse {
 	return &Pulse{
 		SessionIdentifier: sessionIdentifier,
-		FromName:          fromName,
+		Sender:            sender,
 		Body:              body,
 	}
 }

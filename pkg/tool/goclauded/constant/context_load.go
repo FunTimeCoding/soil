@@ -39,6 +39,7 @@ const (
 )
 
 const PersistedProfileWindow = 24 * time.Hour
+const InsertBatch = 500
 
 var (
 	FollowedTools = []string{MemoryToolPrefix, SkillTool, ReadTool}

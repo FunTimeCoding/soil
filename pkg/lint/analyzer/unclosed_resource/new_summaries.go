@@ -7,13 +7,21 @@ import (
 
 func NewSummaries(
 	loaded []*packages.Package,
-	external ...*fact.Summary,
+	o ...Option,
 ) *Summaries {
-	summaries := make([]*fact.Summary, 0, len(loaded)+len(external))
-
-	for _, p := range loaded {
-		summaries = append(summaries, Extract(p))
+	c := &collection{
+		loaded:    make(map[string]bool, len(loaded)),
+		summaries: make([]*fact.Summary, 0, len(loaded)),
 	}
 
-	return FromFacts(append(summaries, external...))
+	for _, p := range loaded {
+		c.loaded[p.PkgPath] = true
+		c.summaries = append(c.summaries, Extract(p))
+	}
+
+	for _, v := range o {
+		v(c)
+	}
+
+	return merge(c.summaries)
 }

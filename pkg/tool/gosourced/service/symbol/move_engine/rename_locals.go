@@ -3,7 +3,7 @@ package move_engine
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"go/ast"
@@ -13,7 +13,7 @@ import (
 
 func renameLocals(
 	r *output.Results,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	set *token.FileSet,
 	q *relocation.FileQualification,
 ) {

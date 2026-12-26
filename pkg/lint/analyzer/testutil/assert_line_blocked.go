@@ -15,7 +15,7 @@ func AssertLineBlocked(
 	t.Helper()
 
 	for _, c := range results.Entries {
-		if !c.Fixed && !c.Planned &&
+		if c.Blocked() &&
 			filepath.Base(c.Path) == file && c.Line == line {
 			return
 		}
@@ -24,7 +24,7 @@ func AssertLineBlocked(
 	t.Errorf("no blocked result at %s:%d", file, line)
 
 	for _, c := range results.Entries {
-		if !c.Fixed && !c.Planned {
+		if c.Blocked() {
 			t.Logf("  blocked: %s:%d: %s", c.Path, c.Line, c.Text)
 		}
 	}

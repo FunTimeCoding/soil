@@ -147,7 +147,7 @@ func TestImportAliasFix(t *testing.T) {
 		"ResultEntries",
 		func(t *testing.T) {
 			applied := fix_tester.Applied(r.Entries)
-			blocked := fix_tester.Blocked(r.Entries)
+			blocked := r.Blocked()
 			assert.Integer(t, 4, len(applied))
 			fix_tester.New(t).Result(
 				applied,

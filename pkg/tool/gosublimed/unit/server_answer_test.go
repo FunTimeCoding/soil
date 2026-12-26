@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosublimed/unit/client_tester"
@@ -11,7 +10,7 @@ import (
 
 func TestUnknownViewIsAnswered404(t *testing.T) {
 	r, e := client_tester.ServedView(t, "alfa").GetViewWithResponse(
-		context.Background(),
+		t.Context(),
 		99,
 	)
 	assert.NoError(t, e)
@@ -21,7 +20,7 @@ func TestUnknownViewIsAnswered404(t *testing.T) {
 
 func TestEditWithoutOldStringIsAnswered400(t *testing.T) {
 	r, e := client_tester.ServedView(t, "alfa").EditViewWithResponse(
-		context.Background(),
+		t.Context(),
 		1,
 		client.EditViewJSONRequestBody{NewString: "bravo"},
 	)
@@ -31,7 +30,7 @@ func TestEditWithoutOldStringIsAnswered400(t *testing.T) {
 
 func TestAmbiguousEditIsAnswered409(t *testing.T) {
 	r, e := client_tester.ServedView(t, "alfa alfa").EditViewWithResponse(
-		context.Background(),
+		t.Context(),
 		1,
 		client.EditViewJSONRequestBody{OldString: "alfa", NewString: "bravo"},
 	)

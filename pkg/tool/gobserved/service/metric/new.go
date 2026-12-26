@@ -8,13 +8,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/face"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric/lifetime_cache"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/directory"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"time"
 )
 
 func New(
-	p *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]],
-	i *instance.Inventory,
+	p *pool.Pool[observability_instance.Instance, *observability_instance.Instance, *instance_client.Client[prometheusFace.PrometheusClient]],
+	i *observability_instance.Inventory,
 	source face.UsageSource,
 	clock func() time.Time,
 ) *Service {

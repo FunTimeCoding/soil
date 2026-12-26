@@ -78,11 +78,72 @@ Kubernetes default, before interrupting them. Tests shorten it with
 ## Servers
 
 `server.New(identity, &o.Web, r, setup)` builds a server, and the lifecycle
-takes it through `WithServer`. A plain REST server adds `WithProtected()` for
-read and write timeouts. A server with streaming or long-lived connections,
-such as MCP or event streams, leaves it off, since the stream decides its own
-timeout. A test serves on a pre-bound listener from `system.ClaimPort()`
-through `WithListener`, and the server takes the listener and closes it.
+takes it through `WithServer`. `WithProtected()` adds read and write limits for
+its ordinary requests (Timeouts). A test serves on a pre-bound listener from
+`system.ClaimPort()` through `WithListener`, and the server takes the listener
+and closes it.
+
+## Timeouts
+
+An ordinary request is short and gets a limit. An event stream stays open for
+as long as the page does, so its connection has none, only each write on it.
+
+| Limit | Applies to | Stops |
+|-------|------------|-------|
+| `RequestHeaderTimeout` | every server | slowloris: headers sent slowly |
+| `WithProtected()`, read | every request | a body sent slowly |
+| `WithProtected()`, write | pages and REST | an answer that takes too long |
+| `PushTimeout` | each write to a stream or MCP | a reader that stopped reading |
+
+`go:pkg/web.Server` sets the header limit, which is over before a handler runs
+and so never reaches a stream (`TestServerLimitsRequestHeader`,
+`TestUnfinishedRequestHeaderDropped`).
+
+A write deadline belongs to the connection, not to the write it was set for.
+Over HTTP/1 one that passes on a quiet stream goes unnoticed until the next
+write. Over HTTP/2 Go resets the stream the moment it passes, even with nothing
+being written, and the browser reconnects and renders the whole page again,
+forever. HTTP/2 is what a daemon speaks once it serves TLS itself with
+`WithDefaultCertificate()`; behind the gateway the same code runs over HTTP/1
+and hides the mistake. So a deadline on a stream is set before a write and
+lifted after it, which `go:pkg/web/limited_writer` does, and a change here is
+tested over both protocols (`TestQuietStreamDeliversLatePush`). The limit
+covers the write alone, not the queries a render makes first
+(`TestSlowRenderDeliversPush`), and a stalled reader still ends its stream
+(`TestStalledReaderEndsStream`).
+
+Every event stream goes through `layout.HandleRequestServerSideEvent` or
+`layout.HandleServerSideEvent`, which share one loop, and every MCP route
+through the mount in `pkg/generative/model_context/server`. Both write through
+the limited writer, which lifts the server's own write limit first, so
+`WithProtected()` is safe on a server that has them. Without that, a tool call
+slower than the limit finishes its work and only the answer is lost, logged as
+a success (`TestSlowToolAnswersOnProtectedServer`). A new kind of long-lived
+response goes through the limited writer too.
+
+## Middleware
+
+`WithMiddleware(a, b)` puts the first outermost. A daemon with a registry hands
+it `m.Traffic` before its recovery, so a panic is counted as the 500 the caller
+got (`TestFirstMiddlewareOutermost`). `go:pkg/metric.Metric.Traffic` measures
+what the server serves:
+
+| Series | Labels |
+|--------|--------|
+| `served_request_duration_seconds` | `route`, `code` |
+| `served_streams_opened_total` | `route` |
+| `served_streams_open` | `route` |
+
+The route is the pattern the server's own mux matched, never the path. A guard
+copies the request on its way in, so a REST tree mounted behind one reads as its
+mount and not as its operations. A stream is a GET answering with events,
+or a WebSocket; it is counted when it opens and stays out of the durations. An
+MCP call is a request even when its answer is streamed
+(`TestTrafficCountsStreamedAnswerAsRequest`).
+
+A middleware that wraps the response has an `Unwrap`, or the limited writer
+can't reach the connection and the write limits stop working without an error
+(`TestQuietStreamOutlivesLimitBehindTraffic`).
 
 ## Health and version
 

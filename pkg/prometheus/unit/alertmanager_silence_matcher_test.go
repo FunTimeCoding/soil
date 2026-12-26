@@ -393,16 +393,16 @@ func TestMatchesWithMultipleAlerts(t *testing.T) {
 		new(false),
 	)
 	alerts := []*alert.Alert{
-		alert.NewFromLabels(
+		alert.New(
 			models.LabelSet{"alertname": "HighCPU", "severity": "critical"},
 		),
-		alert.NewFromLabels(
+		alert.New(
 			models.LabelSet{"alertname": "HighMemory", "severity": "warning"},
 		),
-		alert.NewFromLabels(
+		alert.New(
 			models.LabelSet{"alertname": "DiskFull", "severity": "critical"},
 		),
-		alert.NewFromLabels(
+		alert.New(
 			models.LabelSet{"alertname": "NetworkIssue", "severity": "info"},
 		),
 	}

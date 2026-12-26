@@ -38,7 +38,9 @@ The leaves:
 
 ## Where a preposition is fine
 
-- interface implementations and test names
+- test names, and implementations of an interface declared outside our own
+  modules - a gorm hook's `BeforeCreate`, an `io.WriterTo`'s `WriteTo`; an
+  interface we declare is ours to name, so its implementations are checked
 - a question opening with `In` (`InStock(name)`); a question with an argument
   and a preposition inside it goes to the noun that owns it, as
   `StockedInAisle(label)` does to `aisle.Stocks(label)`
@@ -46,8 +48,10 @@ The leaves:
 - rates, a unit rather than a relation: `HoursPerDay`
 - `With` opening a setting, in exactly three shapes: a functional option
   returning its package's `Option` (`go:pkg/ssh.WithPassword`), a builder
-  method returning its receiver (`go:pkg/web/requester.Requester.WithHeader`)
-  or its receiver and an error when it validates its input
+  method returning its receiver (`go:pkg/web/requester.Requester.WithHeader`),
+  as itself or as an interface it implements
+  (`go:pkg/browser/chromium/protocol.Protocol.WithTimeout`), or its receiver
+  and an error when it validates its input
   (`go:pkg/tool/gosecurityd/types/system_selection.Selection.WithLabelText`),
   or a derived copy of a context or request, as `context.WithValue` is
   (`go:pkg/web/guard.WithPrincipal`). A constructor taking a setting is one
@@ -65,9 +69,7 @@ sees it.
 
 `preposition_name` checks every defined name through the word table in
 `pkg/lint/constant/preposition.go` and runs in goanalyze, so lint fails on a
-name carrying one outside the list above - except that, while those names
-are being renamed, the table still flags `to` and `on` only as a name's last
-word and `from` only past its first. `unread_receiver` flags a method
-that never reads its receiver, exempting interface implementations; it is not
-registered yet. `gocheck preposition [path...]` counts what `preposition_name`
-flags, by word, kind, scope and area.
+name carrying one anywhere in it, outside the list above. `unread_receiver`
+flags a method that never reads its receiver, exempting interface
+implementations; it is not registered yet. `gocheck preposition [path...]`
+counts what `preposition_name` flags, by word, kind, scope and area.

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
@@ -96,7 +95,7 @@ func TestTriggerWithoutHostsFieldCarriesNoHosts(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	v, f := c.PostTriggerWithResponse(
-		context.Background(),
+		t.Context(),
 		client.TriggerRequest{Update: true, Changes: []string{"alfa"}},
 	)
 	assert.NoError(t, f)

@@ -9,15 +9,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobandd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobandd/types/band_instance"
 )
 
 func instanceClientBuilder(
 	o *option.Band,
 	l *logger.Logger,
 	r face.Reporter,
-) func(*instance.Instance) (*instance_client.Client[bandFace.BandClient], error) {
-	return func(i *instance.Instance) (*instance_client.Client[bandFace.BandClient], error) {
+) func(*band_instance.Instance) (*instance_client.Client[bandFace.BandClient], error) {
+	return func(i *band_instance.Instance) (*instance_client.Client[bandFace.BandClient], error) {
 		c, e := o.Engine(i)
 
 		if e != nil {

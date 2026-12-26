@@ -1,13 +1,13 @@
 package history_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"maragu.dev/gomponents"
 )
 
 func Table(
-	entries []*timeline.Entry,
+	entries []*timeline_entry.Entry,
 	editable bool,
 ) gomponents.Node {
 	rows := make([]gomponents.Node, 0, len(entries))

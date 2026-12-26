@@ -3,18 +3,18 @@ package alert_tester
 import (
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/connection"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/prometheus_connection"
 	"maps"
 	"slices"
 )
 
-func (o *Tester) Inventory() *instance.Inventory {
-	var result []instance.Instance
+func (o *Tester) Inventory() *observability_instance.Inventory {
+	var result []observability_instance.Instance
 
 	for _, name := range slices.Sorted(maps.Keys(o.instances)) {
-		i := instance.New(name)
+		i := observability_instance.New(name)
 		i.Alertmanager = connection.New(
 			join.Empty("alertmanager.", name, ".example"),
 		)
@@ -25,5 +25,5 @@ func (o *Tester) Inventory() *instance.Inventory {
 		result = append(result, *i)
 	}
 
-	return inventory.New[instance.Instance](result...)
+	return inventory.New[observability_instance.Instance](result...)
 }

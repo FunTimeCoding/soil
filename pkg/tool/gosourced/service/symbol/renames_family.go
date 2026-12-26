@@ -1,7 +1,7 @@
 package symbol
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/symbol_rename"
 	"golang.org/x/tools/go/packages"
 )
@@ -12,7 +12,7 @@ func renamesFamily(
 	renames []*symbol_rename.Rename,
 ) bool {
 	for _, n := range renames {
-		d, _, e := lookup.FindDeclaration(
+		d, _, e := symbol_locator.FindDeclaration(
 			all,
 			packagePath,
 			n.OldName,

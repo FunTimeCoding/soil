@@ -12,15 +12,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/server"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/web"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/worker/hypervisor_observer"
 )
 
 type Daemon struct {
-	inventory    *instance.Inventory
-	pool         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[proxmoxFace.ProxmoxClient]]
-	shells       *pool.Pool[instance.Instance, *instance.Instance, ssh.SSHClient]
+	inventory    *proxmox_instance.Inventory
+	pool         *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, *instance_client.Client[proxmoxFace.ProxmoxClient]]
+	shells       *pool.Pool[proxmox_instance.Instance, *proxmox_instance.Instance, ssh.SSHClient]
 	selection    *selection.Selection
 	netbox       face.Client
 	netboxGuard  *peer.Guard

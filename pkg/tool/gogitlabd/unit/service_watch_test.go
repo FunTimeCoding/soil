@@ -133,6 +133,29 @@ func TestWatchOwnNoteLeftOut(t *testing.T) {
 	assert.True(t, strings.HasSuffix(lima[0], " · kilo: on it"))
 }
 
+func TestWatchOwnNoteLeftOutAcrossRestart(t *testing.T) {
+	o := service_tester.New(t, service_tester.WithWatches())
+	v := o.SeedWatched()
+	o.Subscribe("kilo")
+	o.Subscribe("lima")
+	_, e := o.Service().CreateMergeRequestNote(
+		t.Context(),
+		constant.FixtureInstance,
+		7,
+		3,
+		"on it",
+		"kilo",
+	)
+	assert.NoError(t, e)
+	o.Restart()
+	v.UserNotesCount++
+	o.Poll()
+	assert.Count(t, 0, o.Bodies("kilo"))
+	lima := o.Bodies("lima")
+	assert.Count(t, 1, lima)
+	assert.True(t, strings.HasSuffix(lima[0], " · kilo: on it"))
+}
+
 func TestWatchNoteWithoutCallsignShownToAll(t *testing.T) {
 	o := service_tester.New(t, service_tester.WithWatches())
 	v := o.SeedWatched()

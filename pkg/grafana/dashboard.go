@@ -27,5 +27,5 @@ func (c *Client) Dashboard(
 		)
 	}
 
-	return dashboard.FromFull(r.Payload), nil
+	return dashboard.Import(r.Payload), nil
 }

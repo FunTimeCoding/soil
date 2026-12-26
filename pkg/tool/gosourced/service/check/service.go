@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/inventory"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/commit"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"time"
 )
 
@@ -15,7 +15,7 @@ type Service struct {
 	commit         *commit.Service
 	workspace      *workspace.Service
 	indexDirectory string
-	turns          *turn.Scheduler
+	turns          *turn_scheduler.Scheduler
 	seen           uint64
 	documents      *document_cache.Cache
 	resolved       *pointer_cache.Cache

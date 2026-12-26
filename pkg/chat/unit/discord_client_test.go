@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/disgoorg/snowflake/v2"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/chat/discord/mock_client"
@@ -55,7 +54,7 @@ func TestDiscordStoppedUpstreamUnreachable(t *testing.T) {
 	s := upstream_server.New(t)
 	c := discord_client_tester.New(t).Client(s.URL)
 	s.Close()
-	e := c.Reachable(context.Background())
+	e := c.Reachable(t.Context())
 	assert.String(t, "unreachable", classify.Class(e))
 }
 

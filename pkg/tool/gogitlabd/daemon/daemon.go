@@ -10,15 +10,15 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/face"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model_context"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/service"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/web"
 	"gorm.io/gorm"
 	"sync"
 )
 
 type Daemon struct {
-	inventory    *instance.Inventory
-	pool         *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[gitlabFace.GitLabClient]]
+	inventory    *gitlab_instance.Inventory
+	pool         *pool.Pool[gitlab_instance.Instance, *gitlab_instance.Instance, *instance_client.Client[gitlabFace.GitLabClient]]
 	selection    *selection.Selection
 	service      *service.Service
 	modelContext *model_context.Server

@@ -6,13 +6,13 @@ import (
 	goauditConstant "github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/audit_configuration"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
 	"github.com/funtimecoding/soil/pkg/vfs/warm_tree"
 	"path/filepath"
 	"time"
 )
 
-func (s *Service) computeCoverage() []*coverage.Server {
+func (s *Service) computeCoverage() []*tool_coverage.Server {
 	root := s.coverageRoot
 	var configurationPaths []string
 
@@ -45,7 +45,7 @@ func (s *Service) computeCoverage() []*coverage.Server {
 		calls = append(calls, s.ToolCalls(e.Identifier)...)
 	}
 
-	return coverage.Compute(
+	return tool_coverage.Compute(
 		calls,
 		registered,
 		configuration.ModelContext,

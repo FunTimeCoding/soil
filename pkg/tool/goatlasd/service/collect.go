@@ -19,6 +19,10 @@ func (s *Service) Collect(x context.Context) ([]*outcome.Outcome, error) {
 		result = append(result, s.collectSource(x, c, i))
 	}
 
+	for _, c := range s.endpoints {
+		result = append(result, s.collectEndpoints(x, c))
+	}
+
 	if s.lease != nil {
 		result = append(result, s.collectLeases(x, i))
 	}

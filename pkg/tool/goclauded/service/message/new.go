@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store"
 	"time"
 )
@@ -12,7 +11,6 @@ import (
 func New(
 	s *store.Store,
 	n face.EventNotifier,
-	stop *stopper.Stopper,
 	clock func() time.Time,
 	m *metric.Metric,
 	l *logger.Logger,
@@ -20,7 +18,6 @@ func New(
 	return &Service{
 		store:    s,
 		notifier: n,
-		stop:     stop,
 		clock:    clock,
 		metric:   m,
 		logger:   l,

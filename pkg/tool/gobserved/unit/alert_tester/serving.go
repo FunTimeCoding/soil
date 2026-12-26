@@ -8,9 +8,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/prometheus/face"
 	"github.com/funtimecoding/soil/pkg/prometheus/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/connection"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/prometheus_connection"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net"
 	"net/http"
@@ -46,14 +46,14 @@ func (o *Tester) Serving(
 		),
 	)
 	o.t.Cleanup(s.Close)
-	i := instance.New("alfa")
+	i := observability_instance.New("alfa")
 	i.Alertmanager = connection.New("127.0.0.1")
 	i.Alertmanager.Port = s.Listener.Addr().(*net.TCPAddr).Port
 	i.Prometheus = prometheus_connection.New("127.0.0.1")
 	result, _ := pooled(
 		o.t,
-		inventory.New[instance.Instance](*i),
-		func(i *instance.Instance) face.AlertmanagerClient {
+		inventory.New[observability_instance.Instance](*i),
+		func(i *observability_instance.Instance) face.AlertmanagerClient {
 			return alertmanager.New(
 				i.Alertmanager.Host,
 				i.Alertmanager.Port,
@@ -62,7 +62,7 @@ func (o *Tester) Serving(
 				"",
 			)
 		},
-		func(*instance.Instance) face.PrometheusClient {
+		func(*observability_instance.Instance) face.PrometheusClient {
 			return mock_client.New()
 		},
 		memory.New(),

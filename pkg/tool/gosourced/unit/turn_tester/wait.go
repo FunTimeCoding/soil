@@ -2,12 +2,12 @@ package turn_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/time/wait_tester"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"time"
 )
 
 func (o *Tester) Wait(
-	s *turn.Scheduler,
+	s *turn_scheduler.Scheduler,
 	count int,
 ) {
 	o.t.Helper()

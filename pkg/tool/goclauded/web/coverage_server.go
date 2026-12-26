@@ -1,11 +1,11 @@
 package web
 
-import "github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+import "github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
 
 func coverageServer(
-	servers []*coverage.Server,
+	servers []*tool_coverage.Server,
 	name string,
-) *coverage.Server {
+) *tool_coverage.Server {
 	for _, e := range servers {
 		if e.Name == name {
 			return e

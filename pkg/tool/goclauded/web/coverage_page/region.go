@@ -1,12 +1,12 @@
 package coverage_page
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
 	"github.com/funtimecoding/soil/pkg/web/component/table"
 	"maragu.dev/gomponents"
 )
 
-func Region(servers []*coverage.Server) gomponents.Node {
+func Region(servers []*tool_coverage.Server) gomponents.Node {
 	rows := make([]gomponents.Node, 0, len(servers))
 
 	for _, e := range servers {

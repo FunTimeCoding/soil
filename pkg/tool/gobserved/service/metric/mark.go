@@ -1,7 +1,7 @@
 package metric
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/prometheus_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/prometheus_connection"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/target"
 	"slices"
 )

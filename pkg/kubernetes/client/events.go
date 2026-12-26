@@ -14,6 +14,10 @@ func (c *Client) Events(
 	limit int,
 	fieldSelector string,
 ) ([]*event.Event, error) {
+	if !f.ContainsCluster(c.cluster) {
+		return nil, nil
+	}
+
 	namespaces := []string{v1.NamespaceAll}
 
 	if len(f.Namespaces) > 0 {
@@ -22,16 +26,14 @@ func (c *Client) Events(
 
 	var result []*event.Event
 
-	for _, l := range c.selectClients(f) {
-		for _, n := range namespaces {
-			v, e := list.Event(l.client, x, n, limit, fieldSelector)
+	for _, n := range namespaces {
+		v, e := list.Event(c.client, x, n, limit, fieldSelector)
 
-			if e != nil {
-				return nil, e
-			}
-
-			result = append(result, event.NewSlice(v, l.cluster)...)
+		if e != nil {
+			return nil, e
 		}
+
+		result = append(result, event.NewSlice(v, c.cluster)...)
 	}
 
 	return event.Sort(result), nil

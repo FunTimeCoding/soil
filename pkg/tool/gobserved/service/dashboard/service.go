@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/dashboard"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance/grafana_connection"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance/grafana_connection"
 	"sync/atomic"
 )
 

@@ -2,13 +2,13 @@ package face
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 )
 
 type Dump interface {
 	Dump(
 		x context.Context,
-		i *instance.Instance,
+		i *postgres_instance.Instance,
 		path string,
 	) error
 	Count(
@@ -17,7 +17,7 @@ type Dump interface {
 	) (int, error)
 	Restore(
 		x context.Context,
-		i *instance.Instance,
+		i *postgres_instance.Instance,
 		database string,
 		path string,
 		clean bool,

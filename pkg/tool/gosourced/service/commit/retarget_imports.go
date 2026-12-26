@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/strings/join"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"strconv"
@@ -14,7 +14,7 @@ import (
 
 func RetargetImports(
 	r *output.Results,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	set *token.FileSet,
 	all []*packages.Package,
 	packagePath string,
@@ -72,7 +72,11 @@ func RetargetImports(
 				return e
 			}
 
-			decoration.SwapPaths(decorated, packagePath, targetPackagePath)
+			syntax_decoration.SwapPaths(
+				decorated,
+				packagePath,
+				targetPackagePath,
+			)
 		}
 	}
 

@@ -3,9 +3,9 @@ package unit
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/metric/metric_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/service_tester"
 	"strings"
 	"testing"
@@ -174,7 +174,7 @@ func TestNotificationOverLimitIsRefused(t *testing.T) {
 		strings.Repeat("f", 501),
 		constant.DeliveryQueued,
 	)
-	assert.True(t, refusal.Is(e))
+	assert.True(t, validation.Is(e))
 	assert.String(
 		t,
 		"notification is 501 characters; summarize it to 500 or fewer",
@@ -192,7 +192,7 @@ func TestInboundPulseOverLimitIsRefused(t *testing.T) {
 		strings.Repeat("g", 501),
 		constant.DeliveryQueued,
 	)
-	assert.True(t, refusal.Is(e))
+	assert.True(t, validation.Is(e))
 }
 
 func TestOutboundPulseIsNotCapped(t *testing.T) {

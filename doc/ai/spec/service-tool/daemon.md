@@ -25,19 +25,19 @@ in two fields reads as an owner that is never closed. `Close` closes
 everything the daemon built and nothing it was given. A daemon that owns
 nothing has no `Close`, and `Run` defers nothing.
 
-A client enters the daemon as a factory on the option: a function returning
-the client's face, set to the real constructor in `option.New()`, or in `main`
-when the environment decides whether there is one. The daemon calls the
-factory once and closes what it returns when that has a `Close`. It is not
-handed a finished client, since whoever closed one would be closing something
-it didn't build, so a factory builds what it returns. A tester wires a daemon
-the same way: a recording mock, which owns nothing, is returned as it is, and a
-real client is built inside the factory - a tester's slot for one takes a
-factory, not a client - so the tester never releases it too.
-`unclosed_resource` flags a factory returning a resource it did not build. A
-pooled client's factory takes the instance -
-`func(*instance.Instance) (face.<Name>Source, error)` - which is the build
-function `pool.New` takes.
+A client enters the daemon as a factory on the option: a function returning the
+client's face, set to the real constructor in `option.New()`, or in `main` when
+the environment decides whether there is one. The daemon calls the factory once
+and closes what it returns when that has a `Close`. It is not handed a finished
+client, since whoever closed one would be closing something it didn't build, so
+a factory builds what it returns. A tester wires a daemon the same way: a
+recording mock, which owns nothing, is returned as it is, and a real client is
+built inside the factory - a tester's slot for one takes a factory, not a
+client - so the tester never releases it too. `unclosed_resource` flags a
+factory returning a resource it did not build. A pooled client's factory takes
+the instance -
+`func(*<upstream>_instance.Instance) (face.<Name>Source, error)` - which is the
+build function `pool.New` takes.
 
 A client the environment may leave out, through a nil factory or a
 configuration that's switched off, is built only when present. The services

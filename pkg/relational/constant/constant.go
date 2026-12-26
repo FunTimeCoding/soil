@@ -17,6 +17,7 @@ const (
 	LiteDialectName = "sqlite"
 
 	LiteFileParameters           = "?_txlock=immediate&_pragma=journal_mode(WAL)&_pragma=foreign_keys(1)"
+	LiteSynchronousNormal        = "&_pragma=synchronous(NORMAL)"
 	LiteMemoryParameters         = "?_pragma=foreign_keys(1)"
 	LiteForeignParameters        = "mode=rw&_pragma=busy_timeout(5000)"
 	LiteForeignCheckedParameters = "mode=rw&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"

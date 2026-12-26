@@ -2,8 +2,8 @@ package server
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/server"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 )
 
@@ -12,7 +12,7 @@ func (s *Server) PostSessionCruise(
 	r server.PostSessionCruiseRequestObject,
 ) (server.PostSessionCruiseResponseObject, error) {
 	if e := s.cruise.Set(x, r.Identifier, r.Body.Grace); e != nil {
-		if refusal.Is(e) {
+		if validation.Is(e) {
 			return server.PostSessionCruise400JSONResponse(
 				*error_response.New(e),
 			), nil

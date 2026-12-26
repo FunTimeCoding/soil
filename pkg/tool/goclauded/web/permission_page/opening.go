@@ -2,12 +2,12 @@ package permission_page
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/permission"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/permission_report"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web/component"
 	"github.com/funtimecoding/soil/pkg/web/component/opening_row"
 )
 
-func opening(w *permission.Row) *opening_row.OpeningRow {
+func opening(w *permission_report.Row) *opening_row.OpeningRow {
 	return opening_row.New(
 		component.RowMark(constant.PermissionRowPrefix, w.Blocker),
 		component.RowPath(

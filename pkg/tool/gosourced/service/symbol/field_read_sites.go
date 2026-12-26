@@ -3,7 +3,7 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/field_chain"
 	"go/ast"
@@ -67,7 +67,7 @@ func fieldReadSites(
 
 					if selection == nil ||
 						selection.Kind() != types.FieldVal ||
-						!lookup.SameObject(selection.Obj(), field) {
+						!symbol_locator.SameObject(selection.Obj(), field) {
 						return true
 					}
 

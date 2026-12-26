@@ -121,3 +121,18 @@ func TestBroadcastReachesAnotherSession(t *testing.T) {
 	assert.Count(t, 1, messages)
 	assert.StringContains(t, "deploying service", messages[0].Body)
 }
+
+func TestModelContextSendToUnknownRecipientIsNotReported(t *testing.T) {
+	s := base.New(t)
+	a := s.NewSession()
+	a.Announce(constant.FixtureSenderTopic)
+	answer := a.Client.MustCallToolError(
+		constant.Send,
+		map[string]any{
+			constant.Recipients: []string{"nobody"},
+			constant.Body:       "papa",
+		},
+	)
+	assert.StringContains(t, "callsign not found: nobody", answer)
+	assert.Count(t, 0, s.Reporter.Events())
+}

@@ -29,13 +29,13 @@ func IssueForm(
 		Select(
 			constant.AuthorityParameter,
 			"Authority",
-			choice.FromValues(intermediates),
+			choice.NewSlice(intermediates),
 			values.Get(constant.AuthorityParameter),
 		).
 		Select(
 			constant.KindParameter,
 			"Kind",
-			choice.FromValues(
+			choice.NewSlice(
 				[]string{
 					string(server.LeafKindServer),
 					string(server.LeafKindClient),

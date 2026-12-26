@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/vfs/layer"
 	"github.com/funtimecoding/soil/pkg/vfs/unit/layer_tester"
 	"github.com/funtimecoding/soil/pkg/vfs/warm_forest"
@@ -16,7 +16,7 @@ func TestSinkWritesIntoItsLayerOnly(t *testing.T) {
 	root := t.TempDir()
 	path := filepath.Join(root, "a.go")
 	l := layer.New(warm_forest.New(), root)
-	s := sink.New(root, l)
+	s := change_sink.New(root, l)
 	assert.True(t, s.Empty())
 	s.Write(path, []byte("first"))
 	s.Write(path, []byte("second"))
@@ -34,7 +34,7 @@ func TestSinkDropsOperationsOutsideRoot(t *testing.T) {
 	outside := filepath.Join(base, "library", "a.go")
 	sibling := filepath.Join(base, "user-other", "a.go")
 	l := layer.New(warm_forest.New(), root)
-	s := sink.New(root, l)
+	s := change_sink.New(root, l)
 	s.Write(outside, []byte("library"))
 	s.Write(sibling, []byte("sibling"))
 	s.Rename(inside, outside)
@@ -57,7 +57,7 @@ func TestSinkMovesFilesAndDirectories(t *testing.T) {
 	written := filepath.Join(root, "a.go")
 	moved := filepath.Join(root, "target", "a.go")
 	l := layer.New(warm_forest.New(), root)
-	s := sink.New(root, l)
+	s := change_sink.New(root, l)
 	s.Write(written, []byte("a"))
 	s.Rename(written, moved)
 	s.Remove(removed)
@@ -80,7 +80,7 @@ func TestSinkRewriteFollowsMoveAndKeepsGuard(t *testing.T) {
 	document := filepath.Join(root, "alfa", "doc.md")
 	assert.NoError(t, os.WriteFile(document, []byte("doc"), 0644))
 	l := layer.New(warm_forest.New(), root)
-	s := sink.New(root, l)
+	s := change_sink.New(root, l)
 	s.Rename(filepath.Join(root, "alfa"), filepath.Join(root, "bravo"))
 	s.Rewrite(document, []byte("doc"), []byte("document"))
 	moved := filepath.Join(root, "bravo", "doc.md")

@@ -2,7 +2,7 @@ package view
 
 import (
 	"github.com/funtimecoding/soil/pkg/source/index/xref"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -25,7 +25,7 @@ func (v *View) ReferenceLoad(
 	}
 
 	i := snapshot.References()
-	reached := load.ReachedPaths(
+	reached := package_loader.ReachedPaths(
 		snapshot.Graph(),
 		[]string{packagePath, targetPackagePath},
 	)
@@ -44,7 +44,7 @@ func (v *View) ReferenceLoad(
 		patterns = append(patterns, targetPackagePath)
 	}
 
-	first, set, e := load.Packages(
+	first, set, e := package_loader.Packages(
 		directory,
 		v.Tags(directory),
 		nil,
@@ -89,5 +89,9 @@ func (v *View) ReferenceLoad(
 		return wholeLoad(directory, snapshot, packagePath, targetPackagePath)
 	}
 
-	return load.Packages(directory, v.Tags(directory), nil, patterns...)
+	return package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		patterns...)
 }

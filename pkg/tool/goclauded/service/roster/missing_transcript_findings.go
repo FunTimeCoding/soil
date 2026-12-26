@@ -25,13 +25,13 @@ func (s *Service) missingTranscriptFindings(x context.Context) ([]*finding.Findi
 			continue
 		}
 
-		refused, refusalError := s.session.EmptyRefusal(x, &i)
+		reason, f := s.session.RetentionReason(x, &i)
 
-		if refusalError != nil {
-			return nil, refusalError
+		if f != nil {
+			return nil, f
 		}
 
-		if refused == nil {
+		if reason == "" {
 			result = append(
 				result,
 				finding.New(
@@ -50,7 +50,7 @@ func (s *Service) missingTranscriptFindings(x context.Context) ([]*finding.Findi
 			finding.New(
 				constant.MissingTranscriptKept,
 				i.Identifier,
-				refused.Error(),
+				reason,
 				1,
 			),
 		)

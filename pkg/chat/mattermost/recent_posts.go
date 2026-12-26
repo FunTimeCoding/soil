@@ -30,7 +30,7 @@ func (c *Client) RecentPosts(
 		return nil, wrapError(r, e)
 	}
 
-	result := post.NewSlice(post.FromList(page, true))
+	result := post.NewSlice(post.Ordered(page, true))
 
 	if f := c.Enrich(x, result); f != nil {
 		return nil, f

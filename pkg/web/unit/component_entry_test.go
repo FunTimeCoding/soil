@@ -362,7 +362,7 @@ func TestAppendingEntryResetsAfterItsRequest(t *testing.T) {
 			Select(
 				"quebec",
 				"Quebec",
-				choice.FromValues([]string{"romeo"}),
+				choice.NewSlice([]string{"romeo"}),
 				"",
 			).
 			Node(),

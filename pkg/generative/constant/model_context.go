@@ -12,6 +12,8 @@ const (
 
 	ModelContextToolPrefix    = "mcp__"
 	ModelContextToolSeparator = "__"
+
+	CredentialRejected = "%s rejected the credential: %d %s"
 )
 
 const (

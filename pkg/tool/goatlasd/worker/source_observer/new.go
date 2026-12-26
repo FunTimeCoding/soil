@@ -26,6 +26,7 @@ func New(
 		logger:    l,
 		leases:    map[string]int{},
 		workloads: map[string]int{},
+		endpoints: map[string]int{},
 		leaseCount: prometheus.NewDesc(
 			constant.LeasesMetric,
 			constant.LeasesHelp,
@@ -35,6 +36,12 @@ func New(
 		workloadCount: prometheus.NewDesc(
 			constant.WorkloadsMetric,
 			constant.WorkloadsHelp,
+			source,
+			nil,
+		),
+		endpointCount: prometheus.NewDesc(
+			constant.CertificateEndpointsMetric,
+			constant.CertificateEndpointsHelp,
 			source,
 			nil,
 		),

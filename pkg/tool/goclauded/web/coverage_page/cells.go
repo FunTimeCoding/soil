@@ -2,12 +2,12 @@ package coverage_page
 
 import (
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/coverage"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/tool_coverage"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 )
 
-func cells(e *coverage.Server) []gomponents.Node {
+func cells(e *tool_coverage.Server) []gomponents.Node {
 	name := e.Name
 
 	if !e.Configured {

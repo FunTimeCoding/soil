@@ -3,15 +3,15 @@ package move_engine
 import (
 	"fmt"
 	"github.com/dave/dst"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/relocation"
 	"os"
 	"path/filepath"
 )
 
 func writeMoveTarget(
-	d *decoration.Set,
+	d *syntax_decoration.Set,
 	plan *relocation.Plan,
 	fileName string,
 	transplants []dst.Decl,
@@ -19,7 +19,7 @@ func writeMoveTarget(
 	targetPath := filepath.Join(plan.MoveDirectory, fileName)
 
 	if plan.Target != nil {
-		if astFile := lookup.FindSyntaxFile(
+		if astFile := symbol_locator.FindSyntaxFile(
 			plan.Set,
 			plan.Target,
 			targetPath,

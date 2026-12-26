@@ -23,7 +23,7 @@ func (s *Service) sweepEmptySessions(x context.Context) []error {
 	swept := 0
 
 	for _, i := range append(closed, stale...) {
-		refused, g := s.session.EmptyRefusal(x, &i)
+		reason, g := s.session.RetentionReason(x, &i)
 
 		if g != nil {
 			result = append(result, g)
@@ -31,7 +31,7 @@ func (s *Service) sweepEmptySessions(x context.Context) []error {
 			continue
 		}
 
-		if refused != nil {
+		if reason != "" {
 			continue
 		}
 

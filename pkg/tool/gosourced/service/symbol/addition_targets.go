@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 	"go/token"
 	"go/types"
@@ -40,7 +40,7 @@ func additionTargets(
 	}
 
 	for _, a := range additions {
-		o, _, e := lookup.FindDeclaration(
+		o, _, e := symbol_locator.FindDeclaration(
 			all,
 			a.PackagePath,
 			a.Name,
@@ -99,7 +99,7 @@ func additionTargets(
 
 			seen[m.FullName()] = true
 
-			if _, file := lookup.FindOwningFile(all, m.Pos()); file == nil && family {
+			if _, file := symbol_locator.FindOwningFile(all, m.Pos()); file == nil && family {
 				elsewhere = append(elsewhere, m)
 
 				continue

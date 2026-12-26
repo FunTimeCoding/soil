@@ -1,7 +1,7 @@
 package move_engine
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/types"
 	"golang.org/x/tools/go/packages"
 	"slices"
@@ -13,7 +13,7 @@ func MethodObjects(
 	typeName string,
 	methods []string,
 ) []types.Object {
-	p := lookup.FindPackage(loaded, packagePath)
+	p := symbol_locator.FindPackage(loaded, packagePath)
 
 	if p == nil {
 		return nil

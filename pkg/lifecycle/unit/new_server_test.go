@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
@@ -25,7 +24,7 @@ import (
 
 func TestServerTakesItsAddressAndTokensFromWebOption(t *testing.T) {
 	p := system.FindUnusedPort(19400)
-	l := lifecycle.New(logger.New(context.Background())).WithServer(
+	l := lifecycle.New(logger.New(t.Context())).WithServer(
 		server.New(
 			identity.Example(),
 			option.New(fmt.Sprintf("127.0.0.1:%d", p), "token"),

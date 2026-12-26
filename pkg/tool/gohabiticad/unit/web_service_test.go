@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/habitica/tag"
 	"github.com/funtimecoding/soil/pkg/habitica/task"
@@ -14,7 +13,7 @@ import (
 func TestWebService(t *testing.T) {
 	s := base.New(t)
 	c := s.GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	k := task.Stub()
 	k.Identifier = "task-1"
 	k.Text = "Deploy fleet"

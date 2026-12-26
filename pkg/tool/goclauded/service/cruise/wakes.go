@@ -2,7 +2,7 @@ package cruise
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/cruise_reading"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/cruise_reading"
 )
 
 func (s *Service) wakes(x context.Context, sessionIdentifier string) (bool, error) {

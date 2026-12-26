@@ -19,6 +19,7 @@ func TestModelContextServesReadTools(t *testing.T) {
 	assert.Strings(
 		t,
 		[]string{
+			"list_certificate_endpoints",
 			"list_dependencies",
 			"list_hosts",
 			"list_leases",

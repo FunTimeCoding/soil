@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -11,7 +10,7 @@ import (
 )
 
 func TestConfigurationContextRoundTrip(t *testing.T) {
-	x := context.Background()
+	x := t.Context()
 	s := base.New(t)
 	c := s.GeneratedClient()
 	created, e := c.CreateConfigurationContextWithResponse(
@@ -53,7 +52,7 @@ func TestConfigurationContextRoundTrip(t *testing.T) {
 func TestUnknownConfigurationContextIsNotFoundWithoutSentry(t *testing.T) {
 	s := base.New(t)
 	response, e := s.GeneratedClient().UpdateConfigurationContextWithResponse(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		client.UpdateConfigurationContextRequest{Weight: new(int32(500))},
 	)

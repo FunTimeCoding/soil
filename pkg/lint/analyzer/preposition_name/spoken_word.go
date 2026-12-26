@@ -14,8 +14,8 @@ func spokenWord(o types.Object) string {
 	}
 
 	if parts[0] == constant.QuestionSegment && question(o) {
-		return placedWord(parts, 1)
+		return firstPreposition(parts, 1)
 	}
 
-	return placedWord(parts, 0)
+	return firstPreposition(parts, 0)
 }

@@ -1,10 +1,15 @@
 package statement
 
 import (
-	"context"
 	"database/sql/driver"
+	"github.com/funtimecoding/soil/pkg/errors/unexpected"
+	"github.com/funtimecoding/soil/pkg/relational/constant"
 )
 
-func (s *Statement) Query(v []driver.Value) (driver.Rows, error) {
-	return s.QueryContext(context.Background(), named(v))
+func (s *Statement) Query([]driver.Value) (driver.Rows, error) {
+	return nil, unexpected.Format(
+		constant.LegacyDriverCallFormat,
+		"Query",
+		"QueryContext",
+	)
 }

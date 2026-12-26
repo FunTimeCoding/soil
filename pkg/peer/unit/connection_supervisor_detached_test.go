@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/absent"
 	errorsConstant "github.com/funtimecoding/soil/pkg/errors/constant"
@@ -22,7 +21,7 @@ func TestSupervisorCountsAbsentDeviceWithoutReporting(t *testing.T) {
 	h := connection_supervisor.New(
 		"tango",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(
 		time.Millisecond,

@@ -148,8 +148,8 @@ func (s *Server) GetSessionDetail(
 				Timestamp: p.CreateTime.Format("2006-01-02T15:04:05Z"),
 			}
 
-			if p.FromName != "" {
-				entry.From = &p.FromName
+			if p.Sender != "" {
+				entry.Sender = &p.Sender
 			}
 
 			pe = append(pe, entry)

@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
@@ -13,7 +12,7 @@ func TestPatchResource(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddDeployment("default", "nginx", 1, 1)
 	e := s.Service().PatchResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Patch{
 			ResourceType: "deployments",
@@ -25,7 +24,7 @@ func TestPatchResource(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	result, f := s.Service().GetResource(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Get{
 			ResourceType: "deployments",

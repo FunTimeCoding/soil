@@ -5,17 +5,17 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/system/run"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"strconv"
 	"time"
 )
 
-func (o *Tester) Start(directory string) (string, *instance.Instance) {
+func (o *Tester) Start(directory string) (string, *postgres_instance.Instance) {
 	o.t.Helper()
 	port, l := system.ClaimPort()
 	assert.NoError(o.t, l.Close())
 	container := fmt.Sprintf("gopostgresd-backup-%d", port)
-	i := instance.Instance{
+	i := postgres_instance.Instance{
 		Name:     "alfa",
 		Host:     "127.0.0.1",
 		Port:     port,

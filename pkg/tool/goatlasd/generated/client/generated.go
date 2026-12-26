@@ -39,6 +39,23 @@ func (e PowerStateAnnouncementState) Valid() bool {
 	}
 }
 
+// CertificateEndpoint defines model for CertificateEndpoint.
+type CertificateEndpoint struct {
+	// Certificate The certificate the endpoint should present; absent when none is known to fill it.
+	Certificate          *string `json:"certificate,omitempty"`
+	CertificateNamespace *string `json:"certificateNamespace,omitempty"`
+
+	// ObserveTime When the source last reported the endpoint.
+	ObserveTime time.Time `json:"observe_time"`
+	Port        int       `json:"port"`
+
+	// Source Where the endpoint is declared, such as gateway for the Gateways' listeners.
+	Source string `json:"source"`
+
+	// Target The name to dial and to verify the certificate against; a wildcard listener gives one name routed through it.
+	Target string `json:"target"`
+}
+
 // Dependency defines model for Dependency.
 type Dependency struct {
 	HostIdentifier *int64 `json:"hostIdentifier,omitempty"`
@@ -230,6 +247,9 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListCertificateEndpoints performs a GET /api/certificate-endpoints (the `ListCertificateEndpoints` operationId) request.
+	ListCertificateEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
 	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -252,6 +272,19 @@ type ClientInterface interface {
 
 	// ListWorkloads performs a GET /api/workloads (the `ListWorkloads` operationId) request.
 	ListWorkloads(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// ListCertificateEndpoints performs a GET /api/certificate-endpoints (the `ListCertificateEndpoints` operationId) request.
+func (c *Client) ListCertificateEndpoints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCertificateEndpointsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // ListDependencies performs a GET /api/dependencies (the `ListDependencies` operationId) request.
@@ -345,6 +378,33 @@ func (c *Client) ListWorkloads(ctx context.Context, params *ListWorkloadsParams,
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListCertificateEndpointsRequest constructs an http.Request for the ListCertificateEndpoints method
+func NewListCertificateEndpointsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/certificate-endpoints")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewListDependenciesRequest constructs an http.Request for the ListDependencies method
@@ -690,6 +750,11 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListCertificateEndpointsWithResponse performs a GET /api/certificate-endpoints (the `ListCertificateEndpoints` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListCertificateEndpointsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCertificateEndpointsResponse, error)
+
 	// ListDependenciesWithResponse performs a GET /api/dependencies (the `ListDependencies` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -724,6 +789,54 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListWorkloadsWithResponse(ctx context.Context, params *ListWorkloadsParams, reqEditors ...RequestEditorFn) (*ListWorkloadsResponse, error)
+}
+
+type ListCertificateEndpointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CertificateEndpoint
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListCertificateEndpointsResponse) GetJSON200() *[]CertificateEndpoint {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListCertificateEndpointsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListCertificateEndpointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListCertificateEndpointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListCertificateEndpointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListCertificateEndpointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListDependenciesResponse struct {
@@ -1028,6 +1141,17 @@ func (r ListWorkloadsResponse) ContentType() string {
 	return ""
 }
 
+// ListCertificateEndpointsWithResponse performs a GET /api/certificate-endpoints (the `ListCertificateEndpoints` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListCertificateEndpointsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCertificateEndpointsResponse, error) {
+	rsp, err := c.ListCertificateEndpoints(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCertificateEndpointsResponse(rsp)
+}
+
 // ListDependenciesWithResponse performs a GET /api/dependencies (the `ListDependencies` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -1103,6 +1227,39 @@ func (c *ClientWithResponses) ListWorkloadsWithResponse(ctx context.Context, par
 		return nil, err
 	}
 	return ParseListWorkloadsResponse(rsp)
+}
+
+// ParseListCertificateEndpointsResponse parses an HTTP response from a ListCertificateEndpointsWithResponse call
+func ParseListCertificateEndpointsResponse(rsp *http.Response) (*ListCertificateEndpointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListCertificateEndpointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CertificateEndpoint
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseListDependenciesResponse parses an HTTP response from a ListDependenciesWithResponse call

@@ -11,9 +11,10 @@ import (
 func New(
 	l *logger.Logger,
 	path string,
+	options ...connection.Option,
 ) *gorm.DB {
 	m, e := gorm.Open(
-		&sqlite.Dialector{Conn: connection.New(l, path)},
+		&sqlite.Dialector{Conn: connection.New(l, path, options...)},
 		&gorm.Config{},
 	)
 	errors.Panic(e)

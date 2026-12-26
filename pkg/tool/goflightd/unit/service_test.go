@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/log/logger"
@@ -117,7 +116,7 @@ func TestPruneDropsWhatIsPastRetention(t *testing.T) {
 func TestFailingStoreIsAnsweredAndReported(t *testing.T) {
 	s := base.New(t)
 	assert.NoError(t, s.Mapper().Migrator().DropTable(event.Stub()))
-	r, e := s.GeneratedClient().GetStatusWithResponse(context.Background())
+	r, e := s.GeneratedClient().GetStatusWithResponse(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, http.StatusInternalServerError, r.StatusCode())
 	assert.NotNil(t, r.JSON500)
@@ -127,7 +126,7 @@ func TestFailingStoreIsAnsweredAndReported(t *testing.T) {
 func TestMarkWithoutLabelIsRefused(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().PostMarkWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PostMarkJSONRequestBody{},
 	)
 	assert.NoError(t, e)

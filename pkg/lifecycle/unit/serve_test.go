@@ -32,7 +32,7 @@ func TestServeClosesWhenRootIsCancelled(t *testing.T) {
 	var log []string
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
-	lifecycle.New(logger.New(context.Background())).
+	lifecycle.New(logger.New(t.Context())).
 		WithWorker(mock_worker.New("a", &log)).
 		WithWorker(mock_worker.New("b", &log)).
 		Serve(x)

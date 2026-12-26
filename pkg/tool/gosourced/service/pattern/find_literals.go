@@ -5,7 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/lint/concern"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/literals"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/pattern_site"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
@@ -24,7 +24,12 @@ func (s *Service) FindLiterals(
 		return nil, nil, e
 	}
 
-	declaration, _, f := lookup.FindDeclaration(all, packagePath, name, "")
+	declaration, _, f := symbol_locator.FindDeclaration(
+		all,
+		packagePath,
+		name,
+		"",
+	)
 
 	if f != nil {
 		r.AddConcern(
@@ -34,7 +39,7 @@ func (s *Service) FindLiterals(
 		return r, nil, nil
 	}
 
-	named, structure := lookup.NamedStruct(declaration)
+	named, structure := symbol_locator.NamedStruct(declaration)
 
 	if structure == nil {
 		r.AddConcern(

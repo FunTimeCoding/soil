@@ -16,7 +16,7 @@ func New(
 	return &Cache{
 		snapshot:  snapshot,
 		source:    s,
-		faces:     face.FromSnapshot(snapshot, nil).Fingerprint(),
+		faces:     face.New(nil, face.WithWorkspace(snapshot)).Fingerprint(),
 		comment:   comment,
 		ours:      slices.Sorted(slices.Values(ours)),
 		listed:    make(map[string][]string),

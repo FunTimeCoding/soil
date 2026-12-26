@@ -11,6 +11,7 @@ func (s *Server) register() {
 	s.registerRenameReceivers()
 	s.registerParameters()
 	s.registerFieldChain()
+	s.registerCallReplacement()
 	s.registerMoveSymbol()
 	s.registerMoveSymbols()
 	s.registerMoveMethods()

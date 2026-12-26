@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/conflict"
 	"github.com/funtimecoding/soil/pkg/errors/unexpected"
@@ -31,7 +30,7 @@ func TestRefusedChoiceRemovalBadRequestWithoutSentry(t *testing.T) {
 	)
 	s := base.New(t, service_tester.WithClient(m))
 	response, e := s.GeneratedClient().RemoveChoiceSetChoiceWithResponse(
-		context.Background(),
+		t.Context(),
 		"bravo",
 		"alfa",
 	)

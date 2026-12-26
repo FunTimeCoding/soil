@@ -9,8 +9,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"go/token"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -23,7 +23,7 @@ func renameFollow(
 	all []*packages.Package,
 	declaration types.Object,
 	newName string,
-	out *sink.Sink,
+	out *change_sink.Sink,
 	r *output.Results,
 ) {
 	if !namesFile(declaration) {
@@ -31,7 +31,7 @@ func renameFollow(
 	}
 
 	path := set.Position(declaration.Pos()).Filename
-	_, file := lookup.FindOwningFile(all, declaration.Pos())
+	_, file := symbol_locator.FindOwningFile(all, declaration.Pos())
 
 	if file == nil || strings.HasSuffix(path, soil.TestSuffix) {
 		return

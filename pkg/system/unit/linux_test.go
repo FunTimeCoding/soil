@@ -75,7 +75,7 @@ func TestParse(t *testing.T) {
 	)
 }
 
-func TestFromList(t *testing.T) {
+func TestParseLine(t *testing.T) {
 	assert.Any(
 		t,
 		&unit.Unit{
@@ -85,7 +85,7 @@ func TestFromList(t *testing.T) {
 			Sub:         "failed",
 			Description: "Self Monitoring and Reporting Technology (SMART) Daemon",
 		},
-		unit.FromList(
+		unit.ParseLine(
 			"smartd.service loaded failed failed Self Monitoring and Reporting Technology (SMART) Daemon",
 		),
 	)

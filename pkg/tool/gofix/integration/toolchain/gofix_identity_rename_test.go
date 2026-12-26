@@ -58,7 +58,7 @@ func TestRenameKeepsFileWhoseNameIsTaken(t *testing.T) {
 	r := output.NewResults(directory)
 	m.RunDefault(m.Options(directory, false, false, "./..."), r)
 	fix_tester.New(t).Result(
-		fix_tester.Blocked(r.Entries),
+		r.Blocked(),
 		"alfa/send_msg.go",
 		"send_message.go is taken; send_msg.go keeps its name",
 	)

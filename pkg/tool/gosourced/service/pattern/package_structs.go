@@ -1,7 +1,7 @@
 package pattern
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/ast"
 	"go/types"
 	"golang.org/x/tools/go/packages"
@@ -18,14 +18,14 @@ func packageStructs(p *packages.Package) ([]string, []string) {
 			continue
 		}
 
-		if file := lookup.SyntaxFile(
+		if file := symbol_locator.SyntaxFile(
 			p,
 			t.Pos(),
 		); file != nil && ast.IsGenerated(file) {
 			continue
 		}
 
-		named, structure := lookup.NamedStruct(t)
+		named, structure := symbol_locator.NamedStruct(t)
 
 		if structure == nil {
 			continue

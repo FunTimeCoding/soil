@@ -19,6 +19,7 @@ func (s *Service) SetDeviceLabel(
 	}
 
 	return s.store.SetLabel(
+		x,
 		netboxConstant.DeviceAddress,
 		d.Identifier,
 		key,

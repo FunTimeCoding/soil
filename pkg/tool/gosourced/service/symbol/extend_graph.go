@@ -3,7 +3,7 @@ package symbol
 import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/source/resolve/option"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
 	"go/ast"
 	"go/parser"
@@ -18,7 +18,7 @@ func extendGraph(
 	sources []string,
 	imports []string,
 ) []*packages.Package {
-	names := lookup.PackageNames(all)
+	names := symbol_locator.PackageNames(all)
 	index := packageIndex(all)
 	wanted := map[string]bool{}
 

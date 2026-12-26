@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors"
 	generativeConstant "github.com/funtimecoding/soil/pkg/generative/constant"
@@ -32,7 +31,7 @@ func TestPutMemoryWithDescriptionOnly(t *testing.T) {
 	)
 	errors.Panic(f)
 	r, g := c.PutMemoryWithResponse(
-		context.Background(),
+		t.Context(),
 		identifier,
 		client.PutMemoryJSONRequestBody{Description: new("a better test")},
 	)
@@ -62,7 +61,7 @@ func TestPutMemoryWithEmptyContentSetsIt(t *testing.T) {
 	)
 	errors.Panic(f)
 	r, g := c.PutMemoryWithResponse(
-		context.Background(),
+		t.Context(),
 		identifier,
 		client.PutMemoryJSONRequestBody{Content: new("")},
 	)

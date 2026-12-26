@@ -3,7 +3,7 @@ package message
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/delivery_renderer"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/delivery_renderer"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/queue"
 	"time"
 )

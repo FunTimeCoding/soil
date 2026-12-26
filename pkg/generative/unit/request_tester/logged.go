@@ -10,6 +10,7 @@ import (
 )
 
 func Logged(
+	x context.Context,
 	m mcp.MCPMethod,
 	message any,
 ) string {
@@ -18,7 +19,7 @@ func Logged(
 	request.Hooks(h, slog.New(slog.NewTextHandler(&b, nil)), false)
 
 	for _, f := range h.OnBeforeAny {
-		f(context.Background(), 1, m, message)
+		f(x, 1, m, message)
 	}
 
 	return b.String()

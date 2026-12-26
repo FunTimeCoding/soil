@@ -8,8 +8,9 @@ import (
 func exempt(
 	o types.Object,
 	faces *face.Set,
+	module string,
 ) bool {
-	if faces.Implements(o) || option(o) {
+	if foreignFace(o, faces, module) || option(o) {
 		return true
 	}
 

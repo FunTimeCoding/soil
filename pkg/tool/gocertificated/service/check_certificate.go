@@ -61,7 +61,6 @@ func (s *Service) CheckCertificate(
 	result.PublicVerified, result.PublicFailure = verified(
 		chain,
 		nil,
-		nil,
 		serverName,
 		now,
 	)

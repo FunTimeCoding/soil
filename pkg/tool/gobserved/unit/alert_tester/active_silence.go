@@ -12,7 +12,7 @@ func ActiveSilence(
 ) *silence.Silence {
 	start := time.Now().Add(-time.Hour)
 	end := time.Now().Add(time.Hour)
-	result := silence.NewFromMatchers(&start, &end, nil)
+	result := silence.New(&start, &end, nil)
 	result.Identifier = identifier
 	result.Rule = rule
 	result.State = prometheusConstant.ActiveState

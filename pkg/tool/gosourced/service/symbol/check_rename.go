@@ -7,7 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/identifier"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/rename_plan"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/symbol_rename"
@@ -25,7 +25,7 @@ func checkRename(
 	n *symbol_rename.Rename,
 	r *output.Results,
 ) *rename_plan.Plan {
-	declaration, p, e := lookup.FindDeclaration(
+	declaration, p, e := symbol_locator.FindDeclaration(
 		all,
 		packagePath,
 		n.OldName,

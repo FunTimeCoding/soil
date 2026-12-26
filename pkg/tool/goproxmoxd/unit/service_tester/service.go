@@ -10,7 +10,7 @@ import (
 	gonetboxdConstant "github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/proxmox_instance"
 )
 
 func (o *Tester) Service() *service.Service {
@@ -24,7 +24,7 @@ func (o *Tester) Service() *service.Service {
 	l := logger.New(o.t.Context())
 	p := pool.New(
 		i,
-		func(n *instance.Instance) (*instance_client.Client[face.ProxmoxClient], error) {
+		func(n *proxmox_instance.Instance) (*instance_client.Client[face.ProxmoxClient], error) {
 			c := o.Instance(n.Name).Hypervisor
 
 			return instance_client.New[face.ProxmoxClient](

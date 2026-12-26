@@ -43,7 +43,7 @@ func (i *Issue) CustomValue(field string) string {
 					console.Line("String-any map value")
 				}
 
-				return custom_field_value.FromMap(cast).Value
+				return custom_field_value.Import(cast).Value
 			case []any:
 				if verbose {
 					console.Line("Any slice value")
@@ -60,7 +60,7 @@ func (i *Issue) CustomValue(field string) string {
 
 						result = append(
 							result,
-							custom_field_value.FromMap(castInner).Value,
+							custom_field_value.Import(castInner).Value,
 						)
 					default:
 						console.Format("Unexpected type inner: %T\n", item)

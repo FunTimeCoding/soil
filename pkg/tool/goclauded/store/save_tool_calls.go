@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/tool_call"
 	"gorm.io/gorm/clause"
 )
@@ -16,5 +17,5 @@ func (s *Store) SaveToolCalls(
 
 	return s.database.WithContext(x).Clauses(
 		clause.OnConflict{DoNothing: true},
-	).Create(&calls).Error
+	).CreateInBatches(&calls, constant.InsertBatch).Error
 }

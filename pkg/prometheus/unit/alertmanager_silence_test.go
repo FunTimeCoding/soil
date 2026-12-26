@@ -12,7 +12,7 @@ import (
 )
 
 func TestSilence(t *testing.T) {
-	actual := silence.New(
+	actual := silence.Import(
 		&models.GettableSilence{
 			ID:        new(stringsConstant.UpperAlfa),
 			Status:    &models.SilenceStatus{State: new(constant.ActiveState)},

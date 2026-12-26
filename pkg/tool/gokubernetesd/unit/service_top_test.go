@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	stringsConstant "github.com/funtimecoding/soil/pkg/strings/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
@@ -13,7 +12,7 @@ func TestTopNodes(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddNode(stringsConstant.UpperAlfa, 2, 8)
 	s.AddNodeMetrics(stringsConstant.UpperAlfa, "500m", "4Gi")
-	result, e := s.Service().TopNodes(context.Background(), "test")
+	result, e := s.Service().TopNodes(t.Context(), "test")
 	assert.NoError(t, e)
 	assert.Count(t, 1, result)
 	assert.String(t, "Alfa", result[0].Name)
@@ -37,7 +36,7 @@ func TestTopPods(t *testing.T) {
 		},
 	)
 	result, e := s.Service().TopPods(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Top{Namespace: "default"},
 	)
@@ -58,7 +57,7 @@ func TestTopPodContainers(t *testing.T) {
 		},
 	)
 	result, e := s.Service().TopPodContainers(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Top{Namespace: "default"},
 	)

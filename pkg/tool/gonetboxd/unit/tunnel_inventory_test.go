@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -98,7 +97,7 @@ func TestInventoryRouteTakesCallerSite(t *testing.T) {
 	service_tester.SeedTunnelHosts(s.Source)
 	site := "kilo"
 	response, e := s.GeneratedClient().GetAnsibleInventoryWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAnsibleInventoryParams{Site: &site},
 	)
 	assert.NoError(t, e)

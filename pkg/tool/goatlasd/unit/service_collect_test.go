@@ -18,7 +18,7 @@ func TestCollectKeepsSourcesAfterFailingOne(t *testing.T) {
 	collector_tester.AddProcess(v.Process, constant.FixtureService, true)
 	outcomes, e := v.Service.Collect(t.Context())
 	assert.NoError(t, e)
-	assert.Count(t, 4, outcomes)
+	assert.Count(t, 5, outcomes)
 	assert.Error(t, outcomes[0].Error)
 	assert.NoError(t, outcomes[2].Error)
 	assert.Integer(t, 1, outcomes[2].Count)

@@ -3,12 +3,12 @@ package packages
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"go/ast"
 )
 
 func renameDecoratedClauses(
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	modified map[string]*ast.File,
 	oldName string,
 	newName string,

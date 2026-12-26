@@ -4,6 +4,7 @@ import (
 	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/authorization_code"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/stored_request"
 )
 
 func (s *Store) CreateAuthorizeCodeSession(
@@ -11,26 +12,11 @@ func (s *Store) CreateAuthorizeCodeSession(
 	code string,
 	q oauth2.Requester,
 ) error {
-	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
-		q,
-	)
+	r, e := stored_request.New(code, q)
 
 	if e != nil {
 		return e
 	}
 
-	return s.database(x).Create(
-		authorization_code.New(
-			code,
-			requestIdentifier,
-			clientIdentifier,
-			scopes,
-			grantedScopes,
-			grantedAudiences,
-			session,
-			form,
-			requestTime,
-		),
-	).Error
+	return s.database(x).Create(authorization_code.New(r)).Error
 }

@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/channel_tester"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"net/http"
 	"testing"
 	"time"
@@ -64,18 +65,14 @@ func TestChannelCallsignReleasesOnNextPrompt(t *testing.T) {
 	}
 }
 
-func TestChannelCallsignReleasesWhenDaemonCloses(t *testing.T) {
+func TestChannelCallsignReleasesWhenServerStops(t *testing.T) {
 	s := base.New(t)
 	s.Check("session-1")
 	s.Store.Advance(time.Minute)
 	result := channel_tester.New(t).Callsign(s, t.Context(), s.Store.Clock()())
 	s.AwaitSubscribers(1)
-	s.CloseDaemon()
-
-	select {
-	case name := <-result:
-		assert.String(t, "", name)
-	case <-time.After(2 * time.Second):
-		t.Fatal("callsign hold outlived the daemon")
-	}
+	started := time.Now()
+	s.Shutdown()
+	assert.True(t, time.Since(started) < webConstant.ShutdownTimeout/2)
+	assert.String(t, "", <-result)
 }

@@ -10,6 +10,7 @@ import (
 )
 
 func Attempt(
+	x context.Context,
 	directory string,
 	environment map[string]string,
 	arguments ...string,
@@ -31,7 +32,7 @@ func Attempt(
 	}
 
 	r.Start(
-		context.Background(),
+		x,
 		append([]string{gitConstant.Command}, arguments...)...)
 
 	return r

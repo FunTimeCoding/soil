@@ -13,16 +13,16 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/alert"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/dashboard_set/mock_usage_source"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/metric"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 	"testing"
 	"time"
 )
 
 func pooled(
 	t *testing.T,
-	i *instance.Inventory,
-	alertmanager func(*instance.Instance) face.AlertmanagerClient,
-	prometheus func(*instance.Instance) face.PrometheusClient,
+	i *observability_instance.Inventory,
+	alertmanager func(*observability_instance.Instance) face.AlertmanagerClient,
+	prometheus func(*observability_instance.Instance) face.PrometheusClient,
 	r *memory.Memory,
 	clock func() time.Time,
 	userDetail observeFace.UserDetail,
@@ -32,7 +32,7 @@ func pooled(
 	l := logger.New(t.Context())
 	a := pool.New(
 		i,
-		func(i *instance.Instance) (*instance_client.Client[face.AlertmanagerClient], error) {
+		func(i *observability_instance.Instance) (*instance_client.Client[face.AlertmanagerClient], error) {
 			c := alertmanager(i)
 
 			return instance_client.New[face.AlertmanagerClient](
@@ -50,7 +50,7 @@ func pooled(
 	t.Cleanup(a.Close)
 	p := pool.New(
 		i,
-		func(i *instance.Instance) (*instance_client.Client[face.PrometheusClient], error) {
+		func(i *observability_instance.Instance) (*instance_client.Client[face.PrometheusClient], error) {
 			c := prometheus(i)
 
 			return instance_client.New[face.PrometheusClient](

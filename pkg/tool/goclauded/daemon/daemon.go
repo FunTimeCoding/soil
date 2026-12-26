@@ -23,7 +23,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/startup"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/web"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/finding_observer"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/worker/seed_watcher"
@@ -44,7 +43,6 @@ type Daemon struct {
 	browser          *chromium.Client
 	utilization      generative.AnthropicClient
 	utilizationGuard *peer.Guard
-	stop             *stopper.Stopper
 	roster           *roster.Service
 	session          *session.Service
 	startup          *startup.Service

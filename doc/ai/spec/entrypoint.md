@@ -16,27 +16,31 @@ turns the result into the exit. It holds no logic, because nothing can import
 
 ```go
 func main() {
-    s := instrument.NewCommandLine(gowaitConstant.Identity)
-    defer func() { s.Flush(recover()) }()
-    a := argument.NewInstance(gowaitConstant.Identity)
-    a.Instrument(s)
-    a.String(argumentConstant.File, "", "File to wait for")
-    a.Duration(argumentConstant.Timeout, 3*time.Minute, "")
-    a.Parse()
-    o := option.New()
-    o.File = a.GetString(argumentConstant.File)
-    o.Timeout = a.GetDuration(argumentConstant.Timeout)
+	interrupt.Run(
+		func(x context.Context) {
+			s := instrument.NewCommandLine(x, gowaitConstant.Identity)
+			defer func() { s.Flush(recover()) }()
+			a := argument.NewInstance(gowaitConstant.Identity)
+			a.Instrument(s)
+			a.String(argumentConstant.File, "", "File to wait for")
+			a.Duration(argumentConstant.Timeout, 3*time.Minute, "")
+			a.Parse()
+			o := option.New()
+			o.File = a.GetString(argumentConstant.File)
+			o.Timeout = a.GetDuration(argumentConstant.Timeout)
 
-    if e := wait.Run(o); e != nil {
-        terminal.New(s).Exitf("%s\n", e)
-    }
+			if e := wait.Run(x, o); e != nil {
+				terminal.New(s).Exitf("%s\n", e)
+			}
+		},
+	)
 }
 ```
 
 The tool package, `pkg/tool/<name>`, takes everything as parameters and reads
 nothing from the process, so a test can call it directly. Its entry is
-`New(...) *cobra.Command` for subcommands, `Run(option, instrument)` for a
-daemon, and `Run(option)` for a flat tool. It returns an error - or a result,
+`New(...) *cobra.Command` for subcommands, `Run(x, option, instrument)` for a
+daemon, and `Run(x, option)` for a flat tool. It returns an error - or a result,
 for a check that found something - and exits only through the terminal `main`
 gives it. Validating the option, such as one flag requiring another, is the
 tool package's job too.
@@ -77,15 +81,19 @@ command-line client. From `cmd/gopostgres/main.go`:
 
 ```go
 func main() {
-	s := instrument.NewCommandLine(gopostgresConstant.Identity)
-	defer func() { s.Flush(recover()) }()
-	t := terminal.New(s)
-	c := client.NewEnvironment(stall_client.WithLong())
-	defer c.Close()
-	o := gopostgres.New(c, t)
-	argument.CobraInstrument(o, s)
-	argument.CobraStamp(o, gopostgresConstant.Identity)
-	argument.CobraExecute(o)
+	interrupt.Run(
+		func(x context.Context) {
+			s := instrument.NewCommandLine(x, gopostgresConstant.Identity)
+			defer func() { s.Flush(recover()) }()
+			t := terminal.New(s)
+			c := client.NewEnvironment(stall_client.WithLong())
+			defer c.Close()
+			o := gopostgres.New(c, t)
+			argument.CobraInstrument(o, s)
+			argument.CobraStamp(o, gopostgresConstant.Identity)
+			argument.CobraExecute(x, o)
+		},
+	)
 }
 ```
 
@@ -94,9 +102,15 @@ carries the client's face, the terminal and the persistent flags such as
 `--instance` (`multi-instance.md`); a subcommand binds its own flags to local
 variables (`pkg/tool/gopostgres/`).
 
-A process has one root context, made by `go:pkg/interrupt.Context`: the first
+A process has one root context, and `main` starts by taking it:
+`go:pkg/interrupt.Run` hands a command-line tool's body the root
+`go:pkg/interrupt.Context` makes, and `go:pkg/interrupt.RunDaemon` a daemon's
+(`lifecycle.md`). For a command-line tool the first
 Ctrl-C or SIGTERM cancels it, and a process still running two seconds later -
-or after a second signal - exits 130. `argument.CobraExecute` runs the commands
+or after a second signal - exits 130. Production code makes no root of its own:
+goanalyze's `root_context` refuses `context.Background` and `context.TODO`
+everywhere but the one call marked `// goanalyze:ignore root_context`, in
+`pkg/interrupt`. `argument.CobraExecute` runs the commands
 under it, so a subcommand passes `o.Context()` to its client rather than
 making its own; a flat-flag tool's `main` takes the root itself and hands it to
 `Run`. A started write therefore finishes on Ctrl-C (`error-handling/
@@ -136,12 +150,13 @@ install modes run without them.
 
 ## The instrument
 
-`main` starts with the instrument - `instrument.New` for a daemon,
-`instrument.NewCommandLine` for a command-line tool - and defers its flush, as
-both examples above do. It holds the reporter, the recorder and the logger. A
-daemon's `Run` takes it as `face.Instrument` and pulls all three from it; a
-flat tool hands it to `a.Instrument(s)` before parsing; a cobra tool to
-`argument.CobraInstrument`. Logger and recovery wiring is in `pillars.md`.
+Inside the root, `main` starts the instrument from it - `instrument.New(x, …)`
+for a daemon, `instrument.NewCommandLine(x, …)` for a command-line tool - and
+defers its flush, as both examples above do. It holds the reporter, the recorder
+and the logger. A daemon's `Run` takes it as `face.Instrument` and pulls all
+three from it; a flat tool hands it to `a.Instrument(s)` before parsing; a cobra
+tool to `argument.CobraInstrument`. Logger and recovery wiring is in
+`pillars.md`.
 
 A binary whose environment we don't control records no telemetry and starts
 `reporter.NewOptional(...)` with `RecoverFlush` instead (`cmd/gobuild/main.go`).

@@ -34,3 +34,13 @@ func WithCrate(q *http.Request) *http.Request {
 func (c *Crate) WithCount(count int) int {
 	return count + len(c.Labels)
 }
+
+type Stacker interface {
+	WithDepth(depth int) Stacker
+}
+
+func (c *Crate) WithDepth(depth int) Stacker {
+	c.Open = depth > 0
+
+	return c
+}

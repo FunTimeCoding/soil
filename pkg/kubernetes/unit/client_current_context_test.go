@@ -3,7 +3,9 @@ package unit
 import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
+	soil "github.com/funtimecoding/soil/pkg/constant"
 	"github.com/funtimecoding/soil/pkg/kubernetes/client"
+	"github.com/funtimecoding/soil/pkg/kubernetes/cluster_set"
 	"github.com/funtimecoding/soil/pkg/kubernetes/constant"
 	"os"
 	"path/filepath"
@@ -28,6 +30,22 @@ func TestClientTakesCurrentContextFromItsConfiguration(t *testing.T) {
 
 	t.Setenv("KUBECONFIG", other)
 	t.Setenv("PATH", "")
-	c := client.New(path, []string{"alfa"})
-	assert.String(t, "alfa", c.Cluster())
+	assert.String(t, "alfa", cluster_set.New(path, []string{"alfa"}).Cluster())
+}
+
+func TestEnvironmentClientTakesCurrentContext(t *testing.T) {
+	d := t.TempDir()
+	path := filepath.Join(d, ".kube", "config")
+	assert.NoError(t, os.MkdirAll(filepath.Dir(path), 0o700))
+	assert.NoError(
+		t,
+		os.WriteFile(
+			path,
+			[]byte(fmt.Sprintf(constant.FixtureConfiguration, "bravo")),
+			0o600,
+		),
+	)
+	t.Setenv(soil.HomeEnvironment, d)
+	t.Setenv("PATH", "")
+	assert.String(t, "bravo", client.NewEnvironment().Cluster())
 }

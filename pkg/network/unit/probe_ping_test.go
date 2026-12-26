@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/network/constant"
@@ -11,7 +10,7 @@ import (
 
 func TestPingCountOutsideRangeRefused(t *testing.T) {
 	_, e := probe.New(constant.ProbeTimeout).Ping(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 		11,
 	)
@@ -20,7 +19,7 @@ func TestPingCountOutsideRangeRefused(t *testing.T) {
 
 func TestPingUnresolvableHostFailure(t *testing.T) {
 	r, e := probe.New(constant.ProbeTimeout).Ping(
-		context.Background(),
+		t.Context(),
 		"nonexistent.invalid",
 		1,
 	)

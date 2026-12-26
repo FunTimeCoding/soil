@@ -1,7 +1,7 @@
 package symbol
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 	"go/ast"
 	"go/token"
@@ -19,7 +19,7 @@ func additionTarget(
 	index map[string]*types.Package,
 	refuse func(string, ...any),
 ) *addition.Target {
-	owner, file := lookup.FindOwningFile(all, f.Pos())
+	owner, file := symbol_locator.FindOwningFile(all, f.Pos())
 	var declaration *ast.FuncDecl
 	var method *ast.Field
 	var signature *ast.FuncType

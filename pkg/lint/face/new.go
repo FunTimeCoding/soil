@@ -12,11 +12,14 @@ func New(
 	result := &Set{
 		methodInterfaces: make(map[string][]*fact.Interface),
 		known:            make(map[string]bool),
+		loaded:           make(map[string]bool, len(loaded)),
 	}
 	result.Add(universe())
 	seen := make(map[string]bool)
 
 	for _, p := range loaded {
+		result.loaded[p.PkgPath] = true
+
 		if p.Types != nil {
 			result.collect(p.Types, seen)
 		}

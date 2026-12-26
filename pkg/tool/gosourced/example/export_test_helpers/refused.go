@@ -12,10 +12,8 @@ func refused(r *output.Results) string {
 
 	var reasons []string
 
-	for _, c := range r.Entries {
-		if !c.Fixed && !c.Planned {
-			reasons = append(reasons, c.Text)
-		}
+	for _, c := range r.Blocked() {
+		reasons = append(reasons, c.Text)
 	}
 
 	return strings.Join(reasons, "; ")

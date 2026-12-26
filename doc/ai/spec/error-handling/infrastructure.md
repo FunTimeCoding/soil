@@ -25,9 +25,10 @@ shown without being reported. A daemon without a web package uses
 reaching it means an operation is missing its branch.
 
 Rendering a page and pushing an event write the response last, through
-`web.PanicWriteError`, which turns a connection the caller dropped into
-`caller_left` - an expected class that stays out of Sentry, since nobody is
-left to read the failure. Render
+`web.PanicWriteError`, which turns a connection the caller dropped, or a write
+the caller stopped reading until its deadline passed, into `caller_left` - an
+expected class that stays out of Sentry, since nobody is left to read the
+failure. Which writes have a deadline is in `../lifecycle.md`, Timeouts. Render
 and push functions return nothing. A guarded call whose own context ended
 comes back as `caller_left` the same way (`go:pkg/peer/Guard.Attempt`): the
 caller stopped waiting, so the failure is nobody's to answer or report. An
@@ -46,13 +47,13 @@ for talking to one is under `pkg/peer/`. A client that dials in, such as a
 browser extension, is not a peer and has no guard.
 
 A peer is required when a surface has no answer without it: `Run` waits for it
-through the daemon's `Wait` (`go:pkg/peer/Await`, with `context.Background()`)
-before the lifecycle starts, and panics if it never comes. A peer only a worker
-reads, or one a surface can answer without - from its own store, or as
+through the daemon's `Wait` (`go:pkg/peer.Guard.Wait`, on the root `Wait` is
+given) before the lifecycle starts, and panics if it never comes. A peer only a
+worker reads, or one a surface can answer without - from its own store, or as
 `unavailable` - is guarded but not waited on, so an absent peer stops only what
-needs it. The daemon decides this per peer where it builds the guard; it
-follows from how the peer is used, so no flag changes it. The environment
-decides only whether the peer exists.
+needs it. The daemon decides this per peer where it builds the guard; it follows
+from how the peer is used, so no flag changes it. The environment decides only
+whether the peer exists.
 
 The daemon builds one `go:pkg/peer/Guard` per peer and hands it to every
 service that calls the peer, and to `Run` through `Workers()`, first. A service
@@ -190,8 +191,7 @@ ends with the caller, so a hang-up aborts the call and keeps the session. A
 helper pooling clients takes the caller's context and hands its callback the
 guard's beside the client. A token refresh keeps its own context, since it
 rotates the refresh token before saving it and a hang-up between the two
-would lose it. A constructor that dials uses `context.Background()` until
-construction takes a context.
+would lose it.
 
 ## Supervised connections
 

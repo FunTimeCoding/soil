@@ -1,9 +1,8 @@
 package message
 
 import (
-	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"unicode/utf8"
 )
 
@@ -17,12 +16,10 @@ func entryRefusal(
 		return nil
 	}
 
-	return refusal.New(
-		fmt.Sprintf(
-			constant.DeliveryRefused,
-			kind,
-			characters,
-			constant.DeliveryEntryLimit,
-		),
+	return validation.New(
+		constant.DeliveryRefused,
+		kind,
+		characters,
+		constant.DeliveryEntryLimit,
 	)
 }

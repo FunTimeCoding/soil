@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/pprof"
+	"slices"
 )
 
 func (s *Server) Start(x context.Context) {
@@ -45,8 +46,8 @@ func (s *Server) Start(x context.Context) {
 
 	var m http.Handler = s.Mux
 
-	if s.Middleware != nil {
-		m = s.Middleware(m)
+	for _, wrap := range slices.Backward(s.middleware) {
+		m = wrap(m)
 	}
 
 	s.stopping = make(chan struct{})
@@ -58,6 +59,10 @@ func (s *Server) Start(x context.Context) {
 	s.started = x
 	s.http.BaseContext = func(net.Listener) context.Context {
 		return context.WithoutCancel(x)
+	}
+
+	if s.headerTimeout > 0 {
+		s.http.ReadHeaderTimeout = s.headerTimeout
 	}
 
 	if s.protected {

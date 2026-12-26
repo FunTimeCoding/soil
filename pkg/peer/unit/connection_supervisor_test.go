@@ -23,7 +23,7 @@ func TestSupervisedConnectionReopensAfterItDrops(t *testing.T) {
 	h := connection_supervisor.New(
 		"lima",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(
 		time.Millisecond,
@@ -50,7 +50,7 @@ func TestSupervisedConnectionWaitsOutOutage(t *testing.T) {
 	h := connection_supervisor.New(
 		"mike",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(
 		time.Millisecond,
@@ -74,7 +74,7 @@ func TestSupervisedConnectionReportsRefusalOnce(t *testing.T) {
 	h := connection_supervisor.New(
 		"november",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	h.Start(t.Context())
@@ -93,7 +93,7 @@ func TestSupervisedConnectionReportsWhereItIsTold(t *testing.T) {
 	h := connection_supervisor.New(
 		"quebec",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(time.Millisecond, 4*time.Millisecond).WithReport(
 		func(x *outage_edge.Edge) { crossed <- x },
@@ -116,7 +116,7 @@ func TestSupervisedConnectionIsUnavailableUntilItServes(t *testing.T) {
 	h := connection_supervisor.New(
 		"romeo",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Hour, time.Hour).WithReport(
 		func(x *outage_edge.Edge) { crossed <- x },
@@ -136,7 +136,7 @@ func TestServingSupervisorIsAvailable(t *testing.T) {
 	h := connection_supervisor.New(
 		"tango",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	h.Start(t.Context())
@@ -167,7 +167,7 @@ func TestAdapterHoldsThreeFunctions(t *testing.T) {
 			},
 			func() { closed <- struct{}{} },
 		),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	h.Start(t.Context())
@@ -183,7 +183,7 @@ func TestClosingHeldConnectionEndsItWithoutReopening(t *testing.T) {
 	h := connection_supervisor.New(
 		"papa",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	h.Start(t.Context())
@@ -198,7 +198,7 @@ func TestNeverStartedSupervisorCloses(t *testing.T) {
 	h := connection_supervisor.New(
 		"quebec",
 		supervised_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	closed := make(chan struct{})
@@ -225,7 +225,7 @@ func TestClosingWaitsForServeInFlight(t *testing.T) {
 			},
 			func() {},
 		),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	h.Start(t.Context())
@@ -284,7 +284,7 @@ func TestClosingDuringOpenClosesWhatItOpened(t *testing.T) {
 				closing <- struct{}{}
 			},
 		),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	h.Start(t.Context())

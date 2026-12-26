@@ -13,5 +13,8 @@ func builder(s *types.Signature) bool {
 		return false
 	}
 
-	return types.Identical(s.Recv().Type(), r.At(0).Type())
+	result := r.At(0).Type()
+
+	return types.Identical(s.Recv().Type(), result) ||
+		implementedFace(s.Recv().Type(), result)
 }

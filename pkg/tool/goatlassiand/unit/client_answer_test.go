@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/mock_client"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
@@ -15,7 +14,7 @@ func TestClientSeesUnknownIssueAsNotFound(t *testing.T) {
 	j := mock_client.New()
 	j.Fail(j.Issue, not_found.Format("Issue does not exist"))
 	_, e := client_tester.New(t).Client(j).GetIssue(
-		context.Background(),
+		t.Context(),
 		"ALFA-1",
 		false,
 	)
@@ -27,7 +26,7 @@ func TestClientSeesRejectedQueryAsValidation(t *testing.T) {
 	j := mock_client.New()
 	j.Fail(j.Search, validation.New("Error in the JQL Query"))
 	_, e := client_tester.New(t).Client(j).SearchIssues(
-		context.Background(),
+		t.Context(),
 		"bravo =",
 		nil,
 	)
@@ -39,7 +38,7 @@ func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
 	j := mock_client.New()
 	j.Fail(j.Search, detail_error.New("Service unavailable", "503"))
 	result, e := client_tester.New(t).Client(j).SearchIssues(
-		context.Background(),
+		t.Context(),
 		"project = CHARLIE",
 		nil,
 	)
@@ -50,5 +49,5 @@ func TestClientSeesOutageAsNeitherNotFoundNorEmpty(t *testing.T) {
 
 func TestClientReachesGoatlassiand(t *testing.T) {
 	c := client_tester.New(t).Client(mock_client.New())
-	assert.NoError(t, c.Reachable(context.Background()))
+	assert.NoError(t, c.Reachable(t.Context()))
 }

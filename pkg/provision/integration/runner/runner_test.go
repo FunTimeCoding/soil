@@ -35,7 +35,7 @@ func TestSetupReturnsFalseSkipsApply(t *testing.T) {
 				return nil
 			},
 		},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	r.Start(t.Context())
@@ -70,7 +70,7 @@ func TestDrainChannelsOnStop(t *testing.T) {
 				return nil
 			},
 		},
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	)
 	defer r.Close()

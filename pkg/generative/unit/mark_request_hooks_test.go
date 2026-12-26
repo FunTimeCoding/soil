@@ -18,7 +18,7 @@ func TestEveryRequestIsLoggedByItsMethod(t *testing.T) {
 		mcp.MethodInitialize:             &mcp.InitializeRequest{},
 		mcp.MethodToolsList:              &mcp.ListToolsRequest{},
 	} {
-		logged := request_tester.Logged(m, message)
+		logged := request_tester.Logged(t.Context(), m, message)
 		assert.False(t, strings.Contains(logged, "level=ERROR"))
 		assert.StringContains(t, "level=INFO", logged)
 		assert.StringContains(t, string(m), logged)
@@ -32,6 +32,6 @@ func TestToolCallIsLoggedWithItsName(t *testing.T) {
 	assert.StringContains(
 		t,
 		"tools/call roll",
-		request_tester.Logged(mcp.MethodToolsCall, q),
+		request_tester.Logged(t.Context(), mcp.MethodToolsCall, q),
 	)
 }

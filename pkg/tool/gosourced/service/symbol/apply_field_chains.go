@@ -5,7 +5,7 @@ import (
 	"github.com/dave/dst/dstutil"
 	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/field_chain"
 	"go/token"
@@ -13,7 +13,7 @@ import (
 
 func applyFieldChains(
 	set *token.FileSet,
-	decorations *decoration.Set,
+	decorations *syntax_decoration.Set,
 	sites []*field_chain.Site,
 	request *field_chain.Request,
 	r *output.Results,

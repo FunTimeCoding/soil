@@ -4,6 +4,7 @@ import (
 	"authelia.com/provider/oauth2"
 	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/model/refresh_token"
+	"github.com/funtimecoding/soil/pkg/tool/gogated/model/stored_request"
 	"github.com/funtimecoding/soil/pkg/tool/gogated/types/token_session"
 )
 
@@ -13,10 +14,7 @@ func (s *Store) CreateRefreshTokenSession(
 	_ string,
 	q oauth2.Requester,
 ) error {
-	clientIdentifier := q.GetClient().GetID()
-	requestIdentifier, scopes, grantedScopes, grantedAudiences, session, form, requestTime, e := requesterColumns(
-		q,
-	)
+	r, e := stored_request.New(signature, q)
 
 	if e != nil {
 		return e
@@ -24,16 +22,8 @@ func (s *Store) CreateRefreshTokenSession(
 
 	return s.database(x).Create(
 		refresh_token.New(
-			signature,
-			requestIdentifier,
-			clientIdentifier,
+			r,
 			token_session.AuthenticationSession(q.GetSession()),
-			scopes,
-			grantedScopes,
-			grantedAudiences,
-			session,
-			form,
-			requestTime,
 		),
 	).Error
 }

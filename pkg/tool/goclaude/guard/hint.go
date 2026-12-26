@@ -20,5 +20,9 @@ func Hint(command string) string {
 		return constant.TemporaryRedirectHint
 	}
 
+	if s.Any(perlEditCall) {
+		return constant.PerlEditHint
+	}
+
 	return ""
 }

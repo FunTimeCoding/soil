@@ -23,7 +23,7 @@ func TestUpstreamUnavailableMarksGuardDown(t *testing.T) {
 		"kilo",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	)
 	defer g.Close()
@@ -47,7 +47,7 @@ func TestProbeDoesNotBringUnavailablePeerBack(t *testing.T) {
 		"oscar",
 		"http://server.test:8080",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Millisecond, 4*time.Millisecond)
 	g.Start(t.Context())
@@ -75,7 +75,7 @@ func TestNextSuccessfulCallBringsUnavailablePeerBack(t *testing.T) {
 		"lima",
 		"http://server.test:8080",
 		p,
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Second, 8*time.Second).WithClock(c.Now)
 	g.Start(t.Context())
@@ -115,7 +115,7 @@ func TestPanickingTrialLeavesNextTrialAdmitted(t *testing.T) {
 		"papa",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Second, time.Minute).WithClock(c.Now)
 	defer g.Close()
@@ -155,7 +155,7 @@ func TestLastingUnavailablePeerIsCapturedOnce(t *testing.T) {
 		"mike",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		r,
 	).WithBackoff(time.Second, time.Minute).WithClock(c.Now)
 	defer g.Close()
@@ -176,7 +176,7 @@ func TestOnlyOneTrialReachesUnavailablePeer(t *testing.T) {
 		"november",
 		"http://server.test:8080",
 		switchable_peer.New(),
-		logger.New(context.Background()),
+		logger.New(t.Context()),
 		memory.New(),
 	).WithBackoff(time.Second, time.Minute).WithClock(c.Now)
 	defer g.Close()

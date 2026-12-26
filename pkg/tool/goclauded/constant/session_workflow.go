@@ -84,7 +84,7 @@ kinds adds edits and tool calls. Searching by meaning goes
 through goqueryd instead.
 
 **read_conversation** - read the exchange around a hit, passing
-the hit's session and identifier.
+the hit's session and its identifier as block.
 
 ## Timeouts
 

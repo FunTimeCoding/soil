@@ -3,14 +3,14 @@ package unit
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/turn_tester"
 	"testing"
 	"time"
 )
 
 func TestTurnIsImmediateWhenIdle(t *testing.T) {
-	s := turn.New(time.Second)
+	s := turn_scheduler.New(time.Second)
 	g, e := s.Take(t.Context(), "alfa")
 	assert.NoError(t, e)
 	assert.Integer(t, 0, g.Ahead)
@@ -18,7 +18,7 @@ func TestTurnIsImmediateWhenIdle(t *testing.T) {
 }
 
 func TestTurnsRotateBetweenSessions(t *testing.T) {
-	s := turn.New(time.Minute)
+	s := turn_scheduler.New(time.Minute)
 	holder, e := s.Take(t.Context(), "charlie")
 	assert.NoError(t, e)
 	granted := make(chan string, 3)
@@ -36,7 +36,7 @@ func TestTurnsRotateBetweenSessions(t *testing.T) {
 }
 
 func TestBoundedWaitAnswersBusy(t *testing.T) {
-	s := turn.New(10 * time.Millisecond)
+	s := turn_scheduler.New(10 * time.Millisecond)
 	holder, e := s.Take(t.Context(), "alfa")
 	assert.NoError(t, e)
 	defer holder.Release()
@@ -46,7 +46,7 @@ func TestBoundedWaitAnswersBusy(t *testing.T) {
 }
 
 func TestCancelledWaiterLeavesQueue(t *testing.T) {
-	s := turn.New(time.Minute)
+	s := turn_scheduler.New(time.Minute)
 	holder, e := s.Take(t.Context(), "alfa")
 	assert.NoError(t, e)
 	x, cancel := context.WithCancel(t.Context())

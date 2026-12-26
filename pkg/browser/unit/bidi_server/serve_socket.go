@@ -1,7 +1,6 @@
 package bidi_server
 
 import (
-	"context"
 	"github.com/coder/websocket"
 	"github.com/coder/websocket/wsjson"
 	"github.com/funtimecoding/soil/pkg/browser/ladybird/types/message"
@@ -28,12 +27,12 @@ func (s *Server) serveSocket(
 	for {
 		command := message.NewRequest(0, "", nil)
 
-		if f := wsjson.Read(context.Background(), connection, command); f != nil {
+		if f := wsjson.Read(s.t.Context(), connection, command); f != nil {
 			return
 		}
 
 		if g := wsjson.Write(
-			context.Background(),
+			s.t.Context(),
 			connection,
 			s.reply(command),
 		); g != nil {

@@ -50,6 +50,7 @@ const (
 	AddParameters        = "add_parameters"
 	NameParameters       = "name_parameters"
 	ChainFieldReads      = "chain_field_reads"
+	ReplaceCalls         = "replace_calls"
 )
 
 const (
@@ -58,6 +59,7 @@ const (
 	ConcernAdded               = "added"
 	ConcernNamed               = "named"
 	ConcernChained             = "chained"
+	ConcernReplaced            = "replaced"
 	ConcernValueUse            = "value_use"
 	ConcernStillUsed           = "still_used"
 	ConcernSideEffect          = "side_effect"

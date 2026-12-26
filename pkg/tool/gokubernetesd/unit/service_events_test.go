@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/request"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/unit/service_tester"
@@ -12,7 +11,7 @@ func TestEvents(t *testing.T) {
 	s := service_tester.New(t)
 	s.AddEvent("default", "Pulled", "pulled image", "Normal", "Pod", "nginx")
 	result, e := s.Service().Events(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Events{Namespace: "default", Limit: 50},
 	)
@@ -41,7 +40,7 @@ func TestEventsMutedFiltered(t *testing.T) {
 	)
 	s.Mute("DNSConfigForming", "", "")
 	result, e := s.Service().Events(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Events{Namespace: "kube-system", Limit: 50},
 	)
@@ -70,7 +69,7 @@ func TestEventsMutedIncluded(t *testing.T) {
 	)
 	s.Mute("DNSConfigForming", "", "")
 	result, e := s.Service().Events(
-		context.Background(),
+		t.Context(),
 		"test",
 		request.Events{
 			Namespace:    "kube-system",

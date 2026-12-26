@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
@@ -14,7 +13,7 @@ import (
 func TestConnectListeningPortOpen(t *testing.T) {
 	port := probe_tester.New(t).OpenPort()
 	c, e := probe.New(constant.ProbeTimeout).Connect(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 		port,
 	)
@@ -26,7 +25,7 @@ func TestConnectListeningPortOpen(t *testing.T) {
 
 func TestConnectClosedPortRefused(t *testing.T) {
 	c, e := probe.New(constant.ProbeTimeout).Connect(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 		probe_tester.New(t).ClosedPort(),
 	)
@@ -37,7 +36,7 @@ func TestConnectClosedPortRefused(t *testing.T) {
 
 func TestConnectPortOutsideRangeRefused(t *testing.T) {
 	_, e := probe.New(constant.ProbeTimeout).Connect(
-		context.Background(),
+		t.Context(),
 		constant.LocalhostAddressString,
 		70000,
 	)

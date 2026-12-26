@@ -21,19 +21,12 @@ func (s *Service) verifyInternal(
 
 	roots := x509.NewCertPool()
 	rooted := false
-	var held []*x509.Certificate
 
 	for _, a := range authorities {
-		m := a.Material().Certificate
-
 		if constant.CertificateKind(a.Kind) == constant.KindRoot {
-			roots.AddCert(m)
+			roots.AddCert(a.Material().Certificate)
 			rooted = true
-
-			continue
 		}
-
-		held = append(held, m)
 	}
 
 	if !rooted {
@@ -45,7 +38,6 @@ func (s *Service) verifyInternal(
 	c.InternalVerified, c.InternalFailure = verified(
 		chain,
 		roots,
-		held,
 		serverName,
 		s.clock(),
 	)

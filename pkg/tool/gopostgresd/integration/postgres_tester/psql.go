@@ -5,13 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"strconv"
 )
 
 func (o *Tester) Psql(
 	container string,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	database string,
 	sql string,
 ) string {

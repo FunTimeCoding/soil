@@ -9,7 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/service/log"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
 func (o *Tester) Log() *log.Service {
@@ -22,7 +22,7 @@ func (o *Tester) Log() *log.Service {
 	l := logger.New(o.t.Context())
 	k := pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*instance_client.Client[face.LokiClient], error) {
+		func(i *observability_instance.Instance) (*instance_client.Client[face.LokiClient], error) {
 			c := o.Instance(i.Name).Loki
 
 			return instance_client.New[face.LokiClient](

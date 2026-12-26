@@ -13,7 +13,7 @@ func AssertPositioned(
 	t.Helper()
 
 	for _, c := range results.Entries {
-		if c.Fixed || c.Planned {
+		if !c.Blocked() {
 			continue
 		}
 

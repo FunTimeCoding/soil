@@ -11,7 +11,7 @@ func hitsLocator(
 	session string,
 	query string,
 	kinds []string,
-	around string,
+	blockIdentifier string,
 ) string {
 	values := url.Values{}
 	values.Set(constant.QueryField, query)
@@ -20,7 +20,7 @@ func hitsLocator(
 		values.Add(constant.KindField, kind)
 	}
 
-	values.Set(constant.Around, around)
+	values.Set(constant.Block, blockIdentifier)
 
 	return join.Empty(
 		panelPath(session),

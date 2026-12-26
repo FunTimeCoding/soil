@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/constant"
@@ -15,13 +14,13 @@ func TestDeleteOfEmptiedSecretRemovesIt(t *testing.T) {
 	s := base.New(t)
 	s.Source.AddSecret("alfa/bravo", map[string]string{})
 	r, e := s.GeneratedClient().DeleteSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
 	assert.NoError(t, e)
 	assert.String(t, "alfa/bravo", r.JSON200.Path)
 	show, f := s.GeneratedClient().ShowSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.ShowSecretParams{Path: "alfa/bravo"},
 	)
 	assert.NoError(t, f)
@@ -35,7 +34,7 @@ func TestDeleteOfSecretWithKeysIsRefusedNamingThem(t *testing.T) {
 		map[string]string{"CHARLIE": "delta-value", "ECHO": "foxtrot-value"},
 	)
 	r, e := s.GeneratedClient().DeleteSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
 	assert.NoError(t, e)
@@ -52,7 +51,7 @@ func TestDeleteOfSecretWithKeysIsRefusedNamingThem(t *testing.T) {
 func TestDeleteOfMissingSecretIsNotFound(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().DeleteSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretParams{Path: "alfa/missing"},
 	)
 	assert.NoError(t, e)
@@ -65,7 +64,7 @@ func TestDeleteRefusedByPolicyIsCaptured(t *testing.T) {
 	s.Source.AddSecret("alfa/bravo", map[string]string{})
 	s.Source.FailWrite(errors.New("permission denied"))
 	r, e := s.GeneratedClient().DeleteSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretParams{Path: "alfa/bravo"},
 	)
 	assert.NoError(t, e)
@@ -108,7 +107,7 @@ func TestDeleteSecretToolRemovesEmptiedSecret(t *testing.T) {
 func TestDeleteOfClimbingPathIsRefused(t *testing.T) {
 	s := base.New(t)
 	r, e := s.GeneratedClient().DeleteSecretWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteSecretParams{Path: "../bravo"},
 	)
 	assert.NoError(t, e)

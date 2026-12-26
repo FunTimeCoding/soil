@@ -2,10 +2,8 @@ package model_context
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/refusal"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -39,10 +37,6 @@ func (s *Server) send(
 	)
 
 	if f != nil {
-		if not_found.Is(f) || refusal.Is(f) {
-			return response.Fail(f.Error())
-		}
-
 		return s.answer(x, f)
 	}
 

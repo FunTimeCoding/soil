@@ -22,6 +22,7 @@ func (s *Service) VirtualMachine(
 	}
 
 	labels, e := s.store.Labels(
+		x,
 		netboxConstant.VirtualMachineAddress,
 		m.Identifier,
 	)

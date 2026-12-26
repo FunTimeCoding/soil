@@ -11,7 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd"
 	gogitlabdConstant "github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/option"
-	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/gitlab_instance"
 )
 
 func main() {
@@ -31,7 +31,7 @@ func main() {
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.Connector = client.NewOptional
-			o.Inventory = inventory.Load[instance.Instance](
+			o.Inventory = inventory.Load[gitlab_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)
 			gogitlabd.Run(x, o, s)

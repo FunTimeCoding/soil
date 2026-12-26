@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/andygrunwald/go-jira"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/mock_client"
@@ -30,7 +29,7 @@ func TestClientSeesUnknownProjectAsNotFound(t *testing.T) {
 
 func TestClientReadsBody(t *testing.T) {
 	spaces, e := client_tester.New(t).Client(mock_client.New()).ListSpaces(
-		context.Background(),
+		t.Context(),
 	)
 	assert.NoError(t, e)
 	assert.Count(t, 0, spaces)
@@ -40,7 +39,7 @@ func TestClientAcceptsNoContent(t *testing.T) {
 	assert.NoError(
 		t,
 		client_tester.New(t).Client(mock_client.New()).TransitionIssue(
-			context.Background(),
+			t.Context(),
 			"ALFA-1",
 			"bravo",
 		),
@@ -51,7 +50,7 @@ func TestClientRefusesFailedWrite(t *testing.T) {
 	j := mock_client.New()
 	j.Fail(j.Transition, detail_error.New("Transition is not valid", "400"))
 	e := client_tester.New(t).Client(j).TransitionIssue(
-		context.Background(),
+		t.Context(),
 		"ALFA-1",
 		"bravo",
 	)

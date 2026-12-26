@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/unit/client_tester"
 	"github.com/funtimecoding/soil/pkg/web"
@@ -69,7 +68,7 @@ func TestThread(t *testing.T) {
 			)
 		},
 	)
-	replies, e := r.Client.GetThread(context.Background(), "bravo")
+	replies, e := r.Client.GetThread(t.Context(), "bravo")
 	assert.NoError(t, e)
 	assert.Any(t, 2, len(replies))
 	assert.Any(t, "charlie", replies[0].Identifier)

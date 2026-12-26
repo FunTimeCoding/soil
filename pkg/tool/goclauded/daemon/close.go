@@ -8,8 +8,6 @@ import (
 func (d *Daemon) Close() {
 	d.closeOnce.Do(
 		func() {
-			d.stop.Close()
-
 			for _, c := range d.clocks {
 				c.Close()
 			}

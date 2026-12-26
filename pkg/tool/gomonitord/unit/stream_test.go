@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gomonitord/unit/base"
@@ -16,7 +15,7 @@ func TestStreamFollowsEveryClaimChange(t *testing.T) {
 	assert.String(t, "[]", stream_tester.New(t).ReadEvent(r))
 	c := s.GeneratedClient()
 	claimed, e := c.PutClaimWithResponse(
-		context.Background(),
+		t.Context(),
 		client.PutClaimJSONRequestBody{
 			Item:  "jira-ABC-1",
 			Owner: "alfa@host.example",
@@ -30,7 +29,7 @@ func TestStreamFollowsEveryClaimChange(t *testing.T) {
 		stream_tester.New(t).ReadEvent(r),
 	)
 	released, f := c.DeleteClaimWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.DeleteClaimParams{
 			Item:  "jira-ABC-1",
 			Owner: "alfa@host.example",

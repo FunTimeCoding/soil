@@ -4,7 +4,7 @@ import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"go/token"
 	"golang.org/x/tools/go/packages"
 	"slices"
@@ -16,13 +16,13 @@ func (v *View) SubtreeLoad(
 	packagePath string,
 ) ([]*packages.Package, *token.FileSet, error) {
 	g := v.Snapshot(directory).Graph()
-	reached := load.ReachedPaths(
+	reached := package_loader.ReachedPaths(
 		g,
 		[]string{join.Empty(packagePath, goModConstant.RecursivePattern)},
 	)
 
 	if v.full {
-		return load.Reached(
+		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
 			reached,
@@ -52,7 +52,7 @@ func (v *View) SubtreeLoad(
 	}
 
 	if !own {
-		return load.Reached(
+		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
 			reached,
@@ -60,5 +60,9 @@ func (v *View) SubtreeLoad(
 		)
 	}
 
-	return load.Packages(directory, v.Tags(directory), nil, patterns...)
+	return package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		patterns...)
 }

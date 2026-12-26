@@ -17,6 +17,7 @@ func (s *Service) RemoveVirtualLabel(
 	}
 
 	return s.store.RemoveLabel(
+		x,
 		netboxConstant.VirtualMachineAddress,
 		m.Identifier,
 		key,

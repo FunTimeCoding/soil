@@ -8,10 +8,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 )
 
-func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *instance_client.Client[face.PostgresClient]] {
+func (o *Tester) peers() *pool.Pool[postgres_instance.Instance, *postgres_instance.Instance, *instance_client.Client[face.PostgresClient]] {
 	o.t.Helper()
 
 	if o.pool != nil {
@@ -21,7 +21,7 @@ func (o *Tester) peers() *pool.Pool[instance.Instance, *instance.Instance, *inst
 	l := logger.New(o.t.Context())
 	o.pool = pool.New(
 		o.Inventory(),
-		func(i *instance.Instance) (*instance_client.Client[face.PostgresClient], error) {
+		func(i *postgres_instance.Instance) (*instance_client.Client[face.PostgresClient], error) {
 			c := o.instances[i.Name]
 
 			return instance_client.New[face.PostgresClient](

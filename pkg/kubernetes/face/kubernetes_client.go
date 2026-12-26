@@ -5,6 +5,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/kubernetes/filter"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/certificate"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/certificate_request"
+	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/gateway_listener"
+	"github.com/funtimecoding/soil/pkg/kubernetes/types/custom/gateway_route"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/cron_job"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/event"
 	"github.com/funtimecoding/soil/pkg/kubernetes/types/native/job"
@@ -27,6 +29,8 @@ type KubernetesClient interface {
 	)
 	Certificates(x context.Context) ([]certificate.Certificate, error)
 	Cluster() string
+	GatewayListeners(x context.Context) ([]*gateway_listener.Listener, error)
+	GatewayRoutes(x context.Context) ([]*gateway_route.Route, error)
 	TriggerCronJob(
 		x context.Context,
 		namespace string,

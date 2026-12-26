@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/client/mock_client"
@@ -15,10 +14,10 @@ func TestMockReactionsFailOnTheirOwn(t *testing.T) {
 	m.Reactions["alfa"] = []string{"bravo"}
 	m.Posts["charlie"] = []*client.Post{{Identifier: "alfa"}}
 	m.Fail(m.GetPostReactions, unavailable.Format("gomattermostd: down"))
-	_, e := m.GetPostReactions(context.Background(), "alfa")
+	_, e := m.GetPostReactions(t.Context(), "alfa")
 	assert.True(t, unavailable.Is(e))
 	posts, f := m.GetChannelPosts(
-		context.Background(),
+		t.Context(),
 		"charlie",
 		&client.GetChannelPostsParams{Since: time.Time{}},
 	)

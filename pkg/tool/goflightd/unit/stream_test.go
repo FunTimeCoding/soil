@@ -25,7 +25,7 @@ func TestStreamRecordsEachMessage(t *testing.T) {
 			nil,
 		),
 	)
-	assert.Count(t, 0, s.Service().CaptureStream(context.Background()))
+	assert.Count(t, 0, s.Service().CaptureStream(t.Context()))
 	v, e := s.Service().Status(t.Context())
 	assert.NoError(t, e)
 	assert.Integer(t, 2, v.Events)
@@ -34,7 +34,7 @@ func TestStreamRecordsEachMessage(t *testing.T) {
 func TestStreamThatEndsBadlyIsError(t *testing.T) {
 	s := service_tester.New(t)
 	s.System.Serve(mock_stream.New(nil, false, errors.Format("exit", 1)))
-	assert.Count(t, 1, s.Service().CaptureStream(context.Background()))
+	assert.Count(t, 1, s.Service().CaptureStream(t.Context()))
 }
 
 func TestCancelKillsStream(t *testing.T) {
@@ -45,7 +45,7 @@ func TestCancelKillsStream(t *testing.T) {
 		errors.Format("killed", 9),
 	)
 	s.System.Serve(m)
-	c, cancel := context.WithCancel(context.Background())
+	c, cancel := context.WithCancel(t.Context())
 	done := make(chan []error)
 	go func() { done <- s.Service().CaptureStream(c) }()
 	cancel()
@@ -66,7 +66,7 @@ func TestFailingStoreStopsStream(t *testing.T) {
 	s.System.Serve(m)
 	s.CloseStore()
 	done := make(chan []error)
-	go func() { done <- s.Service().CaptureStream(context.Background()) }()
+	go func() { done <- s.Service().CaptureStream(t.Context()) }()
 
 	select {
 	case result := <-done:

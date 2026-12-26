@@ -7,13 +7,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/inventory/instance_client"
 	"github.com/funtimecoding/soil/pkg/postgres/face"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"github.com/jackc/pgx/v5"
 )
 
 func (s *Service) restoreCopy(
 	x context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	p *instance_client.Client[face.PostgresClient],
 	target string,
 	path string,

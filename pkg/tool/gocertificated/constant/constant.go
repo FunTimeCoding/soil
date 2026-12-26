@@ -130,6 +130,19 @@ const (
 	GaugeInterval  = 5 * time.Minute
 )
 
+const (
+	ServedMetric              = "certificate_served_not_after"
+	ServedHelp                = "Unix time the certificate an endpoint presents expires"
+	VerifiedMetric            = "certificate_served_verified"
+	VerifiedHelp              = "Whether the chain an endpoint presents verifies for its name, from the public roots or this authority's: 1 when it does"
+	AnsweredMetric            = "certificate_served_answered"
+	AnsweredHelp              = "Whether an endpoint presented a certificate when it was last dialed: 1 when it did"
+	TargetLabel               = "target"
+	PortLabel                 = "port"
+	CertificateLabel          = "certificate"
+	CertificateNamespaceLabel = "certificate_namespace"
+)
+
 const ReplacesColumn = "replaces"
 const (
 	ReplacesUnknown   = "replaces %s, which was never issued here"

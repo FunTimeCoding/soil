@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/generated/client"
@@ -42,7 +41,7 @@ func TestPowerIntentDaemonKeepsActiveHosts(t *testing.T) {
 	s := base.New(t, service_tester.WithPowerIntent())
 	service_tester.SeedIntentHosts(s.Source)
 	response, e := s.GeneratedClient().GetAnsibleInventoryWithResponse(
-		context.Background(),
+		t.Context(),
 		&client.GetAnsibleInventoryParams{},
 	)
 	assert.NoError(t, e)

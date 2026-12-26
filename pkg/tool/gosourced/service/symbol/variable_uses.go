@@ -1,7 +1,7 @@
 package symbol
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"go/ast"
 	"go/token"
 	"go/types"
@@ -27,7 +27,7 @@ func variableUses(
 			}
 
 			seen[i.Pos()] = true
-			_, file := lookup.FindOwningFile(all, i.Pos())
+			_, file := symbol_locator.FindOwningFile(all, i.Pos())
 
 			if file == nil {
 				continue

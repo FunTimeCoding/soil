@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/goalertlogd/unit/base"
@@ -13,7 +12,7 @@ func TestWebService(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
 	c := s.GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	status, e := c.GetStatusWithResponse(x)
 	assert.NoError(t, e)
 	assert.Integer(t, http.StatusOK, status.StatusCode())
@@ -48,7 +47,7 @@ func TestWebServiceResolve(t *testing.T) {
 	s := base.New(t)
 	s.SeedAlerts()
 	c := s.GeneratedClient()
-	x := context.Background()
+	x := t.Context()
 	s.Alertmanager.Remove("fp1")
 	s.Observer().Poll(x)
 	alerts, e := c.GetAlertsWithResponse(

@@ -3,15 +3,15 @@ package base
 import (
 	"github.com/funtimecoding/soil/pkg/inventory"
 	"github.com/funtimecoding/soil/pkg/tool/gobserved/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gobserved/types/observability_instance"
 )
 
-func (s *Server) Inventory() *instance.Inventory {
+func (s *Server) Inventory() *observability_instance.Inventory {
 	s.t.Helper()
-	var result []instance.Instance
+	var result []observability_instance.Instance
 
 	if !s.skipGrafana {
-		i := instance.New(constant.FixtureInstance)
+		i := observability_instance.New(constant.FixtureInstance)
 		i.Grafana = s.Grafana
 		result = append(result, *i)
 	}
@@ -28,5 +28,5 @@ func (s *Server) Inventory() *instance.Inventory {
 		result = append(result, s.Log.Inventory().Instances...)
 	}
 
-	return inventory.New[instance.Instance](result...)
+	return inventory.New[observability_instance.Instance](result...)
 }

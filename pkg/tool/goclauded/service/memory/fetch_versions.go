@@ -2,7 +2,7 @@ package memory
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/timeline"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/domain/timeline_entry"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/types/version_entry"
 	"time"
 )
@@ -11,7 +11,7 @@ func (s *Service) FetchVersions(
 	x context.Context,
 	since string,
 	limit int,
-) []*timeline.Entry {
+) []*timeline_entry.Entry {
 	if since == "" {
 		since = "2000-01-01T00:00:00Z"
 	}
@@ -27,16 +27,16 @@ func (s *Service) FetchVersions(
 			return f
 		},
 	); e != nil {
-		return []*timeline.Entry{
-			timeline.FromUnreachable(e, s.clock().UTC().Format(time.RFC3339)),
+		return []*timeline_entry.Entry{
+			timeline_entry.Unreachable(e, s.clock().UTC().Format(time.RFC3339)),
 		}
 	}
-	var entries []*timeline.Entry
+	var entries []*timeline_entry.Entry
 
 	for _, v := range versions {
 		entries = append(
 			entries,
-			timeline.FromVersion(
+			timeline_entry.Version(
 				v.Name,
 				v.Description,
 				v.ChangeType,

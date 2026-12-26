@@ -7,8 +7,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/metric/document_collector"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/search_index/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/cruise"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/document"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/event"
@@ -21,8 +19,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/startup"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/transcript"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/service/usage"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/session_cache"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/stopper"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/search_index/migrate"
+	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/session_cache"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/peer_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/unit/store_tester"
 	"github.com/prometheus/client_golang/prometheus"
@@ -62,20 +61,13 @@ func New(t *testing.T) *Tester {
 			l,
 			d.Reporter,
 		),
-		stop: stopper.New(),
+		stop: make(chan struct{}),
 	}
 	t.Cleanup(result.Close)
 	result.Registry = prometheus.NewRegistry()
 	m := metric.New(result.Registry)
 	result.Label = label.New(s.Store, d.Notifier)
-	result.Message = message.New(
-		s.Store,
-		d.Notifier,
-		result.stop,
-		s.Clock(),
-		m,
-		l,
-	)
+	result.Message = message.New(s.Store, d.Notifier, s.Clock(), m, l)
 	result.Cruise = cruise.New(s.Store, d.Notifier, s.Clock())
 	result.Memory = memory.New(
 		s.Store,

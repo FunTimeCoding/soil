@@ -1,11 +1,13 @@
 package store
 
 import (
+	"context"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gonetboxd/store/label"
 )
 
 func (s *Store) GroupedLabels(
+	x context.Context,
 	objectType string,
 	identifiers []int64,
 ) (map[int64][]*label.Label, error) {
@@ -16,7 +18,7 @@ func (s *Store) GroupedLabels(
 	}
 
 	var v []*label.Label
-	e := s.database.
+	e := s.database.WithContext(x).
 		Where(
 			"object_type = ? AND object_identifier IN ?",
 			objectType,

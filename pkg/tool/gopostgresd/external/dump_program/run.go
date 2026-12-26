@@ -4,13 +4,13 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/system/run"
 	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/instance"
+	"github.com/funtimecoding/soil/pkg/tool/gopostgresd/types/postgres_instance"
 	"slices"
 )
 
 func (p *Program) run(
 	x context.Context,
-	i *instance.Instance,
+	i *postgres_instance.Instance,
 	application string,
 	a ...string,
 ) (string, error) {

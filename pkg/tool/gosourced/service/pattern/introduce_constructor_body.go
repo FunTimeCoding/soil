@@ -7,11 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/decoration"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/syntax_decoration"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/pattern/literals"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/sink"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/change_sink"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/pattern_site"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 	"os"
@@ -26,7 +26,7 @@ func (s *Service) introduceConstructorBody(
 	parameters []string,
 	siteParameters bool,
 	assignRest bool,
-	out *sink.Sink,
+	out *change_sink.Sink,
 ) (*output.Results, *result.Constructor, error) {
 	r := output.NewResults(directory)
 	refuse := func(message string) (*output.Results, *result.Constructor, error) {
@@ -47,13 +47,18 @@ func (s *Service) introduceConstructorBody(
 		return nil, nil, e
 	}
 
-	declaration, p, f := lookup.FindDeclaration(all, packagePath, name, "")
+	declaration, p, f := symbol_locator.FindDeclaration(
+		all,
+		packagePath,
+		name,
+		"",
+	)
 
 	if f != nil {
 		return refuse(f.Error())
 	}
 
-	named, structure := lookup.NamedStruct(declaration)
+	named, structure := symbol_locator.NamedStruct(declaration)
 
 	if structure == nil {
 		return refuse(
@@ -112,7 +117,7 @@ func (s *Service) introduceConstructorBody(
 	report.Total = found.Total
 	report.OwnPackage = found.OwnPackage
 	report.Expected = found.Expected
-	decorations := decoration.NewSet()
+	decorations := syntax_decoration.NewSet()
 	contents := map[string][]byte{}
 	var remaining []*pattern_site.Entry
 
@@ -158,7 +163,7 @@ func (s *Service) introduceConstructorBody(
 	resolver := resolve.NewNames(all)
 
 	for filename, decorated := range decorations.Files {
-		if m := decoration.RestoreFile(
+		if m := syntax_decoration.RestoreFile(
 			resolver,
 			decorations.PackagePaths[decorated],
 			map[string]string{},

@@ -10,11 +10,7 @@ import (
 )
 
 func TestConvertedSilenceCarriesMatchingAndPermanent(t *testing.T) {
-	s := silence.NewFromMatchers(
-		new(assert.NewMinute(0)),
-		new(assert.NewMinute(10)),
-		nil,
-	)
+	s := silence.New(new(assert.NewMinute(0)), new(assert.NewMinute(10)), nil)
 	s.Comment = join.Empty("tango ", prometheusConstant.PermanentTag)
 	s.Matching = 3
 	v := alert_convert.Silence(s)
@@ -23,11 +19,7 @@ func TestConvertedSilenceCarriesMatchingAndPermanent(t *testing.T) {
 }
 
 func TestConvertedSilenceWithoutTagNotPermanent(t *testing.T) {
-	s := silence.NewFromMatchers(
-		new(assert.NewMinute(0)),
-		new(assert.NewMinute(10)),
-		nil,
-	)
+	s := silence.New(new(assert.NewMinute(0)), new(assert.NewMinute(10)), nil)
 	s.Comment = "tango"
 	assert.False(t, alert_convert.Silence(s).Permanent)
 }

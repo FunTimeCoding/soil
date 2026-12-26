@@ -8,8 +8,8 @@ import (
 	"github.com/funtimecoding/soil/pkg/source/index/xref"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/load"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/lookup"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/external/package_loader"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result/references"
 	"path/filepath"
@@ -28,13 +28,18 @@ func (s *Service) FileReferences(
 		pattern = goModConstant.AllPackages
 	}
 
-	all, set, e := load.Packages(directory, v.Tags(directory), nil, pattern)
+	all, set, e := package_loader.Packages(
+		directory,
+		v.Tags(directory),
+		nil,
+		pattern,
+	)
 
 	if e != nil {
 		return nil, nil, e
 	}
 
-	p := lookup.FindPackage(all, packagePath)
+	p := symbol_locator.FindPackage(all, packagePath)
 
 	if p == nil {
 		r.AddConcern(
@@ -55,7 +60,7 @@ func (s *Service) FileReferences(
 		full = filepath.Join(directory, filePath)
 	}
 
-	file := lookup.FindSyntaxFile(set, p, full)
+	file := symbol_locator.FindSyntaxFile(set, p, full)
 
 	if file == nil {
 		r.AddConcern(
@@ -93,7 +98,7 @@ func (s *Service) FileReferences(
 	}
 
 	for _, q := range symbols {
-		declaration, _, f := lookup.FindDeclaration(
+		declaration, _, f := symbol_locator.FindDeclaration(
 			all,
 			packagePath,
 			q.Name,

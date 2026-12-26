@@ -2,6 +2,7 @@ package option
 
 import (
 	"github.com/funtimecoding/soil/pkg/gitlab/face"
+	atlas "github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/web/option"
 	"time"
 )
@@ -18,4 +19,5 @@ type Certificate struct {
 	SecretPath         string
 	Clock              func() time.Time
 	Forge              func() face.GitLabClient
+	Atlas              func() atlas.Client
 }

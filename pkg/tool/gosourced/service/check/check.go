@@ -8,7 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/option"
 	"github.com/funtimecoding/soil/pkg/tool/gocheck/types/check_result"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/turn"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/turn_scheduler"
 	"slices"
 )
 
@@ -24,7 +24,7 @@ func (s *Service) Check(
 	) {
 		return nil, not_found.New(constant.RootKind, o.Root)
 	}
-	g, e := s.turns.Take(x, turn.Session(x))
+	g, e := s.turns.Take(x, turn_scheduler.Session(x))
 
 	if e != nil {
 		return nil, e

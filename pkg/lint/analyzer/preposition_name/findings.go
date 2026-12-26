@@ -2,6 +2,7 @@ package preposition_name
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/code_scope"
 	"github.com/funtimecoding/soil/pkg/lint/face"
 	"github.com/funtimecoding/soil/pkg/lint/types/preposition_finding"
 	"go/ast"
@@ -24,7 +25,7 @@ func Findings(
 		name := p.Fset.Position(file.Pos()).Filename
 		tests := testNames(file, strings.HasSuffix(name, soil.TestSuffix))
 		tags := fieldTags(file)
-		scope := codeScope(innerPath(p), name)
+		scope := code_scope.File(p, name)
 		ast.Inspect(
 			file,
 			func(n ast.Node) bool {

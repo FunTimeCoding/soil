@@ -52,7 +52,7 @@ func familyMembers(
 	}
 
 	foreign, dropped := foreignFamily(
-		face.FromSnapshot(snapshot, all),
+		face.New(all, face.WithWorkspace(snapshot)),
 		snapshot,
 		all,
 		members,

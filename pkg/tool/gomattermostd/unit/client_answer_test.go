@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/generated/client"
@@ -36,7 +35,7 @@ func TestUnknownChannelIsNotFound(t *testing.T) {
 		},
 	)
 	_, e := r.Client.GetChannelPosts(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.Time{}},
 	)
@@ -66,7 +65,7 @@ func TestUpstreamFailureIsNotNotFound(t *testing.T) {
 		},
 	)
 	_, e := r.Client.GetChannelPosts(
-		context.Background(),
+		t.Context(),
 		"alfa",
 		&client.GetChannelPostsParams{Since: time.Time{}},
 	)
@@ -94,11 +93,11 @@ func TestUnknownPostHasNoReactions(t *testing.T) {
 			)
 		},
 	)
-	_, e := r.Client.GetPostReactions(context.Background(), "bravo")
+	_, e := r.Client.GetPostReactions(t.Context(), "bravo")
 	assert.True(t, not_found.Is(e))
 }
 
 func TestClientReachesDaemon(t *testing.T) {
 	r := client_tester.New(t, func(*http.ServeMux) {})
-	assert.NoError(t, r.Client.Reachable(context.Background()))
+	assert.NoError(t, r.Client.Reachable(t.Context()))
 }

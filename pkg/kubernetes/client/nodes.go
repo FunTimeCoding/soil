@@ -7,17 +7,11 @@ import (
 )
 
 func (c *Client) Nodes(x context.Context) ([]*node.Node, error) {
-	var result []*node.Node
+	v, e := list.Node(c.client, x)
 
-	for _, l := range c.selectClients(nil) {
-		v, e := list.Node(l.client, x)
-
-		if e != nil {
-			return nil, e
-		}
-
-		result = append(result, node.NewSlice(v, l.cluster)...)
+	if e != nil {
+		return nil, e
 	}
 
-	return result, nil
+	return node.NewSlice(v, c.cluster), nil
 }

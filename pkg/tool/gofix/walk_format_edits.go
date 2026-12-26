@@ -36,7 +36,7 @@ func walkFormatEdits(
 				astCall, okay := astNode.(*ast.CallExpr)
 
 				if okay {
-					el := element_format.FromCall(astCall)
+					el := element_format.Call(astCall)
 					el.HasComments = len(node.Decs.Lparen) > 0
 					el.Padding = callFieldPadding(node, parentLit)
 
@@ -85,7 +85,7 @@ func walkFormatEdits(
 				astLit, okay := astNode.(*ast.CompositeLit)
 
 				if okay {
-					el := element_format.FromLiteral(astLit)
+					el := element_format.Literal(astLit)
 					el.Padding = structFieldPadding(node, parentLit)
 					el.HasComments = len(node.Decs.Lbrace) > 0
 
