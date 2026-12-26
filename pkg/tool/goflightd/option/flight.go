@@ -9,6 +9,7 @@ import (
 
 type Flight struct {
 	option.Web
+	Metric          option.Web
 	PostgresLocator string
 	LitePath        string
 	Predicate       string

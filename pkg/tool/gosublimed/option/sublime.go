@@ -7,5 +7,6 @@ import (
 
 type Sublime struct {
 	option.Web
+	Metric option.Web
 	Source func() face.SublimeClient
 }

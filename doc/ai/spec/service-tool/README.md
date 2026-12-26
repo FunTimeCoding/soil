@@ -64,7 +64,13 @@ Where a daemon listens depends on where it runs:
 
 The metrics exporter (`--metric-port`) binds all interfaces unless its bind
 address names one; a host reachable from outside its network narrows it to a
-private address.
+private address. `a.Metric()` always serves it, on 9090 by default. A daemon
+that also runs beside others on one machine registers `a.OptionalMetric()`,
+whose port defaults to 0: it serves no metrics until a port is given, because a
+shared default would stop every daemon but the first. Its `Run` then registers
+its workers' peers and the metric server only when `o.Metric.Address` is set,
+since a claimed guard nothing scrapes reports nowhere
+(`../error-handling/infrastructure.md`, Peers).
 
 ## Run
 

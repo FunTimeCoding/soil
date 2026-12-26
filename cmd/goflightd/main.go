@@ -18,6 +18,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goflightdConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Database()
 			a.String(
 				goflightdConstant.PredicateFlag,
@@ -30,6 +31,7 @@ func main() {
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.Predicate = a.GetString(goflightdConstant.PredicateFlag)
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goflightd.Run(x, o, s)
 		},
 	)

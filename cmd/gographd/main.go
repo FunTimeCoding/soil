@@ -17,9 +17,11 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gographdConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			gographd.Run(x, o, s)
 		},
 	)

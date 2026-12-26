@@ -1,6 +1,7 @@
 package client
 
 import (
+	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goprocessd/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
@@ -8,6 +9,12 @@ import (
 )
 
 func NewEnvironment(o ...stall_client.Option) *Client {
+	var options []stall_client.Option
+
+	if environment.Exists(constant.UntrustedEnvironment) {
+		options = append(options, stall_client.WithUntrusted())
+	}
+
 	return New(
 		locator.Environment(
 			constant.HostEnvironment,
@@ -18,6 +25,6 @@ func NewEnvironment(o ...stall_client.Option) *Client {
 			constant.TokenEnvironment,
 			constant.Identity.Name(),
 		),
-		o...,
+		append(options, o...)...,
 	)
 }

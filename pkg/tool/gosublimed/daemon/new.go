@@ -18,7 +18,7 @@ func New(
 	t face.Recorder,
 ) *Daemon {
 	c := o.Source()
-	g := peer.New(constant.SublimePeer, c.Address(), c, l, r)
+	g := peer.New(constant.SublimePeer, c.Address(), c, l, r).WithApplication()
 	s := service.New(c, g)
 	result := &Daemon{
 		client:       c,

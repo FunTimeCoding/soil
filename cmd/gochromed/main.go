@@ -18,9 +18,11 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gochromedConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.DownloadDirectory = environment.Required(
 				gochromedConstant.DownloadDirectoryEnvironment,
 			)

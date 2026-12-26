@@ -20,10 +20,12 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gomemorydConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Lite()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.HiddenTag = environment.Fallback(
 				gomemorydConstant.HiddenTagEnvironment,

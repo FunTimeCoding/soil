@@ -8,6 +8,10 @@ import (
 )
 
 func (i *Instance) MetricAddress() string {
+	if i.GetInteger(constant.MetricPort) == 0 {
+		return ""
+	}
+
 	return join.Empty(
 		i.GetString(constant.MetricBindAddress),
 		stringsConstant.Colon,

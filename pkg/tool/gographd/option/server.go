@@ -7,5 +7,6 @@ import (
 
 type Server struct {
 	option.Web
+	Metric option.Web
 	Source func() face.TeamsClient
 }

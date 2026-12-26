@@ -21,6 +21,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gosourcedConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			home := system.Home()
 			a.String(
 				argumentConstant.Inventory,
@@ -30,6 +31,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.IndexDirectory = index.DefaultDirectory(home)
 			o.Inventory = inventory.Load(
 				a.GetString(argumentConstant.Inventory),

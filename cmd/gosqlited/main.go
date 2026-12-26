@@ -24,6 +24,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.Inventory = inventory.Load[sqlite_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)

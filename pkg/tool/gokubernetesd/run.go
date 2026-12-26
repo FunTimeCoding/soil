@@ -43,7 +43,7 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)),
+		).WithMiddleware(m.Traffic, web.RecoveryMiddleware(r)),
 	).WithServer(
 		server.New(constant.Identity, &o.Metric, r, m.Mount),
 	).Serve(x)

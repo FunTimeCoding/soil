@@ -17,9 +17,11 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gosublimedConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			gosublimed.Run(x, o, s)
 		},
 	)

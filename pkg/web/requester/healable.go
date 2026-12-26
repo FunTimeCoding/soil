@@ -13,5 +13,5 @@ func healable(e error) bool {
 	}
 
 	return f.Kind == errorsConstant.Timeout || f.Kind == errorsConstant.Dropped ||
-		f.Reason == errorsConstant.Refused
+		f.Refused()
 }

@@ -7,6 +7,7 @@ import (
 
 type Alpine struct {
 	option.Web
+	Metric       option.Web
 	Files        option.Web
 	PackageRoot  string
 	KeyDirectory string

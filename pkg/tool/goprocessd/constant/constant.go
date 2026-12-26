@@ -10,10 +10,11 @@ var Identity = identity.New(
 
 const HistoryCapacity = 200
 const (
-	HostEnvironment     = "GOPROCESS_HOST"
-	PortEnvironment     = "GOPROCESS_PORT"
-	InsecureEnvironment = "GOPROCESS_INSECURE"
-	TokenEnvironment    = "GOPROCESS_TOKEN"
+	HostEnvironment      = "GOPROCESS_HOST"
+	PortEnvironment      = "GOPROCESS_PORT"
+	InsecureEnvironment  = "GOPROCESS_INSECURE"
+	UntrustedEnvironment = "GOPROCESS_UNTRUSTED"
+	TokenEnvironment     = "GOPROCESS_TOKEN"
 )
 const (
 	ProcessStatus     = "process_status"

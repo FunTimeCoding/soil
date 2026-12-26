@@ -136,6 +136,13 @@ func TestRegistryWithoutPeersFlagged(t *testing.T) {
 	scan_tester.New(t).Concern(constant.UnmeasuredPeersKey, s)
 }
 
+func TestRegistryWithoutWorkersNeedsNoPeers(t *testing.T) {
+	s := scan_tester.New(t).One(
+		scan_tester.Daemon(constant.FixtureWorkerlessRun),
+	)
+	scan_tester.New(t).NoConcern(constant.UnmeasuredPeersKey, s)
+}
+
 func TestRegistryWithPeersClean(t *testing.T) {
 	s := scan_tester.New(t).One(scan_tester.Daemon(constant.FixtureMeasuredRun))
 	scan_tester.New(t).NoConcern(constant.UnmeasuredPeersKey, s)

@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
+	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/goitermd/option"
@@ -22,8 +23,10 @@ func Run(
 	l := s.Logger()
 	d := daemon.New(o, l, r, t)
 	defer d.Close()
+	w := d.Workers()
+	m := metric.New()
 	c := lifecycle.New(l)
-	c.WithWorkers(d.Workers()...)
+	c.WithWorkers(w...)
 	c.WithServer(
 		server.New(
 			constant.Identity,
@@ -32,6 +35,14 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)),
-	).Serve(x)
+		).WithMiddleware(m.Traffic, web.RecoveryMiddleware(r)).
+			WithDefaultCertificate(),
+	)
+
+	if o.Metric.Address != "" {
+		m.Peers(w)
+		c.WithServer(server.New(constant.Identity, &o.Metric, r, m.Mount))
+	}
+
+	c.Serve(x)
 }

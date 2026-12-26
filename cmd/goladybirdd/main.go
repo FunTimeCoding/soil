@@ -24,6 +24,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goladybirddConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Database()
 			a.Boolean(
 				goladybirddConstant.VisibleArgument,
@@ -33,6 +34,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.Headless = !a.GetBoolean(goladybirddConstant.VisibleArgument)
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.LitePath = a.GetString(argumentConstant.Lite)

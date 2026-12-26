@@ -7,6 +7,7 @@ import (
 
 type Chrome struct {
 	option.Web
+	Metric            option.Web
 	DownloadDirectory string
 	Chromium          func() face.ChromiumClient
 }

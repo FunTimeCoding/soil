@@ -44,6 +44,7 @@ func (s *Service) checkDaemonShape(
 	}
 
 	if callsFunction(f, constant.MetricPackage, constant.NewFunction) &&
+		callsFunction(f, "", constant.WorkersMethod) &&
 		!callsFunction(f, "", constant.PeersMethod) {
 		s.addConcern(
 			constant.UnmeasuredPeersKey,

@@ -11,6 +11,7 @@ import (
 
 func Arguments(a *argument.Instance) {
 	a.Web()
+	a.OptionalMetric()
 	a.Inventory()
 	a.String(
 		constant.BackupDirectoryArgument,

@@ -8,6 +8,7 @@ import (
 
 type Iterm struct {
 	option.Web
+	Metric      option.Web
 	Source      func() face.ItermClient
 	KeyInterval time.Duration
 }

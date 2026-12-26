@@ -18,6 +18,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goraiddConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Database()
 			a.Parse()
 			o := option.New()
@@ -27,6 +28,7 @@ func main() {
 			o.ElitePath = "/srv/elite-insights"
 			o.OutputPath = "/srv/gw2-report"
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goraidd.Run(x, o, s)
 		},
 	)

@@ -21,7 +21,7 @@ func (g *Guard) restore(y context.Context) {
 			return
 		}
 
-		g.handle(e)
+		g.handle(g.outages.Attribute(g.name, e))
 		delay = min(2*delay, g.maximum)
 	}
 }

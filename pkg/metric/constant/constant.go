@@ -1,10 +1,11 @@
 package constant
 
 const (
-	PortEnvironment = "METRIC_PORT"
-	PortUsage       = "Metric listen port"
-	BindEnvironment = "METRIC_BIND_ADDRESS"
-	BindUsage       = "Metric listen address, every interface when empty"
+	PortEnvironment   = "METRIC_PORT"
+	PortUsage         = "Metric listen port"
+	OptionalPortUsage = "Metric listen port, no metrics served when 0"
+	BindEnvironment   = "METRIC_BIND_ADDRESS"
+	BindUsage         = "Metric listen address, every interface when empty"
 
 	Port = 9090
 

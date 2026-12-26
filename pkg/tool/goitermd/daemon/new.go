@@ -17,7 +17,7 @@ func New(
 	t face.Recorder,
 ) *Daemon {
 	c := o.Source()
-	g := peer.New(constant.ItermPeer, c.Address(), c, l, r)
+	g := peer.New(constant.ItermPeer, c.Address(), c, l, r).WithApplication()
 	s := service.New(c, g, o.KeyInterval)
 
 	return &Daemon{

@@ -10,6 +10,7 @@ import (
 
 type Ladybird struct {
 	option.Web
+	Metric            option.Web
 	DownloadDirectory string
 	ProfilePath       string
 	PostgresLocator   string

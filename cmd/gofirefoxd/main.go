@@ -20,6 +20,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(gofirefoxdConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Integer(
 				gofirefoxdConstant.BridgePortFlag,
 				6125,
@@ -28,6 +29,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.DownloadDirectory = environment.Fallback(
 				gofirefoxdConstant.DownloadDirectoryEnvironment,
 				os.TempDir(),

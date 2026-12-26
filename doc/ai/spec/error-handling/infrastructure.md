@@ -143,6 +143,17 @@ down (`peer_detached`). Neither starts an outage
 (`TestSuspendedFailureIsCountedNotOutage`,
 `TestAbsentDeviceIsDetachedNotOutage`).
 
+A peer that is a desktop application is closed by its user, which is no outage
+either. Its guard is built `WithApplication()`: a refused connection then means
+the application is not running, so the guard reads detached while the caller
+still gets `unavailable`. An application that accepts and never answers stays an
+outage, and one that is closed after hanging ends it
+(`TestRefusedSocketDetachesApplication`, `TestHangingApplicationStaysOutage`,
+`TestHangingApplicationClosedEndsOutage`). A peer daemon never takes it, because
+nobody closes a daemon on purpose. Whether a connection was refused is asked of
+`go:pkg/errors/connection.Failure.Refused`, never of the raw system error, which
+the requester has already translated.
+
 A tick collecting from several peers returns each failure separately, because
 `errors.Join` classifies as its first match and one outage would hide a real
 failure beside it.

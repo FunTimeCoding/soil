@@ -16,7 +16,7 @@ func New(
 ) (*model_context_server.Server, func() error) {
 	t.Helper()
 	s := base.New(t, service_tester.WithReporter(r))
-	s.Source.Failure = outage_tester.RefusedDial()
+	s.Source.Failure = outage_tester.TimeoutDial()
 
 	return s.Served(), outage_tester.New(t).Guard(
 		s.Daemon().Workers(),

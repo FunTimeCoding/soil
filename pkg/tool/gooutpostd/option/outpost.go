@@ -4,5 +4,6 @@ import "github.com/funtimecoding/soil/pkg/web/option"
 
 type Outpost struct {
 	option.Web
-	Home string
+	Metric option.Web
+	Home   string
 }

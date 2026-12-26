@@ -7,6 +7,7 @@ import (
 
 type Telemetry struct {
 	option.Web
+	Metric          option.Web
 	PostgresLocator string
 	LitePath        string
 	Clock           func() time.Time

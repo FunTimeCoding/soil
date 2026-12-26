@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/base"
 	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -46,6 +47,15 @@ func TestUpgradesAndRemediationFollowSelectionOnPagesRestAndTools(t *testing.T) 
 	}
 
 	v := s.Served()
+	assert.Eventually(
+		t,
+		func() bool {
+			return strings.Contains(
+				v.Body(t, "/upgrades?label=exposure%3Ainternet"),
+				"<strong>2</strong><br><small>Hosts with an upgrade",
+			)
+		},
+	)
 	upgrades := v.Body(t, "/upgrades?label=exposure%3Ainternet")
 	assert.StringContains(
 		t,

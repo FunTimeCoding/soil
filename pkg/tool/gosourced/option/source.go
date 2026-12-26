@@ -8,6 +8,7 @@ import (
 
 type Source struct {
 	option.Web
+	Metric         option.Web
 	Inventory      *inventory.Inventory
 	IndexDirectory string
 	Memory         func() face.Client

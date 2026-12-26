@@ -9,6 +9,7 @@ import (
 
 type Lite struct {
 	option.Web
+	Metric          option.Web
 	Inventory       *sqlite_instance.Inventory
 	Connect         func(*sqlite_instance.Instance) (face.Connection, error)
 	BackupDirectory string

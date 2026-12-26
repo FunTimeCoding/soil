@@ -7,6 +7,7 @@ import (
 
 type Firefox struct {
 	option.Web
+	Metric            option.Web
 	DownloadDirectory string
 	Bridge            option.Web
 	Client            func() face.FirefoxClient

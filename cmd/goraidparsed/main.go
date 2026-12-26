@@ -17,12 +17,14 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goraidparsedConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.ParserPath = "/opt/parser"
 			o.TemplatePath = "/opt/template/TW5_Top_Stat_Parse.html"
 			o.OutputPath = "/srv/gw2-report"
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goraidparsed.Run(x, o, s)
 		},
 	)

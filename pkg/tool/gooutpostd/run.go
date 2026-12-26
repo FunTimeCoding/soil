@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/lifecycle"
 	"github.com/funtimecoding/soil/pkg/lifecycle/server"
+	"github.com/funtimecoding/soil/pkg/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gooutpostd/option"
@@ -20,7 +21,9 @@ func Run(
 	r := i.Reporter()
 	t := i.Recorder()
 	d := daemon.New(o.Home, r, t)
-	lifecycle.New(i.Logger()).WithServer(
+	m := metric.New()
+	c := lifecycle.New(i.Logger())
+	c.WithServer(
 		server.New(
 			constant.Identity,
 			&o.Web,
@@ -28,6 +31,12 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(g)
 			},
-		).WithMiddleware(web.RecoveryMiddleware(r)).WithProtected(),
-	).Serve(x)
+		).WithMiddleware(m.Traffic, web.RecoveryMiddleware(r)).WithProtected(),
+	)
+
+	if o.Metric.Address != "" {
+		c.WithServer(server.New(constant.Identity, &o.Metric, r, m.Mount))
+	}
+
+	c.Serve(x)
 }

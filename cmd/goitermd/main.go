@@ -17,9 +17,11 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goitermdConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goitermd.Run(x, o, s)
 		},
 	)

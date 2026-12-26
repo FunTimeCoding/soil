@@ -9,6 +9,7 @@ import (
 
 type Agent struct {
 	option.Web
+	Metric    option.Web
 	Workspace string
 	Stream    func(
 		context.Context,

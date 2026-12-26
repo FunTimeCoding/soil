@@ -36,6 +36,6 @@ func Run(
 			func(g *guard.Mux) {
 				d.Mount(g)
 			},
-		).WithMiddleware(d.Recovery(r)),
+		).WithMiddleware(m.Traffic, d.Recovery(r)),
 	).Serve(x)
 }

@@ -34,6 +34,7 @@ const (
 	MetricPackage               = "metric"
 	NewFunction                 = "New"
 	PeersMethod                 = "Peers"
+	WorkersMethod               = "Workers"
 	DaemonDirectory             = "daemon"
 	DaemonPackage               = "daemon"
 	DaemonCloseFile             = "close.go"

@@ -18,6 +18,7 @@ func main() {
 			defer func() { s.Flush(recover()) }()
 			a := argument.NewInstance(goagentdConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.String(
 				"workspace",
 				soil.CurrentDirectory,
@@ -27,6 +28,7 @@ func main() {
 			o := option.New()
 			o.Workspace = a.GetString("workspace")
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goagentd.Run(x, o, s)
 		},
 	)

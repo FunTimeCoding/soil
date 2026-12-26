@@ -17,7 +17,7 @@ func New(
 	t face.Recorder,
 ) *Daemon {
 	c := o.Chromium()
-	g := peer.New(constant.ChromiumPeer, c.Address(), c, l, r)
+	g := peer.New(constant.ChromiumPeer, c.Address(), c, l, r).WithApplication()
 	s := service.New(c, g, o.DownloadDirectory)
 
 	return &Daemon{

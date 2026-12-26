@@ -21,6 +21,7 @@ func main() {
 			a.String(argumentConstant.File, "Procfile", "Path to Procfile")
 			a.String("envrc", ".envrc", "Path to .envrc file")
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			a.NoPositionals(
 				"goprocessd is the daemon and takes no commands - control a running daemon with: goprocess run <command>",
@@ -34,6 +35,7 @@ func main() {
 			o.EnvrcPath = system.ResolvePath(work, a.GetString("envrc"))
 			o.Home = system.Home()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			goprocessd.Run(x, o, s)
 		},
 	)

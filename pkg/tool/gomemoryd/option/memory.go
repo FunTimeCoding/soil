@@ -8,6 +8,7 @@ import (
 
 type Memory struct {
 	option.Web
+	Metric        option.Web
 	LitePath      string
 	HiddenTag     string
 	ReferenceRoot string

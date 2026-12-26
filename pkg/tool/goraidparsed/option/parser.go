@@ -7,6 +7,7 @@ import (
 
 type Parser struct {
 	option.Web
+	Metric       option.Web
 	ParserPath   string
 	TemplatePath string
 	OutputPath   string

@@ -2,8 +2,10 @@ package peer
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/absent"
 	"github.com/funtimecoding/soil/pkg/errors/caller_left"
 	"github.com/funtimecoding/soil/pkg/errors/suspended"
+	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 )
 
 func (g *Guard) Attempt(
@@ -37,7 +39,7 @@ func (g *Guard) Attempt(
 		return caller_left.New(f)
 	}
 
-	if f = g.outages.Attribute(f); suspended.Is(f) {
+	if f = g.outages.Attribute(g.name, f); suspended.Is(f) {
 		g.abandon(trial)
 		g.count(f)
 
@@ -48,6 +50,12 @@ func (g *Guard) Attempt(
 
 	if crossed != nil {
 		g.logger.Plain("%s", crossed)
+	}
+
+	if absent.Is(f) {
+		g.count(f)
+
+		return unavailable.Format("%s", f)
 	}
 
 	if h := g.Unavailable(); h != nil {

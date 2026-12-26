@@ -8,6 +8,7 @@ import (
 
 type Raid struct {
 	option.Web
+	Metric          option.Web
 	PostgresLocator string
 	LitePath        string
 	LogCachePath    string

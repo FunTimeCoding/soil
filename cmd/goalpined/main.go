@@ -18,9 +18,11 @@ func main() {
 			defer func() { i.Flush(recover()) }()
 			a := argument.NewInstance(goalpinedConstant.Identity)
 			a.Web()
+			a.OptionalMetric()
 			a.Parse()
 			o := option.New()
 			o.Read(a)
+			o.Metric.Address = a.MetricAddress()
 			o.SignatureKey = environment.Required(
 				goalpinedConstant.SignatureKeyEnvironment,
 			)
