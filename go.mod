@@ -49,7 +49,7 @@ require (
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/gogpu/systray v0.4.3
 	github.com/google/go-cmp v0.7.0
-	github.com/google/go-github/v93 v93.0.0
+	github.com/google/go-github/v94 v94.0.0
 	github.com/google/licensecheck v0.3.1
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674
