@@ -13,11 +13,13 @@ import (
 func TestPaceDecidesEachDelay(t *testing.T) {
 	pace := time.Hour
 	c := operation_clock.New(
+		"alfa",
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
 		time.Minute,
-	).WithPace(func() time.Duration { return pace })
+	).
+		WithPace(func() time.Duration { return pace })
 	defer c.Close()
 	now := time.Date(2026, time.May, 4, 7, 30, 0, 0, time.UTC)
 	assert.Any(t, time.Hour, c.Delay(now))

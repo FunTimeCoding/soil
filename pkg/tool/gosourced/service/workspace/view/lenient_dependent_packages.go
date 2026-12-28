@@ -12,9 +12,9 @@ func (v *View) LenientDependentPackages(
 	directory string,
 	packagePath string,
 ) ([]*packages.Package, []*packages.Package, *token.FileSet, error) {
-	g := v.Snapshot(directory).Graph()
+	s := v.Snapshot(directory)
 	paths := []string{packagePath}
-	patterns, wide := dependentPatterns(g, paths, v.full)
+	patterns, wide := dependentPatterns(s, paths, v.full)
 
 	if len(patterns) == 0 {
 		return nil, nil, token.NewFileSet(), nil
@@ -29,7 +29,7 @@ func (v *View) LenientDependentPackages(
 		return loaded, broken, set, e
 	}
 
-	reached := package_loader.ReachedPaths(g, paths)
+	reached := dependentPaths(s, paths)
 	var reachable []*packages.Package
 
 	for _, p := range broken {

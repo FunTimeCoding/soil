@@ -2,7 +2,7 @@ package document
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/document_projection"
 )
 
 func (s *Service) PushSummary(
@@ -11,12 +11,8 @@ func (s *Service) PushSummary(
 	body string,
 	metadata map[string][]string,
 ) error {
-	return s.pushDocument(
+	return s.summaries.Push(
 		x,
-		constant.SummaryCollection,
-		constant.SummarySourceType,
-		name,
-		body,
-		metadata,
+		document_projection.NewDocument(name, body, metadata),
 	)
 }

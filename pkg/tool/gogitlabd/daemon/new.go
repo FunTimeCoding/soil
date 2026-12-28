@@ -46,11 +46,12 @@ func New(
 		service:   s,
 		web:       web.New(s, o.Inventory, r),
 		refresh: operation_clock.New(
+			constant.RefreshClock,
 			s.Refresh,
 			l,
 			r,
-			constant.PollInterval,
-		).WithPace(s.PollInterval),
+			constant.PollInterval).
+			WithPace(s.PollInterval),
 		database: d,
 	}
 	y.MustRegister(pipeline_collector.New(s.Entries))
@@ -61,8 +62,20 @@ func New(
 		s.WithWatches(store.New(d), c, result.rosterGuard, l, r)
 		result.clocks = append(
 			result.clocks,
-			operation_clock.New(s.PollWatches, l, r, o.WatchInterval),
-			operation_clock.New(s.SweepRoster, l, r, o.SweepInterval),
+			operation_clock.New(
+				constant.WatchPollClock,
+				s.PollWatches,
+				l,
+				r,
+				o.WatchInterval,
+			),
+			operation_clock.New(
+				constant.RosterSweepClock,
+				s.SweepRoster,
+				l,
+				r,
+				o.SweepInterval,
+			),
 		)
 	}
 

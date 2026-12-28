@@ -13,7 +13,7 @@ func New() *Terraform {
 	result := &Terraform{
 		Executable: constant.Command,
 		Cluster: func() face.KubernetesClient {
-			return client.NewServiceAccount(
+			return client.NewOptionalServiceAccount(
 				kubernetesConstant.ServiceAccountCluster,
 			)
 		},

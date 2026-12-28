@@ -18,6 +18,7 @@ import (
 func TestOnceRunsTickOnce(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.NewOnce(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -33,6 +34,7 @@ func TestOnceRunsTickOnce(t *testing.T) {
 
 func TestCloseBeforeStartReturns(t *testing.T) {
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
@@ -56,6 +58,7 @@ func TestCloseWaitsForRunningTick(t *testing.T) {
 	entered := make(chan struct{})
 	var finished atomic.Bool
 	w := operation_clock.NewOnce(
+		"alfa",
 		func(x context.Context) []error {
 			close(entered)
 			<-x.Done()
@@ -76,6 +79,7 @@ func TestTickCancelledByCloseReportsNothing(t *testing.T) {
 	entered := make(chan struct{})
 	r := memory.New()
 	w := operation_clock.NewOnce(
+		"alfa",
 		func(x context.Context) []error {
 			close(entered)
 			<-x.Done()
@@ -95,6 +99,7 @@ func TestDailyWaitsForItsTimeInsteadOfTickingAtStart(t *testing.T) {
 	var ticks atomic.Int64
 	now := time.Now().UTC()
 	w := operation_clock.NewDaily(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -114,6 +119,7 @@ func TestTickInFlightIsCancelledByClose(t *testing.T) {
 	entered := make(chan struct{})
 	seen := make(chan error, 1)
 	w := operation_clock.New(
+		"alfa",
 		func(x context.Context) []error {
 			close(entered)
 
@@ -139,6 +145,7 @@ func TestTickInFlightIsCancelledByClose(t *testing.T) {
 func TestTickContextEndsWithStartContext(t *testing.T) {
 	received := make(chan context.Context, 1)
 	w := operation_clock.New(
+		"alfa",
 		func(x context.Context) []error {
 			received <- x
 
@@ -148,6 +155,7 @@ func TestTickContextEndsWithStartContext(t *testing.T) {
 		memory.New(),
 		time.Hour,
 	)
+
 	defer w.Close()
 	x, cancel := context.WithCancel(t.Context())
 	w.Start(x)
@@ -165,6 +173,7 @@ func TestCancelledTickReportsNothing(t *testing.T) {
 	entered := make(chan struct{})
 	r := memory.New()
 	w := operation_clock.New(
+		"alfa",
 		func(x context.Context) []error {
 			close(entered)
 
@@ -179,6 +188,7 @@ func TestCancelledTickReportsNothing(t *testing.T) {
 		r,
 		time.Hour,
 	)
+
 	defer w.Close()
 	x, cancel := context.WithCancel(t.Context())
 	polled := make(chan struct{})
@@ -194,11 +204,13 @@ func TestCancelledTickReportsNothing(t *testing.T) {
 
 func TestDailyDelayReachesItsNextTime(t *testing.T) {
 	w := operation_clock.NewDaily(
+		"alfa",
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
 		daily_time.New(9, 0, time.UTC),
 	)
+
 	defer w.Close()
 	assert.Any(
 		t,
@@ -209,11 +221,13 @@ func TestDailyDelayReachesItsNextTime(t *testing.T) {
 
 func TestEveryDelayIsItsInterval(t *testing.T) {
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
 		time.Hour,
 	)
+
 	defer w.Close()
 	assert.Any(
 		t,
@@ -225,6 +239,7 @@ func TestEveryDelayIsItsInterval(t *testing.T) {
 func TestReportableFailureIsCapturedAndQuietOneIsNot(t *testing.T) {
 	r := memory.New()
 	owned := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			return []error{fmt.Errorf("broken"), validation.New("refused")}
 		},
@@ -232,6 +247,7 @@ func TestReportableFailureIsCapturedAndQuietOneIsNot(t *testing.T) {
 		r,
 		time.Hour,
 	)
+
 	defer owned.Close()
 	owned.Poll(t.Context())
 	assert.Count(t, 1, r.Events())
@@ -240,6 +256,7 @@ func TestReportableFailureIsCapturedAndQuietOneIsNot(t *testing.T) {
 func TestEveryTicksAtStart(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -258,6 +275,7 @@ func TestEveryTicksAtStart(t *testing.T) {
 func TestDelayedStartWaitsOneIntervalBeforeItsFirstTick(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -266,7 +284,8 @@ func TestDelayedStartWaitsOneIntervalBeforeItsFirstTick(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 		time.Hour,
-	).WithDelayedStart()
+	).
+		WithDelayedStart()
 	w.Start(t.Context())
 	time.Sleep(50 * time.Millisecond)
 	w.Close()
@@ -276,6 +295,7 @@ func TestDelayedStartWaitsOneIntervalBeforeItsFirstTick(t *testing.T) {
 func TestDelayedStartTicksAfterItsInterval(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -284,7 +304,8 @@ func TestDelayedStartTicksAfterItsInterval(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 		20*time.Millisecond,
-	).WithDelayedStart()
+	).
+		WithDelayedStart()
 	w.Start(t.Context())
 	assert.Eventually(t, func() bool { return ticks.Load() >= 1 })
 	w.Close()

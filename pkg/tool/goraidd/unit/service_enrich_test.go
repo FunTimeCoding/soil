@@ -46,7 +46,7 @@ func TestInterruptedEnrichmentLeavesFightUnenriched(t *testing.T) {
 		os.WriteFile(filepath.Join(o.Elite, name), []byte(fixture), 0o600),
 	)
 	assert.NoError(t, m.Migrator().DropTable(player_fight_statistic.Stub()))
-	assert.Error(t, o.Service().EnrichFile(t.Context(), o.Elite, name))
+	assert.Count(t, 1, o.Service().EnrichFights(t.Context()))
 	var row fight.Fight
 	assert.NoError(t, m.First(&row).Error)
 	assert.False(t, row.Enriched)

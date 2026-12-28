@@ -25,6 +25,7 @@ func main() {
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.LogCachePath = "/srv/arcdps-config"
+			o.LogPath = "/srv/arcdps-log"
 			o.ElitePath = "/srv/elite-insights"
 			o.OutputPath = "/srv/gw2-report"
 			o.Read(a)

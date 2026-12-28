@@ -3,6 +3,7 @@ package usage
 import (
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
 	"go/ast"
 	value "go/constant"
 	"go/types"
@@ -28,7 +29,7 @@ func declaredTable(
 
 				o, okay := p.TypesInfo.Defs[x.Name].(*types.Func)
 
-				if !okay || owner(o) == nil || !sameType(owner(o), m) ||
+				if !okay || !named_type.Declares(m, o) ||
 					len(x.Body.List) != 1 {
 					continue
 				}

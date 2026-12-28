@@ -46,7 +46,13 @@ func New(
 			nil,
 		),
 	}
-	result.clock = operation_clock.New(result.tick, l, r, interval)
+	result.clock = operation_clock.New(
+		constant.SourcePollClock,
+		result.tick,
+		l,
+		r,
+		interval,
+	)
 
 	return result
 }

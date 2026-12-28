@@ -33,6 +33,7 @@ func New(
 	c := commit.New(o.Inventory, w, m, g, r)
 	u := module.New(o.Inventory, c)
 	y := symbol.New(w, c)
+	f := reference.New(w, c)
 	result := &Daemon{
 		memory:    m,
 		guard:     g,
@@ -46,7 +47,7 @@ func New(
 			u,
 			packages.New(w, c),
 			pattern.New(w, c),
-			reference.New(w, c),
+			f,
 			y,
 			r,
 			t,
@@ -55,6 +56,7 @@ func New(
 	}
 	result.server = server.New(
 		result.usage,
+		f,
 		result.check,
 		result.diff,
 		result.module,

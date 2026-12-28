@@ -3,6 +3,7 @@ package store_tester
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/ollama"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 )
 
@@ -20,7 +21,7 @@ func Push(
 	}
 
 	now := "2024-01-01T00:00:00Z"
-	hash := store.HashContent(body)
+	hash := content_hash.Sum(body)
 	title := store.ExtractTitle(body, path)
 
 	if e := s.InsertContent(x, hash, body, now); e != nil {

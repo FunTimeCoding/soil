@@ -13,6 +13,7 @@ func New(
 	p face.Client,
 	parserGuard *peer.Guard,
 	logCachePath string,
+	logPath string,
 	elitePath string,
 	outputPath string,
 	clock func() time.Time,
@@ -25,7 +26,9 @@ func New(
 		parserGuard:  parserGuard,
 		logger:       l,
 		logCachePath: logCachePath,
+		logPath:      logPath,
 		elitePath:    elitePath,
 		outputPath:   outputPath,
+		unreadable:   map[string]time.Time{},
 	}
 }

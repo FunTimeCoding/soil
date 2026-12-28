@@ -47,11 +47,11 @@ func New(
 		)
 		result.service.WithNetbox(result.netbox, result.netboxGuard)
 		result.promoter = operation_clock.New(
+			constant.PromotionClock,
 			result.promote(l),
 			l,
 			r,
-			constant.PromoteInterval,
-		)
+			constant.PromoteInterval)
 	}
 
 	result.modelContext = model_context.New(

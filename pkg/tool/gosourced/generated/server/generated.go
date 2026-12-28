@@ -56,6 +56,38 @@ type AdditionResponse struct {
 	Concerns []CheckConcern `json:"concerns"`
 }
 
+// CalledMethod defines model for CalledMethod.
+type CalledMethod struct {
+	Callers []Caller `json:"callers"`
+	Name    string   `json:"name"`
+	Total   int      `json:"total"`
+}
+
+// Caller defines model for Caller.
+type Caller struct {
+	Count    int    `json:"count"`
+	Function string `json:"function"`
+
+	// Kind production, support, test or internal.
+	Kind    string `json:"kind"`
+	Package string `json:"package"`
+}
+
+// Callers defines model for Callers.
+type Callers struct {
+	// Embeds Types it embeds, as package path and name. A call to a method one of them declares counts there.
+	Embeds  []string       `json:"embeds"`
+	Methods []CalledMethod `json:"methods"`
+	Package string         `json:"package"`
+	Type    string         `json:"type"`
+
+	// Uncalled Declared methods nothing in the module calls.
+	Uncalled []string `json:"uncalled"`
+
+	// Unloaded Packages in reach that do not compile, whose calls are missing.
+	Unloaded []UnloadedPackage `json:"unloaded"`
+}
+
 // CheckChange defines model for CheckChange.
 type CheckChange struct {
 	Current     []byte `json:"current"`
@@ -180,6 +212,12 @@ type PruneResponse struct {
 	Removed []string `json:"removed"`
 }
 
+// UnloadedPackage defines model for UnloadedPackage.
+type UnloadedPackage struct {
+	Cause   string `json:"cause"`
+	Package string `json:"package"`
+}
+
 // Usage defines model for Usage.
 type Usage struct {
 	Fields   []string        `json:"fields"`
@@ -189,21 +227,11 @@ type Usage struct {
 	Unloaded []UsageUnloaded `json:"unloaded"`
 }
 
-// UsageCaller defines model for UsageCaller.
-type UsageCaller struct {
-	Count    int    `json:"count"`
-	Function string `json:"function"`
-
-	// Kind production, support, test or internal.
-	Kind    string `json:"kind"`
-	Package string `json:"package"`
-}
-
 // UsageMethod defines model for UsageMethod.
 type UsageMethod struct {
 	// Atomically It opens a transaction through the store's Atomically.
-	Atomically bool          `json:"atomically"`
-	Callers    []UsageCaller `json:"callers"`
+	Atomically bool     `json:"atomically"`
+	Callers    []Caller `json:"callers"`
 
 	// Calls Methods of the type it calls, through free functions too.
 	Calls []string `json:"calls"`
@@ -249,6 +277,17 @@ type UsedType struct {
 	Type    string   `json:"type"`
 }
 
+// GetCallersParams defines parameters for GetCallers.
+type GetCallersParams struct {
+	Module string `form:"module" json:"module"`
+
+	// Package Full import path of the package declaring the type, a library's included.
+	Package string `form:"package" json:"package"`
+
+	// Type The struct, interface or other named type.
+	Type string `form:"type" json:"type"`
+}
+
 // GetDiffParams defines parameters for GetDiff.
 type GetDiffParams struct {
 	Module string `form:"module" json:"module"`
@@ -283,6 +322,9 @@ type PostParameterAdditionJSONRequestBody = AdditionRequest
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
+	// (GET /api/callers)
+	GetCallers(w http.ResponseWriter, r *http.Request, params GetCallersParams)
+
 	// (POST /api/check)
 	PostCheck(w http.ResponseWriter, r *http.Request)
 
@@ -307,6 +349,65 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GetCallers operation middleware
+func (siw *ServerInterfaceWrapper) GetCallers(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetCallersParams
+
+	// ------------- Required query parameter "module" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "module", r.URL.Query(), &params.Module, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "module"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "module", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "package" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "package", r.URL.Query(), &params.Package, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "package"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "package", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "type" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "type", r.URL.Query(), &params.Type, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "type"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "type", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCallers(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // PostCheck operation middleware
 func (siw *ServerInterfaceWrapper) PostCheck(w http.ResponseWriter, r *http.Request) {
@@ -603,11 +704,76 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/diff", wrapper.GetDiff)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/usage", wrapper.GetUsage)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/callers", wrapper.GetCallers)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/index/prune", wrapper.PostIndexPrune)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/check", wrapper.PostCheck)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/parameter/addition", wrapper.PostParameterAddition)
 
 	return m
+}
+
+type GetCallersRequestObject struct {
+	Params GetCallersParams
+}
+
+type GetCallersResponseObject interface {
+	VisitGetCallersResponse(w http.ResponseWriter) error
+}
+
+type GetCallers200JSONResponse Callers
+
+func (response GetCallers200JSONResponse) VisitGetCallersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCallers400JSONResponse Error
+
+func (response GetCallers400JSONResponse) VisitGetCallersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCallers404JSONResponse Error
+
+func (response GetCallers404JSONResponse) VisitGetCallersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCallers500JSONResponse ErrorResponse
+
+func (response GetCallers500JSONResponse) VisitGetCallersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type PostCheckRequestObject struct {
@@ -890,6 +1056,9 @@ func (response GetUsage500JSONResponse) VisitGetUsageResponse(w http.ResponseWri
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (GET /api/callers)
+	GetCallers(ctx context.Context, request GetCallersRequestObject) (GetCallersResponseObject, error)
+
 	// (POST /api/check)
 	PostCheck(ctx context.Context, request PostCheckRequestObject) (PostCheckResponseObject, error)
 
@@ -943,6 +1112,32 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GetCallers operation middleware
+func (sh *strictHandler) GetCallers(w http.ResponseWriter, r *http.Request, params GetCallersParams) {
+	var request GetCallersRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetCallers(ctx, request.(GetCallersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetCallers")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetCallersResponseObject); ok {
+		if err := validResponse.VisitGetCallersResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // PostCheck operation middleware
@@ -1088,55 +1283,59 @@ func (sh *strictHandler) GetUsage(w http.ResponseWriter, r *http.Request, params
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"/wIAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

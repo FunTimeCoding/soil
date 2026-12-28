@@ -14,6 +14,7 @@ import (
 func TestWakeRunsTickBeforeItsInterval(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -34,6 +35,7 @@ func TestWakesDuringTickRunOneTickAfterIt(t *testing.T) {
 	var ticks atomic.Int64
 	release := make(chan struct{})
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			if ticks.Add(1) == 1 {
 				<-release
@@ -62,6 +64,7 @@ func TestWakesDuringTickRunOneTickAfterIt(t *testing.T) {
 func TestWakeBeforeStartAddsNoTick(t *testing.T) {
 	var ticks atomic.Int64
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -81,6 +84,7 @@ func TestWakeBeforeStartAddsNoTick(t *testing.T) {
 
 func TestWakeAfterCloseReturns(t *testing.T) {
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error { return nil },
 		logger.New(t.Context()),
 		memory.New(),
@@ -96,6 +100,7 @@ func TestWakeOnRunsTickWhenItsChannelSignals(t *testing.T) {
 	var ticks atomic.Int64
 	signal := make(chan struct{}, 1)
 	w := operation_clock.New(
+		"alfa",
 		func(context.Context) []error {
 			ticks.Add(1)
 
@@ -104,7 +109,8 @@ func TestWakeOnRunsTickWhenItsChannelSignals(t *testing.T) {
 		logger.New(t.Context()),
 		memory.New(),
 		time.Hour,
-	).WakeSignal(signal)
+	).
+		WakeSignal(signal)
 	w.Start(t.Context())
 	defer w.Close()
 	assert.Eventually(t, func() bool { return ticks.Load() == 1 })

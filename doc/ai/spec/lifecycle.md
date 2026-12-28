@@ -23,6 +23,16 @@ exits 130 at once, so a `Close` that hangs can still be stopped. A daemon that
 stops on a signal therefore runs its `Close` and exits 0
 (`TestServeServesWhileRootIsLive`, `TestWithoutGraceSecondSignalExitsAtOnce`).
 
+The same `main` runs as a Windows service. `go:pkg/interrupt.RunDaemon` hands
+over to `pkg/windows_service` when Windows started the program, and there a stop
+or shutdown request cancels the root, since Windows sends a service no signal. A
+service has no console and no private environment - every account can read its
+registry key - so settings come from `<program>.env` and output goes to
+`<program>.log`, both beside the program, with a crash's trace in the log. A
+daemon that ends unasked reports a failure, which the service's recovery action
+acts on (`TestBodyEndingUnaskedIsFailure`). Its tests carry the `windows` build
+tag and are cross-compiled and run on a Windows host.
+
 The builder closes what it built, and a type owns what its `Close` reaches.
 Embedding a closable promotes its `Close`, which claims that ownership, so a
 type embeds one only when it built it or declares a `Close` of its own that

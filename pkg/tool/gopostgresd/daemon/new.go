@@ -55,11 +55,11 @@ func New(
 		query:     q,
 		backup:    b,
 		pruner: operation_clock.New(
+			constant.BackupPruningClock,
 			b.Prune,
 			l,
 			r,
-			relationalConstant.PruneInterval,
-		),
+			relationalConstant.PruneInterval),
 		modelContext: model_context.New(c, q, b, o.Inventory, n, r, t, l),
 		web:          web.New(backup_role.New(b, o.Inventory), r),
 	}

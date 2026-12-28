@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
+	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/types/sample"
 	"github.com/funtimecoding/soil/pkg/tool/goproxmoxd/worker/hypervisor_observer/proxmox_series"
 	"time"
@@ -25,7 +26,13 @@ func New(
 		backup:  proxmox_series.NewBackup(),
 		scrape:  proxmox_series.NewScrape(),
 	}
-	result.clock = operation_clock.New(result.tick, l, r, interval)
+	result.clock = operation_clock.New(
+		constant.HypervisorPollClock,
+		result.tick,
+		l,
+		r,
+		interval,
+	)
 
 	return result
 }

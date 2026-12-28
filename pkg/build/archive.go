@@ -27,5 +27,5 @@ func Archive(
 	defer errors.PanicClose(w)
 	f := system.Open(sourceFile)
 	defer errors.PanicClose(f)
-	system.ZipAdd(w, f, name)
+	system.ZipAdd(w, f, archivedName(name, systemArchitecture))
 }

@@ -18,5 +18,11 @@ func (d *Daemon) connectFeed(
 	d.ansible = a
 	d.ansibleGuard = peer.New(constant.AnsiblePeer, a.Address(), a, l, r)
 	d.feed = feed.New(a, d.ansibleGuard, d.system, l)
-	d.feedClock = operation_clock.New(d.feed.Run, l, r, constant.ProbeInterval)
+	d.feedClock = operation_clock.New(
+		constant.FeedClock,
+		d.feed.Run,
+		l,
+		r,
+		constant.ProbeInterval,
+	)
 }

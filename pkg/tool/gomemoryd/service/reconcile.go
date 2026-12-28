@@ -2,8 +2,11 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/unavailable"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/document_projection"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/generated/client"
+	"maps"
+	"slices"
 )
 
 func (s *Service) Reconcile(x context.Context) []error {
@@ -13,21 +16,40 @@ func (s *Service) Reconcile(x context.Context) []error {
 		return []error{e}
 	}
 
-	var failed []error
+	known := map[string]bool{}
+	documents := map[string][]*document_projection.Document{}
 
 	for _, m := range memories {
 		full, f := s.store.GetMemory(x, m.Identifier)
 
 		if f != nil {
-			return append(failed, f)
+			return []error{f}
 		}
 
-		if g := s.syncIndex(x, full); g != nil {
-			failed = append(failed, g)
+		known[memoryPath(full.Identifier)] = true
+		collection := ScopeCollection(full.Scope)
+		indexed := documents[collection]
 
-			if unavailable.Is(g) || x.Err() != nil {
-				return failed
-			}
+		if s.indexable(full) {
+			indexed = append(indexed, memoryDocument(full))
+		}
+
+		documents[collection] = indexed
+	}
+
+	var failed []error
+
+	for _, collection := range slices.Sorted(maps.Keys(documents)) {
+		o := s.projection(collection).Reconcile(
+			x,
+			documents[collection],
+			func(r *client.SearchResult) bool { return known[r.Path] },
+		)
+		s.metric.CountReconcile(collection, o)
+		failed = append(failed, o.Failures...)
+
+		if !o.Complete {
+			return failed
 		}
 	}
 

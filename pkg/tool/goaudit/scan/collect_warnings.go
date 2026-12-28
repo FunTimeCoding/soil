@@ -37,7 +37,7 @@ func (s *Service) collectWarnings(
 
 	if vfs.DirectoryExists(v, filepath.Join(path, constant.DaemonDirectory)) {
 		s.checkDaemonShape(v, path)
-		s.checkPackageRoles(v, path, configuration)
+		s.checkPackageRoles(v, path)
 	} else {
 		s.checkMissingDaemon(v, path)
 	}

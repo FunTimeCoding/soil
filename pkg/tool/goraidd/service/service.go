@@ -14,7 +14,9 @@ type Service struct {
 	parserGuard  *peer.Guard
 	logger       *logger.Logger
 	logCachePath string
+	logPath      string
 	elitePath    string
 	outputPath   string
 	clock        func() time.Time
+	unreadable   map[string]time.Time
 }

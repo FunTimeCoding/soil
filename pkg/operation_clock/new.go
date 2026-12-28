@@ -10,12 +10,14 @@ import (
 )
 
 func New(
+	name string,
 	tick func(context.Context) []error,
 	l *logger.Logger,
 	r face.Reporter,
 	interval time.Duration,
 ) *Clock {
 	return &Clock{
+		name:     name,
 		tick:     tick,
 		logger:   l,
 		reporter: r,

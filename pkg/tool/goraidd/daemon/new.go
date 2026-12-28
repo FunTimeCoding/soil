@@ -3,6 +3,7 @@ package daemon
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
+	"github.com/funtimecoding/soil/pkg/folder_watcher"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
@@ -12,7 +13,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/service"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/web"
-	"github.com/funtimecoding/soil/pkg/tool/goraidd/worker/raid_log_watcher"
 	goraidparsedConstant "github.com/funtimecoding/soil/pkg/tool/goraidparsed/constant"
 )
 
@@ -44,6 +44,7 @@ func New(
 		p,
 		result.parserGuard,
 		o.LogCachePath,
+		o.LogPath,
 		o.ElitePath,
 		o.OutputPath,
 		o.Clock,
@@ -51,14 +52,15 @@ func New(
 	)
 	result.service = v
 	result.web = web.New(v, r)
-	result.watcher = raid_log_watcher.New(
+	result.watcher = folder_watcher.New(
 		v.HandleEvent,
 		v.WatchedPaths(),
 		l,
 		r,
 		v.SyncLogCache,
-		v.EnrichExisting,
+		v.EnrichFights,
 		v.Cleanup,
+		v.ClearStaleUploads,
 	)
 	result.server = server.New(result.service, r, t)
 

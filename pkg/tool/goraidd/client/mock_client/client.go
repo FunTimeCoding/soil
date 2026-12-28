@@ -6,10 +6,11 @@ import (
 )
 
 type Client struct {
-	mutex   sync.Mutex
-	Logs    client.LogsResponse
-	Reports []client.ReportResponse
-	Failure error
-	Probe   error
-	Closed  int
+	mutex    sync.Mutex
+	Logs     client.LogsResponse
+	Reports  []client.ReportResponse
+	LogFiles []client.LogFile
+	Failure  error
+	Probe    error
+	Closed   int
 }

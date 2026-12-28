@@ -39,7 +39,7 @@ func Run(
 	)
 
 	if o.Metric.Address != "" {
-		m.Peers(w)
+		m.Workers(w)
 		c.WithServer(server.New(constant.Identity, &o.Metric, r, m.Mount))
 	}
 

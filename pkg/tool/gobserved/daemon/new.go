@@ -123,7 +123,13 @@ func New(
 	if len(alerting) > 0 {
 		result.clocks = append(
 			result.clocks,
-			operation_clock.New(watch.Refresh, l, r, constant.AlertPollInterval),
+			operation_clock.New(
+				constant.AlertPollClock,
+				watch.Refresh,
+				l,
+				r,
+				constant.AlertPollInterval,
+			),
 		)
 	}
 

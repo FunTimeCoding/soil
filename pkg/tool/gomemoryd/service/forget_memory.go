@@ -17,7 +17,12 @@ func (s *Service) ForgetMemory(
 		return e
 	}
 
-	s.report(s.unindex(context.WithoutCancel(x), m.Scope, identifier))
+	s.report(
+		s.projection(ScopeCollection(m.Scope)).Delete(
+			context.WithoutCancel(x),
+			memoryPath(identifier),
+		),
+	)
 
 	return nil
 }

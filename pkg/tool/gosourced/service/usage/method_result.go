@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/caller_count"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 )
@@ -13,7 +14,7 @@ func methodResult(
 ) *result.UsageMethod {
 	r := methods[name]
 	m := result.NewUsageMethod(r.Name, r.File)
-	m.Callers = callerResults(r.Callers)
+	m.Callers = caller_count.Results(r.Callers)
 	m.Calls = sortedKeys(r.Calls)
 	m.Functions = sortedKeys(r.Functions)
 	m.Fields = sortedKeys(r.Fields)

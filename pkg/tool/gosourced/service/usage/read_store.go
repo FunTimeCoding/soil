@@ -2,6 +2,8 @@ package usage
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/module_path"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"go/ast"
 	"golang.org/x/tools/go/packages"
@@ -25,11 +27,11 @@ func readStore(
 
 			f := called(p, c)
 
-			if f == nil || owner(f) == nil {
+			if f == nil || named_type.Owner(f) == nil {
 				return true
 			}
 
-			o := owner(f)
+			o := named_type.Owner(f)
 
 			if o.Obj().Pkg().Path() == constant.GormPath &&
 				o.Obj().Name() == constant.GormType {
@@ -44,14 +46,14 @@ func readStore(
 
 				for _, a := range c.Args {
 					if m := model(p.TypesInfo.TypeOf(a), module); m != nil {
-						result.Models[qualified(m)] = m
+						result.Models[named_type.Qualified(m)] = m
 					}
 				}
 
 				return true
 			}
 
-			if inModule(module, o.Obj().Pkg().Path()) {
+			if module_path.Contains(module, o.Obj().Pkg().Path()) {
 				result.Calls[methodKey(o, f.Name())] = true
 			}
 

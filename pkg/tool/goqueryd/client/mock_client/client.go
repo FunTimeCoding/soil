@@ -24,5 +24,6 @@ type Client struct {
 	FailedReport       *client.FailedReport
 	Preview            *client.ChunkPreview
 	Failure            error
+	PushFailure        map[string]error
 	Closed             int
 }

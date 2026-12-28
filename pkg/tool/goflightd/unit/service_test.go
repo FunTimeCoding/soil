@@ -19,6 +19,7 @@ import (
 func TestWorkerClosesTwice(t *testing.T) {
 	s := service_tester.New(t)
 	w := operation_clock.New(
+		"alfa",
 		s.Service().Prune,
 		logger.New(t.Context()),
 		s.Reporter,
@@ -56,11 +57,13 @@ func TestFailedCommandIsLoggedNotReported(t *testing.T) {
 	s.System.Fail(constant.Sudo, errors.Format("exit", 1))
 	assert.False(t, s.Service().WirelessAvailable(t.Context()))
 	owned := operation_clock.New(
+		"alfa",
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,
 		time.Hour,
 	)
+
 	defer owned.Close()
 	owned.Poll(t.Context())
 	assert.Count(t, 0, s.Service().SampleWireless(t.Context()))
@@ -72,11 +75,13 @@ func TestFailingStoreIsReportedByWorker(t *testing.T) {
 	s.System.Answer(constant.SystemProfiler, constant.BluetoothSample)
 	s.CloseStore()
 	owned := operation_clock.New(
+		"alfa",
 		s.Service().SampleBluetooth,
 		logger.New(t.Context()),
 		s.Reporter,
 		time.Hour,
 	)
+
 	defer owned.Close()
 	owned.Poll(t.Context())
 	assert.Count(t, 1, s.Reporter.Events())

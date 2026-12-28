@@ -2,15 +2,16 @@ package view
 
 import (
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
-	"github.com/funtimecoding/soil/pkg/source/module_graph"
+	"github.com/funtimecoding/soil/pkg/source/index"
 	"slices"
 )
 
 func dependentPatterns(
-	g *module_graph.Graph,
+	s *index.Snapshot,
 	packagePaths []string,
 	full bool,
 ) ([]string, bool) {
+	g := s.Graph()
 	whole := []string{goModConstant.AllPackages}
 	var patterns []string
 
@@ -26,7 +27,7 @@ func dependentPatterns(
 			whole = append(whole, packagePath)
 		}
 
-		for _, u := range module_graph.Dependents(g, packagePath) {
+		for _, u := range s.Dependents(packagePath) {
 			patterns = append(patterns, u.Directory)
 		}
 	}

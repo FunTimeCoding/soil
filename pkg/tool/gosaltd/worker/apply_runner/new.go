@@ -10,6 +10,7 @@ import (
 	saltFace "github.com/funtimecoding/soil/pkg/provision/salt/face"
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/provision/types/runner_option"
+	"github.com/funtimecoding/soil/pkg/tool/gosaltd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosaltd/option"
 )
 
@@ -31,11 +32,12 @@ func New(
 		reporter: r,
 	}
 	result.keyClock = operation_clock.New(
+		constant.KeySyncClock,
 		result.syncKeys,
 		l,
 		r,
-		o.KeySyncInterval,
-	).WithDelayedStart()
+		o.KeySyncInterval).
+		WithDelayedStart()
 	result.provision = runner.New(
 		runner_option.Option{
 			Repository:      o.Repository,

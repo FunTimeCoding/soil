@@ -13,20 +13,31 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"path"
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 )
+
+// Error defines model for Error.
+type Error = error_response.Error
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Error           string `json:"error"`
 	EventIdentifier string `json:"event_identifier"`
+}
+
+// LogFile defines model for LogFile.
+type LogFile struct {
+	Name string `json:"name"`
+	Size int64  `json:"size"`
 }
 
 // LogResponse defines model for LogResponse.
@@ -63,6 +74,12 @@ type GetLogsParams struct {
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 
+	// (GET /api/log-files)
+	GetLogFiles(w http.ResponseWriter, r *http.Request)
+
+	// (PUT /api/log-files/{name})
+	PutLogFile(w http.ResponseWriter, r *http.Request, name string)
+
 	// (GET /api/logs)
 	GetLogs(w http.ResponseWriter, r *http.Request, params GetLogsParams)
 
@@ -78,6 +95,46 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GetLogFiles operation middleware
+func (siw *ServerInterfaceWrapper) GetLogFiles(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLogFiles(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PutLogFile operation middleware
+func (siw *ServerInterfaceWrapper) PutLogFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "name" -------------
+	var name string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "name", r.PathValue("name"), &name, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutLogFile(w, r, name)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // GetLogs operation middleware
 func (siw *ServerInterfaceWrapper) GetLogs(w http.ResponseWriter, r *http.Request) {
@@ -287,8 +344,90 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/logs", wrapper.GetLogs)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/reports", wrapper.GetReports)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/log-files", wrapper.GetLogFiles)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/log-files/{name}", wrapper.PutLogFile)
 
 	return m
+}
+
+type GetLogFilesRequestObject struct {
+}
+
+type GetLogFilesResponseObject interface {
+	VisitGetLogFilesResponse(w http.ResponseWriter) error
+}
+
+type GetLogFiles200JSONResponse []LogFile
+
+func (response GetLogFiles200JSONResponse) VisitGetLogFilesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetLogFiles500JSONResponse ErrorResponse
+
+func (response GetLogFiles500JSONResponse) VisitGetLogFilesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutLogFileRequestObject struct {
+	Name string `json:"name"`
+	Body io.Reader
+}
+
+type PutLogFileResponseObject interface {
+	VisitPutLogFileResponse(w http.ResponseWriter) error
+}
+
+type PutLogFile201Response struct {
+}
+
+func (response PutLogFile201Response) VisitPutLogFileResponse(w http.ResponseWriter) error {
+	w.WriteHeader(201)
+	return nil
+}
+
+type PutLogFile400JSONResponse Error
+
+func (response PutLogFile400JSONResponse) VisitPutLogFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutLogFile500JSONResponse ErrorResponse
+
+func (response PutLogFile500JSONResponse) VisitPutLogFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type GetLogsRequestObject struct {
@@ -365,6 +504,12 @@ func (response GetReports500JSONResponse) VisitGetReportsResponse(w http.Respons
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (GET /api/log-files)
+	GetLogFiles(ctx context.Context, request GetLogFilesRequestObject) (GetLogFilesResponseObject, error)
+
+	// (PUT /api/log-files/{name})
+	PutLogFile(ctx context.Context, request PutLogFileRequestObject) (PutLogFileResponseObject, error)
+
 	// (GET /api/logs)
 	GetLogs(ctx context.Context, request GetLogsRequestObject) (GetLogsResponseObject, error)
 
@@ -409,6 +554,58 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GetLogFiles operation middleware
+func (sh *strictHandler) GetLogFiles(w http.ResponseWriter, r *http.Request) {
+	var request GetLogFilesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetLogFiles(ctx, request.(GetLogFilesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetLogFiles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetLogFilesResponseObject); ok {
+		if err := validResponse.VisitGetLogFilesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PutLogFile operation middleware
+func (sh *strictHandler) PutLogFile(w http.ResponseWriter, r *http.Request, name string) {
+	var request PutLogFileRequestObject
+
+	request.Name = name
+
+	request.Body = r.Body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PutLogFile(ctx, request.(PutLogFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PutLogFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PutLogFileResponseObject); ok {
+		if err := validResponse.VisitPutLogFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // GetLogs operation middleware
@@ -466,15 +663,22 @@ func (sh *strictHandler) GetReports(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

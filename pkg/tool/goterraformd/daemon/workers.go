@@ -9,5 +9,11 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, g)
 	}
 
-	return append(result, d.reaper, d.lock, d.success, d.runner)
+	result = append(result, d.reaper)
+
+	if d.lock != nil {
+		result = append(result, d.lock)
+	}
+
+	return append(result, d.success, d.runner)
 }

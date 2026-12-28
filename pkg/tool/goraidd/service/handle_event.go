@@ -12,26 +12,23 @@ func (s *Service) HandleEvent(
 	x context.Context,
 	v fsnotify.Event,
 ) []error {
-	if !v.Has(fsnotify.Create) && !v.Has(fsnotify.Write) {
+	listed := filepath.Base(v.Name) == gw2Constant.LogFile &&
+		(v.Has(fsnotify.Create) || v.Has(fsnotify.Write))
+	finished := strings.HasSuffix(
+		v.Name,
+		gw2Constant.DetailedWvWKillSuffix,
+	) && v.Has(fsnotify.Create)
+
+	if !listed && !finished {
 		return nil
 	}
 
 	var result []error
 
-	if filepath.Base(v.Name) == gw2Constant.LogFile {
+	if listed {
 		s.logger.Structured("log_cache_sync")
 		result = append(result, s.SyncLogCache(x)...)
 	}
 
-	if strings.HasSuffix(v.Name, gw2Constant.DetailedWvWKillSuffix) {
-		if e := s.EnrichFile(
-			x,
-			filepath.Dir(v.Name),
-			filepath.Base(v.Name),
-		); e != nil {
-			result = append(result, e)
-		}
-	}
-
-	return result
+	return append(result, s.EnrichFights(x)...)
 }

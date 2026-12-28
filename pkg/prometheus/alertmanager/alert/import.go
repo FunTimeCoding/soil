@@ -67,6 +67,7 @@ func Import(
 	extractKey(&remaining, constant.AlertnameLabel, &result.Name)
 	extractKey(&remaining, constant.SeverityLabel, &result.Severity)
 	extractKey(&remaining, constant.SummaryLabel, &result.Summary)
+	result.Summary = annotatedSummary(result.Summary, v.Annotations)
 	extractKey(&remaining, constant.MessageLabel, &result.Message)
 	extractKey(&remaining, constant.PrometheusLabel, &result.Prometheus)
 	result.Link = result.buildLink(link)

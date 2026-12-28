@@ -11,6 +11,8 @@ const (
 	NotationSuffix = ".json"
 
 	DetailedWvWKillSuffix = "_detailed_wvw_kill.json"
+	ZippedLogSuffix       = ".zevtc"
+	LogTimeLayout         = "20060102-150405"
 
 	MembersPrefix = "members_"
 
@@ -21,4 +23,8 @@ const (
 	GuildFile     = "guild.json"
 
 	MatchupStartHour = 20
+
+	FixtureRawLog   = "20261024-201500"
+	FixtureLog      = "20261024-201500.zevtc"
+	FixtureLaterLog = "20261024-203000.zevtc"
 )

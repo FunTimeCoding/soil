@@ -9,6 +9,10 @@ import (
 )
 
 func (r *Runner) clearOrphanedLock(x context.Context) {
+	if r.lock == nil {
+		return
+	}
+
 	l, e := r.lock.Observe(x)
 
 	if e != nil || l == nil || !l.Held() {

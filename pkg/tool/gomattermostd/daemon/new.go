@@ -52,8 +52,20 @@ func New(
 		)
 		result.clocks = append(
 			result.clocks,
-			operation_clock.New(v.FlushDue, l, r, o.FlushInterval),
-			operation_clock.New(v.Purge, l, r, o.PurgeInterval),
+			operation_clock.New(
+				constant.FlushClock,
+				v.FlushDue,
+				l,
+				r,
+				o.FlushInterval,
+			),
+			operation_clock.New(
+				constant.PurgeClock,
+				v.Purge,
+				l,
+				r,
+				o.PurgeInterval,
+			),
 		)
 	}
 

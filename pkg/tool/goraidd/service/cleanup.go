@@ -22,6 +22,10 @@ func (s *Service) Cleanup(x context.Context) []error {
 			break
 		}
 
+		if n.IsDir() {
+			continue
+		}
+
 		i, f := n.Info()
 
 		if f != nil || i.ModTime().After(cutoff) {

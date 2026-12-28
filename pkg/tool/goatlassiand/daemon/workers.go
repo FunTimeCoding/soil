@@ -11,10 +11,10 @@ func (d *Daemon) Workers() []face.Worker {
 		d.jiraGuard,
 		d.confluenceGuard,
 		operation_clock.New(
+			constant.PlateRefreshClock,
 			d.service.RefreshPlate,
 			d.logger,
 			d.reporter,
-			constant.PollInterval,
-		),
+			constant.PollInterval),
 	}
 }

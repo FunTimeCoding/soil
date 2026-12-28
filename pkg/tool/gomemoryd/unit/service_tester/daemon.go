@@ -19,6 +19,7 @@ func (o *Tester) Daemon() *daemon.Daemon {
 		logger.New(o.t.Context()),
 		o.Reporter,
 		mock_recorder.New(),
+		o.Registry,
 	)
 	o.t.Cleanup(o.daemon.Close)
 

@@ -13,6 +13,7 @@ func (d *Daemon) Workers() []face.Worker {
 		d.parserGuard,
 		d.watcher,
 		operation_clock.NewDaily(
+			constant.CleanupClock,
 			d.service.Cleanup,
 			d.logger,
 			d.reporter,
@@ -20,7 +21,6 @@ func (d *Daemon) Workers() []face.Worker {
 				constant.CleanupHour,
 				constant.CleanupMinute,
 				time.Local,
-			),
-		),
+			)),
 	}
 }

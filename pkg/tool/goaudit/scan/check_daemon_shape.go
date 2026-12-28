@@ -45,7 +45,7 @@ func (s *Service) checkDaemonShape(
 
 	if callsFunction(f, constant.MetricPackage, constant.NewFunction) &&
 		callsFunction(f, "", constant.WorkersMethod) &&
-		!callsFunction(f, "", constant.PeersMethod) {
+		!handsOver(f, constant.WorkersMethod) {
 		s.addConcern(
 			constant.UnmeasuredPeersKey,
 			constant.UnmeasuredPeersText,

@@ -10,15 +10,16 @@ import (
 )
 
 type Tester struct {
-	t          *testing.T
-	Option     *option.Terraform
-	Cluster    *mock_client.Client
-	Reporter   *memory.Memory
-	service    *service.Service
-	hostname   string
-	unlockExit int
-	plan       string
-	downstream []*provisionMock.Client
-	log        string
-	litePath   string
+	t           *testing.T
+	Option      *option.Terraform
+	Cluster     *mock_client.Client
+	Reporter    *memory.Memory
+	service     *service.Service
+	hostname    string
+	clusterless bool
+	unlockExit  int
+	plan        string
+	downstream  []*provisionMock.Client
+	log         string
+	litePath    string
 }

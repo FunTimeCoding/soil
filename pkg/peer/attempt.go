@@ -26,8 +26,13 @@ func (g *Guard) Attempt(
 			g.abandon(trial)
 		}
 	}()
+	started := g.clock()
 	f := call(x)
 	returned = true
+
+	if observe := g.observe.Load(); observe != nil {
+		(*observe)(g.clock().Sub(started))
+	}
 
 	if x.Err() != nil {
 		g.abandon(trial)

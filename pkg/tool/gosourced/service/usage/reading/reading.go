@@ -1,5 +1,7 @@
 package reading
 
+import "github.com/funtimecoding/soil/pkg/tool/gosourced/domain/caller_count"
+
 type Reading struct {
 	Name       string
 	File       string
@@ -11,5 +13,5 @@ type Reading struct {
 	Packages   map[string]bool
 	Atomically bool
 	Step       bool
-	Callers    map[CallerKey]int
+	Callers    map[caller_count.Key]int
 }

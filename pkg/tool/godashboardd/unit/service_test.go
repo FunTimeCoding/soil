@@ -70,11 +70,13 @@ func TestFailingPanelIsReportedAndShownPending(t *testing.T) {
 	s.Usage.Failure = errors.New("token expired")
 	v := s.Service()
 	owned := operation_clock.New(
+		"alfa",
 		v.Refresh,
 		logger.New(t.Context()),
 		s.Reporter,
 		time.Hour,
 	)
+
 	defer owned.Close()
 	owned.Poll(t.Context())
 	assert.Count(t, 1, s.Reporter.Events())

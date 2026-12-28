@@ -34,6 +34,7 @@ func (o *Tester) Service() *service.Service {
 		o.Parser,
 		g,
 		o.LogCache,
+		o.Logs,
 		o.Elite,
 		o.Output,
 		o.clock,

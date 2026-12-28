@@ -20,10 +20,10 @@ func Run(
 	r := i.Reporter()
 	t := i.Recorder()
 	l := i.Logger()
-	d := daemon.New(x, o, l, r, t)
+	m := metric.New()
+	d := daemon.New(x, o, l, r, t, m.Registry())
 	defer d.Close()
 	w := d.Workers()
-	m := metric.New()
 	c := lifecycle.New(l)
 	c.WithWorkers(w...)
 	c.WithServer(
@@ -39,7 +39,7 @@ func Run(
 	)
 
 	if o.Metric.Address != "" {
-		m.Peers(w)
+		m.Workers(w)
 		c.WithServer(server.New(constant.Identity, &o.Metric, r, m.Mount))
 	}
 

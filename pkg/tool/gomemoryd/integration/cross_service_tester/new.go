@@ -14,6 +14,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer/bearer"
+	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
 	"testing"
 )
@@ -40,6 +41,7 @@ func New(t *testing.T) *Tester {
 		logger.New(t.Context()),
 		r,
 		mock_recorder.New(),
+		prometheus.NewRegistry(),
 	)
 	memoryServer.Mount(v)
 	queryClient := q.ContextServer.Connect(t)

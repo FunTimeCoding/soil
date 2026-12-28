@@ -107,17 +107,17 @@ func New(
 		modelContext:     model_context.New(v, d, f, y, c, w, r, t, l),
 		web:              web.New(v, d, f, overview.New(f, d), y, c, w, r),
 		clock: operation_clock.New(
+			constant.RefreshClock,
 			d.Refresh,
 			l,
 			r,
-			constant.RefreshInterval,
-		),
+			constant.RefreshInterval),
 		scoreClock: operation_clock.New(
+			constant.ScoreSyncClock,
 			c.Sync,
 			l,
 			r,
-			constant.ScoreInterval,
-		),
+			constant.ScoreInterval),
 	}
 
 	if o.Ansible != nil {

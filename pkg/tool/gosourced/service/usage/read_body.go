@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"go/ast"
 	"go/types"
@@ -18,7 +19,7 @@ func readBody(
 	result := reading.NewReading(d.Name.Name, file)
 
 	for _, f := range d.Type.Params.List {
-		if n := named(p.TypesInfo.TypeOf(f.Type)); n != nil && stores[qualified(n)] {
+		if n := named_type.Named(p.TypesInfo.TypeOf(f.Type)); n != nil && stores[named_type.Qualified(n)] {
 			result.Step = true
 		}
 	}
@@ -34,7 +35,7 @@ func readBody(
 					return true
 				}
 
-				if r := named(s.Recv()); r != nil && sameType(r, subject) {
+				if r := named_type.Named(s.Recv()); r != nil && named_type.Same(r, subject) {
 					result.Fields[x.Sel.Name] = true
 				}
 			case *ast.Ident:

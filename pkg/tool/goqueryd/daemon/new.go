@@ -48,11 +48,11 @@ func New(
 	result.modelContext = model_context.New(result.service, r, t, l)
 	result.web = web.New(result.service, r)
 	result.clock = operation_clock.New(
+		constant.MaintenanceClock,
 		metric.New(y).Pruning(result.service.Maintain),
 		l,
 		r,
-		constant.MaintainInterval,
-	)
+		constant.MaintainInterval)
 	result.server = server.New(result.service, r, t)
 
 	return result

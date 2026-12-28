@@ -17,6 +17,11 @@ func (s *Service) FindReferences(
 	receiver string,
 ) (*output.Results, *references.References, error) {
 	v := s.workspace.Refresh()
+
+	if !v.Snapshot(directory).Covers(packagePath) {
+		return libraryReferences(v, directory, packagePath, symbol, receiver)
+	}
+
 	r := output.NewResults(directory)
 	pattern := packagePath
 
@@ -65,6 +70,14 @@ func (s *Service) FindReferences(
 		declaration,
 		"",
 	)
+	broken, e := v.UnreadDependents(directory, packagePath)
 
-	return r, references.New(symbol, locations), nil
+	if e != nil {
+		return nil, nil, e
+	}
+
+	result := references.New(symbol, locations)
+	result.Unloaded = unloadedPackages(broken)
+
+	return r, result, nil
 }

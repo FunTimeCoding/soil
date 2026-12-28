@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/index"
 )
 
@@ -13,7 +14,7 @@ func (s *Store) indexFile(
 	now string,
 	r *index.Index,
 ) error {
-	hash := HashContent(content)
+	hash := content_hash.Sum(content)
 	title := ExtractTitle(content, relative)
 	existing, e := s.findActiveDocument(x, collection, relative)
 

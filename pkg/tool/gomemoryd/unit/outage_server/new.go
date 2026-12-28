@@ -12,6 +12,7 @@ import (
 	goquerydConstant "github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/face"
 	"github.com/funtimecoding/soil/pkg/web/outage_tester"
+	"github.com/prometheus/client_golang/prometheus"
 	"path/filepath"
 	"testing"
 )
@@ -35,6 +36,7 @@ func New(
 		logger.New(t.Context()),
 		r,
 		mock_recorder.New(),
+		prometheus.NewRegistry(),
 	)
 	result.Mount(d)
 

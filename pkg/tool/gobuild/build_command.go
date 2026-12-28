@@ -34,7 +34,7 @@ func buildCommand(directory string) *cobra.Command {
 	moduleFlags(result, o)
 	f := result.Flags()
 
-	for _, t := range systemConstant.SystemArchitectures {
+	for _, t := range systemConstant.BuildTargets {
 		targets[t] = f.Bool(t, false, join.Space("Build", t))
 	}
 

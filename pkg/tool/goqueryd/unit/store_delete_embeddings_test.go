@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
@@ -16,7 +17,7 @@ func TestInterruptedEmbeddingDeleteKeepsBoth(t *testing.T) {
 	defer errors.PanicClose(d)
 	migrate.AutoMigrate(t.Context(), d)
 	s := store.New(d, constant.FixtureEmbedModel)
-	hash := store.HashContent("# Alfa\n\nzulu.\n")
+	hash := content_hash.Sum("# Alfa\n\nzulu.\n")
 	assert.NoError(
 		t,
 		s.SaveEmbeddings(

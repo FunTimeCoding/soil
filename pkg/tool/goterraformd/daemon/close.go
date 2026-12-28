@@ -17,7 +17,10 @@ func (d *Daemon) Close() {
 				c.Close()
 			}
 
-			d.lock.Close()
+			if d.lock != nil {
+				d.lock.Close()
+			}
+
 			d.success.Close()
 			d.reaper.Close()
 			relational.CloseMapper(d.database)

@@ -50,6 +50,38 @@ type AdditionResponse struct {
 	Concerns []CheckConcern `json:"concerns"`
 }
 
+// CalledMethod defines model for CalledMethod.
+type CalledMethod struct {
+	Callers []Caller `json:"callers"`
+	Name    string   `json:"name"`
+	Total   int      `json:"total"`
+}
+
+// Caller defines model for Caller.
+type Caller struct {
+	Count    int    `json:"count"`
+	Function string `json:"function"`
+
+	// Kind production, support, test or internal.
+	Kind    string `json:"kind"`
+	Package string `json:"package"`
+}
+
+// Callers defines model for Callers.
+type Callers struct {
+	// Embeds Types it embeds, as package path and name. A call to a method one of them declares counts there.
+	Embeds  []string       `json:"embeds"`
+	Methods []CalledMethod `json:"methods"`
+	Package string         `json:"package"`
+	Type    string         `json:"type"`
+
+	// Uncalled Declared methods nothing in the module calls.
+	Uncalled []string `json:"uncalled"`
+
+	// Unloaded Packages in reach that do not compile, whose calls are missing.
+	Unloaded []UnloadedPackage `json:"unloaded"`
+}
+
 // CheckChange defines model for CheckChange.
 type CheckChange struct {
 	Current     []byte `json:"current"`
@@ -174,6 +206,12 @@ type PruneResponse struct {
 	Removed []string `json:"removed"`
 }
 
+// UnloadedPackage defines model for UnloadedPackage.
+type UnloadedPackage struct {
+	Cause   string `json:"cause"`
+	Package string `json:"package"`
+}
+
 // Usage defines model for Usage.
 type Usage struct {
 	Fields   []string        `json:"fields"`
@@ -183,21 +221,11 @@ type Usage struct {
 	Unloaded []UsageUnloaded `json:"unloaded"`
 }
 
-// UsageCaller defines model for UsageCaller.
-type UsageCaller struct {
-	Count    int    `json:"count"`
-	Function string `json:"function"`
-
-	// Kind production, support, test or internal.
-	Kind    string `json:"kind"`
-	Package string `json:"package"`
-}
-
 // UsageMethod defines model for UsageMethod.
 type UsageMethod struct {
 	// Atomically It opens a transaction through the store's Atomically.
-	Atomically bool          `json:"atomically"`
-	Callers    []UsageCaller `json:"callers"`
+	Atomically bool     `json:"atomically"`
+	Callers    []Caller `json:"callers"`
 
 	// Calls Methods of the type it calls, through free functions too.
 	Calls []string `json:"calls"`
@@ -241,6 +269,17 @@ type UsageUnloaded struct {
 type UsedType struct {
 	Methods []string `json:"methods"`
 	Type    string   `json:"type"`
+}
+
+// GetCallersParams defines parameters for GetCallers.
+type GetCallersParams struct {
+	Module string `form:"module" json:"module"`
+
+	// Package Full import path of the package declaring the type, a library's included.
+	Package string `form:"package" json:"package"`
+
+	// Type The struct, interface or other named type.
+	Type string `form:"type" json:"type"`
 }
 
 // GetDiffParams defines parameters for GetDiff.
@@ -348,6 +387,9 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// GetCallers performs a GET /api/callers (the `GetCallers` operationId) request.
+	GetCallers(ctx context.Context, params *GetCallersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostCheckWithBody performs a POST /api/check (the `PostCheck` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -382,6 +424,19 @@ type ClientInterface interface {
 
 	// GetUsage performs a GET /api/usage (the `GetUsage` operationId) request.
 	GetUsage(ctx context.Context, params *GetUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// GetCallers performs a GET /api/callers (the `GetCallers` operationId) request.
+func (c *Client) GetCallers(ctx context.Context, params *GetCallersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCallersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // PostCheckWithBody performs a POST /api/check (the `PostCheck` operationId) request,
@@ -487,6 +542,72 @@ func (c *Client) GetUsage(ctx context.Context, params *GetUsageParams, reqEditor
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewGetCallersRequest constructs an http.Request for the GetCallers method
+func NewGetCallersRequest(server string, params *GetCallersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/callers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "module", params.Module, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "package", params.Package, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewPostCheckRequest calls the generic PostCheck builder with application/json body
@@ -792,6 +913,11 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// GetCallersWithResponse performs a GET /api/callers (the `GetCallers` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetCallersWithResponse(ctx context.Context, params *GetCallersParams, reqEditors ...RequestEditorFn) (*GetCallersResponse, error)
+
 	// PostCheckWithBodyWithResponse performs a POST /api/check (the `PostCheck` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -836,6 +962,68 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetUsageWithResponse(ctx context.Context, params *GetUsageParams, reqEditors ...RequestEditorFn) (*GetUsageResponse, error)
+}
+
+type GetCallersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Callers
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCallersResponse) GetJSON200() *Callers {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetCallersResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetCallersResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCallersResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCallersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCallersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCallersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCallersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type PostCheckResponse struct {
@@ -1127,6 +1315,17 @@ func (r GetUsageResponse) ContentType() string {
 	return ""
 }
 
+// GetCallersWithResponse performs a GET /api/callers (the `GetCallers` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetCallersWithResponse(ctx context.Context, params *GetCallersParams, reqEditors ...RequestEditorFn) (*GetCallersResponse, error) {
+	rsp, err := c.GetCallers(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCallersResponse(rsp)
+}
+
 // PostCheckWithBodyWithResponse performs a POST /api/check (the `PostCheck` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -1212,6 +1411,53 @@ func (c *ClientWithResponses) GetUsageWithResponse(ctx context.Context, params *
 		return nil, err
 	}
 	return ParseGetUsageResponse(rsp)
+}
+
+// ParseGetCallersResponse parses an HTTP response from a GetCallersWithResponse call
+func ParseGetCallersResponse(rsp *http.Response) (*GetCallersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCallersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Callers
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParsePostCheckResponse parses an HTTP response from a PostCheckWithResponse call

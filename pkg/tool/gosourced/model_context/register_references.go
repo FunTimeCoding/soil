@@ -11,7 +11,7 @@ func (s *Server) registerReferences() {
 		mcp.NewTool(
 			constant.FindReferences,
 			mcp.WithDescription(
-				"Find all type-checked references to a Go symbol across the module, or report a file: per top-level symbol, the references outside the declaring file. Read-only, no files change. Counts are module-scoped - references from other modules are invisible, so a zero count only proves the symbol unused within this module.",
+				"Find all type-checked references to a Go symbol across the module, or report a file: per top-level symbol, the references outside the declaring file. Read-only, no files change. Counts are module-scoped - references from other modules are invisible, so a zero count only proves the symbol unused within this module. A package that does not compile is left out of the count and named in unloaded. Library symbols work too, e.g. fmt.",
 			),
 			mcp.WithString(
 				"package_path",

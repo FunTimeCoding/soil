@@ -3,7 +3,7 @@ package unit
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/search_option"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/store_tester"
 	"testing"
@@ -18,14 +18,14 @@ func TestSearchHybridFusesKeywordAndVectorResults(t *testing.T) {
 	s.Index("test")
 	now := "2024-01-01T00:00:00Z"
 	s.InsertEmbedding(
-		store.HashContent("# Alfa\n\nzulu appears here.\n"),
+		content_hash.Sum("# Alfa\n\nzulu appears here.\n"),
 		0,
 		0,
 		[]float32{0, 1},
 		now,
 	)
 	s.InsertEmbedding(
-		store.HashContent("# Bravo\n\nnothing to match.\n"),
+		content_hash.Sum("# Bravo\n\nnothing to match.\n"),
 		0,
 		0,
 		[]float32{1, 0},

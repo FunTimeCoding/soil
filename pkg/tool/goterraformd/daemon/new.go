@@ -60,14 +60,19 @@ func New(
 	}
 
 	k := o.Cluster()
-	result.lock = lock_observer.New(
-		func(y context.Context) (*lease.Lease, error) {
-			return k.Lease(y, o.StateNamespace, o.StateLease)
-		},
-		constant.LockObserveInterval,
-		l,
-		r,
-	)
+
+	if k != nil {
+		result.lock = lock_observer.New(
+			func(y context.Context) (*lease.Lease, error) {
+				return k.Lease(y, o.StateNamespace, o.StateLease)
+			},
+			constant.LockObserveInterval,
+			l,
+			r,
+		)
+		y.MustRegister(result.lock)
+	}
+
 	result.runner = apply_runner.New(
 		o,
 		s,
@@ -84,11 +89,7 @@ func New(
 		s,
 		func() []string { return []string{constant.FullApplyScope} },
 	)
-	y.MustRegister(
-		result.lock,
-		pause_collector.New(result.runner),
-		result.success,
-	)
+	y.MustRegister(pause_collector.New(result.runner), result.success)
 	result.service = service.New(s, result.runner)
 	result.server = server.New(result.service, r, t)
 	result.modelContext = model_context.New(result.service, r, t, l)

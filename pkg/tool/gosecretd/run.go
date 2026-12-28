@@ -24,7 +24,7 @@ func Run(
 	m := metric.New()
 	d := daemon.New(o, l, r, t, m.Registry())
 	defer d.Close()
-	m.Peers(d.Workers())
+	m.Workers(d.Workers())
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

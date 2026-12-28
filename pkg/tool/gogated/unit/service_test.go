@@ -70,7 +70,13 @@ func TestCleanTickReportsEachFailure(t *testing.T) {
 	v := b.Service()
 	relational.CloseMapper(b.Database())
 	r := memory.New()
-	owned := operation_clock.New(v.Clean, logger.New(t.Context()), r, time.Hour)
+	owned := operation_clock.New(
+		"alfa",
+		v.Clean,
+		logger.New(t.Context()),
+		r,
+		time.Hour,
+	)
 	defer owned.Close()
 	owned.Poll(t.Context())
 	assert.Count(t, 5, r.Events())

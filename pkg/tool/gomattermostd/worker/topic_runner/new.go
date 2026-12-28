@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
+	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gomattermostd/option"
 	"github.com/mattermost/mattermost/server/public/model"
 )
@@ -25,7 +26,13 @@ func New(
 		channelCache:         make(map[string]*model.Channel),
 		lastCheckMillisecond: make(map[string]int64),
 	}
-	result.clock = operation_clock.New(result.poll, l, r, o.Interval)
+	result.clock = operation_clock.New(
+		constant.TopicPollClock,
+		result.poll,
+		l,
+		r,
+		o.Interval,
+	)
 
 	return result
 }

@@ -72,13 +72,19 @@ func New(
 		whitelist: v,
 		web:       web.New(v, n, r),
 		blanks:    reply_consumer.New(blocked, k.AnswerBlocked, l, r),
-		sweeper:   operation_clock.New(k.Sweep, l, r, constant.SweepInterval),
+		sweeper: operation_clock.New(
+			constant.SweepClock,
+			k.Sweep,
+			l,
+			r,
+			constant.SweepInterval,
+		),
 		watcher: operation_clock.New(
+			constant.WatchClock,
 			v.Watch,
 			l,
 			r,
-			constant.ProfileWatchInterval,
-		),
+			constant.ProfileWatchInterval),
 	}
 	result.modelContext = model_context.New(result.browser, r, t, l)
 

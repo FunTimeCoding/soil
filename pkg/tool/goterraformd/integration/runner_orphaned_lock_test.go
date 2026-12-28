@@ -195,6 +195,25 @@ func TestFreeLockSkipsUnlock(t *testing.T) {
 	assert.Count(t, 0, o.Messages())
 }
 
+func TestApplyOutsideClusterSkipsLock(t *testing.T) {
+	c := mock_client.New().WithLease(
+		service_tester.HeldLease(constant.FixtureGoneHolder, time.Now()),
+	)
+	o := service_tester.New(t, c, service_tester.WithNoCluster())
+	assert.Strings(
+		t,
+		[]string{
+			"init -json",
+			"plan -out=PLAN -no-color",
+			"show -json PLAN",
+			"apply -auto-approve -no-color PLAN",
+		},
+		o.Calls(),
+	)
+	assert.Count(t, 0, o.Messages())
+	assert.Count(t, 0, c.Lookups())
+}
+
 func TestFailedUnlockIsReported(t *testing.T) {
 	c := mock_client.New().WithLease(
 		service_tester.HeldLease(constant.FixtureGoneHolder, time.Now()),

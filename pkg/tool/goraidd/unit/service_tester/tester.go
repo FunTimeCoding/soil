@@ -14,6 +14,7 @@ type Tester struct {
 	Parser   *mock_client.Client
 	Reporter *memory.Memory
 	LogCache string
+	Logs     string
 	Output   string
 	Elite    string
 	litePath string

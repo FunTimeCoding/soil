@@ -10,14 +10,14 @@ func (v *View) DependentPackages(
 	directory string,
 	packagePaths ...string,
 ) ([]*packages.Package, *token.FileSet, error) {
-	g := v.Snapshot(directory).Graph()
-	patterns, wide := dependentPatterns(g, packagePaths, v.full)
+	s := v.Snapshot(directory)
+	patterns, wide := dependentPatterns(s, packagePaths, v.full)
 
 	if wide {
 		return package_loader.Reached(
 			directory,
 			v.Tags(directory),
-			package_loader.ReachedPaths(g, packagePaths),
+			dependentPaths(s, packagePaths),
 			patterns...,
 		)
 	}

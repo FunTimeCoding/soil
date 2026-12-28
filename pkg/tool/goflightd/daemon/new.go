@@ -39,14 +39,27 @@ func New(
 		database: d,
 		service:  v,
 		clocks: []*operation_clock.Clock{
-			operation_clock.New(v.CaptureStream, l, r, constant.StreamPause),
 			operation_clock.New(
+				constant.StreamCaptureClock,
+				v.CaptureStream,
+				l,
+				r,
+				constant.StreamPause,
+			),
+			operation_clock.New(
+				constant.BluetoothSampleClock,
 				v.SampleBluetooth,
 				l,
 				r,
 				constant.BluetoothInterval,
 			),
-			operation_clock.New(v.Prune, l, r, constant.PruneInterval),
+			operation_clock.New(
+				constant.PruningClock,
+				v.Prune,
+				l,
+				r,
+				constant.PruneInterval,
+			),
 		},
 	}
 
@@ -54,6 +67,7 @@ func New(
 		result.clocks = append(
 			result.clocks,
 			operation_clock.New(
+				constant.WirelessSampleClock,
 				v.SampleWireless,
 				l,
 				r,

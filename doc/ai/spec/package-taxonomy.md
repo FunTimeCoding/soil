@@ -35,10 +35,7 @@ every package; one is introduced when its criterion is met, not before.
 
 A daemon's top level holds these and nothing else: goaudit reports any other
 package as `stray_package`, from the list in
-`go:pkg/tool/goaudit/constant.PackageRoles`. A daemon still moving into them
-names what it keeps under `stray_package` in its repository's goaudit
-configuration (`go:pkg/tool/goaudit/constant.ConfigurationPaths`), so the
-remainder is written down where the check reads it.
+`go:pkg/tool/goaudit/constant.PackageRoles`.
 
 `<path>/types/`, `<path>/domain/`, `<path>/external/` and `<path>/worker/` are
 category directories: no code of their own, one sub-package per concept, even

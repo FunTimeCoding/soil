@@ -13,11 +13,11 @@ func (c *Client) Send(
 	x context.Context,
 	s string,
 ) error {
+	n := notification.New(c.user, c.token, s)
+	n.SetPriority(c.priority)
 	r, e := c.requester.Send(
 		x,
-		request.New(http.MethodPost, constant.Message).WithNotation(
-			notification.New(c.user, c.token, s),
-		),
+		request.New(http.MethodPost, constant.Message).WithNotation(n),
 	)
 
 	if e != nil {

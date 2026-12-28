@@ -63,8 +63,66 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/log-files:
+    get:
+      operationId: getLogFiles
+      responses:
+        "200":
+          description: Zipped logs in the log folder, whether or not they are listed as fights yet.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LogFile"
+        "500":
+          description: Failed to read the log folder.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/log-files/{name}:
+    put:
+      operationId: putLogFile
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "201":
+          description: The log is complete and in the log folder under its name.
+        "400":
+          description: The name is not a zipped log's, or the body is not a complete zip.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to store the log.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
+    LogFile:
+      type: object
+      required: [name, size]
+      properties:
+        name:
+          type: string
+        size:
+          type: integer
+          format: int64
     LogsResponse:
       type: object
       required:
@@ -115,6 +173,21 @@ components:
         size:
           type: integer
           format: int64
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        class:
+          type: string
+          description: The error's class, which the caller takes before the status code; absent when the status says it.
+        remedy:
+          type: string
+          description: What clears the error, when the caller can act on it.
+      x-go-type: error_response.Error
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/web/error_response
     ErrorResponse:
       type: object
       required: [error, event_identifier]

@@ -1,8 +1,8 @@
 package constant
 
 const (
-	HostEnvironment     = "GOANSIBLED_HOST"
-	PortEnvironment     = "GOANSIBLED_PORT"
-	InsecureEnvironment = "GOANSIBLED_INSECURE"
-	TokenEnvironment    = "GOANSIBLED_TOKEN" // #nosec G101
+	HostEnvironment     = "GOANSIBLE_HOST"
+	PortEnvironment     = "GOANSIBLE_PORT"
+	InsecureEnvironment = "GOANSIBLE_INSECURE"
+	TokenEnvironment    = "GOANSIBLE_TOKEN" // #nosec G101
 )

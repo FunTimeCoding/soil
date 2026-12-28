@@ -2,8 +2,8 @@ package rechunk_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/service"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/service_tester"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/unit/store_tester"
 	"testing"
@@ -21,7 +21,7 @@ func New(
 	s.AddCollection("test", d, constant.DefaultGlob)
 	s.Index("test")
 	s.InsertEmbedding(
-		store.HashContent("one two three\n"),
+		content_hash.Sum("one two three\n"),
 		0,
 		position,
 		[]float32{1},

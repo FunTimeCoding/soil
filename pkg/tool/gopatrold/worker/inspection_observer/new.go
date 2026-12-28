@@ -67,7 +67,13 @@ func New(
 	result.spare = description(constant.SpareMetric, constant.SpareHelp, drive)
 	result.used = description(constant.UsedMetric, constant.UsedHelp, drive)
 	result.media = description(constant.MediaMetric, constant.MediaHelp, drive)
-	result.clock = operation_clock.New(result.tick, l, r, interval)
+	result.clock = operation_clock.New(
+		constant.InspectionPollClock,
+		result.tick,
+		l,
+		r,
+		interval,
+	)
 
 	return result
 }

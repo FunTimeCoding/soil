@@ -6,10 +6,12 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer/outage_tracker"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
 type Guard struct {
+	observe  atomic.Pointer[func(time.Duration)]
 	name     string
 	address  string
 	probe    face.Reachable

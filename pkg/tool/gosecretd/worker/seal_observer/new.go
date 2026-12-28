@@ -31,11 +31,11 @@ func New(
 		),
 	}
 	result.clock = operation_clock.New(
+		constant.SealPollClock,
 		result.tick,
 		l,
 		r,
-		constant.WatchInterval,
-	)
+		constant.WatchInterval)
 
 	return result
 }

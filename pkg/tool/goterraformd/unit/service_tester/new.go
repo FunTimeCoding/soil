@@ -98,6 +98,11 @@ func New(
 	p := option.New()
 	p.LitePath = result.litePath
 	p.Cluster = func() face.KubernetesClient { return c }
+
+	if result.clusterless {
+		p.Cluster = func() face.KubernetesClient { return nil }
+	}
+
 	p.Repository = remote
 	p.CloneDirectory = clone
 	p.TerraformDirectory = "."

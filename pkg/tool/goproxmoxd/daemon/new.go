@@ -68,11 +68,11 @@ func New(
 	)
 	result.service.WithNetbox(result.netbox, result.netboxGuard)
 	result.reconcile = operation_clock.New(
+		constant.ReconciliationClock,
 		result.service.ReconcileAll,
 		l,
 		r,
-		constant.ReconcileInterval,
-	)
+		constant.ReconcileInterval)
 
 	return result
 }

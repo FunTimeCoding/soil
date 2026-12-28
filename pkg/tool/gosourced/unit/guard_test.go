@@ -12,6 +12,7 @@ func TestGuard(t *testing.T) {
 		base.WithFixture(service_tester.ServiceTestdata("cross-package/src")),
 	).Served()
 	c.VerifyBase(t)
+	c.VerifyGuarded(t, "/api/callers")
 	c.VerifyGuarded(t, "/api/diff")
 	c.VerifyGuarded(t, "/api/usage")
 	c.VerifyModelContext(t)

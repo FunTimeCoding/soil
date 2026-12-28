@@ -6,6 +6,10 @@ import (
 )
 
 type Client interface {
+	GetCallers(
+		x context.Context,
+		p *client.GetCallersParams,
+	) (client.Callers, error)
 	GetDiff(
 		x context.Context,
 		p *client.GetDiffParams,

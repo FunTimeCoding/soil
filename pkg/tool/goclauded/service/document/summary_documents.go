@@ -2,17 +2,17 @@ package document
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/types/stored_document"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/document_projection"
 )
 
-func (s *Service) summaryDocuments(x context.Context) ([]*stored_document.Document, error) {
+func (s *Service) summaryDocuments(x context.Context) ([]*document_projection.Document, error) {
 	summaries, e := s.store.ListSummaries(x)
 
 	if e != nil {
 		return nil, e
 	}
 
-	var result []*stored_document.Document
+	var result []*document_projection.Document
 
 	for _, m := range summaries {
 		name, metadata, f := s.SessionMetadata(x, m.SessionIdentifier)
@@ -27,7 +27,7 @@ func (s *Service) summaryDocuments(x context.Context) ([]*stored_document.Docume
 
 		result = append(
 			result,
-			stored_document.New(m.SessionIdentifier, name, m.Body, metadata),
+			document_projection.NewDocument(name, m.Body, metadata),
 		)
 	}
 

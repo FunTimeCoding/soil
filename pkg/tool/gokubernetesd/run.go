@@ -32,7 +32,7 @@ func Run(
 	}
 
 	defer d.Close()
-	m.Peers(d.Workers())
+	m.Workers(d.Workers())
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

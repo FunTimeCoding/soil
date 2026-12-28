@@ -75,4 +75,9 @@ type RegistryForge interface {
 		project int64,
 		panicForbidden bool,
 	) ([]*gitlab.Package, error)
+	PackageVersions(
+		x context.Context,
+		project int64,
+		name string,
+	) ([]string, error)
 }

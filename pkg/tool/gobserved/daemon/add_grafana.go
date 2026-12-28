@@ -33,7 +33,13 @@ func (d *Daemon) addGrafana(
 	if i.Grafana.Writes() {
 		d.clocks = append(
 			d.clocks,
-			operation_clock.New(s.Apply, l, r, constant.ApplyInterval),
+			operation_clock.New(
+				constant.GrafanaSyncClock,
+				s.Apply,
+				l,
+				r,
+				constant.ApplyInterval,
+			),
 		)
 	}
 }

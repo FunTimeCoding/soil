@@ -3,8 +3,8 @@ package document
 import (
 	"context"
 	"fmt"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/completion"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/client/document_projection"
 )
 
 func (s *Service) PushCompletion(
@@ -14,12 +14,12 @@ func (s *Service) PushCompletion(
 	body string,
 	metadata map[string][]string,
 ) error {
-	return s.pushDocument(
+	return s.completions.Push(
 		x,
-		constant.CompletionCollection,
-		constant.CompletionSourceType,
-		fmt.Sprintf("%s/%d", slug, c.Sequence),
-		body,
-		completionMetadata(metadata, c),
+		document_projection.NewDocument(
+			fmt.Sprintf("%s/%d", slug, c.Sequence),
+			body,
+			completionMetadata(metadata, c),
+		),
 	)
 }

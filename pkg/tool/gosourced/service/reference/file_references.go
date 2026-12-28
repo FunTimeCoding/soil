@@ -141,5 +141,17 @@ func (s *Service) FileReferences(
 		entries = append(entries, references.New(name, locations))
 	}
 
-	return r, result.NewFileReferences(filePath, entries), nil
+	report := result.NewFileReferences(filePath, entries)
+
+	if i != nil {
+		broken, f := v.UnreadDependents(directory, packagePath)
+
+		if f != nil {
+			return nil, nil, f
+		}
+
+		report.Unloaded = unloadedPackages(broken)
+	}
+
+	return r, report, nil
 }

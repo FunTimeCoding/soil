@@ -36,15 +36,20 @@ func (o *Tester) Service() *service.Service {
 	k.Start(o.t.Context())
 	o.t.Cleanup(k.Close)
 	c := p.Cluster()
-	b := lock_observer.New(
-		func(x context.Context) (*lease.Lease, error) {
-			return c.Lease(x, p.StateNamespace, p.StateLease)
-		},
-		time.Hour,
-		l,
-		o.Reporter,
-	)
-	o.t.Cleanup(b.Close)
+	var b *lock_observer.Observer
+
+	if c != nil {
+		b = lock_observer.New(
+			func(x context.Context) (*lease.Lease, error) {
+				return c.Lease(x, p.StateNamespace, p.StateLease)
+			},
+			time.Hour,
+			l,
+			o.Reporter,
+		)
+		o.t.Cleanup(b.Close)
+	}
+
 	r := apply_runner.New(
 		p,
 		s,

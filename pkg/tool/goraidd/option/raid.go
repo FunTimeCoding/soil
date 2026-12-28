@@ -12,6 +12,7 @@ type Raid struct {
 	PostgresLocator string
 	LitePath        string
 	LogCachePath    string
+	LogPath         string
 	ElitePath       string
 	OutputPath      string
 	Clock           func() time.Time

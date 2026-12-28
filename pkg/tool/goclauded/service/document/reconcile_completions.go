@@ -1,9 +1,6 @@
 package document
 
-import (
-	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-)
+import "context"
 
 func (s *Service) ReconcileCompletions(x context.Context) []error {
 	if e := s.backfillCompletionSequences(x); e != nil {
@@ -16,10 +13,5 @@ func (s *Service) ReconcileCompletions(x context.Context) []error {
 		return []error{f}
 	}
 
-	return s.reconcileCollection(
-		x,
-		constant.CompletionCollection,
-		constant.CompletionSourceType,
-		documents,
-	)
+	return s.reconcileCollection(x, s.completions, documents)
 }

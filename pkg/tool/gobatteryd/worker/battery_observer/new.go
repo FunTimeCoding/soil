@@ -67,7 +67,13 @@ func New(
 		)
 	}
 
-	result.clock = operation_clock.New(result.tick, l, r, interval)
+	result.clock = operation_clock.New(
+		constant.BatteryPollClock,
+		result.tick,
+		l,
+		r,
+		interval,
+	)
 
 	return result
 }

@@ -2,6 +2,7 @@ package usage
 
 import (
 	soil "github.com/funtimecoding/soil/pkg/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"go/ast"
 	"go/types"
@@ -48,7 +49,7 @@ func declarations(
 
 			o, okay := p.TypesInfo.Defs[x.Name].(*types.Func)
 
-			if okay && owner(o) != nil && sameType(owner(o), subject) {
+			if okay && named_type.Declares(subject, o) {
 				methods[x.Name.Name] = readBody(
 					p,
 					x,

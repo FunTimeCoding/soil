@@ -13,6 +13,5 @@ func NewReading(
 		Uses:      map[string]map[string]bool{},
 		Keys:      map[string]bool{},
 		Packages:  map[string]bool{},
-		Callers:   map[CallerKey]int{},
 	}
 }

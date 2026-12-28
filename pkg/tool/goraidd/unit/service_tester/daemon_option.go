@@ -9,6 +9,7 @@ func (o *Tester) daemonOption() *option.Raid {
 	result := option.New()
 	result.LitePath = o.litePath
 	result.LogCachePath = o.LogCache
+	result.LogPath = o.Logs
 	result.ElitePath = o.Elite
 	result.OutputPath = o.Output
 	result.Clock = o.clock

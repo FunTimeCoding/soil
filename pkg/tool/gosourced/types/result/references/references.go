@@ -7,4 +7,5 @@ type References struct {
 	Total     int                  `json:"total"`
 	More      int                  `json:"more"`
 	Locations []*location.Location `json:"locations"`
+	Unloaded  []*Unloaded          `json:"unloaded,omitempty"`
 }

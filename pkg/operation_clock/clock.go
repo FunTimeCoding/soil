@@ -8,11 +8,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/time/daily_time"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
 type Clock struct {
+	name       string
 	tick       func(context.Context) []error
+	observe    atomic.Pointer[func(time.Duration)]
 	logger     *logger.Logger
 	reporter   face.Reporter
 	recovery   *recovery.Recovery

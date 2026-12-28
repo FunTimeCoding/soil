@@ -17,6 +17,7 @@ func New(
 		Parser:   mock_client.New(),
 		Reporter: memory.New(),
 		LogCache: t.TempDir(),
+		Logs:     t.TempDir(),
 		Output:   t.TempDir(),
 		Elite:    t.TempDir(),
 		litePath: filepath.Join(t.TempDir(), "goraidd.db"),

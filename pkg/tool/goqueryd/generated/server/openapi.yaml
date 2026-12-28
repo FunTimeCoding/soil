@@ -616,6 +616,7 @@ components:
           type: string
         hash:
           type: string
+          description: SHA-256 of the body in lowercase hexadecimal, which a caller compares to know whether a push would change it.
         score:
           type: number
         source:

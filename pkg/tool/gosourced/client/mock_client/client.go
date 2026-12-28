@@ -8,6 +8,7 @@ import (
 type Client struct {
 	mutex    sync.Mutex
 	Usage    client.Usage
+	Callers  client.Callers
 	Check    client.CheckResponse
 	Diff     client.DiffResponse
 	Addition client.AdditionResponse

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"time"
 )
 
@@ -21,7 +21,7 @@ func (s *Service) PushDocument(
 	}
 
 	now := time.Now().UTC().Format(time.RFC3339)
-	hash := store.HashContent(body)
+	hash := content_hash.Sum(body)
 	fresh, e := s.store.PushDocument(x, collection, path, body, metadata, now)
 
 	if e != nil {

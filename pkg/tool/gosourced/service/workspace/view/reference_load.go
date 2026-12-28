@@ -30,7 +30,7 @@ func (v *View) ReferenceLoad(
 		[]string{packagePath, targetPackagePath},
 	)
 
-	if !i.Has(packagePath) && !snapshot.Reaches(packagePath) ||
+	if !snapshot.Covers(packagePath) ||
 		slices.ContainsFunc(
 			i.Unindexed(),
 			func(unit string) bool { return reached[unit] },

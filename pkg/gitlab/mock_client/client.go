@@ -36,6 +36,7 @@ type Client struct {
 	threads           map[string][]*gitlab.Note
 	resolved          map[string]bool
 	registries        []*registry_repository.Repository
+	packageVersions   map[string][]string
 	Failure           error
 	failures          *failure.Failure
 	calls             []string

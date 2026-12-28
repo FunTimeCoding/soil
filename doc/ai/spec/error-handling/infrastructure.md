@@ -104,13 +104,21 @@ Prometheus. A daemon serving a registry hands its workers to it in `Run`, the
 same ones the lifecycle gets:
 
 ```go
-m.Peers(d.Workers())
+m.Workers(d.Workers())
 ```
 
-`go:pkg/metric.Metric.Peers` registers `peer_up{peer}` and
+`go:pkg/metric.Metric.Workers` registers `peer_up{peer}` and
 `peer_calls_total{peer, class}` over every guard and connection supervisor
 among them, read at
-scrape time. goaudit's `unmeasured_peers` holds the line. A guard built with an
+scrape time, and times what they run: each call a guard lets through as
+`peer_call_duration_seconds{peer}` - a call refused while the peer is down is
+counted, not timed - and each tick of a named operation clock, listed itself or
+through a worker's `Ticker`, as `clock_tick_duration_seconds{clock}`
+(`TestWorkersTimeGuardCalls`, `TestWorkersLeaveRefusedCallsUntimed`,
+`TestWorkersTimeNamedClockTicks`, `TestWorkersFindWrappedClock`). A clock's
+name is required where it is built and is a constant in
+`<path>/constant/`; like any metric label it is frozen once deployed.
+goaudit's `unmeasured_peers` holds the line. A guard built with an
 address, and a supervisor whose connection has one
 (`TestPeerHostNamesSupervisedLineHost`), also reports `peer_host{peer, host}`
 at 1: the host alone, without

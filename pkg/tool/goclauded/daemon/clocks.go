@@ -30,25 +30,52 @@ func clocks(
 	r face.Reporter,
 ) []face.Worker {
 	result := []face.Worker{
-		operation_clock.NewOnce(t.Warm, l, r),
-		operation_clock.NewOnce(x.Backfill, l, r),
-		operation_clock.New(d.Reconcile, l, r, constant.ReconcileInterval),
-		operation_clock.New(q.PulseInputs, l, r, constant.BatchInterval),
+		operation_clock.NewOnce(constant.TranscriptWarmClock, t.Warm, l, r),
+		operation_clock.NewOnce(constant.SearchBackfillClock, x.Backfill, l, r),
 		operation_clock.New(
+			constant.ReconciliationClock,
+			d.Reconcile,
+			l,
+			r,
+			constant.ReconcileInterval,
+		),
+		operation_clock.New(
+			constant.InputPulseClock,
+			q.PulseInputs,
+			l,
+			r,
+			constant.BatchInterval,
+		),
+		operation_clock.New(
+			constant.TimeoutSweepClock,
 			v.RunTimeoutSweep,
 			l,
 			r,
 			constant.TimeoutSweepInterval,
 		).WithDelayedStart(),
-		operation_clock.New(y.PollMemory, l, r, constant.MemoryPollInterval),
 		operation_clock.New(
+			constant.MemoryPollClock,
+			y.PollMemory,
+			l,
+			r,
+			constant.MemoryPollInterval,
+		),
+		operation_clock.New(
+			constant.ImpressionDeliveryClock,
 			y.DeliverImpressions,
 			l,
 			r,
 			constant.ImpressionInterval,
 		),
-		operation_clock.New(c.Release, l, r, constant.CruiseInterval),
 		operation_clock.New(
+			constant.CruiseReleaseClock,
+			c.Release,
+			l,
+			r,
+			constant.CruiseInterval,
+		),
+		operation_clock.New(
+			constant.ReportRefreshClock,
 			t.RefreshReports,
 			l,
 			r,
@@ -59,7 +86,13 @@ func clocks(
 	if o.MonitorUsage {
 		result = append(
 			result,
-			operation_clock.New(u.PollUsage, l, r, constant.UsagePollInterval),
+			operation_clock.New(
+				constant.UsagePollClock,
+				u.PollUsage,
+				l,
+				r,
+				constant.UsagePollInterval,
+			),
 		)
 	}
 
@@ -67,6 +100,7 @@ func clocks(
 		result = append(
 			result,
 			operation_clock.New(
+				constant.UtilizationPollClock,
 				u.PollUtilization,
 				l,
 				r,

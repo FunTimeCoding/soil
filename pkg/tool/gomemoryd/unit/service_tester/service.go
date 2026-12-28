@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/system"
+	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/metric"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/service"
 	"github.com/funtimecoding/soil/pkg/tool/gomemoryd/store"
@@ -35,6 +36,7 @@ func (o *Tester) Service() *service.Service {
 		store.New(d),
 		o.Indexer,
 		g,
+		metric.New(o.Registry),
 		o.hiddenTag,
 		o.referenceRoot,
 		system.Home(),

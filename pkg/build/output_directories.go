@@ -13,7 +13,7 @@ func OutputDirectories(directory string) []string {
 
 	for _, d := range system.Subdirectories(base) {
 		if !contains.Any(
-			systemConstant.SystemArchitectures,
+			systemConstant.BuildTargets,
 			system.Subdirectories(filepath.Join(base, d)),
 		) {
 			continue

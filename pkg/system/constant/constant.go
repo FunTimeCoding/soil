@@ -14,9 +14,12 @@ const (
 	AMD64 = "amd64"
 	ARM64 = "arm64"
 
-	LinuxAMD64  = "linux-amd64"
-	DarwinARM64 = "darwin-arm64"
-	DarwinAMD64 = "darwin-amd64"
+	LinuxAMD64   = "linux-amd64"
+	DarwinARM64  = "darwin-arm64"
+	DarwinAMD64  = "darwin-amd64"
+	WindowsAMD64 = "windows-amd64"
+
+	WindowsProgramExtension = ".exe"
 
 	OpenCommand     = "open"
 	XdgOpenCommand  = "xdg-open"
@@ -78,9 +81,15 @@ const (
 )
 
 var (
-	OperatingSystems    = []string{Linux, Darwin}
+	OperatingSystems    = []string{Linux, Darwin, Windows}
 	Architectures       = []string{AMD64, ARM64}
 	SystemArchitectures = []string{LinuxAMD64, DarwinARM64, DarwinAMD64}
+	BuildTargets        = []string{
+		LinuxAMD64,
+		DarwinARM64,
+		DarwinAMD64,
+		WindowsAMD64,
+	}
 )
 
 const (

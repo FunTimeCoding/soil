@@ -26,6 +26,7 @@ func TestMaintenanceIndexesWhileEmbedderIsDown(t *testing.T) {
 	q.AddCollection("test", d, constant.DefaultGlob)
 	r := memory.New()
 	w := operation_clock.New(
+		"alfa",
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
 		logger.New(t.Context()),
 		r,
@@ -50,6 +51,7 @@ func TestMaintenanceCountsWhatItPrunes(t *testing.T) {
 	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nyankee.\n", nil)
 	g := prometheus.NewRegistry()
 	w := operation_clock.New(
+		"alfa",
 		metric.New(g).Pruning(v.Maintain),
 		logger.New(t.Context()),
 		memory.New(),

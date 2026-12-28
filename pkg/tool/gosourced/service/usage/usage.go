@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/source/resolve"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/caller_count"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 	"slices"
 	"strings"
@@ -69,10 +70,11 @@ func (s *Service) Usage(
 		return nil, g
 	}
 
-	countCallers(loaded, packagePath, subject, module, methods)
+	counts := caller_count.Count(loaded, subject, module)
 	names := make([]string, 0, len(methods))
 
-	for n := range methods {
+	for n, r := range methods {
+		r.Callers = counts[n]
 		names = append(names, n)
 	}
 

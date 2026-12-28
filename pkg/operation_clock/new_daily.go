@@ -8,12 +8,13 @@ import (
 )
 
 func NewDaily(
+	name string,
 	tick func(context.Context) []error,
 	l *logger.Logger,
 	r face.Reporter,
 	at *daily_time.Time,
 ) *Clock {
-	result := New(tick, l, r, 0)
+	result := New(name, tick, l, r, 0)
 	result.tickTime = at
 
 	return result

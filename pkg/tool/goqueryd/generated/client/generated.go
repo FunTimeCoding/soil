@@ -190,10 +190,12 @@ type SearchOutcome struct {
 
 // SearchResult defines model for SearchResult.
 type SearchResult struct {
-	Body        *string              `json:"body,omitempty"`
-	Collection  string               `json:"collection"`
-	Context     *string              `json:"context,omitempty"`
-	FilePath    string               `json:"file_path"`
+	Body       *string `json:"body,omitempty"`
+	Collection string  `json:"collection"`
+	Context    *string `json:"context,omitempty"`
+	FilePath   string  `json:"file_path"`
+
+	// Hash SHA-256 of the body in lowercase hexadecimal, which a caller compares to know whether a push would change it.
 	Hash        string               `json:"hash"`
 	Metadata    *map[string][]string `json:"metadata,omitempty"`
 	Path        string               `json:"path"`

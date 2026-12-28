@@ -14,9 +14,9 @@ func (d *Daemon) addDependency(o *option.Atlas) {
 	d.guards = append(d.guards, g)
 	d.service.WithDependency(c, g)
 	d.restClock = operation_clock.New(
+		constant.RestClock,
 		d.service.Rest,
 		d.logger,
 		d.reporter,
-		constant.DependencyInterval,
-	)
+		constant.DependencyInterval)
 }

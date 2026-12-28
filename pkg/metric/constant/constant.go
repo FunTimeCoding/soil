@@ -33,4 +33,10 @@ const (
 	PeerLabel           = "peer"
 	ClassLabel          = "class"
 	HostLabel           = "host"
+
+	PeerCallMetric  = "peer_call_duration_seconds"
+	PeerCallHelp    = "Calls a peer's guard let through, by how long the call took"
+	ClockTickMetric = "clock_tick_duration_seconds"
+	ClockTickHelp   = "Ticks of a named operation clock, by how long the tick took"
+	ClockLabel      = "clock"
 )

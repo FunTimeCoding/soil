@@ -20,10 +20,10 @@ func (d *Daemon) Workers() []face.Worker {
 	return append(
 		result,
 		operation_clock.New(
+			constant.RefreshClock,
 			d.service.Refresh,
 			d.logger,
 			d.reporter,
-			constant.RefreshInterval,
-		),
+			constant.RefreshInterval),
 	)
 }

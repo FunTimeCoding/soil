@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"github.com/funtimecoding/soil/pkg/errors"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 )
 
 func (s *Store) PushDocument(
@@ -14,7 +15,7 @@ func (s *Store) PushDocument(
 	metadata map[string][]string,
 	now string,
 ) (bool, error) {
-	hash := HashContent(body)
+	hash := content_hash.Sum(body)
 	fresh := false
 	e := s.transact(
 		x,

@@ -1,9 +1,6 @@
 package document
 
-import (
-	"context"
-	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
-)
+import "context"
 
 func (s *Service) ReconcileSummaries(x context.Context) []error {
 	documents, e := s.summaryDocuments(x)
@@ -12,10 +9,5 @@ func (s *Service) ReconcileSummaries(x context.Context) []error {
 		return []error{e}
 	}
 
-	return s.reconcileCollection(
-		x,
-		constant.SummaryCollection,
-		constant.SummarySourceType,
-		documents,
-	)
+	return s.reconcileCollection(x, s.summaries, documents)
 }

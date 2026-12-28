@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/relational/lite/connection"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/constant"
+	"github.com/funtimecoding/soil/pkg/tool/goqueryd/domain/content_hash"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goqueryd/store/record"
@@ -38,7 +39,7 @@ func TestInterruptedEmbeddingLeavesDocumentPending(t *testing.T) {
 	assert.NoError(t, f)
 	g := s.SaveEmbeddings(
 		t.Context(),
-		store.HashContent(body),
+		content_hash.Sum(body),
 		[]record.Chunk{
 			{Sequence: 0, Position: 0, Vector: []float32{1, 0}},
 			{Sequence: 1, Position: 1, Vector: []float32{0, 1}},

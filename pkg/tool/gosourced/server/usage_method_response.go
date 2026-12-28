@@ -6,20 +6,6 @@ import (
 )
 
 func usageMethodResponse(m *result.UsageMethod) server.UsageMethod {
-	callers := make([]server.UsageCaller, 0, len(m.Callers))
-
-	for _, c := range m.Callers {
-		callers = append(
-			callers,
-			server.UsageCaller{
-				Kind:     c.Kind,
-				Package:  c.Package,
-				Function: c.Function,
-				Count:    c.Count,
-			},
-		)
-	}
-
 	uses := make([]server.UsedType, 0, len(m.Uses))
 
 	for _, u := range m.Uses {
@@ -32,7 +18,7 @@ func usageMethodResponse(m *result.UsageMethod) server.UsageMethod {
 	return server.UsageMethod{
 		Name:            m.Name,
 		File:            m.File,
-		Callers:         callers,
+		Callers:         callerList(m.Callers),
 		Calls:           listed(m.Calls),
 		Functions:       listed(m.Functions),
 		Fields:          listed(m.Fields),

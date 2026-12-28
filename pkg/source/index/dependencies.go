@@ -1,10 +1,5 @@
 package index
 
-import (
-	"github.com/funtimecoding/soil/pkg/source/constant"
-	"github.com/funtimecoding/soil/pkg/source/index/record"
-)
-
 func (s *Snapshot) Dependencies(path string) (map[string]bool, bool) {
 	s.lock.Lock()
 	defer s.lock.Unlock()
@@ -15,34 +10,13 @@ func (s *Snapshot) Dependencies(path string) (map[string]bool, bool) {
 	for len(queue) > 0 {
 		p := queue[0]
 		queue = queue[1:]
+		imports, found := s.imports(p)
 
-		if n, workspace := s.graph.Nodes[p]; workspace {
-			for _, i := range n.Imports {
-				if !result[i] {
-					result[i] = true
-					queue = append(queue, i)
-				}
-			}
-
-			continue
+		if !found && p != path {
+			complete = false
 		}
 
-		r, found := s.fetch(
-			constant.IndexImportsKind,
-			p,
-			externalKey(p, externalVersion(p, s.graph.Requirements)),
-			record.NewExternal(nil),
-		)
-
-		if !found {
-			if p != path {
-				complete = false
-			}
-
-			continue
-		}
-
-		for _, i := range r.(*record.External).Imports {
+		for _, i := range imports {
 			if !result[i] {
 				result[i] = true
 				queue = append(queue, i)

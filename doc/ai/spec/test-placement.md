@@ -34,9 +34,9 @@ domain is what they reach; analyzer tests keep their `<path>/testdata/` beside
 them.
 
 An integration test that depends on its environment carries a build tag naming
-it (`local`, `ci`, `browser`), and a hermetic one runs untagged. `task test`
-passes only `local`, so choosing any other tag means only an explicit run will
-notice the test failing.
+it (`local`, `ci`, `browser`, `postgres`), and a hermetic one runs untagged.
+`task test` passes only `local`, so choosing any other tag means only an
+explicit run will notice the test failing.
 
 ## Black-box tests
 

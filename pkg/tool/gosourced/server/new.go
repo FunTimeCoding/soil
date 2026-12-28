@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/check"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/diff"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/module"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/reference"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace"
@@ -15,6 +16,7 @@ import (
 
 func New(
 	c *usage.Service,
+	f *reference.Service,
 	k *check.Service,
 	d *diff.Service,
 	m *module.Service,
@@ -25,6 +27,7 @@ func New(
 ) *Server {
 	result := &Server{
 		usage:     c,
+		reference: f,
 		check:     k,
 		diff:      d,
 		module:    m,

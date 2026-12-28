@@ -44,6 +44,7 @@ func TestMaintenanceReportsUnexpectedEmbeddingFailure(t *testing.T) {
 	q.PushDocument(t.Context(), "notes", "alfa.md", "# Alfa\n\nzulu.\n", nil)
 	assert.Count(t, 0, r.Events())
 	w := operation_clock.New(
+		"alfa",
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
 		l,
 		r,
@@ -72,6 +73,7 @@ func TestMaintenanceLeavesQuietEmbeddingRefusalOutOfSentry(t *testing.T) {
 	system.SaveFile(filepath.Join(directory, "alfa.md"), "# Alfa\n\nzulu.\n")
 	q.AddCollection("notes", directory, constant.DefaultGlob)
 	w := operation_clock.New(
+		"alfa",
 		metric.New(prometheus.NewRegistry()).Pruning(v.Maintain),
 		l,
 		r,

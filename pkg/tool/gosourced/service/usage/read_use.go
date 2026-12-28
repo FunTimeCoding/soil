@@ -2,6 +2,8 @@ package usage
 
 import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/module_path"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/usage/reading"
 	"go/ast"
 	"go/types"
@@ -23,8 +25,8 @@ func readUse(
 
 	path := o.Pkg().Path()
 
-	if path != p.PkgPath && inModule(module, path) {
-		r.Packages[relative(module, path)] = true
+	if path != p.PkgPath && module_path.Contains(module, path) {
+		r.Packages[module_path.Relative(module, path)] = true
 	}
 
 	f, okay := o.(*types.Func)
@@ -33,12 +35,12 @@ func readUse(
 		return
 	}
 
-	n := owner(f)
+	n := named_type.Owner(f)
 
 	switch {
-	case n != nil && sameType(n, subject):
+	case n != nil && named_type.Same(n, subject):
 		r.Calls[f.Name()] = true
-	case n != nil && inModule(module, n.Obj().Pkg().Path()):
+	case n != nil && module_path.Contains(module, n.Obj().Pkg().Path()):
 		l := label(n)
 
 		if r.Uses[l] == nil {

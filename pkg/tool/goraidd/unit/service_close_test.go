@@ -2,10 +2,10 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/folder_watcher"
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/unit/service_tester"
-	"github.com/funtimecoding/soil/pkg/tool/goraidd/worker/raid_log_watcher"
 	"go.uber.org/goleak"
 	"testing"
 )
@@ -23,7 +23,7 @@ func TestDaemonHandsOutItsGuardWatcherAndCleanupClock(t *testing.T) {
 	assert.Count(t, 3, workers)
 	_, guard := workers[0].(*peer.Guard)
 	assert.True(t, guard)
-	_, watcher := workers[1].(*raid_log_watcher.Watcher)
+	_, watcher := workers[1].(*folder_watcher.Watcher)
 	assert.True(t, watcher)
 	_, clock := workers[2].(*operation_clock.Clock)
 	assert.True(t, clock)

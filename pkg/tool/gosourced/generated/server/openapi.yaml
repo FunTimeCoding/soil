@@ -101,6 +101,56 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/callers:
+    get:
+      operationId: getCallers
+      parameters:
+      - name: module
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: package
+        in: query
+        required: true
+        description: >-
+          Full import path of the package declaring the type, a library's
+          included.
+        schema:
+          type: string
+      - name: type
+        in: query
+        required: true
+        description: The struct, interface or other named type.
+        schema:
+          type: string
+      responses:
+        "200":
+          description: >-
+            Every method the type declares - the called ones with their
+            callers by kind and function, the rest by name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Callers"
+        "400":
+          description: Unknown package, or no type of that name in it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Unknown module.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: The packages could not be loaded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/index/prune:
     post:
       operationId: postIndexPrune
@@ -474,7 +524,7 @@ components:
         callers:
           type: array
           items:
-            $ref: "#/components/schemas/UsageCaller"
+            $ref: "#/components/schemas/Caller"
         calls:
           description: Methods of the type it calls, through free functions too.
           type: array
@@ -512,7 +562,68 @@ components:
           description: The tables with every method it calls, transitively.
           allOf:
           - $ref: "#/components/schemas/UsageTables"
-    UsageCaller:
+    Callers:
+      type: object
+      required:
+      - package
+      - type
+      - embeds
+      - methods
+      - uncalled
+      - unloaded
+      properties:
+        package:
+          type: string
+        type:
+          type: string
+        embeds:
+          description: >-
+            Types it embeds, as package path and name. A call to a method one
+            of them declares counts there.
+          type: array
+          items:
+            type: string
+        methods:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalledMethod"
+        uncalled:
+          description: Declared methods nothing in the module calls.
+          type: array
+          items:
+            type: string
+        unloaded:
+          description: >-
+            Packages in reach that do not compile, whose calls are missing.
+          type: array
+          items:
+            $ref: "#/components/schemas/UnloadedPackage"
+    CalledMethod:
+      type: object
+      required:
+      - name
+      - total
+      - callers
+      properties:
+        name:
+          type: string
+        total:
+          type: integer
+        callers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Caller"
+    UnloadedPackage:
+      type: object
+      required:
+      - package
+      - cause
+      properties:
+        package:
+          type: string
+        cause:
+          type: string
+    Caller:
       type: object
       required:
       - kind

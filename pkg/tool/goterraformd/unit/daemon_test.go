@@ -15,6 +15,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/option"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/goterraformd/unit/service_tester"
+	"github.com/funtimecoding/soil/pkg/tool/goterraformd/worker/lock_observer"
 	"github.com/prometheus/client_golang/prometheus"
 	"go.uber.org/goleak"
 	"path/filepath"
@@ -42,6 +43,21 @@ func TestDaemonCountsReapsOnItsRegistry(t *testing.T) {
 	s := base.New(t, kubernetesMock.New())
 	s.Daemon()
 	assert.True(t, reaper.Registered(s.Registry))
+}
+
+func TestDaemonOutsideClusterObservesNoLock(t *testing.T) {
+	assert.Count(t, 4, base.New(t, kubernetesMock.New()).Daemon().Workers())
+	s := base.New(t, kubernetesMock.New(), service_tester.WithNoCluster())
+	workers := s.Daemon().Workers()
+	assert.Count(t, 3, workers)
+
+	for _, w := range workers {
+		_, observer := w.(*lock_observer.Observer)
+		assert.Boolean(t, false, observer)
+	}
+
+	s.Start()
+	s.Daemon().Close()
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
