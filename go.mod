@@ -3,11 +3,11 @@ module github.com/funtimecoding/soil
 go 1.27.5
 
 require (
-	authelia.com/provider/jose v0.2.1
-	authelia.com/provider/oauth2 v0.4.8
+	authelia.com/provider/jose v0.4.0
+	authelia.com/provider/oauth2 v0.4.10
 	charm.land/bubbles/v2 v2.2.2
-	charm.land/bubbletea/v2 v2.4.1
-	charm.land/lipgloss/v2 v2.1.1
+	charm.land/bubbletea/v2 v2.4.2
+	charm.land/lipgloss/v2 v2.1.2
 	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.3
 	github.com/MrGunflame/gw2api v1.0.5
 	github.com/PuerkitoBio/goquery v1.14.0
@@ -20,7 +20,7 @@ require (
 	github.com/anthropics/anthropic-sdk-go/v2 v2.27.0
 	github.com/apenella/go-ansible/v2 v2.5.0
 	github.com/bmatcuk/doublestar/v4 v4.10.9
-	github.com/chromedp/cdproto v0.162.7
+	github.com/chromedp/cdproto v0.162.8
 	github.com/chromedp/chromedp v0.25.0
 	github.com/coder/websocket v1.8.17
 	github.com/coreos/go-oidc/v3 v3.22.0
@@ -43,8 +43,8 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/go-ldap/ldap/v3 v3.4.15
 	github.com/go-openapi/runtime v0.36.0
-	github.com/go-openapi/strfmt v0.28.2
-	github.com/go-telegram/bot v1.32.0
+	github.com/go-openapi/strfmt v0.29.0
+	github.com/go-telegram/bot v1.33.0
 	github.com/go-test/deep v1.2.0
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/gogpu/systray v0.4.3
@@ -59,14 +59,14 @@ require (
 	github.com/hupe1980/go-tiktoken v0.0.10
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/kestra-io/client-sdk/go-sdk/v2 v2.1.0
-	github.com/liushuangls/go-anthropic/v2 v2.25.0
+	github.com/liushuangls/go-anthropic/v2 v2.26.0
 	github.com/luthermonson/go-proxmox v0.12.0
 	github.com/mark3labs/mcp-go v1.10.0
 	github.com/mattermost/mattermost/server/public v0.6.1
 	github.com/mattn/go-isatty v0.0.24
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/muesli/termenv v0.16.0
-	github.com/nwaples/rardecode/v2 v2.4.6
+	github.com/nwaples/rardecode/v2 v2.4.7
 	github.com/oapi-codegen/runtime v1.10.1
 	github.com/ollama/ollama v0.40.26
 	github.com/openai/openai-go/v4 v4.16.1
@@ -93,7 +93,7 @@ require (
 	github.com/ulikunitz/xz v0.5.18
 	github.com/whilp/git-urls v1.0.0
 	github.com/yuin/goldmark/v2 v2.2.1
-	gitlab.com/gitlab-org/api/client-go/v3 v3.72.0
+	gitlab.com/gitlab-org/api/client-go/v3 v3.77.0
 	go.uber.org/goleak v1.3.0
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/crypto v0.62.0
@@ -143,7 +143,7 @@ require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20261229025949-248a43a2084f // indirect
 	github.com/charmbracelet/x/ansi v0.12.0 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
 	github.com/charmbracelet/x/termios v0.1.1 // indirect
@@ -201,6 +201,7 @@ require (
 	github.com/go-playground/locales v0.14.2 // indirect
 	github.com/go-playground/universal-translator v0.18.2 // indirect
 	github.com/go-playground/validator/v10 v10.30.5 // indirect
+	github.com/go-resilient/resilient v0.2.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/go-webauthn/x v0.3.1 // indirect
 	github.com/go-webgpu/goffi v0.6.10 // indirect
