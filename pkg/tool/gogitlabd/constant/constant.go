@@ -145,6 +145,7 @@ const (
 	FixtureInstance      = "alfa"
 	FixtureOtherInstance = "bravo"
 	FixtureProject       = 7
+	FixtureMergeLabel    = "delayed-merge"
 	FixtureRequest       = 3
 	FixtureReference     = "group/app!3"
 )

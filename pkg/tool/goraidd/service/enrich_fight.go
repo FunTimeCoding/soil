@@ -44,6 +44,7 @@ func (s *Service) enrichFight(
 		return g
 	}
 
+	s.signalEnrichment()
 	s.logger.Structured(
 		"enriched_fight",
 		"file",

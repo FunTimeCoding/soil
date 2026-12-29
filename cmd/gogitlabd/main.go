@@ -34,6 +34,9 @@ func main() {
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.Connector = client.NewOptional
 			o.Page = environment.Optional(webConstant.PublicLocatorEnvironment)
+			o.MergeLabel = environment.Optional(
+				gogitlabdConstant.DelayedMergeEnvironment,
+			)
 			o.Inventory = inventory.Load[gitlab_instance.Instance](
 				a.GetString(argumentConstant.Inventory),
 			)

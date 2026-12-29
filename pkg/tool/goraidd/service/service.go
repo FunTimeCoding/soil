@@ -18,5 +18,7 @@ type Service struct {
 	elitePath    string
 	outputPath   string
 	clock        func() time.Time
+	firstRaidDay time.Time
+	enrichment   chan struct{}
 	unreadable   map[string]time.Time
 }

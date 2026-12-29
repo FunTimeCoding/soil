@@ -65,6 +65,20 @@ func New(
 	}
 	y.MustRegister(pipeline_collector.New(s.Entries))
 
+	if o.MergeLabel != "" {
+		s.WithDelayedMerge(o.MergeLabel, constant.DelayedMergeAge, l)
+		result.clocks = append(
+			result.clocks,
+			operation_clock.New(
+				constant.DelayedMergeClock,
+				s.MergeDelayed,
+				l,
+				r,
+				constant.DelayedMergeInterval,
+			),
+		)
+	}
+
 	if c := o.Connector(); c != nil {
 		result.connector = c
 		result.rosterGuard = peer.New(constant.RosterPeer, c.Address(), c, l, r)

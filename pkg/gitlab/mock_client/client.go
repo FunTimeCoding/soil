@@ -3,6 +3,7 @@ package mock_client
 import (
 	"github.com/funtimecoding/soil/pkg/failure"
 	"github.com/funtimecoding/soil/pkg/gitlab/branch"
+	"github.com/funtimecoding/soil/pkg/gitlab/commit"
 	"github.com/funtimecoding/soil/pkg/gitlab/file"
 	"github.com/funtimecoding/soil/pkg/gitlab/job"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request"
@@ -19,6 +20,7 @@ type Client struct {
 	Closed            int
 	files             map[string]*file.File
 	commits           []*recorded_commit.Commit
+	readCommits       map[string]*commit.Commit
 	branches          []*branch.Branch
 	tags              []*tag.Tag
 	projects          []*project.Project

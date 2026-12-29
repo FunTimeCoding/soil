@@ -11,16 +11,17 @@ import (
 )
 
 type Tester struct {
-	Parser   *mock_client.Client
-	Reporter *memory.Memory
-	LogCache string
-	Logs     string
-	Output   string
-	Elite    string
-	litePath string
-	clock    func() time.Time
-	option   *option.Raid
-	service  *service.Service
-	daemon   *daemon.Daemon
-	t        *testing.T
+	Parser       *mock_client.Client
+	Reporter     *memory.Memory
+	LogCache     string
+	Logs         string
+	Output       string
+	Elite        string
+	FirstRaidDay time.Time
+	litePath     string
+	clock        func() time.Time
+	option       *option.Raid
+	service      *service.Service
+	daemon       *daemon.Daemon
+	t            *testing.T
 }

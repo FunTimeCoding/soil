@@ -13,6 +13,7 @@ func (s *Store) Raids(x context.Context) ([]record.Raid, error) {
 			"raids.id",
 			"raids.name",
 			"raids.date",
+			"raids.running",
 			"count(DISTINCT fights.filename) as fights",
 			"count(DISTINCT player_fight_statistics.account) as players",
 		).

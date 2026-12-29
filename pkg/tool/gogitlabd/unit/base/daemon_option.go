@@ -14,6 +14,7 @@ func (s *Server) daemonOption() *option.Gitlab {
 		return s.Instance(i.Name), nil
 	}
 	result.LitePath = s.Path
+	result.MergeLabel = s.MergeLabel
 
 	if c := s.Connector(); c != nil {
 		result.Connector = func() goclauded.Client { return c }

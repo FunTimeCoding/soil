@@ -31,7 +31,7 @@ func (c *Client) MergeMergeRequest(
 		}
 
 		if v.State != constant.OpenedState ||
-			v.DetailedMergeStatus != "mergeable" {
+			v.DetailedMergeStatus != constant.MergeableStatus {
 			return nil, conflict.Format(
 				"merge refused, see detailed_merge_status: %s",
 				v.DetailedMergeStatus,

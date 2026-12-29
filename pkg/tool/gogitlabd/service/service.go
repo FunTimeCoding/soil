@@ -30,6 +30,9 @@ type Service struct {
 	openFailure map[string]string
 	staleAge    time.Duration
 	page        string
+	mergeLabel  string
+	mergeAge    time.Duration
+	mergeLogger *logger.Logger
 	store       *store.Store
 	digests     *watchNotifier.Notifier
 	roster      face.Client

@@ -24,6 +24,10 @@ func List(raids []record.Raid) gomponents.Node {
 						html.Href(component.RaidPath(r.Identifier)),
 						gomponents.Text(r.Name),
 					),
+					gomponents.If(
+						r.Running,
+						html.Small(html.Em(gomponents.Text(" running"))),
+					),
 				),
 				html.Td(
 					html.Class(webConstant.LayoutTimeCellClass),

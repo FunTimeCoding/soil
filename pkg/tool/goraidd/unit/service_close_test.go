@@ -18,15 +18,17 @@ func TestDaemonClosesWhatItBuilt(t *testing.T) {
 	assert.Integer(t, 1, s.Parser.Closed)
 }
 
-func TestDaemonHandsOutItsGuardWatcherAndCleanupClock(t *testing.T) {
+func TestDaemonHandsOutItsGuardWatcherAndClocks(t *testing.T) {
 	workers := service_tester.New(t).Daemon().Workers()
-	assert.Count(t, 3, workers)
+	assert.Count(t, 4, workers)
 	_, guard := workers[0].(*peer.Guard)
 	assert.True(t, guard)
 	_, watcher := workers[1].(*folder_watcher.Watcher)
 	assert.True(t, watcher)
 	_, clock := workers[2].(*operation_clock.Clock)
 	assert.True(t, clock)
+	_, cleanup := workers[3].(*operation_clock.Clock)
+	assert.True(t, cleanup)
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {

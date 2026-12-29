@@ -12,6 +12,13 @@ func (d *Daemon) Workers() []face.Worker {
 	return []face.Worker{
 		d.parserGuard,
 		d.watcher,
+		operation_clock.New(
+			constant.RaidClock,
+			d.service.GroupRaids,
+			d.logger,
+			d.reporter,
+			constant.RaidInterval,
+		).WakeSignal(d.service.EnrichmentSignal()),
 		operation_clock.NewDaily(
 			constant.CleanupClock,
 			d.service.Cleanup,

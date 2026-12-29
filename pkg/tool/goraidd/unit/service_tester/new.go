@@ -14,15 +14,16 @@ func New(
 ) *Tester {
 	t.Helper()
 	result := &Tester{
-		Parser:   mock_client.New(),
-		Reporter: memory.New(),
-		LogCache: t.TempDir(),
-		Logs:     t.TempDir(),
-		Output:   t.TempDir(),
-		Elite:    t.TempDir(),
-		litePath: filepath.Join(t.TempDir(), "goraidd.db"),
-		clock:    time.Now,
-		t:        t,
+		Parser:       mock_client.New(),
+		Reporter:     memory.New(),
+		LogCache:     t.TempDir(),
+		Logs:         t.TempDir(),
+		Output:       t.TempDir(),
+		Elite:        t.TempDir(),
+		litePath:     filepath.Join(t.TempDir(), "goraidd.db"),
+		FirstRaidDay: time.Date(2026, 1, 1, 0, 0, 0, 0, time.Local),
+		clock:        time.Now,
+		t:            t,
 	}
 
 	for _, f := range o {

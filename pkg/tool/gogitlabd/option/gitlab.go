@@ -20,4 +20,5 @@ type Gitlab struct {
 	SweepInterval   time.Duration
 	StaleAge        time.Duration
 	Page            string
+	MergeLabel      string
 }

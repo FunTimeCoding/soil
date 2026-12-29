@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/unit/base"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/unit/service_tester"
@@ -31,6 +32,21 @@ func TestDaemonHandsItsGuardsAndThenItsClocksToLifecycle(t *testing.T) {
 		),
 	)
 	assert.Count(t, 4, s.Daemon().Workers())
+}
+
+func TestDaemonMergesOnlyWithLabelConfigured(t *testing.T) {
+	assert.Count(t, 3, base.New(t).Daemon().Workers())
+	w := base.New(
+		t,
+		service_tester.WithMergeLabel(constant.FixtureMergeLabel),
+	).Daemon().Workers()
+	assert.Count(t, 4, w)
+	k, okay := w[3].(*operation_clock.Clock)
+	assert.True(t, okay)
+
+	if okay {
+		assert.String(t, "delayed_merge", k.Name())
+	}
 }
 
 func TestDaemonClosesItsClockAfterLifecycleDid(t *testing.T) {

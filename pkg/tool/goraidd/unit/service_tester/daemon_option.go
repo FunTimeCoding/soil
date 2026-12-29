@@ -13,6 +13,7 @@ func (o *Tester) daemonOption() *option.Raid {
 	result.ElitePath = o.Elite
 	result.OutputPath = o.Output
 	result.Clock = o.clock
+	result.FirstRaidDay = o.FirstRaidDay
 	result.Parser = func() face.Client { return o.Parser }
 
 	return result

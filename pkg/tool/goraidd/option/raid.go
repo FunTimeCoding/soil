@@ -15,6 +15,7 @@ type Raid struct {
 	LogPath         string
 	ElitePath       string
 	OutputPath      string
+	FirstRaidDay    time.Time
 	Clock           func() time.Time
 	Parser          func() face.Client
 }

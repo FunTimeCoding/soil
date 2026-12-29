@@ -6,6 +6,7 @@ import (
 	argumentConstant "github.com/funtimecoding/soil/pkg/argument/constant"
 	"github.com/funtimecoding/soil/pkg/instrument"
 	"github.com/funtimecoding/soil/pkg/interrupt"
+	"github.com/funtimecoding/soil/pkg/system/environment"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd"
 	goraiddConstant "github.com/funtimecoding/soil/pkg/tool/goraidd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/option"
@@ -28,6 +29,9 @@ func main() {
 			o.LogPath = "/srv/arcdps-log"
 			o.ElitePath = "/srv/elite-insights"
 			o.OutputPath = "/srv/gw2-report"
+			o.FirstRaidDay = option.Day(
+				environment.Optional(goraiddConstant.FirstRaidDayEnvironment),
+			)
 			o.Read(a)
 			o.Metric.Address = a.MetricAddress()
 			goraidd.Run(x, o, s)

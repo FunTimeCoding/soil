@@ -48,6 +48,7 @@ func New(
 		o.ElitePath,
 		o.OutputPath,
 		o.Clock,
+		o.FirstRaidDay,
 		l,
 	)
 	result.service = v

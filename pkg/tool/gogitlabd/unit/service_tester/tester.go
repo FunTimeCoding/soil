@@ -9,10 +9,11 @@ import (
 )
 
 type Tester struct {
-	instances map[string]*gitlabMock.Client
-	connector *mock_client.Client
-	Reporter  *memory.Memory
-	Path      string
-	service   *service.Service
-	t         *testing.T
+	MergeLabel string
+	instances  map[string]*gitlabMock.Client
+	connector  *mock_client.Client
+	Reporter   *memory.Memory
+	Path       string
+	service    *service.Service
+	t          *testing.T
 }

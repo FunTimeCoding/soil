@@ -38,6 +38,7 @@ func (o *Tester) Service() *service.Service {
 		o.Elite,
 		o.Output,
 		o.clock,
+		o.FirstRaidDay,
 		l,
 	)
 
