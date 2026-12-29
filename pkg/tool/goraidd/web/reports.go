@@ -15,9 +15,16 @@ func (s *Server) reports(
 ) {
 	reports, e := s.service.Reports()
 	errors.Panic(e)
+	raids, f := s.service.ReportedRaids(r.Context())
+
+	if f != nil {
+		s.view.Answer(w, r, s.reporter, f)
+
+		return
+	}
 
 	if s.view.IsExtendedRequest(r) {
-		s.view.RenderFragment(w, report_page.Table(reports))
+		s.view.RenderFragment(w, report_page.Table(reports, raids))
 
 		return
 	}
@@ -27,6 +34,6 @@ func (s *Server) reports(
 		constant.ReportsTitle,
 		constant.ReportsPath,
 		html.H1(gomponents.Text("Generated Reports")),
-		report_page.Table(reports),
+		report_page.Table(reports, raids),
 	)
 }

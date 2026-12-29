@@ -44,6 +44,8 @@ func (s *Service) GroupRaids(x context.Context) []error {
 		return []error{h}
 	}
 
+	s.signalReport()
+
 	for _, c := range p.Changes {
 		s.logger.Structured(
 			"raid_grouped",

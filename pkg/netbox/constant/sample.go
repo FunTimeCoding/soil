@@ -48,6 +48,95 @@ const FixtureMacRecord = `{
   "is_primary": false
 }`
 
+const FixtureAssignedMacList = `{
+  "count": 1,
+  "results": [
+    {
+      "id": 2602,
+      "url": "http://example/api/dcim/mac-addresses/2602/",
+      "display": "02:00:00:00:00:01",
+      "mac_address": "02:00:00:00:00:01",
+      "assigned_object_type": "dcim.interface",
+      "assigned_object_id": 8,
+      "assigned_object": {
+        "id": 8,
+        "url": "http://example/api/dcim/interfaces/8/",
+        "display": "lima",
+        "device": {
+          "id": 3,
+          "url": "http://example/api/dcim/devices/3/",
+          "display": "bravo",
+          "name": "bravo"
+        },
+        "name": "lima",
+        "_occupied": false
+      },
+      "is_primary": false
+    }
+  ]
+}`
+
+const FixtureTagList = `{
+  "count": 2,
+  "next": null,
+  "results": [
+    {
+      "id": 11,
+      "url": "http://example/api/extras/tags/11/",
+      "display": "golf",
+      "name": "golf",
+      "slug": "golf"
+    },
+    {
+      "id": 12,
+      "url": "http://example/api/extras/tags/12/",
+      "display": "hotel",
+      "name": "hotel",
+      "slug": "hotel"
+    }
+  ]
+}`
+
+const FixtureMacPairList = `{
+  "count": 2,
+  "results": [
+    {
+      "id": 2601,
+      "url": "http://example/api/dcim/mac-addresses/2601/",
+      "display": "02:00:00:00:00:0a",
+      "mac_address": "02:00:00:00:00:0a",
+      "is_primary": false
+    },
+    {
+      "id": 2602,
+      "url": "http://example/api/dcim/mac-addresses/2602/",
+      "display": "02:00:00:00:00:01",
+      "mac_address": "02:00:00:00:00:01",
+      "is_primary": false
+    }
+  ]
+}`
+
+const FixtureOtherMacPairList = `{
+  "count": 2,
+  "results": [
+    {
+      "id": 2601,
+      "url": "http://example/api/dcim/mac-addresses/2601/",
+      "display": "02:00:00:00:00:0a",
+      "mac_address": "02:00:00:00:00:0a",
+      "is_primary": false
+    },
+    {
+      "id": 2603,
+      "url": "http://example/api/dcim/mac-addresses/2603/",
+      "display": "02:00:00:00:00:0b",
+      "mac_address": "02:00:00:00:00:0b",
+      "is_primary": false
+    }
+  ]
+}`
+
 const FixtureVirtualInterfaceList = `{
   "count": 1,
   "results": [

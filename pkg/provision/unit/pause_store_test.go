@@ -22,11 +22,13 @@ func TestPauseStoreKeepsOnlyLatestPause(t *testing.T) {
 	first := pause.Stub()
 	first.Start = time.Now()
 	first.Reason = "alfa"
-	assert.NoError(t, s.Set(t.Context(), first))
+	_, e = s.Set(t.Context(), first)
+	assert.NoError(t, e)
 	second := pause.Stub()
 	second.Start = time.Now()
 	second.Reason = "bravo"
-	assert.NoError(t, s.Set(t.Context(), second))
+	_, e = s.Set(t.Context(), second)
+	assert.NoError(t, e)
 	current, f := s.Current(t.Context())
 	assert.NoError(t, f)
 	assert.String(t, "bravo", current.Reason)
@@ -34,4 +36,38 @@ func TestPauseStoreKeepsOnlyLatestPause(t *testing.T) {
 	cleared, g := s.Current(t.Context())
 	assert.NoError(t, g)
 	assert.Nil(t, cleared)
+}
+
+func TestPauseStoreSetLeavesArgumentUntouched(t *testing.T) {
+	m := lite.NewMemory()
+	t.Cleanup(func() { relational.CloseMapper(m) })
+	migrate.AutoMigratePause(m, "pauses")
+	s := pause_store.New(m, "pauses")
+	p := pause.Stub()
+	p.Start = time.Now()
+	p.Reason = "charlie"
+	stored, e := s.Set(t.Context(), p)
+	assert.NoError(t, e)
+	assert.Integer(t, 0, int(p.Identifier))
+	assert.True(t, stored.Identifier > 0)
+	assert.String(t, "charlie", stored.Reason)
+}
+
+func TestPauseStoreKeepsOneRow(t *testing.T) {
+	m := lite.NewMemory()
+	t.Cleanup(func() { relational.CloseMapper(m) })
+	migrate.AutoMigratePause(m, "pauses")
+	s := pause_store.New(m, "pauses")
+
+	for _, reason := range []string{"delta", "echo"} {
+		p := pause.Stub()
+		p.Start = time.Now()
+		p.Reason = reason
+		_, e := s.Set(t.Context(), p)
+		assert.NoError(t, e)
+	}
+
+	var count int64
+	assert.NoError(t, m.Table("pauses").Count(&count).Error)
+	assert.Integer(t, 1, int(count))
 }

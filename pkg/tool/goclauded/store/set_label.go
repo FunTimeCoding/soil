@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/label"
 	"gorm.io/gorm"
 )
@@ -12,31 +13,40 @@ func (s *Store) SetLabel(
 	key string,
 	values []string,
 ) ([]string, error) {
-	old, e := s.GetLabel(x, sessionIdentifier, key)
+	var old []string
 
-	if e != nil {
-		return nil, e
-	}
-
-	return old, s.database.WithContext(x).Transaction(
+	if e := relational.WriteSerializable(
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
-			if f := t.Where(
-				"session_identifier = ? AND key = ?",
-				sessionIdentifier,
-				key,
-			).Delete(label.Stub()).Error; f != nil {
+			current, f := labelValues(t, sessionIdentifier, key)
+
+			if f != nil {
 				return f
 			}
 
+			old = current
+
+			if g := t.Where(
+				"session_identifier = ? AND key = ?",
+				sessionIdentifier,
+				key,
+			).Delete(label.Stub()).Error; g != nil {
+				return g
+			}
+
 			for _, v := range values {
-				if g := t.Create(
+				if h := t.Create(
 					label.New(sessionIdentifier, key, v),
-				).Error; g != nil {
-					return g
+				).Error; h != nil {
+					return h
 				}
 			}
 
 			return nil
 		},
-	)
+	); e != nil {
+		return nil, e
+	}
+
+	return old, nil
 }

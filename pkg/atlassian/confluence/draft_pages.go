@@ -5,11 +5,10 @@ import (
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/basic/response"
 	"github.com/funtimecoding/soil/pkg/atlassian/confluence/page"
 	"github.com/funtimecoding/soil/pkg/atlassian/constant"
-	"github.com/funtimecoding/soil/pkg/web/locator"
 )
 
 func (c *Client) DraftPages(x context.Context) ([]*page.Page, error) {
-	l := locator.New(c.host).Base(constant.ConfluenceOldBase).Path("/content").Set(
+	l := c.base.Copy().Base(constant.ConfluenceOldBase).Path("/content").Set(
 		"type",
 		constant.ConfluencePageType,
 	).Set(

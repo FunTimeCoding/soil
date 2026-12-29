@@ -14,5 +14,5 @@ func (c *Client) Boards(context.Context) ([]*jira.Board, error) {
 		return nil, e
 	}
 
-	return append([]*jira.Board{}, c.boards...), nil
+	return []*jira.Board{}, nil
 }

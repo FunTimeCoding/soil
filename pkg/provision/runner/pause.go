@@ -40,13 +40,14 @@ func (r *Runner) Pause(
 	p.Start = now
 	p.Reason = reason
 	p.End = end
+	stored, e := r.pauses.Set(x, p)
 
-	if e := r.pauses.Set(x, p); e != nil {
+	if e != nil {
 		return nil, e
 	}
 
 	r.pauseMutex.Lock()
-	r.paused = p
+	r.paused = stored
 	r.pauseMutex.Unlock()
 	r.logger.Structured("apply_paused", constant.RunnerPauseReasonField, reason)
 

@@ -79,11 +79,6 @@ type InterfaceClient interface {
 		x context.Context,
 		identifier int64,
 	) error
-	DeviceInterfaceExists(
-		x context.Context,
-		d *device.Device,
-		name string,
-	) (bool, error)
 	EnsurePhysical(
 		x context.Context,
 		h net.HardwareAddr,
@@ -149,10 +144,6 @@ type InterfaceClient interface {
 		x context.Context,
 		a net.HardwareAddr,
 	) ([]*physical_address.Address, error)
-	PhysicalExists(
-		x context.Context,
-		a net.HardwareAddr,
-	) (bool, error)
 	UpdatePhysicalAddress(
 		x context.Context,
 		a *physical_address.Address,

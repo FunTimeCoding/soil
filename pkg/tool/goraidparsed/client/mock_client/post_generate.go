@@ -9,10 +9,13 @@ import (
 func (c *Client) PostGenerate(
 	_ context.Context,
 	files []string,
-	_ *time.Time,
+	date *time.Time,
 ) (client.GenerateResponse, error) {
+	c.begin()
+	time.Sleep(c.Duration)
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
+	c.running--
 	c.Calls++
 
 	if c.Failure != nil {
@@ -20,6 +23,7 @@ func (c *Client) PostGenerate(
 	}
 
 	c.Generated = append(c.Generated, files)
+	c.Dates = append(c.Dates, date)
 
 	return client.GenerateResponse{
 		Path:     "report.html",

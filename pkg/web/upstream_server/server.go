@@ -12,10 +12,11 @@ type Server struct {
 	t             *testing.T
 	mutex         sync.Mutex
 	statuses      []int
-	answer        string
+	answers       []string
 	header        http.Header
 	authorization string
 	requests      []*http.Request
+	bodies        []string
 	opened        int
 	secure        bool
 }

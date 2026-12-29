@@ -21,7 +21,11 @@ func New(
 		f(result)
 	}
 
-	result.basic = basic.New(locator.New(result.host), user, token)
+	if result.base == nil {
+		result.base = locator.New(result.host)
+	}
+
+	result.basic = basic.New(result.base, user, token)
 
 	return result
 }

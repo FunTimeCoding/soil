@@ -20,6 +20,14 @@ func (s *Server) Mount(g *guard.Mux) {
 	)
 	g.Session(route.Get(constant.RaidsPath), s.raids)
 	g.Session(route.Get(constant.RaidsPath, "/{id}"), s.raidDetail)
+	g.Session(
+		route.Get(constant.RaidsPath, "/{id}", constant.ReportSuffix),
+		s.raidReport,
+	)
+	g.Session(
+		route.Post(constant.RaidsPath, "/{id}", constant.ReportSuffix),
+		s.requestReport,
+	)
 	g.Session(route.Post(constant.CreateRaidPath), s.createRaid)
 	g.Session(route.Get(constant.PlayersPath), s.players)
 	g.Session(route.Get(constant.PlayersPath, "/{account}"), s.playerDetail)

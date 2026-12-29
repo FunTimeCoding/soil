@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 	"gorm.io/gorm"
 )
@@ -13,7 +14,8 @@ func (s *Store) LogEvent(
 	actor string,
 	metadata map[string]string,
 ) error {
-	return s.database.WithContext(x).Transaction(
+	return relational.WriteSerializable(
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			record := event.New(sessionIdentifier, kind, actor)
 

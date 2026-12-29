@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/session"
 	"gorm.io/gorm"
@@ -10,7 +11,8 @@ import (
 
 func (s *Store) SweepCompleteTimeout(x context.Context, cutoff time.Time) ([]session.Session, error) {
 	var sessions []session.Session
-	e := s.database.WithContext(x).Transaction(
+	e := relational.WriteSerializable(
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			if f := t.
 				Where(

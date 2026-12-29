@@ -8,7 +8,6 @@ import (
 
 type Client struct {
 	failures   *failure.Failure
-	boards     []*jira.Board
 	projects   []*jira.Project
 	projectKey string
 	Issues     []*issue.Issue

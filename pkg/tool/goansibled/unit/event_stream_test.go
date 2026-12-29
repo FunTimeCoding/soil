@@ -108,3 +108,17 @@ func TestEventCleanupDropsLinesOfDeletedRun(t *testing.T) {
 	assert.Strings(t, nil, o.Contents(gone))
 	assert.Count(t, 0, goneTasks)
 }
+
+func TestAppendLeavesArgumentsUntouched(t *testing.T) {
+	o := store_tester.New(t)
+	run := o.Run()
+	l := event_line.New(run, 1, "golf")
+	r := task_result.Stub()
+	assert.NoError(t, o.Events.Append(t.Context(), l, []*task_result.Result{r}))
+	assert.Integer(t, 0, int(l.Identifier))
+	assert.Integer(t, 0, int(r.Identifier))
+	assert.Integer(t, 0, int(r.RunIdentifier))
+	tasks, e := o.Events.Tasks(t.Context(), run)
+	assert.NoError(t, e)
+	assert.Count(t, 1, tasks)
+}

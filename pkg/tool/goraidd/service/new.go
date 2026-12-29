@@ -24,6 +24,7 @@ func New(
 		clock:        clock,
 		firstRaidDay: firstRaidDay,
 		enrichment:   make(chan struct{}, 1),
+		report:       make(chan struct{}, 1),
 		store:        s,
 		parser:       p,
 		parserGuard:  parserGuard,

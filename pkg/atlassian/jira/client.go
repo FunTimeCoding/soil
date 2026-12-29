@@ -7,12 +7,14 @@ import (
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/field_map"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/issue_enricher"
 	"github.com/funtimecoding/soil/pkg/atlassian/jira/issue/option"
+	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/stall_client/pool"
 	"sync"
 )
 
 type Client struct {
 	client            *jira.Client
+	base              *locator.Locator
 	locator           string
 	user              string
 	verbose           bool

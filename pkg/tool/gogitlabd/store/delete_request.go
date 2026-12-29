@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/snapshot"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/model/subscription"
 	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/types/watched_request"
@@ -9,7 +10,8 @@ import (
 )
 
 func (s *Store) DeleteRequest(x context.Context, k *watched_request.Key) error {
-	return s.database.WithContext(x).Transaction(
+	return relational.WriteSerializable(
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			match := "instance = ? AND project = ? AND request = ?"
 

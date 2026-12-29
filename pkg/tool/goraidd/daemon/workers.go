@@ -19,6 +19,13 @@ func (d *Daemon) Workers() []face.Worker {
 			d.reporter,
 			constant.RaidInterval,
 		).WakeSignal(d.service.EnrichmentSignal()),
+		operation_clock.New(
+			constant.ReportClock,
+			d.service.MakeReports,
+			d.logger,
+			d.reporter,
+			constant.ReportInterval,
+		).WakeSignal(d.service.ReportSignal()),
 		operation_clock.NewDaily(
 			constant.CleanupClock,
 			d.service.Cleanup,

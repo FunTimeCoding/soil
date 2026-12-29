@@ -92,10 +92,6 @@ type DeviceClient interface {
 		x context.Context,
 		identifier int64,
 	) error
-	DeviceExists(
-		x context.Context,
-		name string,
-	) (bool, error)
 	MustCreateDevice(
 		x context.Context,
 		name string,

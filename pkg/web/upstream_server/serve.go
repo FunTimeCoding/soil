@@ -19,7 +19,14 @@ func (s *Server) serve(
 	kept.Body = io.NopCloser(bytes.NewReader(sent))
 	s.mutex.Lock()
 	s.requests = append(s.requests, kept)
+	s.bodies = append(s.bodies, string(sent))
 	status := s.statuses[min(len(s.requests), len(s.statuses))-1]
+	var answer string
+
+	if len(s.answers) > 0 {
+		answer = s.answers[min(len(s.requests), len(s.answers))-1]
+	}
+
 	s.mutex.Unlock()
 
 	if s.authorization != "" &&
@@ -36,6 +43,6 @@ func (s *Server) serve(
 		return
 	}
 
-	_, e := w.Write([]byte(s.answer))
+	_, e := w.Write([]byte(answer))
 	errors.Panic(e)
 }

@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"gorm.io/gorm"
 )
 
@@ -10,7 +11,8 @@ func (s *Store) RotateRefreshToken(
 	requestIdentifier string,
 	signature string,
 ) error {
-	return s.database(x).Transaction(
+	return relational.WriteSerializable(
+		s.database(x),
 		func(t *gorm.DB) error {
 			return rotate(t, requestIdentifier, signature)
 		},

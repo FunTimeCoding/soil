@@ -6,12 +6,7 @@ func (s *Service) Generate(
 	x context.Context,
 	names []string,
 ) error {
-	return s.parserGuard.Attempt(
-		x,
-		func(y context.Context) error {
-			_, e := s.parser.PostGenerate(y, s.EliteFiles(names), nil)
+	_, e := s.generateReport(x, names, nil)
 
-			return e
-		},
-	)
+	return e
 }

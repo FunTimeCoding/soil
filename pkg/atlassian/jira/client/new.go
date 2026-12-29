@@ -9,11 +9,11 @@ import (
 
 func New(
 	t jira.BasicAuthTransport,
-	host string,
+	base *locator.Locator,
 	r http.RoundTripper,
 ) *jira.Client {
 	t.Transport = r
-	result, e := jira.NewClient(t.Client(), locator.New(host).String())
+	result, e := jira.NewClient(t.Client(), base.String())
 	errors.Panic(e)
 
 	return result

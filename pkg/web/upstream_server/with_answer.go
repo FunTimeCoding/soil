@@ -1,7 +1,7 @@
 package upstream_server
 
-func WithAnswer(a string) Option {
+func WithAnswer(answers ...string) Option {
 	return func(s *Server) {
-		s.answer = a
+		s.answers = answers
 	}
 }

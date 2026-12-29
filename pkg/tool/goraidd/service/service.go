@@ -5,6 +5,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goraidparsed/face"
+	"sync"
 	"time"
 )
 
@@ -20,5 +21,7 @@ type Service struct {
 	clock        func() time.Time
 	firstRaidDay time.Time
 	enrichment   chan struct{}
+	report       chan struct{}
+	generation   sync.Mutex
 	unreadable   map[string]time.Time
 }

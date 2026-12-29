@@ -21,7 +21,6 @@ type JiraMetadataClient interface {
 		p *jira.MetaProject,
 		issueType string,
 	) (*jira.MetaIssueType, error)
-	IssueTypeFields(t *jira.MetaIssueType) (map[string]string, error)
 	Fields(x context.Context) ([]jira.Field, error)
 	FieldMap(x context.Context) (*field_map.Map, error)
 	MustFieldMap(x context.Context) *field_map.Map

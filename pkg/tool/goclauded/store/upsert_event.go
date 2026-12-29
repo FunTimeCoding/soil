@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event"
 	"github.com/funtimecoding/soil/pkg/tool/goclauded/store/event_metadata"
@@ -17,7 +18,8 @@ func (s *Store) UpsertEvent(
 ) error {
 	scope := metadata[constant.Topic]
 
-	return s.database.WithContext(x).Transaction(
+	return relational.WriteSerializable(
+		s.database.WithContext(x),
 		func(t *gorm.DB) error {
 			var existing event.Event
 			query := t.Where(

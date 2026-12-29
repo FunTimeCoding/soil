@@ -8,12 +8,12 @@ import (
 )
 
 func New(
-	host string,
+	base *locator.Locator,
 	user string,
 	token string,
 	h *http.Client,
 ) *sm.Client {
-	result, e := sm.New(h, locator.New(host).String())
+	result, e := sm.New(h, base.String())
 	errors.Panic(e)
 	result.Auth.SetBasicAuth(user, token)
 

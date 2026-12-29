@@ -20,23 +20,31 @@ func New(
 	errors.ExitMissing(host, "host")
 	errors.ExitMissing(user, "user")
 	errors.ExitMissing(token, "token")
-	p := stall_client.New().Build()
-	result := &Client{
-		client: client.New(
-			jira.BasicAuthTransport{Username: user, Password: token},
-			host,
-			p.ExchangeClient().Transport,
-		),
-		basic:   basic.New(locator.New(host), user, token),
-		service: service_client.New(host, user, token, p.ExchangeClient()),
-		pool:    p,
-		locator: locator.New(host).String(),
-		user:    user,
+	result := &Client{user: user}
+
+	for _, f := range o {
+		f(result)
 	}
 
-	for _, p := range o {
-		p(result)
+	if result.base == nil {
+		result.base = locator.New(host)
 	}
+
+	p := stall_client.New().Build()
+	result.client = client.New(
+		jira.BasicAuthTransport{Username: user, Password: token},
+		result.base,
+		p.ExchangeClient().Transport,
+	)
+	result.basic = basic.New(result.base, user, token)
+	result.service = service_client.New(
+		result.base,
+		user,
+		token,
+		p.ExchangeClient(),
+	)
+	result.pool = p
+	result.locator = result.base.String()
 
 	if len(result.closedStatus) == 0 {
 		result.closedStatus = []string{constant.JiraClosed}
