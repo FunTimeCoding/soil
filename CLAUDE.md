@@ -30,6 +30,8 @@ A service or daemon:
   daemon, external API clients, the web package
 - `lifecycle.md` - the lifecycle manager for servers and workers
 - `pillars.md` - reporter, logger, recovery and telemetry wiring
+- `service-concern.md` - what a daemon asks of its operator, exported and
+  served beside its metrics
 - `database.md` - storage paths, the sqlite and postgres openers, sqlite as
   the default
 - `http-client.md` - outbound HTTP: the stall_client builder, pool views, who

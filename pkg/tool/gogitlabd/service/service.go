@@ -16,6 +16,7 @@ import (
 	watchNotifier "github.com/funtimecoding/soil/pkg/watch/notifier"
 	"github.com/funtimecoding/soil/pkg/watch/pending_digest"
 	"sync"
+	"time"
 )
 
 type Service struct {
@@ -25,6 +26,10 @@ type Service struct {
 	mutex       sync.RWMutex
 	entries     map[string][]*board_entry.Entry
 	requests    map[string][]*request_entry.Entry
+	open        map[string][]*request_entry.Entry
+	openFailure map[string]string
+	staleAge    time.Duration
+	page        string
 	store       *store.Store
 	digests     *watchNotifier.Notifier
 	roster      face.Client

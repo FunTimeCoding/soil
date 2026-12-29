@@ -24,6 +24,8 @@ const (
 	AlternativeFlag = "alternative"
 	ImportFlag      = "import"
 	DryRunFlag      = "dry-run"
+	PropagateFlag   = "propagate"
+	ScopeFlag       = "scope"
 )
 
 const (

@@ -18,9 +18,10 @@ func Run(
 	i face.Instrument,
 ) {
 	r := i.Reporter()
+	t := i.Recorder()
 	l := i.Logger()
 	m := metric.New()
-	d := daemon.New(x, o, l, r)
+	d := daemon.New(x, o, l, r, t)
 	defer d.Close()
 	m.Workers(d.Workers())
 	c := lifecycle.New(l)

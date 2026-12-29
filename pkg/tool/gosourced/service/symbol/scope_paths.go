@@ -1,8 +1,9 @@
 package symbol
 
 import (
-	"github.com/funtimecoding/soil/pkg/strings/join"
+	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/workspace/view"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/package_scope"
 	"sort"
 	"strings"
 )
@@ -12,16 +13,15 @@ func (s *Service) scopePaths(
 	directory string,
 	packagePath string,
 ) []string {
-	prefix, subtree := strings.CutSuffix(packagePath, "/...")
-
-	if !subtree {
+	if !strings.HasSuffix(packagePath, goModConstant.RecursivePattern) {
 		return []string{packagePath}
 	}
 
+	scope := package_scope.New(packagePath)
 	var result []string
 
 	for path := range v.Snapshot(directory).Graph().Units {
-		if path == prefix || strings.HasPrefix(path, join.Empty(prefix, "/")) {
+		if scope.Contains(path) {
 			result = append(result, path)
 		}
 	}

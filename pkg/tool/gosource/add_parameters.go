@@ -19,6 +19,8 @@ func addParameters(
 	var alternatives []string
 	var imports []string
 	var dryRun bool
+	var propagate bool
+	var scope []string
 	result := &cobra.Command{
 		Use:   "add-parameters",
 		Short: "Add a parameter to a function, or an interface method's family, and pass an argument at every call site",
@@ -41,6 +43,8 @@ func addParameters(
 					Module:    module,
 					Functions: []client.AdditionFunction{f},
 					Imports:   &imports,
+					Propagate: &propagate,
+					Scope:     &scope,
 					DryRun:    &dryRun,
 				},
 			)
@@ -116,6 +120,18 @@ func addParameters(
 		constant.ImportFlag,
 		nil,
 		"package path the type or arguments may name; repeatable",
+	)
+	g.BoolVar(
+		&propagate,
+		constant.PropagateFlag,
+		false,
+		"add the parameter to every caller where no argument fits, and to its callers, until one fits",
+	)
+	g.StringArrayVar(
+		&scope,
+		constant.ScopeFlag,
+		nil,
+		"import path propagate may change, a subtree with /...; repeatable, every package when absent",
 	)
 	g.BoolVar(
 		&dryRun,

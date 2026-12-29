@@ -2,7 +2,7 @@ package result
 
 func NewCalledMethod(
 	name string,
-	callers []*Caller,
+	callers []*ModuleCaller,
 ) *CalledMethod {
 	total := 0
 

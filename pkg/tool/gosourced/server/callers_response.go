@@ -9,14 +9,7 @@ func callersResponse(c *result.Callers) server.Callers {
 	methods := make([]server.CalledMethod, 0, len(c.Methods))
 
 	for _, m := range c.Methods {
-		methods = append(
-			methods,
-			server.CalledMethod{
-				Name:    m.Name,
-				Total:   m.Total,
-				Callers: callerList(m.Callers),
-			},
-		)
+		methods = append(methods, calledMethodResponse(m))
 	}
 
 	unloaded := make([]server.UnloadedPackage, 0, len(c.Unloaded))
@@ -24,7 +17,11 @@ func callersResponse(c *result.Callers) server.Callers {
 	for _, u := range c.Unloaded {
 		unloaded = append(
 			unloaded,
-			server.UnloadedPackage{Package: u.Package, Cause: u.Cause},
+			server.UnloadedPackage{
+				Module:  u.Module,
+				Package: u.Package,
+				Cause:   u.Cause,
+			},
 		)
 	}
 

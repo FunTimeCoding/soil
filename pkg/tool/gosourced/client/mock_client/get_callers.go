@@ -11,7 +11,10 @@ func (c *Client) GetCallers(
 ) (client.Callers, error) {
 	c.mutex.Lock()
 	defer c.mutex.Unlock()
-	c.Asked = append(c.Asked, p.Module)
+
+	if p.Module != nil {
+		c.Asked = append(c.Asked, *p.Module)
+	}
 
 	if c.Failure != nil {
 		return client.Callers{}, c.Failure

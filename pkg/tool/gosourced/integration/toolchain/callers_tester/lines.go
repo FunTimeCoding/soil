@@ -13,9 +13,10 @@ func Lines(c *result.Callers) []string {
 			lines = append(
 				lines,
 				fmt.Sprintf(
-					"%s %d: %s %s %s %d",
+					"%s %d: %s %s %s %s %d",
 					m.Name,
 					m.Total,
+					k.Module,
 					k.Kind,
 					k.Package,
 					k.Function,

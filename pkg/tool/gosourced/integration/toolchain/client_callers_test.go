@@ -23,7 +23,7 @@ func TestClientReadsCallers(t *testing.T) {
 		return c.GetCallers(
 			t.Context(),
 			&client.GetCallersParams{
-				Module:  module,
+				Module:  &module,
 				Package: "example/pkg/face",
 				Type:    name,
 			},

@@ -8,6 +8,7 @@ import (
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 	"net/http"
+	"time"
 )
 
 func (s *Server) board(
@@ -21,11 +22,16 @@ func (s *Server) board(
 		constant.BoardTitle,
 		constant.BoardPath,
 		subscription.Query(
+			constant.StaleEvent,
 			constant.RequestEvent,
 			constant.BoardEvent,
 			constant.SummaryEvent,
 		),
 		board_page.Summary(entries),
+		html.Div(
+			extended.StreamSwap(constant.StaleEvent),
+			board_page.StaleRequests(s.service.StaleRequests(), time.Now()),
+		),
 		html.Div(
 			extended.StreamSwap(constant.RequestEvent),
 			board_page.Requests(s.service.Requests(), multiple),

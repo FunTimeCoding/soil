@@ -43,7 +43,7 @@ func (o *Tester) Service() *service.Service {
 		},
 	)
 	o.t.Cleanup(p.Close)
-	o.service = service.New(p, i)
+	o.service = service.New(p, i, constant.StaleAge, "https://lab.example")
 
 	if c := o.connector; c != nil {
 		d := lite.New(l, o.Path)

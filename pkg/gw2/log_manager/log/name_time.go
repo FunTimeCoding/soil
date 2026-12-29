@@ -1,9 +1,9 @@
 package log
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/gw2/constant"
 	"github.com/funtimecoding/soil/pkg/strings/split/key_value"
-	soilTime "github.com/funtimecoding/soil/pkg/time"
 	"path/filepath"
 	"time"
 )
@@ -11,6 +11,8 @@ import (
 func nameTime(fileName string) time.Time {
 	base := filepath.Base(fileName)
 	date, _ := key_value.Dot(base)
+	result, e := time.ParseInLocation(constant.LogTimeLayout, date, time.Local)
+	errors.Panic(e)
 
-	return soilTime.Parse(constant.LogTimeLayout, date)
+	return result
 }

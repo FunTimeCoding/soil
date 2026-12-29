@@ -13,7 +13,7 @@ func (m *Metric) Workers(workers []face.Worker) {
 		prometheus.HistogramOpts{
 			Name:    constant.ClockTickMetric,
 			Help:    constant.ClockTickHelp,
-			Buckets: prometheus.ExponentialBuckets(0.001, 2, 16),
+			Buckets: prometheus.ExponentialBuckets(0.001, 2, 18),
 		},
 		[]string{constant.ClockLabel},
 	)

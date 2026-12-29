@@ -1,7 +1,6 @@
 package gosource
 
 import (
-	"github.com/funtimecoding/soil/pkg/errors"
 	"github.com/funtimecoding/soil/pkg/terminal"
 	"github.com/funtimecoding/soil/pkg/tool/gosource/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/face"
@@ -22,25 +21,24 @@ func callers(
 			o *cobra.Command,
 			arguments []string,
 		) {
-			t.EmitValue(
-				c.GetCallers(
-					o.Context(),
-					&client.GetCallersParams{
-						Module:  module,
-						Package: arguments[0],
-						Type:    arguments[1],
-					},
-				),
-			)
+			p := &client.GetCallersParams{
+				Package: arguments[0],
+				Type:    arguments[1],
+			}
+
+			if module != "" {
+				p.Module = &module
+			}
+
+			t.EmitValue(c.GetCallers(o.Context(), p))
 		},
 	}
 	result.Flags().StringVar(
 		&module,
 		constant.ModuleFlag,
 		"",
-		"module name from the gosourced inventory (required)",
+		"count only this module's calls, by its name in the gosourced inventory; every module when absent",
 	)
-	errors.Panic(result.MarkFlagRequired(constant.ModuleFlag))
 
 	return result
 }

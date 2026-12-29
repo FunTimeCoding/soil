@@ -33,7 +33,7 @@ func New(
 	c := commit.New(o.Inventory, w, m, g, r)
 	u := module.New(o.Inventory, c)
 	y := symbol.New(w, c)
-	f := reference.New(w, c)
+	f := reference.New(o.Inventory, w, c)
 	result := &Daemon{
 		memory:    m,
 		guard:     g,

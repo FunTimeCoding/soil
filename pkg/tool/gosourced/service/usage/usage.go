@@ -70,7 +70,7 @@ func (s *Service) Usage(
 		return nil, g
 	}
 
-	counts := caller_count.Count(loaded, subject, module)
+	counts := caller_count.Count(loaded, subject)
 	names := make([]string, 0, len(methods))
 
 	for n, r := range methods {

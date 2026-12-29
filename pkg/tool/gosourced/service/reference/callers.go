@@ -1,51 +1,52 @@
 package reference
 
 import (
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/caller_count"
-	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/named_type"
+	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/reference/module_callers"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/result"
 )
 
 func (s *Service) Callers(
-	directory string,
+	moduleName string,
 	packagePath string,
 	typeName string,
 ) (*result.Callers, error) {
-	v := s.workspace.Refresh()
-	loaded, broken, _, e := v.LenientDependentPackages(directory, packagePath)
+	asked, e := s.askedModules(moduleName)
 
 	if e != nil {
 		return nil, e
 	}
 
-	subject, f := findType(loaded, broken, packagePath, typeName)
+	v := s.workspace.Refresh()
+	var refusal error = validation.New("unknown package: %s", packagePath)
+	var modules []*module_callers.Callers
+	homeRefused := false
 
-	if f != nil {
-		return nil, f
-	}
+	for _, m := range asked {
+		_, declares := v.Snapshot(m.Directory).Graph().Units[packagePath]
+		c, f := readCallers(v, m, declares, packagePath, typeName)
 
-	own := v.Snapshot(directory).Covers(packagePath)
-	counts := caller_count.Count(loaded, subject, mainModule(loaded))
-	r := result.NewCallers(packagePath, typeName)
-	r.Embeds = named_type.Embeds(subject)
-	r.Unloaded = unloadedPackages(broken)
-
-	for _, m := range named_type.Methods(subject) {
-		callers := counts[m.Name()]
-
-		if len(callers) > 0 {
-			r.Methods = append(
-				r.Methods,
-				result.NewCalledMethod(m.Name(), caller_count.Results(callers)),
-			)
+		if validation.Is(f) {
+			if !homeRefused {
+				refusal = f
+				homeRefused = declares
+			}
 
 			continue
 		}
 
-		if own || m.Exported() {
-			r.Uncalled = append(r.Uncalled, m.Name())
+		if f != nil {
+			return nil, f
+		}
+
+		if c != nil {
+			modules = append(modules, c)
 		}
 	}
 
-	return r, nil
+	if len(modules) == 0 {
+		return nil, refusal
+	}
+
+	return module_callers.Merge(packagePath, typeName, modules), nil
 }

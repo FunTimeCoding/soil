@@ -2,6 +2,7 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/telemetry/mock_recorder"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/daemon"
 )
 
@@ -17,6 +18,7 @@ func (o *Tester) Daemon() *daemon.Daemon {
 		o.daemonOption(),
 		logger.New(o.t.Context()),
 		o.Reporter,
+		mock_recorder.New(),
 	)
 	o.t.Cleanup(o.daemon.Close)
 

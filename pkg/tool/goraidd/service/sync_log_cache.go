@@ -19,7 +19,7 @@ func (s *Service) SyncLogCache(x context.Context) []error {
 		return nil
 	}
 
-	logs := log.NewSlice(gw2.ParseLogs(b, false))
+	logs := log.NewSlice(zippedLogs(gw2.ParseLogs(b, false)))
 	added, f := s.store.SaveLogEntries(x, logs)
 
 	if f != nil {

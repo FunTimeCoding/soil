@@ -38,7 +38,7 @@ func New(
 
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d.WithContext(x))
-	s := service.New(p, o.Inventory)
+	s := service.New(p, o.Inventory, o.StaleAge, o.Page)
 	result := &Daemon{
 		inventory: o.Inventory,
 		pool:      p,
@@ -53,6 +53,15 @@ func New(
 			constant.PollInterval).
 			WithPace(s.PollInterval),
 		database: d,
+		clocks: []*operation_clock.Clock{
+			operation_clock.New(
+				constant.StalePollClock,
+				s.RefreshStaleRequests,
+				l,
+				r,
+				constant.StaleInterval,
+			),
+		},
 	}
 	y.MustRegister(pipeline_collector.New(s.Entries))
 

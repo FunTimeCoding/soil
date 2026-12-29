@@ -1,6 +1,7 @@
 package gitlab_tester
 
 import (
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request"
 	"gitlab.com/gitlab-org/api/client-go/v3"
 	"time"
@@ -20,6 +21,7 @@ func Request(
 			IID:       identifier,
 			Title:     title,
 			State:     "opened",
+			WebURL:    fmt.Sprintf("https://alfa.example/%d", identifier),
 			CreatedAt: &created,
 		},
 	)

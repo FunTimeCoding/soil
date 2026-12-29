@@ -1,3 +1,6 @@
 package constant
 
-const RefreshClock = "refresh"
+const (
+	RefreshClock = "refresh"
+	ConcernClock = "concern_read"
+)

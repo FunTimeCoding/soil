@@ -50,7 +50,9 @@ func Requests(
 					html.A(
 						html.Href(r.Link),
 						html.Target("_blank"),
-						gomponents.Text(fmt.Sprintf("!%d", r.Identifier)),
+						gomponents.Text(
+							fmt.Sprintf(constant.RequestMark, r.Identifier),
+						),
 					),
 				),
 				html.Td(gomponents.Text(r.Title)),

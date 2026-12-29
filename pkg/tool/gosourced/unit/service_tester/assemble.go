@@ -47,7 +47,7 @@ func assemble(
 		Module:    u,
 		Packages:  packages.New(w, c),
 		Pattern:   pattern.New(w, c),
-		Reference: reference.New(w, c),
+		Reference: reference.New(i, w, c),
 		Symbol:    symbol.New(w, c),
 	}
 }

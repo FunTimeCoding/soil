@@ -107,7 +107,9 @@ paths:
       parameters:
       - name: module
         in: query
-        required: true
+        description: >-
+          Count only this module's calls. Every module of the inventory when
+          absent.
         schema:
           type: string
       - name: package
@@ -265,6 +267,18 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AdditionFunction"
+        propagate:
+          type: boolean
+          description: >-
+            Add the parameter to every caller where no argument fits, and to
+            its callers, until one fits.
+        scope:
+          type: array
+          items:
+            type: string
+          description: >-
+            Import paths propagate may change, a subtree with /...; every
+            package when absent.
         imports:
           type: array
           items:
@@ -588,7 +602,7 @@ components:
           items:
             $ref: "#/components/schemas/CalledMethod"
         uncalled:
-          description: Declared methods nothing in the module calls.
+          description: Declared methods nothing in the asked modules calls.
           type: array
           items:
             type: string
@@ -609,16 +623,45 @@ components:
           type: string
         total:
           type: integer
+        undeclared:
+          description: >-
+            The declaring module's working copy no longer has the method, and
+            another module calls it at the version it builds against.
+          type: boolean
         callers:
           type: array
           items:
-            $ref: "#/components/schemas/Caller"
+            $ref: "#/components/schemas/ModuleCaller"
+    ModuleCaller:
+      type: object
+      required:
+      - module
+      - kind
+      - package
+      - function
+      - count
+      properties:
+        module:
+          description: The calling module's name in the inventory.
+          type: string
+        kind:
+          description: production, support, test or internal.
+          type: string
+        package:
+          type: string
+        function:
+          type: string
+        count:
+          type: integer
     UnloadedPackage:
       type: object
       required:
+      - module
       - package
       - cause
       properties:
+        module:
+          type: string
         package:
           type: string
         cause:

@@ -13,12 +13,15 @@ import (
 func Count(
 	loaded []*packages.Package,
 	subject *types.Named,
-	module string,
 ) map[string]map[Key]int {
 	home := subject.Obj().Pkg().Path()
 	result := map[string]map[Key]int{}
 
 	for _, p := range loaded {
+		if p.Module == nil || !p.Module.Main {
+			continue
+		}
+
 		for _, f := range p.Syntax {
 			file := p.Fset.Position(f.Pos()).Filename
 			ast.Inspect(
@@ -47,7 +50,7 @@ func Count(
 
 					result[o.Name()][Key{
 						Kind:        callerKind(path, home, file),
-						PackagePath: module_path.Relative(module, path),
+						PackagePath: module_path.Relative(p.Module.Path, path),
 						Function:    enclosing(f, i.Pos()),
 					}]++
 

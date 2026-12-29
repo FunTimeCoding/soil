@@ -37,6 +37,17 @@ func TestLogThatDiffersInSizeIsSentAgain(t *testing.T) {
 	assert.Count(t, 2, o.Raid.LogFiles)
 }
 
+func TestEmptyZipWaitsForItsContent(t *testing.T) {
+	o := service_tester.New(t)
+	o.Write(gw2Constant.FixtureLog, "")
+	s := o.Service()
+	assert.Count(t, 0, s.SendLogs(t.Context()))
+	assert.String(t, "", o.Received())
+	o.Write(gw2Constant.FixtureLog, "papa")
+	assert.Count(t, 0, s.SendLogs(t.Context()))
+	assert.String(t, "20261024-201500.zevtc", o.Received())
+}
+
 func TestUnfinishedFilesAreNeverSent(t *testing.T) {
 	o := service_tester.New(t)
 

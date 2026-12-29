@@ -7,11 +7,11 @@ import (
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service/link_board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/store"
 )
 
-func (o *Tester) Service() *service.Service {
+func (o *Tester) Service() *link_board.Service {
 	o.t.Helper()
 
 	if o.service != nil {
@@ -56,7 +56,7 @@ func (o *Tester) Service() *service.Service {
 		o.t.Cleanup(usageGuard.Close)
 	}
 
-	o.service = service.New(
+	o.service = link_board.New(
 		o.board,
 		store.New(d),
 		o.Prometheus,

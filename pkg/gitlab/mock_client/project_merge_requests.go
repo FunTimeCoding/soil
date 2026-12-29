@@ -2,13 +2,14 @@ package mock_client
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/gitlab/constant"
 	"github.com/funtimecoding/soil/pkg/gitlab/merge_request"
 )
 
 func (c *Client) ProjectMergeRequests(
 	x context.Context,
-	_ int64,
-	_ string,
+	project int64,
+	state string,
 ) ([]*merge_request.Request, error) {
 	if e := x.Err(); e != nil {
 		return nil, e
@@ -22,5 +23,17 @@ func (c *Client) ProjectMergeRequests(
 		return nil, e
 	}
 
-	return nil, nil
+	if state == "" {
+		state = constant.OpenedState
+	}
+
+	var result []*merge_request.Request
+
+	for _, r := range c.requests {
+		if r.Project == project && r.State == state {
+			result = append(result, r)
+		}
+	}
+
+	return result, nil
 }

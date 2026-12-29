@@ -43,6 +43,12 @@ type AdditionRequest struct {
 
 	// Module Module name from the gosourced inventory.
 	Module string `json:"module"`
+
+	// Propagate Add the parameter to every caller where no argument fits, and to its callers, until one fits.
+	Propagate *bool `json:"propagate,omitempty"`
+
+	// Scope Import paths propagate may change, a subtree with /...; every package when absent.
+	Scope *[]string `json:"scope,omitempty"`
 }
 
 // AdditionResponse defines model for AdditionResponse.
@@ -52,9 +58,12 @@ type AdditionResponse struct {
 
 // CalledMethod defines model for CalledMethod.
 type CalledMethod struct {
-	Callers []Caller `json:"callers"`
-	Name    string   `json:"name"`
-	Total   int      `json:"total"`
+	Callers []ModuleCaller `json:"callers"`
+	Name    string         `json:"name"`
+	Total   int            `json:"total"`
+
+	// Undeclared The declaring module's working copy no longer has the method, and another module calls it at the version it builds against.
+	Undeclared *bool `json:"undeclared,omitempty"`
 }
 
 // Caller defines model for Caller.
@@ -75,7 +84,7 @@ type Callers struct {
 	Package string         `json:"package"`
 	Type    string         `json:"type"`
 
-	// Uncalled Declared methods nothing in the module calls.
+	// Uncalled Declared methods nothing in the asked modules calls.
 	Uncalled []string `json:"uncalled"`
 
 	// Unloaded Packages in reach that do not compile, whose calls are missing.
@@ -192,6 +201,19 @@ type Location struct {
 	Line int    `json:"line"`
 }
 
+// ModuleCaller defines model for ModuleCaller.
+type ModuleCaller struct {
+	Count    int    `json:"count"`
+	Function string `json:"function"`
+
+	// Kind production, support, test or internal.
+	Kind string `json:"kind"`
+
+	// Module The calling module's name in the inventory.
+	Module  string `json:"module"`
+	Package string `json:"package"`
+}
+
 // ModuleRange defines model for ModuleRange.
 type ModuleRange struct {
 	Name   string `json:"name"`
@@ -209,6 +231,7 @@ type PruneResponse struct {
 // UnloadedPackage defines model for UnloadedPackage.
 type UnloadedPackage struct {
 	Cause   string `json:"cause"`
+	Module  string `json:"module"`
 	Package string `json:"package"`
 }
 
@@ -273,7 +296,8 @@ type UsedType struct {
 
 // GetCallersParams defines parameters for GetCallers.
 type GetCallersParams struct {
-	Module string `form:"module" json:"module"`
+	// Module Count only this module's calls. Every module of the inventory when absent.
+	Module *string `form:"module,omitempty" json:"module,omitempty"`
 
 	// Package Full import path of the package declaring the type, a library's included.
 	Package string `form:"package" json:"package"`
@@ -572,12 +596,16 @@ func NewGetCallersRequest(server string, params *GetCallersParams) (*http.Reques
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "module", params.Module, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Module != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "module", *params.Module, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "package", params.Package, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {

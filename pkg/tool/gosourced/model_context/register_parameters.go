@@ -61,7 +61,7 @@ func (s *Server) registerParameters() {
 		mcp.NewTool(
 			constant.AddParameters,
 			mcp.WithDescription(
-				"Add a parameter to Go functions and methods at a position, passing an argument expression at every call site in the module, replacing modules included. A method named by its interface (receiver = the interface) takes the parameter across its family - the interface, every workspace type satisfying it, and every other interface declaring the method that one of them satisfies - listed before anything is written. Package qualifiers in the type and the argument resolve to the one package of that name in the build graph, or to a listed import; imports are added where needed. Each call site type-checks the argument, then each alternative in order, in its own scope and passes the first that resolves and is assignable to the parameter type; a site where none does is refused by position. Refuses a function used as a value, a method satisfying an interface outside its family, a generated family member, a call passing a multi-value result, unnamed parameters, a position out of range or past a variadic parameter, and a name the body already uses. All-or-nothing.",
+				"Add a parameter to Go functions and methods at a position, passing an argument expression at every call site in the module, replacing modules included. A method named by its interface (receiver = the interface) takes the parameter across its family - the interface, every workspace type satisfying it, and every other interface declaring the method that one of them satisfies - listed before anything is written. Package qualifiers in the type and the argument resolve to the one package of that name in the build graph, or to a listed import; imports are added where needed. Each call site type-checks the argument, then each alternative in order, in its own scope and passes the first that resolves and is assignable to the parameter type; a site where none does is refused by position, or with propagate the calling function gains the parameter too, and so do its callers, until an argument fits. Refuses a function used as a value, a method satisfying an interface outside its family, a generated family member, a call passing a multi-value result, unnamed parameters, a position out of range or past a variadic parameter, and a name the body already uses. All-or-nothing.",
 			),
 			mcp.WithArray(
 				"functions",
@@ -121,6 +121,19 @@ func (s *Server) registerParameters() {
 				mcp.Items(map[string]any{"type": "string"}),
 				mcp.Description(
 					"Import paths for package qualifiers that are ambiguous or not yet in the build graph.",
+				),
+			),
+			mcp.WithBoolean(
+				"propagate",
+				mcp.Description(
+					"Add the parameter to every caller where no argument fits, and to its callers, until one fits. Each is a propagated line; dry-run first.",
+				),
+			),
+			mcp.WithArray(
+				"scope",
+				mcp.Items(map[string]any{"type": "string"}),
+				mcp.Description(
+					"Import paths propagate may change, a subtree with /...; every package when absent.",
 				),
 			),
 			mcp.WithBoolean(

@@ -87,3 +87,62 @@ func TestAddParametersToolRefusesWithoutArgument(t *testing.T) {
 	)
 	assert.StringContains(t, "needs parameter, type and argument", e.Error())
 }
+
+func TestAddParametersPropagatesThroughTool(t *testing.T) {
+	s := base.New(
+		t,
+		base.WithFixture("../../service/testdata/propagate-parameters/src"),
+	)
+	c := s.Served().Connect(t)
+	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
+	result := c.MustCallTool(
+		constant.AddParameters,
+		map[string]any{
+			"functions": []any{
+				map[string]any{
+					"package_path": "example/pkg/target",
+					"name":         "Read",
+					"parameter":    "x",
+					"type":         "context.Context",
+					"position":     0,
+					"argument":     "x",
+					"alternatives": []any{"t.Context()"},
+				},
+			},
+			"propagate": true,
+			"scope":     []any{"example/pkg/..."},
+			"dry_run":   true,
+		},
+	)
+	assert.StringContains(
+		t,
+		"Fetch gains x: no argument fits its call to Load",
+		result,
+	)
+}
+
+func TestAddParametersToolRejectsScopeWithoutPropagate(t *testing.T) {
+	s := base.New(
+		t,
+		base.WithFixture("../../service/testdata/propagate-parameters/src"),
+	)
+	c := s.Served().Connect(t)
+	c.MustCallTool(constant.UseModule, map[string]any{"module": "test"})
+	_, e := c.CallTool(
+		constant.AddParameters,
+		map[string]any{
+			"functions": []any{
+				map[string]any{
+					"package_path": "example/pkg/target",
+					"name":         "Read",
+					"parameter":    "x",
+					"type":         "context.Context",
+					"position":     0,
+					"argument":     "x",
+				},
+			},
+			"scope": []any{"example/pkg/..."},
+		},
+	)
+	assert.StringContains(t, "scope limits propagate", e.Error())
+}

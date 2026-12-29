@@ -1,0 +1,28 @@
+---
+openapi: "3.0.0"
+info:
+  title: godashboardd
+  version: 1.0.0
+paths:
+  /api/concerns/statistic:
+    get:
+      operationId: getConcernStatistic
+      responses:
+        "200":
+          description: How many concern cards ask for something, as last read.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConcernStatistic"
+components:
+  schemas:
+    ConcernStatistic:
+      type: object
+      required: [cards, complete]
+      properties:
+        cards:
+          type: integer
+          description: Cards with at least one concern, one card per kind and service.
+        complete:
+          type: boolean
+          description: Whether every service and kind could be checked; false before the first read.

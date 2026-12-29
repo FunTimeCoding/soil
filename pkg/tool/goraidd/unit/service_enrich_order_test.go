@@ -6,6 +6,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/errors/dropped"
 	gw2Constant "github.com/funtimecoding/soil/pkg/gw2/constant"
+	"github.com/funtimecoding/soil/pkg/gw2/log_manager/log"
+	"github.com/funtimecoding/soil/pkg/gw2/log_manager/response"
+	"github.com/funtimecoding/soil/pkg/tool/goraidd/store"
 	"github.com/funtimecoding/soil/pkg/tool/goraidd/unit/service_tester"
 	"os"
 	"path/filepath"
@@ -93,12 +96,17 @@ func TestUnreadableReportIsReportedOnceUnderItsName(t *testing.T) {
 func TestReportGoesToZippedLogNotItsRawTwin(t *testing.T) {
 	o := service_tester.New(t)
 	s := o.Service()
-	service_tester.WriteLogCache(
-		o.LogCache,
-		"WvW/20261024-201500",
-		"WvW/20261024-201500.zevtc",
+	added, e := store.New(o.Mapper()).SaveLogEntries(
+		t.Context(),
+		log.NewSlice(
+			[]*response.Log{
+				{FileName: "WvW/20261024-201500"},
+				{FileName: "WvW/20261024-201500.zevtc"},
+			},
+		),
 	)
-	assert.Count(t, 0, s.SyncLogCache(t.Context()))
+	assert.NoError(t, e)
+	assert.Integer(t, 2, added)
 	o.WriteReport("20261024-201500", time.Now())
 	assert.Count(t, 0, s.EnrichFights(t.Context()))
 	assert.Strings(t, []string{"WvW/20261024-201500.zevtc"}, o.Enriched())

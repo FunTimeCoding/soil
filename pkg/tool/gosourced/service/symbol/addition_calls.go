@@ -6,6 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/domain/symbol_locator"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/concern_line"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/service/symbol/parameter_propagation"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
 	"go/ast"
 	"go/token"
@@ -21,10 +22,11 @@ func additionCalls(
 	names map[string][]string,
 	explicit map[string]string,
 	index map[string]*types.Package,
+	gaining map[*ast.FuncDecl]*addition.Target,
+	p *parameter_propagation.Propagation,
 	r *output.Results,
 ) []*addition.Call {
 	var result []*addition.Call
-	gaining := map[*ast.FuncDecl]*addition.Target{}
 
 	for _, t := range targets {
 		if t.Declaration != nil {
@@ -86,16 +88,28 @@ func additionCalls(
 				}
 			}
 
+			caller := enclosingDeclaration(path)
+			enclosing := gaining[caller]
 			chosen, qualifiers, refusal := callArgument(
 				set,
 				owner,
 				call,
 				t,
-				gaining[enclosingDeclaration(path)],
+				enclosing,
 				names,
 				explicit,
 				index,
 			)
+
+			if refusal != "" && p != nil && enclosing == nil {
+				chosen = p.Propagate(t, owner, file, path, call, caller)
+
+				if chosen == "" {
+					continue
+				}
+
+				refusal = ""
+			}
 
 			if refusal != "" {
 				concern_line.Add(

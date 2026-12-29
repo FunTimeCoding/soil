@@ -4,7 +4,8 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service/concern_overview"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service/link_board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/types/board_definition"
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
@@ -16,7 +17,8 @@ import (
 )
 
 func New(
-	v *service.Service,
+	v *link_board.Service,
+	o *concern_overview.Service,
 	b *board_definition.Definition,
 	n face.EventNotifier,
 	f face.Reporter,
@@ -37,6 +39,7 @@ func New(
 	return &Server{
 		board:    b,
 		service:  v,
+		overview: o,
 		notifier: n,
 		reporter: f,
 		view: view.New(
@@ -47,6 +50,10 @@ func New(
 				).
 				WithLiveEndpoint(webConstant.LivePath).
 				WithItems(
+					navigation_item.New(
+						constant.ConcernPath,
+						constant.ConcernTitle,
+					),
 					navigation_item.New(
 						constant.HeatmapPath,
 						constant.HeatmapTitle,

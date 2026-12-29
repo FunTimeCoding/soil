@@ -11,5 +11,6 @@ func New() *Gitlab {
 		Connector:     func() face.Client { return nil },
 		WatchInterval: constant.WatchInterval,
 		SweepInterval: constant.SweepInterval,
+		StaleAge:      constant.StaleAge,
 	}
 }

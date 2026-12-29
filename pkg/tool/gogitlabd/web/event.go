@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/subscription"
 	"net/http"
+	"time"
 )
 
 func (s *Server) event() http.HandlerFunc {
@@ -31,6 +32,17 @@ func (s *Server) event() http.HandlerFunc {
 					w,
 					webConstant.LayoutSummaryStrip,
 					layout.SummaryStripContent(board_page.Summary(entries)),
+				)
+			}
+
+			if subs.Has(constant.StaleEvent) {
+				layout.PushEvent(
+					w,
+					constant.StaleEvent,
+					board_page.StaleRequests(
+						s.service.StaleRequests(),
+						time.Now(),
+					),
 				)
 			}
 

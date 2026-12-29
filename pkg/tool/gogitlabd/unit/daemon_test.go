@@ -22,7 +22,7 @@ func TestClosingDaemonClosesEveryInstanceClient(t *testing.T) {
 	assert.Integer(t, 1, s.Bravo().Closed)
 }
 
-func TestDaemonHandsItsGuardsAndThenItsClockToLifecycle(t *testing.T) {
+func TestDaemonHandsItsGuardsAndThenItsClocksToLifecycle(t *testing.T) {
 	s := base.New(
 		t,
 		service_tester.WithInstances(
@@ -30,7 +30,7 @@ func TestDaemonHandsItsGuardsAndThenItsClockToLifecycle(t *testing.T) {
 			constant.FixtureOtherInstance,
 		),
 	)
-	assert.Count(t, 3, s.Daemon().Workers())
+	assert.Count(t, 4, s.Daemon().Workers())
 }
 
 func TestDaemonClosesItsClockAfterLifecycleDid(t *testing.T) {

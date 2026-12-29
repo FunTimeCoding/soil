@@ -69,6 +69,7 @@ const (
 	ConcernConcurrentWrite     = "concurrent_write"
 	ConcernRenamed             = "renamed"
 	ConcernFamily              = "family"
+	ConcernPropagated          = "propagated"
 	ConcernDroppedSatisfaction = "dropped_satisfaction"
 	ConcernCompile             = "compile"
 	ConcernMoved               = "moved"

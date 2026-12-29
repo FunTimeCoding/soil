@@ -24,6 +24,7 @@ func Run(
 	d := daemon.New(x, o, l, r, t, m.Registry())
 	defer d.Close()
 	m.Workers(d.Workers())
+	m.Concerns(d.Service().Concerns, constant.StaleRequest)
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

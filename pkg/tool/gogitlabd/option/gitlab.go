@@ -18,4 +18,6 @@ type Gitlab struct {
 	Connector       func() goclauded.Client
 	WatchInterval   time.Duration
 	SweepInterval   time.Duration
+	StaleAge        time.Duration
+	Page            string
 }

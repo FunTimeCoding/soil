@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/gw2/combat_log"
 	"os"
+	"path/filepath"
 )
 
 func (s *Service) SendLogs(x context.Context) []error {
@@ -32,11 +33,15 @@ func (s *Service) SendLogs(x context.Context) []error {
 			continue
 		}
 
-		i, g := n.Info()
+		i, g := os.Stat(filepath.Join(s.logPath, n.Name()))
 
 		if g != nil {
 			result = append(result, g)
 
+			continue
+		}
+
+		if i.Size() == 0 {
 			continue
 		}
 

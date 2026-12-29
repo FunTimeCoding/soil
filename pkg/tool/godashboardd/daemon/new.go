@@ -10,7 +10,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/option"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/server"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service/concern_overview"
+	"github.com/funtimecoding/soil/pkg/tool/godashboardd/service/link_board"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/store"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/web"
 )
@@ -20,6 +22,7 @@ func New(
 	o *option.Dashboard,
 	l *logger.Logger,
 	r face.Reporter,
+	t face.Recorder,
 ) *Daemon {
 	d := relational.Open(l, o.PostgresLocator, o.LitePath)
 	migrate.AutoMigrate(d.WithContext(x))
@@ -37,6 +40,7 @@ func New(
 		argocd:   o.Argocd(),
 		usage:    o.Usage(),
 		notifier: notifier.New(),
+		concern:  o.Concern(),
 		logger:   l,
 		reporter: r,
 	}
@@ -61,7 +65,7 @@ func New(
 		)
 	}
 
-	result.service = service.New(
+	result.service = link_board.New(
 		o.Board,
 		store.New(d),
 		p,
@@ -72,7 +76,20 @@ func New(
 		result.usageGuard,
 		result.notifier,
 	)
-	result.web = web.New(result.service, o.Board, result.notifier, r)
+	result.overview = concern_overview.New(
+		p,
+		result.prometheusGuard,
+		result.concern,
+		result.notifier,
+	)
+	result.server = server.New(result.overview, t)
+	result.web = web.New(
+		result.service,
+		result.overview,
+		o.Board,
+		result.notifier,
+		r,
+	)
 
 	return result
 }

@@ -25,5 +25,11 @@ func (d *Daemon) Workers() []face.Worker {
 			d.logger,
 			d.reporter,
 			constant.RefreshInterval),
+		operation_clock.New(
+			constant.ConcernClock,
+			d.overview.Refresh,
+			d.logger,
+			d.reporter,
+			constant.ConcernInterval),
 	)
 }

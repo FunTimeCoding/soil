@@ -1,16 +1,23 @@
 package callers_tester
 
 import (
+	"github.com/funtimecoding/soil/pkg/lint/analyzer/testutil"
 	"github.com/funtimecoding/soil/pkg/system/system_tester"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/unit/service_tester"
 )
 
 func (o *Tester) Prepare() *service_tester.Tester {
 	o.t.Helper()
+	directory := testutil.PrepareTestPackage(
+		o.t,
+		service_tester.ServiceTestdata("find-references/src"),
+	)
 	result := service_tester.New(
 		o.t,
-		service_tester.WithFixture("find-references/src"),
+		service_tester.WithDirectory(directory),
+		service_tester.WithInventory(service_tester.Inventory(directory)),
 	)
+	result.Workspace.UseIndex(service_tester.IndexDirectory())
 	files := system_tester.New(o.t)
 	files.Write(
 		result.Directory,

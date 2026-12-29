@@ -3,8 +3,10 @@ package model_context
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/generative/mark/response"
+	"github.com/funtimecoding/soil/pkg/lint/output"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/model_context/argument"
 	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/addition"
+	"github.com/funtimecoding/soil/pkg/tool/gosourced/types/package_scope"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -43,13 +45,30 @@ func (s *Server) addParameters(
 		return s.answer(x, e)
 	}
 
-	r, e := s.symbol.AddParameters(
-		turnContext(x),
-		directory,
-		additions,
-		a.Imports,
-		a.DryRun,
-	)
+	if len(a.Scope) > 0 && !a.Propagate {
+		return response.Fail("scope limits propagate; pass propagate too")
+	}
+
+	var r *output.Results
+
+	if a.Propagate {
+		r, e = s.symbol.PropagateParameters(
+			turnContext(x),
+			directory,
+			additions,
+			a.Imports,
+			package_scope.New(a.Scope...),
+			a.DryRun,
+		)
+	} else {
+		r, e = s.symbol.AddParameters(
+			turnContext(x),
+			directory,
+			additions,
+			a.Imports,
+			a.DryRun,
+		)
+	}
 
 	if e != nil {
 		return s.answer(x, e)

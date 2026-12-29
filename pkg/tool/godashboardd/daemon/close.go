@@ -18,6 +18,7 @@ func (d *Daemon) Close() {
 				d.usage.Close()
 			}
 
+			d.concern.Close()
 			relational.CloseMapper(d.database)
 		},
 	)
