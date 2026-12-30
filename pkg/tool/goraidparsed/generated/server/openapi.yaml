@@ -66,12 +66,9 @@ components:
       type: object
       required:
       - path
-      - tidCount
       properties:
         path:
           type: string
-        tidCount:
-          type: integer
     StatusResponse:
       type: object
       required:

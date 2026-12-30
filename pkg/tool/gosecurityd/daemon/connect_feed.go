@@ -24,5 +24,5 @@ func (d *Daemon) connectFeed(
 		l,
 		r,
 		constant.ProbeInterval,
-	)
+	).WithPace(d.feed.Interval)
 }

@@ -20,7 +20,7 @@ func New(
 	r.Start = m.Certificate.NotBefore
 	r.End = m.Certificate.NotAfter
 
-	if constant.AuthorityKind[kind] {
+	if constant.AuthorityKind[kind] && m.Key != nil {
 		r.Key = string(text_armor.MarshalKey(m.Key))
 	}
 

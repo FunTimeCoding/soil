@@ -18,6 +18,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -38,7 +39,11 @@ func New(
 	memoryBase string,
 ) *Server {
 	v := view.New(
-		layout.New(constant.Identity, webConstant.ThemeHearth, favicon).
+		layout.New(
+			constant.Identity,
+			webConstant.ThemeHearth,
+			service_icon.Crab,
+		).
 			WithStyle(
 				join.Empty(
 					constant.InlineStyle,

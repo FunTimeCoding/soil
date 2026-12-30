@@ -8,6 +8,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -21,7 +22,11 @@ func New(
 		authorization: a,
 		reporter:      f,
 		view: view.New(
-			layout.New(constant.Identity, webConstant.ThemeAmethyst, favicon).
+			layout.New(
+				constant.Identity,
+				webConstant.ThemeAmethyst,
+				service_icon.LogicGate,
+			).
 				WithStyle(constant.InlineStyle).
 				WithItems(
 					navigation_item.New(

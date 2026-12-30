@@ -1,19 +1,11 @@
 package face
 
-import (
-	"context"
-	"time"
-)
+import "context"
 
 type TopStatsParser interface {
-	Parse(
+	WriteReport(
 		x context.Context,
 		workdir string,
-		date time.Time,
-	) error
-	Import(
-		x context.Context,
 		template string,
-		workdir string,
 	) error
 }

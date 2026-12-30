@@ -45,6 +45,8 @@ func (t *Tester) Service() *service.Service {
 		store.New(d),
 		forwards,
 		t.Reporter,
+		t.now,
+		constant.FixtureArgocdLocator,
 	)
 
 	return t.service

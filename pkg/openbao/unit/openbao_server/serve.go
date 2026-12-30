@@ -22,6 +22,12 @@ func (s *Server) serve(
 	listing := r.Method == constant.ListMethod ||
 		r.URL.Query().Get(constant.ListParameter) == "true"
 
+	if strings.HasPrefix(r.URL.Path, "/v1/mount/") {
+		s.serveMount(w, r, listing)
+
+		return
+	}
+
 	switch {
 	case r.URL.Path == "/v1/sys/health":
 		answer(

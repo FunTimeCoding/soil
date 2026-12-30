@@ -69,6 +69,27 @@ func (e CertificateKind) Valid() bool {
 	}
 }
 
+// Defines values for KeyPlace.
+const (
+	Held    KeyPlace = "held"
+	Offline KeyPlace = "offline"
+	Vault   KeyPlace = "vault"
+)
+
+// Valid indicates whether the value is a known member of the KeyPlace enum.
+func (e KeyPlace) Valid() bool {
+	switch e {
+	case Held:
+		return true
+	case Offline:
+		return true
+	case Vault:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LeafKind.
 const (
 	LeafKindClient      LeafKind = "client"
@@ -109,10 +130,39 @@ type AuthorityBody struct {
 // AuthorityKind defines model for AuthorityKind.
 type AuthorityKind string
 
+// AuthorityRequestBody defines model for AuthorityRequestBody.
+type AuthorityRequestBody struct {
+	// CommonName Only without a signing request.
+	CommonName       *string     `json:"commonName,omitempty"`
+	Name             string      `json:"name"`
+	PermittedAddress *[]string   `json:"permittedAddress,omitempty"`
+	PermittedDomain  []string    `json:"permittedDomain"`
+	PermittedKind    *[]LeafKind `json:"permittedKind,omitempty"`
+
+	// Request The armored signing request, whose common name is taken. Absent for the authority whose key lives in the vault, which makes the request.
+	Request   *string `json:"request,omitempty"`
+	ValidYear *int    `json:"validYear,omitempty"`
+}
+
+// AuthorityRequestResponse defines model for AuthorityRequestResponse.
+type AuthorityRequestResponse struct {
+	CommonName       string      `json:"commonName"`
+	Name             string      `json:"name"`
+	PermittedAddress *[]string   `json:"permittedAddress,omitempty"`
+	PermittedDomain  []string    `json:"permittedDomain"`
+	PermittedKind    *[]LeafKind `json:"permittedKind,omitempty"`
+	Request          string      `json:"request"`
+	RequestedAt      time.Time   `json:"requestedAt"`
+	ValidYear        int         `json:"validYear"`
+}
+
 // AuthorityResponse defines model for AuthorityResponse.
 type AuthorityResponse struct {
-	Certificate      string        `json:"certificate"`
-	CommonName       string        `json:"commonName"`
+	Certificate string `json:"certificate"`
+	CommonName  string `json:"commonName"`
+
+	// KeyPlace Where the authority's key is - held by this daemon, which signs with it, in the vault, or offline with whoever keeps it.
+	KeyPlace         KeyPlace      `json:"keyPlace"`
 	Kind             AuthorityKind `json:"kind"`
 	Name             string        `json:"name"`
 	NotAfter         time.Time     `json:"notAfter"`
@@ -152,6 +202,12 @@ type CertificateResponse struct {
 	Serial      string          `json:"serial"`
 }
 
+// CompletionBody defines model for CompletionBody.
+type CompletionBody struct {
+	// Certificate The signed certificate, armored, and nothing else.
+	Certificate string `json:"certificate"`
+}
+
 // Error defines model for Error.
 type Error = error_response.Error
 
@@ -160,6 +216,9 @@ type ErrorResponse struct {
 	Error           string `json:"error"`
 	EventIdentifier string `json:"event_identifier"`
 }
+
+// KeyPlace Where the authority's key is - held by this daemon, which signs with it, in the vault, or offline with whoever keeps it.
+type KeyPlace string
 
 // LeafKind defines model for LeafKind.
 type LeafKind string
@@ -174,6 +233,12 @@ type PendingChange struct {
 type PublicationResponse struct {
 	Commit  *string         `json:"commit,omitempty"`
 	Pending []PendingChange `json:"pending"`
+}
+
+// RootBody defines model for RootBody.
+type RootBody struct {
+	// Certificate The root certificate, armored, and nothing else.
+	Certificate string `json:"certificate"`
 }
 
 // SigningRequestBody defines model for SigningRequestBody.
@@ -202,8 +267,17 @@ type GetRevocationListParams struct {
 // PostAuthorityJSONRequestBody defines body for PostAuthority for application/json ContentType.
 type PostAuthorityJSONRequestBody = AuthorityBody
 
+// PostAuthorityRequestJSONRequestBody defines body for PostAuthorityRequest for application/json ContentType.
+type PostAuthorityRequestJSONRequestBody = AuthorityRequestBody
+
+// PostAuthorityRequestCertificateJSONRequestBody defines body for PostAuthorityRequestCertificate for application/json ContentType.
+type PostAuthorityRequestCertificateJSONRequestBody = CompletionBody
+
 // PostCertificateJSONRequestBody defines body for PostCertificate for application/json ContentType.
 type PostCertificateJSONRequestBody = CertificateBody
+
+// PostRootJSONRequestBody defines body for PostRoot for application/json ContentType.
+type PostRootJSONRequestBody = RootBody
 
 // PostSigningRequestJSONRequestBody defines body for PostSigningRequest for application/json ContentType.
 type PostSigningRequestJSONRequestBody = SigningRequestBody
@@ -219,6 +293,18 @@ type ServerInterface interface {
 
 	// (GET /api/authorities/{name})
 	GetAuthority(w http.ResponseWriter, r *http.Request, name string)
+
+	// (GET /api/authority-requests)
+	GetAuthorityRequests(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/authority-requests)
+	PostAuthorityRequest(w http.ResponseWriter, r *http.Request)
+
+	// (DELETE /api/authority-requests/{name})
+	DeleteAuthorityRequest(w http.ResponseWriter, r *http.Request, name string)
+
+	// (POST /api/authority-requests/{name}/certificate)
+	PostAuthorityRequestCertificate(w http.ResponseWriter, r *http.Request, name string)
 
 	// (GET /api/certificates)
 	GetCertificates(w http.ResponseWriter, r *http.Request, params GetCertificatesParams)
@@ -243,6 +329,9 @@ type ServerInterface interface {
 
 	// (GET /api/root)
 	GetRoot(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/root)
+	PostRoot(w http.ResponseWriter, r *http.Request)
 
 	// (POST /api/signing-requests)
 	PostSigningRequest(w http.ResponseWriter, r *http.Request)
@@ -302,6 +391,86 @@ func (siw *ServerInterfaceWrapper) GetAuthority(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetAuthority(w, r, name)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAuthorityRequests operation middleware
+func (siw *ServerInterfaceWrapper) GetAuthorityRequests(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAuthorityRequests(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostAuthorityRequest operation middleware
+func (siw *ServerInterfaceWrapper) PostAuthorityRequest(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostAuthorityRequest(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteAuthorityRequest operation middleware
+func (siw *ServerInterfaceWrapper) DeleteAuthorityRequest(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "name" -------------
+	var name string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "name", r.PathValue("name"), &name, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteAuthorityRequest(w, r, name)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostAuthorityRequestCertificate operation middleware
+func (siw *ServerInterfaceWrapper) PostAuthorityRequestCertificate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "name" -------------
+	var name string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "name", r.PathValue("name"), &name, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostAuthorityRequestCertificate(w, r, name)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -537,6 +706,20 @@ func (siw *ServerInterfaceWrapper) GetRoot(w http.ResponseWriter, r *http.Reques
 	handler.ServeHTTP(w, r)
 }
 
+// PostRoot operation middleware
+func (siw *ServerInterfaceWrapper) PostRoot(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostRoot(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // PostSigningRequest operation middleware
 func (siw *ServerInterfaceWrapper) PostSigningRequest(w http.ResponseWriter, r *http.Request) {
 
@@ -674,6 +857,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authorities", wrapper.GetAuthorities)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authorities", wrapper.PostAuthority)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authorities/{name}", wrapper.GetAuthority)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authority-requests", wrapper.GetAuthorityRequests)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authority-requests", wrapper.PostAuthorityRequest)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/authority-requests/{name}", wrapper.DeleteAuthorityRequest)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authority-requests/{name}/certificate", wrapper.PostAuthorityRequestCertificate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/certificates", wrapper.GetCertificates)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/certificates", wrapper.PostCertificate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/certificates/{serial}", wrapper.GetCertificate)
@@ -682,6 +869,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/publication", wrapper.GetPublication)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/publication", wrapper.PostPublication)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/root", wrapper.GetRoot)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/root", wrapper.PostRoot)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/revocation-list", wrapper.GetRevocationList)
 
 	return m
@@ -846,6 +1034,298 @@ func (response GetAuthority500JSONResponse) VisitGetAuthorityResponse(w http.Res
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAuthorityRequestsRequestObject struct {
+}
+
+type GetAuthorityRequestsResponseObject interface {
+	VisitGetAuthorityRequestsResponse(w http.ResponseWriter) error
+}
+
+type GetAuthorityRequests200JSONResponse []AuthorityRequestResponse
+
+func (response GetAuthorityRequests200JSONResponse) VisitGetAuthorityRequestsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAuthorityRequests500JSONResponse ErrorResponse
+
+func (response GetAuthorityRequests500JSONResponse) VisitGetAuthorityRequestsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestRequestObject struct {
+	Body *PostAuthorityRequestJSONRequestBody
+}
+
+type PostAuthorityRequestResponseObject interface {
+	VisitPostAuthorityRequestResponse(w http.ResponseWriter) error
+}
+
+type PostAuthorityRequest200JSONResponse AuthorityRequestResponse
+
+func (response PostAuthorityRequest200JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequest400JSONResponse Error
+
+func (response PostAuthorityRequest400JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequest404JSONResponse Error
+
+func (response PostAuthorityRequest404JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequest409JSONResponse Error
+
+func (response PostAuthorityRequest409JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequest500JSONResponse ErrorResponse
+
+func (response PostAuthorityRequest500JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequest503JSONResponse Error
+
+func (response PostAuthorityRequest503JSONResponse) VisitPostAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityRequestRequestObject struct {
+	Name string `json:"name"`
+}
+
+type DeleteAuthorityRequestResponseObject interface {
+	VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error
+}
+
+type DeleteAuthorityRequest204Response struct {
+}
+
+func (response DeleteAuthorityRequest204Response) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteAuthorityRequest400JSONResponse Error
+
+func (response DeleteAuthorityRequest400JSONResponse) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityRequest404JSONResponse Error
+
+func (response DeleteAuthorityRequest404JSONResponse) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityRequest500JSONResponse ErrorResponse
+
+func (response DeleteAuthorityRequest500JSONResponse) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityRequest503JSONResponse Error
+
+func (response DeleteAuthorityRequest503JSONResponse) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificateRequestObject struct {
+	Name string `json:"name"`
+	Body *PostAuthorityRequestCertificateJSONRequestBody
+}
+
+type PostAuthorityRequestCertificateResponseObject interface {
+	VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error
+}
+
+type PostAuthorityRequestCertificate200JSONResponse AuthorityResponse
+
+func (response PostAuthorityRequestCertificate200JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificate400JSONResponse Error
+
+func (response PostAuthorityRequestCertificate400JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificate404JSONResponse Error
+
+func (response PostAuthorityRequestCertificate404JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificate409JSONResponse Error
+
+func (response PostAuthorityRequestCertificate409JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificate500JSONResponse ErrorResponse
+
+func (response PostAuthorityRequestCertificate500JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostAuthorityRequestCertificate503JSONResponse Error
+
+func (response PostAuthorityRequestCertificate503JSONResponse) VisitPostAuthorityRequestCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -1167,6 +1647,20 @@ func (response GetRevocationList200TextResponse) VisitGetRevocationListResponse(
 	return err
 }
 
+type GetRevocationList400JSONResponse Error
+
+func (response GetRevocationList400JSONResponse) VisitGetRevocationListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetRevocationList404JSONResponse Error
 
 func (response GetRevocationList404JSONResponse) VisitGetRevocationListResponse(w http.ResponseWriter) error {
@@ -1230,6 +1724,70 @@ func (response GetRoot404JSONResponse) VisitGetRootResponse(w http.ResponseWrite
 type GetRoot500JSONResponse ErrorResponse
 
 func (response GetRoot500JSONResponse) VisitGetRootResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostRootRequestObject struct {
+	Body *PostRootJSONRequestBody
+}
+
+type PostRootResponseObject interface {
+	VisitPostRootResponse(w http.ResponseWriter) error
+}
+
+type PostRoot200JSONResponse AuthorityResponse
+
+func (response PostRoot200JSONResponse) VisitPostRootResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostRoot400JSONResponse Error
+
+func (response PostRoot400JSONResponse) VisitPostRootResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostRoot409JSONResponse Error
+
+func (response PostRoot409JSONResponse) VisitPostRootResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostRoot500JSONResponse ErrorResponse
+
+func (response PostRoot500JSONResponse) VisitPostRootResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1317,6 +1875,18 @@ type StrictServerInterface interface {
 	// (GET /api/authorities/{name})
 	GetAuthority(ctx context.Context, request GetAuthorityRequestObject) (GetAuthorityResponseObject, error)
 
+	// (GET /api/authority-requests)
+	GetAuthorityRequests(ctx context.Context, request GetAuthorityRequestsRequestObject) (GetAuthorityRequestsResponseObject, error)
+
+	// (POST /api/authority-requests)
+	PostAuthorityRequest(ctx context.Context, request PostAuthorityRequestRequestObject) (PostAuthorityRequestResponseObject, error)
+
+	// (DELETE /api/authority-requests/{name})
+	DeleteAuthorityRequest(ctx context.Context, request DeleteAuthorityRequestRequestObject) (DeleteAuthorityRequestResponseObject, error)
+
+	// (POST /api/authority-requests/{name}/certificate)
+	PostAuthorityRequestCertificate(ctx context.Context, request PostAuthorityRequestCertificateRequestObject) (PostAuthorityRequestCertificateResponseObject, error)
+
 	// (GET /api/certificates)
 	GetCertificates(ctx context.Context, request GetCertificatesRequestObject) (GetCertificatesResponseObject, error)
 
@@ -1340,6 +1910,9 @@ type StrictServerInterface interface {
 
 	// (GET /api/root)
 	GetRoot(ctx context.Context, request GetRootRequestObject) (GetRootResponseObject, error)
+
+	// (POST /api/root)
+	PostRoot(ctx context.Context, request PostRootRequestObject) (PostRootResponseObject, error)
 
 	// (POST /api/signing-requests)
 	PostSigningRequest(ctx context.Context, request PostSigningRequestRequestObject) (PostSigningRequestResponseObject, error)
@@ -1458,6 +2031,120 @@ func (sh *strictHandler) GetAuthority(w http.ResponseWriter, r *http.Request, na
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetAuthorityResponseObject); ok {
 		if err := validResponse.VisitGetAuthorityResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAuthorityRequests operation middleware
+func (sh *strictHandler) GetAuthorityRequests(w http.ResponseWriter, r *http.Request) {
+	var request GetAuthorityRequestsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAuthorityRequests(ctx, request.(GetAuthorityRequestsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAuthorityRequests")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAuthorityRequestsResponseObject); ok {
+		if err := validResponse.VisitGetAuthorityRequestsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostAuthorityRequest operation middleware
+func (sh *strictHandler) PostAuthorityRequest(w http.ResponseWriter, r *http.Request) {
+	var request PostAuthorityRequestRequestObject
+
+	var body PostAuthorityRequestJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostAuthorityRequest(ctx, request.(PostAuthorityRequestRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostAuthorityRequest")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostAuthorityRequestResponseObject); ok {
+		if err := validResponse.VisitPostAuthorityRequestResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteAuthorityRequest operation middleware
+func (sh *strictHandler) DeleteAuthorityRequest(w http.ResponseWriter, r *http.Request, name string) {
+	var request DeleteAuthorityRequestRequestObject
+
+	request.Name = name
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteAuthorityRequest(ctx, request.(DeleteAuthorityRequestRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteAuthorityRequest")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteAuthorityRequestResponseObject); ok {
+		if err := validResponse.VisitDeleteAuthorityRequestResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostAuthorityRequestCertificate operation middleware
+func (sh *strictHandler) PostAuthorityRequestCertificate(w http.ResponseWriter, r *http.Request, name string) {
+	var request PostAuthorityRequestCertificateRequestObject
+
+	request.Name = name
+
+	var body PostAuthorityRequestCertificateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostAuthorityRequestCertificate(ctx, request.(PostAuthorityRequestCertificateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostAuthorityRequestCertificate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostAuthorityRequestCertificateResponseObject); ok {
+		if err := validResponse.VisitPostAuthorityRequestCertificateResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -1672,6 +2359,37 @@ func (sh *strictHandler) GetRoot(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// PostRoot operation middleware
+func (sh *strictHandler) PostRoot(w http.ResponseWriter, r *http.Request) {
+	var request PostRootRequestObject
+
+	var body PostRootJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostRoot(ctx, request.(PostRootRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostRoot")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostRootResponseObject); ok {
+		if err := validResponse.VisitPostRootResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // PostSigningRequest operation middleware
 func (sh *strictHandler) PostSigningRequest(w http.ResponseWriter, r *http.Request) {
 	var request PostSigningRequestRequestObject
@@ -1708,37 +2426,49 @@ func (sh *strictHandler) PostSigningRequest(w http.ResponseWriter, r *http.Reque
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"EeU9cL3+fwAAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

@@ -14,7 +14,8 @@ import (
 )
 
 func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
-	p := mock_parser.New(3, nil)
+	p := mock_parser.New()
+	p.SeedReport("report")
 	o := service_tester.New(t, p)
 	v, e := o.Service().Generate(
 		t.Context(),
@@ -27,7 +28,6 @@ func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
 		filepath.Join(o.Output, "ONYX Log 2026-01-02 20-00.html"),
 		v.Path,
 	)
-	assert.Integer(t, 3, v.TidCount)
 	assert.String(
 		t,
 		"report",
@@ -38,7 +38,9 @@ func TestGenerateMovesReportOutUnderItsDate(t *testing.T) {
 }
 
 func TestTwoReportsMinuteApartBothSurvive(t *testing.T) {
-	o := service_tester.New(t, mock_parser.New(1, nil))
+	p := mock_parser.New()
+	p.SeedReport("report")
+	o := service_tester.New(t, p)
 	s := o.Service()
 	first := time.Date(2026, 1, 2, 20, 0, 0, 0, time.UTC)
 	_, e := s.Generate(
@@ -68,7 +70,7 @@ func TestTwoReportsMinuteApartBothSurvive(t *testing.T) {
 }
 
 func TestGenerateAnswersMissingInput(t *testing.T) {
-	p := mock_parser.New(1, nil)
+	p := mock_parser.New()
 	_, e := service_tester.New(t, p).Service().Generate(
 		t.Context(),
 		[]string{filepath.Join(t.TempDir(), "absent.zevtc")},
@@ -79,7 +81,7 @@ func TestGenerateAnswersMissingInput(t *testing.T) {
 }
 
 func TestGenerateRefusesNoFiles(t *testing.T) {
-	p := mock_parser.New(1, nil)
+	p := mock_parser.New()
 	_, e := service_tester.New(t, p).Service().Generate(
 		t.Context(),
 		nil,
@@ -90,13 +92,24 @@ func TestGenerateRefusesNoFiles(t *testing.T) {
 	assert.Integer(t, 0, p.Calls())
 }
 
+func TestMissingReportFails(t *testing.T) {
+	_, e := service_tester.New(t, mock_parser.New()).Service().Generate(
+		t.Context(),
+		[]string{service_tester.Input(t, "hotel.zevtc")},
+		time.Now(),
+	)
+	assert.StringContains(t, "find report: no report in", e.Error())
+}
+
 func TestFailedParseNamesStep(t *testing.T) {
 	failure := errors.New("bravo parse failed")
-	_, e := service_tester.New(t, mock_parser.New(0, failure)).Service().Generate(
+	p := mock_parser.New()
+	p.Fail(p.WriteReport, failure)
+	_, e := service_tester.New(t, p).Service().Generate(
 		t.Context(),
 		[]string{service_tester.Input(t, "bravo.zevtc")},
 		time.Now(),
 	)
 	assert.True(t, errors.Is(e, failure))
-	assert.String(t, "parse: bravo parse failed", e.Error())
+	assert.String(t, "write report: bravo parse failed", e.Error())
 }

@@ -32,6 +32,23 @@ type Client interface {
 		x context.Context,
 		p *client.ShowSecretParams,
 	) (*client.SecretKeys, error)
+	CreateAuthorityKey(
+		x context.Context,
+		b client.CreateAuthorityKeyJSONRequestBody,
+	) (*client.AuthorityKey, error)
+	DeleteAuthorityKey(
+		x context.Context,
+		key string,
+	) error
+	PutAuthorityCertificate(
+		x context.Context,
+		b client.PutAuthorityCertificateJSONRequestBody,
+	) (*client.AuthorityCertificateKey, error)
+	ChooseAuthorityCertificate(
+		x context.Context,
+		b client.ChooseAuthorityCertificateJSONRequestBody,
+	) error
+	Address() string
 	Reachable(x context.Context) error
 	Close()
 }

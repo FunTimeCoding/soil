@@ -7,7 +7,7 @@ import (
 
 func (s *Store) database(x context.Context) *gorm.DB {
 	if t := transaction(x); t != nil {
-		return t
+		return t.Database()
 	}
 
 	return s.mapper.WithContext(x)

@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/provision/store"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/relational/lite"
+	"github.com/funtimecoding/soil/pkg/relational/manual_transaction"
 	"github.com/prometheus/client_golang/prometheus"
 	"testing"
 	"time"
@@ -52,8 +53,9 @@ func TestSuccessScrapeEndsWhileDatabaseIsHeld(t *testing.T) {
 	)
 	c.Start(t.Context())
 	t.Cleanup(c.Close)
-	held := m.Begin()
-	t.Cleanup(func() { held.Rollback() })
+	held, e := manual_transaction.New(m)
+	assert.NoError(t, e)
+	t.Cleanup(func() { assert.NoError(t, held.Rollback()) })
 	y := prometheus.NewRegistry()
 	y.MustRegister(c)
 	gathered := make(chan error, 1)

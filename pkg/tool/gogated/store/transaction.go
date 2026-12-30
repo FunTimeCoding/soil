@@ -2,11 +2,11 @@ package store
 
 import (
 	"context"
-	"gorm.io/gorm"
+	"github.com/funtimecoding/soil/pkg/relational/manual_transaction"
 )
 
-func transaction(x context.Context) *gorm.DB {
-	t, _ := x.Value(transactionKey{}).(*gorm.DB)
+func transaction(x context.Context) *manual_transaction.Transaction {
+	t, _ := x.Value(transactionKey{}).(*manual_transaction.Transaction)
 
 	return t
 }

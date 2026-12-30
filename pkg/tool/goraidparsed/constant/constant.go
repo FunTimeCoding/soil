@@ -12,7 +12,9 @@ const (
 const (
 	NoFiles    = "no files to parse"
 	ReportName = "ONYX Log %s.html"
-	ReportTime = "2006-01-02 15-04"
+
+	ParserConfiguration = "parser.ini"
+	ReportTime          = "2006-01-02 15-04"
 )
 
 var Identity = identity.New(

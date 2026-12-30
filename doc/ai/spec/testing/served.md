@@ -103,7 +103,7 @@ what the mount serves:
 | `VerifyFreshSession(path)` | a page needing a recent authentication: 302 bare and with the test token, which never opens it |
 | `VerifyLogin(t)` | the login route redirects and sets the authorization flow cookie |
 | `VerifyModelContext` | 401 bare; with the token, tools are listed |
-| `VerifyFavicon` | the favicon answers 200 with `media:image/png` |
+| `VerifyFavicon` | the favicon answers 200 with an SVG as `media:image/svg+xml` |
 
 `VerifyBase` covers what every daemon serves: the token guard and the peer probe
 route (`error-handling/infrastructure.md`, Peers), and `VerifyModelContext`

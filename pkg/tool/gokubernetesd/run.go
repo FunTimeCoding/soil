@@ -33,6 +33,7 @@ func Run(
 
 	defer d.Close()
 	m.Workers(d.Workers())
+	m.Concerns(d.Service().Concerns, constant.UnreconciledApplication)
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

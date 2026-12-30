@@ -24,6 +24,14 @@ func (p *Publisher) Changes(v []record.Record) ([]*change.Change, error) {
 				reason,
 				r.Certificate,
 			),
+		)
+
+		if r.Key == "" {
+			continue
+		}
+
+		result = append(
+			result,
 			change.New(
 				path.Join(p.authorityDirectory, r.Name, constant.KeyFile),
 				reason,

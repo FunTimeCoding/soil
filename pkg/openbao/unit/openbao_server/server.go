@@ -11,4 +11,5 @@ type Server struct {
 	logins  int
 	tokens  []string
 	written map[string]any
+	deleted []string
 }

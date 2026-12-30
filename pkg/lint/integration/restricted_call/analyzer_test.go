@@ -38,7 +38,7 @@ func TestCheckRules(t *testing.T) {
 		)
 	}
 
-	testutil.AssertBlocked(t, results, 2)
+	testutil.AssertBlocked(t, results, 3)
 	testutil.AssertBlockedContains(
 		t,
 		results,
@@ -48,5 +48,10 @@ func TestCheckRules(t *testing.T) {
 		t,
 		results,
 		"share through the blessed package",
+	)
+	testutil.AssertBlockedContains(
+		t,
+		results,
+		"begin through the blessed package",
 	)
 }

@@ -1,8 +1,10 @@
 package mock_parser
 
-func New(
-	tiddlers int,
-	failure error,
-) *Parser {
-	return &Parser{tiddlers: tiddlers, failure: failure}
+import "github.com/funtimecoding/soil/pkg/failure"
+
+func New() *Parser {
+	result := &Parser{}
+	result.failures = failure.New(result.WriteReport)
+
+	return result
 }

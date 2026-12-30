@@ -15,7 +15,11 @@ func CreateForm(
 ) gomponents.Node {
 	return entry.New(constant.CreateAuthorityPath, "Create").
 		Alert(alert).
-		Text("name", "Name", values.Get("name")).
+		Text(
+			constant.NameParameter,
+			"Name",
+			values.Get(constant.NameParameter),
+		).
 		Placeholder("root, cluster or host").
 		Select(
 			constant.KindParameter,
@@ -56,13 +60,13 @@ func CreateForm(
 			"Permitted domains",
 			values.Get(constant.DomainParameter),
 		).
-		Placeholder("comma separated, required for intermediates").
+		Placeholder("comma separated, optional for a root").
 		Text(
 			constant.AddressParameter,
 			"Permitted addresses",
 			values.Get(constant.AddressParameter),
 		).
-		Placeholder("comma separated CIDR, intermediates only").
+		Placeholder("comma separated CIDR").
 		Text(
 			constant.PermittedKindParameter,
 			"Permitted kinds",

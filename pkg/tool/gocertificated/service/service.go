@@ -5,14 +5,18 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/goatlasd/face"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/external/repository_publisher"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/store"
+	vault "github.com/funtimecoding/soil/pkg/tool/gosecretd/face"
 	"time"
 )
 
 type Service struct {
-	store      *store.Store
-	guard      *peer.Guard
-	publisher  *repository_publisher.Publisher
-	clock      func() time.Time
-	atlas      face.Client
-	atlasGuard *peer.Guard
+	store          *store.Store
+	guard          *peer.Guard
+	publisher      *repository_publisher.Publisher
+	clock          func() time.Time
+	atlas          face.Client
+	atlasGuard     *peer.Guard
+	vault          vault.Client
+	vaultGuard     *peer.Guard
+	vaultAuthority string
 }

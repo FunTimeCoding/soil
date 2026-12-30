@@ -7,17 +7,6 @@ func (d *Daemon) Close() {
 		func() {
 			d.prometheusGuard.Close()
 			d.prometheus.Close()
-
-			if d.argocd != nil {
-				d.argocdGuard.Close()
-				d.argocd.Close()
-			}
-
-			if d.usage != nil {
-				d.usageGuard.Close()
-				d.usage.Close()
-			}
-
 			d.concern.Close()
 			relational.CloseMapper(d.database)
 		},

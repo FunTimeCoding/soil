@@ -1,34 +1,19 @@
 connection:
   prometheus: {host: prometheus.example, secure: true}
-  nextcloud: {host: nextcloud.example, secure: true}
-  argocd: {host: argocd.example, secure: true}
 
 top:
   - name: monitoring
     sections:
       - name: Monitor
         entries:
-          - label: Prometheus
-            link: https://prometheus.example
-            icon: prometheus.png
-            rows:
-              - {label: Up, query: count(up == 1)}
-              - {label: Down, query: count(up == 0) or vector(0)}
-          - label: Grafana
-            link: https://grafana.example
-            icon: grafana.png
+          - {label: Prometheus, link: https://prometheus.example, icon: prometheus.png}
+          - {label: Grafana, link: https://grafana.example, icon: grafana.png}
   - name: home
     sections:
       - name: Home
         entries:
-          - label: Nextcloud
-            link: https://nextcloud.example
-            icon: nextcloud.png
-            widget: nextcloud
-          - label: Argo CD
-            link: https://argocd.example
-            icon: argo-cd.png
-            widget: argocd
+          - {label: Nextcloud, link: https://nextcloud.example, icon: nextcloud.png}
+          - {label: Argo CD, link: https://argocd.example, icon: argo-cd.png}
 
 tail:
   columns: 2

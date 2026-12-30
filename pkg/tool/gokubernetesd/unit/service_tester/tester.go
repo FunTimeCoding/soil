@@ -9,6 +9,7 @@ import (
 	dynamicFake "k8s.io/client-go/dynamic/fake"
 	kubernetesFake "k8s.io/client-go/kubernetes/fake"
 	"testing"
+	"time"
 )
 
 type Tester struct {
@@ -16,6 +17,7 @@ type Tester struct {
 	Clientset *kubernetesFake.Clientset
 	Dynamic   *dynamicFake.FakeDynamicClient
 	Reporter  *memory.Memory
+	Later     time.Duration
 	clusters  map[string]*cluster_client.Client
 	arm       bool
 	litePath  string

@@ -3,11 +3,13 @@ package feed
 import (
 	"context"
 	"fmt"
+	"github.com/funtimecoding/soil/pkg/errors/classify"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 )
 
 func (s *Service) Run(x context.Context) []error {
 	outcomes, e := s.Probe(x, "")
+	s.deferred.Store(e != nil && !classify.Reportable(e))
 
 	if e != nil {
 		return []error{e}

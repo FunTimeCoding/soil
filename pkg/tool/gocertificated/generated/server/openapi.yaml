@@ -89,6 +89,163 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/authority-requests:
+    get:
+      operationId: getAuthorityRequests
+      responses:
+        "200":
+          description: Every open request, oldest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuthorityRequestResponse"
+        "500":
+          description: Failed to query requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: postAuthorityRequest
+      description: >
+        Opens a request for an intermediate whose key is held elsewhere, to be
+        signed by the root and completed with the certificate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorityRequestBody"
+      responses:
+        "200":
+          description: The request that was opened.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorityRequestResponse"
+        "400":
+          description: The request carries a value that is not usable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No root exists yet.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: A request of that name is already open.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to open the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The vault, which holds the key, is sealed or away.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authority-requests/{name}:
+    delete:
+      operationId: deleteAuthorityRequest
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: The request is discarded.
+        "400":
+          description: The key lives in the vault, which is not configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No open request of that name.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to discard the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The vault, which holds the key, is sealed or away.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authority-requests/{name}/certificate:
+    post:
+      operationId: postAuthorityRequestCertificate
+      description: >
+        Completes a request with the certificate the root signed for it. A live
+        authority of that name is revoked in the same write.
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompletionBody"
+      responses:
+        "200":
+          description: The authority that now stands.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorityResponse"
+        "400":
+          description: The certificate does not answer the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: No open request of that name, or no root.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: The request was completed or replaced meanwhile.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to complete the request.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: The vault, which holds the key, is sealed or away.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/certificates:
     get:
       operationId: getCertificates
@@ -332,6 +489,42 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: postRoot
+      description: >
+        Registers a root made elsewhere by its certificate alone. Its key
+        stays where it is, so nothing here is signed with it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RootBody"
+      responses:
+        "200":
+          description: The root that was registered.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorityResponse"
+        "400":
+          description: The certificate is not a usable root.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: A root is already live, or this one is already recorded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to register the root.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/revocation-list:
     get:
       operationId: getRevocationList
@@ -348,6 +541,12 @@ paths:
             text/plain:
               schema:
                 type: string
+        "400":
+          description: The authority is held without its key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
         "404":
           description: No live authority of that name.
           content:
@@ -398,6 +597,94 @@ components:
             $ref: "#/components/schemas/LeafKind"
         validYear:
           type: integer
+    AuthorityRequestBody:
+      type: object
+      required:
+      - name
+      - permittedDomain
+      properties:
+        name:
+          type: string
+        request:
+          type: string
+          description: >
+            The armored signing request, whose common name is taken. Absent for
+            the authority whose key lives in the vault, which makes the request.
+        commonName:
+          type: string
+          description: Only without a signing request.
+        permittedDomain:
+          type: array
+          items:
+            type: string
+        permittedAddress:
+          type: array
+          items:
+            type: string
+        permittedKind:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeafKind"
+        validYear:
+          type: integer
+    AuthorityRequestResponse:
+      type: object
+      required:
+      - name
+      - commonName
+      - request
+      - permittedDomain
+      - validYear
+      - requestedAt
+      properties:
+        name:
+          type: string
+        commonName:
+          type: string
+        request:
+          type: string
+        permittedDomain:
+          type: array
+          items:
+            type: string
+        permittedAddress:
+          type: array
+          items:
+            type: string
+        permittedKind:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeafKind"
+        validYear:
+          type: integer
+        requestedAt:
+          type: string
+          format: date-time
+    CompletionBody:
+      type: object
+      required:
+      - certificate
+      properties:
+        certificate:
+          type: string
+          description: The signed certificate, armored, and nothing else.
+    KeyPlace:
+      type: string
+      description: >
+        Where the authority's key is - held by this daemon, which signs with
+        it, in the vault, or offline with whoever keeps it.
+      enum:
+      - held
+      - vault
+      - offline
+    RootBody:
+      type: object
+      required:
+      - certificate
+      properties:
+        certificate:
+          type: string
+          description: The root certificate, armored, and nothing else.
     AuthorityResponse:
       type: object
       required:
@@ -409,7 +696,10 @@ components:
       - notBefore
       - notAfter
       - published
+      - keyPlace
       properties:
+        keyPlace:
+          $ref: "#/components/schemas/KeyPlace"
         name:
           type: string
         kind:

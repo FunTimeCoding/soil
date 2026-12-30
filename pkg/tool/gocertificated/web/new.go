@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
 	"github.com/funtimecoding/soil/pkg/web/palette"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -20,7 +21,11 @@ func New(
 		service:  v,
 		reporter: f,
 		view: view.New(
-			layout.New(constant.Identity, webConstant.ThemeSentinel, favicon).
+			layout.New(
+				constant.Identity,
+				webConstant.ThemeSentinel,
+				service_icon.Certificate,
+			).
 				WithCommands(
 					func(context.Context) []*palette.Command {
 						return []*palette.Command{

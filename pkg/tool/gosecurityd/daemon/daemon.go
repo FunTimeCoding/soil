@@ -10,6 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/feed"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation_concern"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/score"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/vulnerability"
@@ -33,10 +34,12 @@ type Daemon struct {
 	system           *system.Service
 	score            *score.Service
 	remediation      *remediation.Service
+	concern          *remediation_concern.Service
 	modelContext     *model_context.Server
 	web              *web.Server
 	clock            *operation_clock.Clock
 	scoreClock       *operation_clock.Clock
+	concernClock     *operation_clock.Clock
 	ansible          provision.Client
 	ansibleGuard     *peer.Guard
 	feed             *feed.Service

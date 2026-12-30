@@ -1,6 +1,9 @@
 package mock_client
 
-import "github.com/funtimecoding/soil/pkg/openbao/status"
+import (
+	"github.com/funtimecoding/soil/pkg/openbao/mock_client/certificate_engine"
+	"github.com/funtimecoding/soil/pkg/openbao/status"
+)
 
 type Client struct {
 	Failure   error
@@ -9,4 +12,5 @@ type Client struct {
 	health    error
 	secrets   map[string]map[string]string
 	failWrite error
+	engines   map[string]*certificate_engine.Engine
 }

@@ -17,6 +17,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/flag"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/overview"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation_concern"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/score"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/system"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/vulnerability"
@@ -90,6 +91,7 @@ func New(
 		o.TrackerMaximumAge,
 	)
 	w := remediation.New(y, f)
+	k := remediation_concern.New(w, y, st, o.Clock, o.Page)
 	result := &Daemon{
 		database:         m,
 		nationalDatabase: n,
@@ -104,6 +106,7 @@ func New(
 		system:           y,
 		score:            c,
 		remediation:      w,
+		concern:          k,
 		modelContext:     model_context.New(v, d, f, y, c, w, r, t, l),
 		web:              web.New(v, d, f, overview.New(f, d), y, c, w, r),
 		clock: operation_clock.New(
@@ -118,6 +121,13 @@ func New(
 			l,
 			r,
 			constant.ScoreInterval),
+		concernClock: operation_clock.New(
+			constant.RemediationConcernClock,
+			k.Refresh,
+			l,
+			r,
+			constant.RemediationInterval).
+			WithPace(k.Interval),
 	}
 
 	if o.Ansible != nil {

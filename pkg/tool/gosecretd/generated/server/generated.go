@@ -23,6 +23,29 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AuthorityCertificate defines model for AuthorityCertificate.
+type AuthorityCertificate struct {
+	Certificate string `json:"certificate"`
+}
+
+// AuthorityCertificateKey defines model for AuthorityCertificateKey.
+type AuthorityCertificateKey struct {
+	Key string `json:"key"`
+}
+
+// AuthorityKey defines model for AuthorityKey.
+type AuthorityKey struct {
+	Key string `json:"key"`
+
+	// Request The armored signing request.
+	Request string `json:"request"`
+}
+
+// AuthorityKeyBody defines model for AuthorityKeyBody.
+type AuthorityKeyBody struct {
+	CommonName string `json:"commonName"`
+}
+
 // Error defines model for Error.
 type Error = error_response.Error
 
@@ -110,11 +133,32 @@ type ListSecretsParams struct {
 	Path *string `form:"path,omitempty" json:"path,omitempty"`
 }
 
+// PutAuthorityCertificateJSONRequestBody defines body for PutAuthorityCertificate for application/json ContentType.
+type PutAuthorityCertificateJSONRequestBody = AuthorityCertificate
+
+// ChooseAuthorityCertificateJSONRequestBody defines body for ChooseAuthorityCertificate for application/json ContentType.
+type ChooseAuthorityCertificateJSONRequestBody = AuthorityCertificate
+
+// CreateAuthorityKeyJSONRequestBody defines body for CreateAuthorityKey for application/json ContentType.
+type CreateAuthorityKeyJSONRequestBody = AuthorityKeyBody
+
 // PutSecretJSONRequestBody defines body for PutSecret for application/json ContentType.
 type PutSecretJSONRequestBody = SecretValues
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+
+	// (POST /api/authority/certificate)
+	PutAuthorityCertificate(w http.ResponseWriter, r *http.Request)
+
+	// (PUT /api/authority/chosen)
+	ChooseAuthorityCertificate(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/authority/key)
+	CreateAuthorityKey(w http.ResponseWriter, r *http.Request)
+
+	// (DELETE /api/authority/key/{key})
+	DeleteAuthorityKey(w http.ResponseWriter, r *http.Request, key string)
 
 	// (DELETE /api/secret)
 	DeleteSecret(w http.ResponseWriter, r *http.Request, params DeleteSecretParams)
@@ -146,6 +190,74 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// PutAuthorityCertificate operation middleware
+func (siw *ServerInterfaceWrapper) PutAuthorityCertificate(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutAuthorityCertificate(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ChooseAuthorityCertificate operation middleware
+func (siw *ServerInterfaceWrapper) ChooseAuthorityCertificate(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ChooseAuthorityCertificate(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateAuthorityKey operation middleware
+func (siw *ServerInterfaceWrapper) CreateAuthorityKey(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateAuthorityKey(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteAuthorityKey operation middleware
+func (siw *ServerInterfaceWrapper) DeleteAuthorityKey(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "key" -------------
+	var key string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "key", r.PathValue("key"), &key, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteAuthorityKey(w, r, key)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // DeleteSecret operation middleware
 func (siw *ServerInterfaceWrapper) DeleteSecret(w http.ResponseWriter, r *http.Request) {
@@ -512,8 +624,270 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/secret", wrapper.PutSecret)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/secret/value", wrapper.DeleteSecretValue)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/secret/value", wrapper.RevealSecret)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authority/key", wrapper.CreateAuthorityKey)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/authority/key/{key}", wrapper.DeleteAuthorityKey)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authority/certificate", wrapper.PutAuthorityCertificate)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/authority/chosen", wrapper.ChooseAuthorityCertificate)
 
 	return m
+}
+
+type PutAuthorityCertificateRequestObject struct {
+	Body *PutAuthorityCertificateJSONRequestBody
+}
+
+type PutAuthorityCertificateResponseObject interface {
+	VisitPutAuthorityCertificateResponse(w http.ResponseWriter) error
+}
+
+type PutAuthorityCertificate200JSONResponse AuthorityCertificateKey
+
+func (response PutAuthorityCertificate200JSONResponse) VisitPutAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutAuthorityCertificate400JSONResponse Error
+
+func (response PutAuthorityCertificate400JSONResponse) VisitPutAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutAuthorityCertificate500JSONResponse ErrorResponse
+
+func (response PutAuthorityCertificate500JSONResponse) VisitPutAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutAuthorityCertificate503JSONResponse Error
+
+func (response PutAuthorityCertificate503JSONResponse) VisitPutAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChooseAuthorityCertificateRequestObject struct {
+	Body *ChooseAuthorityCertificateJSONRequestBody
+}
+
+type ChooseAuthorityCertificateResponseObject interface {
+	VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error
+}
+
+type ChooseAuthorityCertificate204Response struct {
+}
+
+func (response ChooseAuthorityCertificate204Response) VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type ChooseAuthorityCertificate400JSONResponse Error
+
+func (response ChooseAuthorityCertificate400JSONResponse) VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChooseAuthorityCertificate404JSONResponse Error
+
+func (response ChooseAuthorityCertificate404JSONResponse) VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChooseAuthorityCertificate500JSONResponse ErrorResponse
+
+func (response ChooseAuthorityCertificate500JSONResponse) VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChooseAuthorityCertificate503JSONResponse Error
+
+func (response ChooseAuthorityCertificate503JSONResponse) VisitChooseAuthorityCertificateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAuthorityKeyRequestObject struct {
+	Body *CreateAuthorityKeyJSONRequestBody
+}
+
+type CreateAuthorityKeyResponseObject interface {
+	VisitCreateAuthorityKeyResponse(w http.ResponseWriter) error
+}
+
+type CreateAuthorityKey200JSONResponse AuthorityKey
+
+func (response CreateAuthorityKey200JSONResponse) VisitCreateAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAuthorityKey400JSONResponse Error
+
+func (response CreateAuthorityKey400JSONResponse) VisitCreateAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAuthorityKey500JSONResponse ErrorResponse
+
+func (response CreateAuthorityKey500JSONResponse) VisitCreateAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAuthorityKey503JSONResponse Error
+
+func (response CreateAuthorityKey503JSONResponse) VisitCreateAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityKeyRequestObject struct {
+	Key string `json:"key"`
+}
+
+type DeleteAuthorityKeyResponseObject interface {
+	VisitDeleteAuthorityKeyResponse(w http.ResponseWriter) error
+}
+
+type DeleteAuthorityKey204Response struct {
+}
+
+func (response DeleteAuthorityKey204Response) VisitDeleteAuthorityKeyResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteAuthorityKey400JSONResponse Error
+
+func (response DeleteAuthorityKey400JSONResponse) VisitDeleteAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityKey500JSONResponse ErrorResponse
+
+func (response DeleteAuthorityKey500JSONResponse) VisitDeleteAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAuthorityKey503JSONResponse Error
+
+func (response DeleteAuthorityKey503JSONResponse) VisitDeleteAuthorityKeyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type DeleteSecretRequestObject struct {
@@ -1023,6 +1397,18 @@ func (response GetStatus503JSONResponse) VisitGetStatusResponse(w http.ResponseW
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 
+	// (POST /api/authority/certificate)
+	PutAuthorityCertificate(ctx context.Context, request PutAuthorityCertificateRequestObject) (PutAuthorityCertificateResponseObject, error)
+
+	// (PUT /api/authority/chosen)
+	ChooseAuthorityCertificate(ctx context.Context, request ChooseAuthorityCertificateRequestObject) (ChooseAuthorityCertificateResponseObject, error)
+
+	// (POST /api/authority/key)
+	CreateAuthorityKey(ctx context.Context, request CreateAuthorityKeyRequestObject) (CreateAuthorityKeyResponseObject, error)
+
+	// (DELETE /api/authority/key/{key})
+	DeleteAuthorityKey(ctx context.Context, request DeleteAuthorityKeyRequestObject) (DeleteAuthorityKeyResponseObject, error)
+
 	// (DELETE /api/secret)
 	DeleteSecret(ctx context.Context, request DeleteSecretRequestObject) (DeleteSecretResponseObject, error)
 
@@ -1082,6 +1468,125 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// PutAuthorityCertificate operation middleware
+func (sh *strictHandler) PutAuthorityCertificate(w http.ResponseWriter, r *http.Request) {
+	var request PutAuthorityCertificateRequestObject
+
+	var body PutAuthorityCertificateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PutAuthorityCertificate(ctx, request.(PutAuthorityCertificateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PutAuthorityCertificate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PutAuthorityCertificateResponseObject); ok {
+		if err := validResponse.VisitPutAuthorityCertificateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ChooseAuthorityCertificate operation middleware
+func (sh *strictHandler) ChooseAuthorityCertificate(w http.ResponseWriter, r *http.Request) {
+	var request ChooseAuthorityCertificateRequestObject
+
+	var body ChooseAuthorityCertificateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ChooseAuthorityCertificate(ctx, request.(ChooseAuthorityCertificateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ChooseAuthorityCertificate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ChooseAuthorityCertificateResponseObject); ok {
+		if err := validResponse.VisitChooseAuthorityCertificateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateAuthorityKey operation middleware
+func (sh *strictHandler) CreateAuthorityKey(w http.ResponseWriter, r *http.Request) {
+	var request CreateAuthorityKeyRequestObject
+
+	var body CreateAuthorityKeyJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateAuthorityKey(ctx, request.(CreateAuthorityKeyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateAuthorityKey")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateAuthorityKeyResponseObject); ok {
+		if err := validResponse.VisitCreateAuthorityKeyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteAuthorityKey operation middleware
+func (sh *strictHandler) DeleteAuthorityKey(w http.ResponseWriter, r *http.Request, key string) {
+	var request DeleteAuthorityKeyRequestObject
+
+	request.Key = key
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteAuthorityKey(ctx, request.(DeleteAuthorityKeyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteAuthorityKey")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteAuthorityKeyResponseObject); ok {
+		if err := validResponse.VisitDeleteAuthorityKeyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // DeleteSecret operation middleware
@@ -1276,27 +1781,35 @@ func (sh *strictHandler) GetStatus(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7Flfj9s2DP8qhDbgXtzktnYPy70VW4dhxVa0w/ZQFAVjM7F6suSKdLKsyHcf9MdOrnF2K3C35NC+ObRE",
-	"/kTyR1LOB1W6pnWWrLCafVBc1tRgfPzRe+fDQ+tdS140RXFpkONDRVx63Yp2Vs3U7zUBhR0XDHFJAeta",
-	"lzVITVCiMeRB8JoY5rRwnqKcBaVjKF1FV4BzJiuwrsnuv2TcMGiZqELJpiU1Uyxe26XaFop6iAdvPDVU",
-	"bQ5h/lmjQGkIPUcjUUOxM5qRlmgBSwFnx01HC+877alSs9cZx5thmZu/o1JUof56tHSPsjAueuuJW2eZ",
-	"Jsm9e0se6aZ1XqLHUWo1U0stdTeflK6ZLjoruqHSVdoup+y0mbbXy+ma5tObeiO2qPtlLzkI4XG30Yqs",
-	"vNUVWdELTWOLRo8+svPAG9tCPdcsQckhIis+P2qhhkfBZQF6j5vwO3npNoBxVTFYGIP1ikpP8gtt+BDZ",
-	"dZbeE6yo/jimF1nXTUyfYOG46j/QdDR63tFTHrFZqFWv57+eV/V7bsE2EozVIMeq0oHSaF7cWHEsOr2F",
-	"j1BlhaNIYvk5xKCtFo1G/x00DAbnzhlCGzYyoTn2bkWeYyG6zV37VgaVu/2HgIMCbRcuqtZiwrul4+jO",
-	"/Z0z9c3kcnIZwLiWLLZazdTjKEpBjoecYqunaXOqoYaEDqvpD1HOgBaoaUVTBWkTrLXUoIVhXTtDUGsW",
-	"5zdXgP0CCYWYRRsDtTMVQ2ACaAZPi46pKoAdpPAAegJnzQZoRR48NW5FFThLYROgAEIojqFOh0hhQPdz",
-	"NeBLORWP57EhIc9q9vrjs6RVEFwQFOkge9+RD/lqsQn+zDm8i5P4jorcM8di+iYsTlU4uvXby8vYQp0V",
-	"stGz2LZGlxHx9B2nzNjp+9rTQs3UV9Ndk57mDj3dKxAx+IftOHtaMyydpSJ6bwM5EfoITUImPLlDXKmv",
-	"HYEUPBgANWgWzjdUZfNP7t/8r653CEps9SnS0fz3/8/ps/2Ps/4qp3RA1cBCe05R+e6uo/JyNyMc4HuG",
-	"2lAF4iCRPY1gEXAG8/j+nfRbS/YpupAhnfWEZY1zQ+A8pAo4SZuWqSrd5Pqr2q0/mekFcFfWgAwIgeTc",
-	"YkmAtgKEvCyIH1BBiFPMv+bfRcy6dNyrvsSy4AYa5OuBkp9zRTgR8zxhdc68a7sR3r3o5GHQ7n1HLE9d",
-	"uhXeIePysLq9OcIFSNszYzvgQsI1vKae9g35JVWg7YlJH1LNDvPemnyAb0/aBtden3MX3Bb7Q/p0uIXt",
-	"RvXjo3C6+p1gHi7Gvhr1c3wsgGEOuoped1KTT7eC0JyOYUgXyofbgfc4GWRr5P6C83n34SKXhNgogme0",
-	"7W8rXwrCJ4zFL2lFaE53Bb6d8gHfw2F3qp1jQUpnuuDUxb6w97zYe96z9c1uHlN3lM3PNedpm28j8zNn",
-	"qtBYHBjNUsQPdBtYuNRrxLVgaEXmFqKfhmr9/wQj7synj5eFRTwiw5yMWw+5dzXIyYbRFhDYINfnwMgT",
-	"JX/IgJz4fK6ZP3xuH038n0jyB/n7rPDJwmjWoYkpN3yXj/rjf5QEbrFXWYDFeTqPUheQXDDUhGb4snE2",
-	"gd9u/wkAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

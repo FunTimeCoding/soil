@@ -13,12 +13,10 @@ func TestLoad(t *testing.T) {
 	assert.String(t, "monitoring", b.Top[0].Name)
 	assert.String(t, "Monitor", b.Top[0].Sections[0].Name)
 	assert.Integer(t, 2, len(b.Top[0].Sections[0].Entries))
-	assert.String(
-		t,
-		"count(up == 1)",
-		b.Top[0].Sections[0].Entries[0].Rows[0].Query,
-	)
-	assert.String(t, "nextcloud", b.Top[1].Sections[0].Entries[0].Widget)
+	e := b.Top[0].Sections[0].Entries[0]
+	assert.String(t, "Prometheus", e.Label)
+	assert.String(t, "https://prometheus.example", e.Link)
+	assert.String(t, "prometheus.png", e.Icon)
 	assert.Integer(t, 2, b.Tail.Columns)
 	assert.Integer(t, 2, len(b.Tail.Sections))
 	assert.String(t, "", b.Tail.Sections[1].Name)

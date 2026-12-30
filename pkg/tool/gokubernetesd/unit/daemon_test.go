@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/external/cluster_client"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/types/port_forward"
@@ -31,7 +32,7 @@ func TestDaemonAnswersWhetherItHasClusters(t *testing.T) {
 	)
 }
 
-func TestDaemonHandsItsGuardsThenItsForwardsToLifecycle(t *testing.T) {
+func TestDaemonHandsGuardsThenClockThenForwardsToLifecycle(t *testing.T) {
 	a := service_tester.New(t)
 	workers := service_tester.New(
 		t,
@@ -42,12 +43,14 @@ func TestDaemonHandsItsGuardsThenItsForwardsToLifecycle(t *testing.T) {
 			},
 		),
 	).Daemon().Workers()
-	assert.Count(t, 3, workers)
+	assert.Count(t, 4, workers)
 	_, first := workers[0].(*peer.Guard)
 	assert.True(t, first)
 	_, second := workers[1].(*peer.Guard)
 	assert.True(t, second)
-	_, forwards := workers[2].(*forward_supervisor.Supervisor)
+	_, applications := workers[2].(*operation_clock.Clock)
+	assert.True(t, applications)
+	_, forwards := workers[3].(*forward_supervisor.Supervisor)
 	assert.True(t, forwards)
 }
 

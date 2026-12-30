@@ -6,11 +6,11 @@ import (
 	"maragu.dev/gomponents"
 )
 
-func (p *Page) section(v *board_layout.Section) gomponents.Node {
+func section(v *board_layout.Section) gomponents.Node {
 	result := panel.New(v.Name).Class("board-section")
 
 	for _, e := range v.Entries {
-		result.Content(p.entry(e))
+		result.Content(entry(e))
 	}
 
 	return result.Node()

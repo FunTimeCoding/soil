@@ -1,13 +1,16 @@
 package unit
 
 import (
+	"errors"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/provision/client/mock_client"
 	"github.com/funtimecoding/soil/pkg/provision/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/security_tester"
+	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"testing"
+	"time"
 )
 
 func TestFeedStoresEachProbedHost(t *testing.T) {
@@ -41,6 +44,24 @@ func TestFeedStoresEachProbedHost(t *testing.T) {
 		},
 		a.HostCommands(),
 	)
+}
+
+func TestFeedRetriesSoonAfterOutage(t *testing.T) {
+	a := mock_client.New(constant.AnsiblePeer)
+	a.Fail(a.PostHostCommand, outage_tester.RefusedDial())
+	s := security_tester.New(t).Feed(a)
+	assert.Count(t, 1, s.Run(t.Context()))
+	assert.Duration(t, 5*time.Minute, s.Interval())
+}
+
+func TestFeedRunsDailyOtherwise(t *testing.T) {
+	a := mock_client.New(constant.AnsiblePeer)
+	s := security_tester.New(t).Feed(a)
+	assert.Count(t, 0, s.Run(t.Context()))
+	assert.Duration(t, 24*time.Hour, s.Interval())
+	a.Fail(a.PostHostCommand, errors.New("bravo broken"))
+	assert.Count(t, 1, s.Run(t.Context()))
+	assert.Duration(t, 24*time.Hour, s.Interval())
 }
 
 func TestFeedReturnsAnsibleRefusal(t *testing.T) {

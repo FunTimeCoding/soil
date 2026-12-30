@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
 	"github.com/funtimecoding/soil/pkg/web/palette"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -26,7 +27,11 @@ func New(
 		service:  s,
 		reporter: f,
 		view: view.New(
-			layout.New(constant.Identity, webConstant.ThemeCortex, favicon).
+			layout.New(
+				constant.Identity,
+				webConstant.ThemeCortex,
+				service_icon.Brain,
+			).
 				WithStyle(constant.InlineStyle).
 				WithItems(
 					navigation_item.New(

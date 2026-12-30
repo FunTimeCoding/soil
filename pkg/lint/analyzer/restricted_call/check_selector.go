@@ -24,11 +24,17 @@ func checkSelector(
 
 	switch v := o.(type) {
 	case *types.Func:
-		if v.Type().(*types.Signature).Recv() != nil {
+		receiver := v.Type().(*types.Signature).Recv()
+
+		if receiver == nil && rule.Receiver != "" {
+			return
+		}
+
+		if receiver != nil && receiverName(receiver.Type()) != rule.Receiver {
 			return
 		}
 	case *types.Var:
-		if v.Parent() != v.Pkg().Scope() {
+		if rule.Receiver != "" || v.Parent() != v.Pkg().Scope() {
 			return
 		}
 	default:

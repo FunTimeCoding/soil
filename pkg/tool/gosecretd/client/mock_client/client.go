@@ -1,6 +1,9 @@
 package mock_client
 
-import "sync"
+import (
+	"github.com/funtimecoding/soil/pkg/openbao/mock_client"
+	"sync"
+)
 
 type Client struct {
 	mutex   sync.Mutex
@@ -8,4 +11,5 @@ type Client struct {
 	Tamper  string
 	Failure error
 	Closed  int
+	Vault   *mock_client.Client
 }

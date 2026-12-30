@@ -12,7 +12,7 @@ func (o *Tester) Service() *service.Service {
 	if o.service == nil {
 		o.service = service.New(
 			o.parser,
-			filepath.Join(o.t.TempDir(), "TW5_Top_Stat_Parse.html"),
+			filepath.Join(o.t.TempDir(), "Top_Stats_Index.html"),
 			o.Output,
 			logger.New(o.t.Context()),
 		)

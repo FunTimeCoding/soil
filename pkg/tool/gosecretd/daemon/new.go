@@ -22,7 +22,7 @@ func New(
 ) *Daemon {
 	c := o.Source()
 	g := peer.New(constant.OpenbaoPeer, c.Address(), c, l, r)
-	v := service.New(c, g)
+	v := service.New(c, g).WithAuthority(o.AuthorityMount)
 	result := &Daemon{
 		client:       c,
 		guard:        g,
@@ -32,6 +32,10 @@ func New(
 	}
 	y.MustRegister(result.observer)
 	result.server = server.New(result.service, r, t)
+
+	if o.AuthorityVerifier != nil {
+		result.server.WithVerifier(o.AuthorityVerifier())
+	}
 
 	return result
 }

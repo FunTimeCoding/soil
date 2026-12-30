@@ -8,8 +8,8 @@ import (
 
 func TestArgocdApplications(t *testing.T) {
 	s := service_tester.New(t)
-	s.AddArgoApp("sentry", "sentry", "Synced", "Healthy")
-	s.AddArgoApp("bot", "bot", "OutOfSync", "Degraded")
+	s.AddArgoApplication("sentry", "sentry", "Synced", "Healthy")
+	s.AddArgoApplication("bot", "bot", "OutOfSync", "Degraded")
 	result, e := s.Service().ArgocdApplications(t.Context(), "test")
 	assert.NoError(t, e)
 	assert.Count(t, 2, result)
@@ -22,7 +22,7 @@ func TestArgocdApplications(t *testing.T) {
 
 func TestArgocdApplicationDetail(t *testing.T) {
 	s := service_tester.New(t)
-	s.AddArgoApp("model-context", "model-context", "Synced", "Healthy")
+	s.AddArgoApplication("model-context", "model-context", "Synced", "Healthy")
 	result, e := s.Service().ArgocdApplication(
 		t.Context(),
 		"test",

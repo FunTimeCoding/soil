@@ -34,17 +34,11 @@ func (s *Service) Generate(
 		return nil, f
 	}
 
-	if f := s.parser.Parse(x, workdir, date); f != nil {
-		return nil, fmt.Errorf("parse: %w", f)
+	if f := s.parser.WriteReport(x, workdir, s.templatePath); f != nil {
+		return nil, fmt.Errorf("write report: %w", f)
 	}
 
-	tidCount := countTiddlers(workdir)
-
-	if f := s.parser.Import(x, s.templatePath, workdir); f != nil {
-		return nil, fmt.Errorf("generate tiddlers: %w", f)
-	}
-
-	source := s.findReport(workdir)
+	source := findReport(workdir)
 
 	if source == "" {
 		return nil, fmt.Errorf("find report: no report in %s", workdir)
@@ -56,5 +50,5 @@ func (s *Service) Generate(
 	)
 	system.Move(source, path)
 
-	return report.New(path, tidCount), nil
+	return report.New(path), nil
 }

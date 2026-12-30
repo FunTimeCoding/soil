@@ -282,8 +282,183 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/authority/key:
+    post:
+      operationId: createAuthorityKey
+      description: >
+        Makes a key for a certificate authority, which never leaves the vault,
+        and the signing request for it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorityKeyBody"
+      responses:
+        "200":
+          description: The signing request and the key it is for.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorityKey"
+        "400":
+          description: No common name was sent, or no authority is configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to make the key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authority/key/{key}:
+    delete:
+      operationId: deleteAuthorityKey
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: The key is gone, also when it was before.
+        "400":
+          description: The key is malformed, or no authority is configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to delete the key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authority/certificate:
+    post:
+      operationId: putAuthorityCertificate
+      description: >
+        Takes the certificate signed for a key. It is not judged here, and
+        nothing signs with it until it is chosen. Taking it again is harmless.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorityCertificate"
+      responses:
+        "200":
+          description: The key the certificate is for, empty when the vault has none.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorityCertificateKey"
+        "400":
+          description: No certificate was sent, or no authority is configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to take the certificate.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authority/chosen:
+    put:
+      operationId: chooseAuthorityCertificate
+      description: >
+        Lets the vault sign with this certificate from now on. Choosing the one
+        it signs with already changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorityCertificate"
+      responses:
+        "204":
+          description: The vault signs with this certificate.
+        "400":
+          description: No certificate was sent, or no authority is configured.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: The vault has no such certificate, or not its key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to choose the certificate.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: OpenBao is unreachable or sealed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
+    AuthorityKeyBody:
+      type: object
+      required:
+      - commonName
+      properties:
+        commonName:
+          type: string
+    AuthorityKey:
+      type: object
+      required:
+      - key
+      - request
+      properties:
+        key:
+          type: string
+        request:
+          type: string
+          description: The armored signing request.
+    AuthorityCertificate:
+      type: object
+      required:
+      - certificate
+      properties:
+        certificate:
+          type: string
+    AuthorityCertificateKey:
+      type: object
+      required:
+      - key
+      properties:
+        key:
+          type: string
     Status:
       type: object
       required: [initialized, sealed, version]

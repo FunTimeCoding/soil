@@ -16,6 +16,7 @@ func Authority(r *record.Record) *server.AuthorityResponse {
 		NotBefore:   r.Start,
 		NotAfter:    r.End,
 		Published:   r.Published != nil,
+		KeyPlace:    server.KeyPlace(r.KeyPlace()),
 	}
 
 	if d := c.PermittedDNSDomains; len(d) > 0 {

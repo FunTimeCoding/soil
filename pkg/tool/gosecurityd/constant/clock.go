@@ -1,7 +1,8 @@
 package constant
 
 const (
-	FeedClock      = "feed"
-	RefreshClock   = "refresh"
-	ScoreSyncClock = "score_sync"
+	FeedClock               = "feed"
+	RefreshClock            = "refresh"
+	RemediationConcernClock = "remediation_concern"
+	ScoreSyncClock          = "score_sync"
 )

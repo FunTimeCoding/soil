@@ -18,7 +18,7 @@ func TestViewMountsPaletteBehindSignOnOnlyWhereThereIsSignOn(t *testing.T) {
 		layout.New(
 			identity.New("test", "test tool", "test"),
 			"",
-			[]byte("png"),
+			[]byte("<svg/>"),
 		).
 			WithItems(navigation_item.New("/alfa", "Alfa")),
 	)

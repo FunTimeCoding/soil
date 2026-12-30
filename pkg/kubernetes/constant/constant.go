@@ -48,7 +48,10 @@ const (
 	HubArgument   = "hub"
 )
 
-const ServiceAccountCluster = "in-cluster"
+const (
+	ServiceAccountCluster = "in-cluster"
+	ServiceAccountPrefix  = "system:serviceaccount:"
+)
 const NamespacePath = "/var/run/secrets/kubernetes.io/serviceaccount/namespace"
 const HostnameLimit = 63
 const (

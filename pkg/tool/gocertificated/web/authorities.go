@@ -15,6 +15,8 @@ func (s *Server) authorities(
 ) {
 	result, e := s.service.Authorities(r.Context())
 	errors.Panic(e)
+	requests, f := s.service.AuthorityRequests(r.Context())
+	errors.Panic(f)
 	s.view.RenderPage(
 		w,
 		constant.AuthoritiesTitle,
@@ -27,5 +29,6 @@ func (s *Server) authorities(
 			),
 		),
 		authority_page.Table(result),
+		authority_page.RequestTable(requests),
 	)
 }

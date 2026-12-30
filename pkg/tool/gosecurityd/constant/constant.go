@@ -34,17 +34,18 @@ const (
 )
 
 const (
-	ProbeInterval    = 24 * time.Hour
-	ProbeHostCommand = "security_probe"
-	ProbeSource      = "gosecurityd"
-	ProbeSkipped     = "probe %s skipped: %s"
-	ProbeFailed      = "probe %s: %w"
-	ProbeSystems     = "probe_systems"
-	ProbeStored      = "stored"
-	ProbeUnanswered  = "skipped"
-	ProbeUnstored    = "failed"
-	ProbeAnswered    = "%s: %s"
-	FeedUnset        = "goansibled is not configured"
+	ProbeInterval      = 24 * time.Hour
+	ProbeRetryInterval = 5 * time.Minute
+	ProbeHostCommand   = "security_probe"
+	ProbeSource        = "gosecurityd"
+	ProbeSkipped       = "probe %s skipped: %s"
+	ProbeFailed        = "probe %s: %w"
+	ProbeSystems       = "probe_systems"
+	ProbeStored        = "stored"
+	ProbeUnanswered    = "skipped"
+	ProbeUnstored      = "failed"
+	ProbeAnswered      = "%s: %s"
+	FeedUnset          = "goansibled is not configured"
 )
 
 const (

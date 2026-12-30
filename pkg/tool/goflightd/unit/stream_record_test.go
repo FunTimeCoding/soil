@@ -3,6 +3,7 @@ package unit
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/relational/manual_transaction"
 	"github.com/funtimecoding/soil/pkg/system/run/stream/mock_stream"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goflightd/unit/service_tester"
@@ -14,7 +15,8 @@ func TestEventReadBeforeCancelIsStillRecorded(t *testing.T) {
 	s := service_tester.New(t)
 	m := mock_stream.New([]string{constant.SessionSample}, true, nil)
 	s.System.Serve(m)
-	held := s.Mapper().Begin()
+	held, e := manual_transaction.New(s.Mapper())
+	assert.NoError(t, e)
 	x, cancel := context.WithCancel(t.Context())
 	done := make(chan []error, 1)
 	go func() { done <- s.Service().CaptureStream(x) }()
@@ -29,7 +31,7 @@ func TestEventReadBeforeCancelIsStillRecorded(t *testing.T) {
 	}
 
 	cancel()
-	assert.NoError(t, held.Rollback().Error)
+	assert.NoError(t, held.Rollback())
 	<-done
 	count, f := s.Store.EventCount(t.Context())
 	assert.NoError(t, f)

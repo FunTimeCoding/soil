@@ -13,7 +13,7 @@ func (p *Page) Tail() gomponents.Node {
 		var sections []gomponents.Node
 
 		for _, v := range c {
-			sections = append(sections, p.section(v))
+			sections = append(sections, section(v))
 		}
 
 		columns = append(

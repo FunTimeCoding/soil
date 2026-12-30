@@ -2,8 +2,6 @@ package service_tester
 
 import (
 	"github.com/funtimecoding/soil/pkg/errors/sentry/reporter/memory"
-	argocdMock "github.com/funtimecoding/soil/pkg/kubernetes/argocd/mock_client"
-	usageMock "github.com/funtimecoding/soil/pkg/nextcloud/usage/mock_client"
 	prometheusMock "github.com/funtimecoding/soil/pkg/prometheus/mock_client"
 	concernMock "github.com/funtimecoding/soil/pkg/service_concern/concern_client/mock_client"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/daemon"
@@ -15,8 +13,6 @@ import (
 
 type Tester struct {
 	Prometheus *prometheusMock.Client
-	Argocd     *argocdMock.Client
-	Usage      *usageMock.Client
 	Concern    *concernMock.Client
 	Reporter   *memory.Memory
 	overview   *concern_overview.Service

@@ -9,7 +9,7 @@ func (d *Daemon) Workers() []face.Worker {
 		result = append(result, d.ansibleGuard)
 	}
 
-	result = append(result, d.clock, d.scoreClock)
+	result = append(result, d.clock, d.scoreClock, d.concernClock)
 
 	if d.feedClock != nil {
 		result = append(result, d.feedClock)

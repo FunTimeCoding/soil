@@ -14,7 +14,7 @@ func (s *Server) createAuthoritySubmit(
 ) {
 	errors.Panic(r.ParseForm())
 	b := &server.AuthorityBody{
-		Name: r.PostFormValue("name"),
+		Name: r.PostFormValue(constant.NameParameter),
 		Kind: server.AuthorityKind(
 			r.PostFormValue(constant.KindParameter),
 		),

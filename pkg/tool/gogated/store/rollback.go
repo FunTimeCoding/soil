@@ -9,5 +9,5 @@ func (s *Store) Rollback(x context.Context) error {
 		return nil
 	}
 
-	return t.Rollback().Error
+	return t.Rollback()
 }

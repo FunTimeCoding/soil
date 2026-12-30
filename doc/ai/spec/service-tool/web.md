@@ -69,10 +69,14 @@ asserts. Components are styled by classes rather than inline styles, so a
 daemon's own stylesheet can override them.
 
 `New` builds the view over `layout.New(identity, theme, favicon)` with the
-daemon's style and navigation items. Page titles and paths are constants that
-both the items and the handlers use. Handlers call the view directly,
-`RenderPage`, or `RenderFragment` behind `IsExtendedRequest`, with no wrappers
-of their own. The identity's name links to `/`, so the root takes no
+daemon's style and navigation items. The favicon is an SVG from
+`pkg/web/service_icon`, one per daemon, whose two gradient stops are its
+colours; a downstream repository has its own icons in a package of the same
+name. A new icon comes from a set whose licence allows changing and publishing
+it, and the licence text is stored beside the icons. Page titles and paths are
+constants that both the items and the handlers use. Handlers call the view
+directly, `RenderPage`, or `RenderFragment` behind `IsExtendedRequest`, with no
+wrappers of their own. The identity's name links to `/`, so the root takes no
 navigation item.
 
 The layout writes the shared component style ahead of the daemon's own. Its

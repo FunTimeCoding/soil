@@ -20,11 +20,15 @@ func (s *Service) CreateAuthority(
 	_, e := s.store.Authority(x, b.Name)
 
 	if e == nil {
-		return nil, conflict.Format("authority already live: %s", b.Name)
+		return nil, conflict.Format(constant.AuthorityLive, b.Name)
 	}
 
 	if !not_found.Is(e) {
 		return nil, e
+	}
+
+	if s.inVault(b.Name) {
+		return nil, validation.New(constant.VaultCreation, b.Name)
 	}
 
 	kind := constant.CertificateKind(b.Kind)
@@ -45,7 +49,16 @@ func (s *Service) CreateAuthority(
 	}
 
 	if kind == constant.KindRoot {
-		root, j := certificate_authority.NewRoot(n, year, s.clock())
+		c, i := rootConstraint(
+			slice(b.PermittedDomain),
+			slice(b.PermittedAddress),
+		)
+
+		if i != nil {
+			return nil, i
+		}
+
+		root, j := certificate_authority.NewRoot(n, c, year, s.clock())
 
 		if j != nil {
 			return nil, j
@@ -64,6 +77,10 @@ func (s *Service) CreateAuthority(
 
 	if g != nil {
 		return nil, g
+	}
+
+	if i := parent.CheckConstraint(c); i != nil {
+		return nil, i
 	}
 
 	r := issue_request.New()

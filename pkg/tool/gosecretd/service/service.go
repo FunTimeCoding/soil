@@ -8,4 +8,5 @@ import (
 type Service struct {
 	client face.OpenbaoClient
 	guard  *peer.Guard
+	mount  string
 }

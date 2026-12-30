@@ -44,3 +44,19 @@ const (
 )
 
 const OpenbaoPeer = "openbao upstream"
+const (
+	AuthorityPath              = "/api/authority/"
+	AuthorityMountEnvironment  = "AUTHORITY_MOUNT"
+	AuthorityCallerEnvironment = "AUTHORITY_CALLER"
+	AuthorityMissing           = "no authority is configured"
+	CommonNameMissing          = "a common name is required"
+	CertificateMissing         = "a certificate is required"
+	KeyMissing                 = "a key is required"
+	KeyMalformed               = "a key is one name, not a path"
+	PathSign                   = "/.%"
+	IssuerKind                 = "issuer"
+	IssuerSought               = "with this certificate and its key"
+	FixtureMount               = "mount"
+	FixtureAccountToken        = "alfa-identity"
+	FixtureCaller              = "bravo/charlie"
+)

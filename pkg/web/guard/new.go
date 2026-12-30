@@ -13,7 +13,15 @@ func New(
 	result := &Mux{mux: m, tokens: tokens}
 
 	if len(tokens) > 0 {
-		result.Token(route.Get(constant.ReachablePath), reachable)
+		m.HandleFunc(
+			route.Get(constant.ReachablePath),
+			func(
+				w http.ResponseWriter,
+				q *http.Request,
+			) {
+				result.pass(w, q, result.accounts, reachable)
+			},
+		)
 	}
 
 	return result

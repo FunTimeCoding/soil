@@ -18,7 +18,7 @@ func (s *Server) registerClusters() {
 			constant.UseCluster,
 			mcp.WithDescription("Set the active cluster for this session"),
 			mcp.WithString(
-				"cluster",
+				constant.ParameterCluster,
 				mcp.Required(),
 				mcp.Description("Cluster name"),
 			),

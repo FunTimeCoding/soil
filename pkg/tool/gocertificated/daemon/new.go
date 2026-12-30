@@ -59,6 +59,10 @@ func New(
 		result.addAtlas(o, l, r, m)
 	}
 
+	if o.Vault != nil {
+		result.addVault(o, l, r)
+	}
+
 	result.server = server.New(result.service, r, t)
 
 	return result

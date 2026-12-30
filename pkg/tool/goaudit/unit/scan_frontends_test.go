@@ -16,7 +16,6 @@ func TestFrontendsReadsLayout(t *testing.T) {
 	v["pkg/tool/gotestd/web/mount.go"] = &fstest.MapFile{
 		Data: []byte(constant.FixtureFrontendMountSample),
 	}
-	v["pkg/tool/gotestd/web/favicon.png"] = &fstest.MapFile{Data: []byte("png")}
 	f := scan_tester.Frontends(v)
 	assert.Integer(t, 1, len(f))
 	assert.String(t, "Straw", f[0].Theme)
@@ -46,8 +45,18 @@ func TestFrontendsReportsMissingRoutes(t *testing.T) {
 	assert.Integer(t, 1, len(f))
 	assert.Boolean(t, true, f[0].Palette)
 	assert.Boolean(t, false, f[0].PaletteRoute)
-	assert.Boolean(t, false, f[0].Favicon)
+	assert.Boolean(t, true, f[0].Favicon)
 	assert.Boolean(t, false, f[0].FaviconRoute)
+}
+
+func TestFrontendWithoutIconReported(t *testing.T) {
+	v := fstest.MapFS{}
+	v["pkg/tool/gotestd/web/new.go"] = &fstest.MapFile{
+		Data: []byte(constant.FixtureFrontendPlainSample),
+	}
+	f := scan_tester.Frontends(v)
+	assert.Integer(t, 1, len(f))
+	assert.Boolean(t, false, f[0].Favicon)
 }
 
 func TestFrontendWithNothingToListHasNoPalette(t *testing.T) {

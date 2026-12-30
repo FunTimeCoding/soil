@@ -57,4 +57,32 @@ var RestrictedCalls = []restriction.Restriction{
 		AllowedPackages: []string{ViewPackage, WebUnitPackage},
 		Message:         FormAnswerMessage,
 	},
+	{
+		Package:         GormPackage,
+		Receiver:        GormDatabase,
+		Symbol:          "Transaction",
+		AllowedPackages: []string{RelationalPackage, ManualTransactionPackage},
+		Message:         TransactionMessage,
+	},
+	{
+		Package:         GormPackage,
+		Receiver:        GormDatabase,
+		Symbol:          "Begin",
+		AllowedPackages: []string{RelationalPackage, ManualTransactionPackage},
+		Message:         TransactionMessage,
+	},
+	{
+		Package:         GormPackage,
+		Receiver:        GormDatabase,
+		Symbol:          "Commit",
+		AllowedPackages: []string{RelationalPackage, ManualTransactionPackage},
+		Message:         TransactionMessage,
+	},
+	{
+		Package:         GormPackage,
+		Receiver:        GormDatabase,
+		Symbol:          "Rollback",
+		AllowedPackages: []string{RelationalPackage, ManualTransactionPackage},
+		Message:         TransactionMessage,
+	},
 }

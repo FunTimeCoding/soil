@@ -37,45 +37,12 @@ func New(
 			l,
 			r,
 		),
-		argocd:   o.Argocd(),
-		usage:    o.Usage(),
 		notifier: notifier.New(),
 		concern:  o.Concern(),
 		logger:   l,
 		reporter: r,
 	}
-
-	if result.argocd != nil {
-		result.argocdGuard = peer.New(
-			constant.ArgocdPeer,
-			o.Board.Connection.Argocd.Host,
-			result.argocd,
-			l,
-			r,
-		)
-	}
-
-	if result.usage != nil {
-		result.usageGuard = peer.New(
-			constant.NextcloudPeer,
-			o.Board.Connection.Nextcloud.Host,
-			result.usage,
-			l,
-			r,
-		)
-	}
-
-	result.service = link_board.New(
-		o.Board,
-		store.New(d),
-		p,
-		result.prometheusGuard,
-		result.argocd,
-		result.argocdGuard,
-		result.usage,
-		result.usageGuard,
-		result.notifier,
-	)
+	result.service = link_board.New(o.Board, store.New(d))
 	result.overview = concern_overview.New(
 		p,
 		result.prometheusGuard,

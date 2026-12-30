@@ -4,7 +4,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/parse"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/constant"
 	"github.com/funtimecoding/soil/pkg/tool/goaudit/scan/matrix"
-	"github.com/funtimecoding/soil/pkg/vfs"
 	"io/fs"
 	"path/filepath"
 )
@@ -21,14 +20,14 @@ func scanFrontend(
 		return nil
 	}
 
+	name, _ := parse.ImportName(construct, constant.LayoutImport)
+	layouts := parse.FindCalls(construct, name, constant.NewFunction)
 	f := matrix.NewFrontend(
 		s.Name,
 		s.Repo,
 		constant.UnknownTheme,
-		vfs.Exists(v, filepath.Join(web, constant.FaviconFile)),
+		hasIcon(layouts),
 	)
-	name, _ := parse.ImportName(construct, constant.LayoutImport)
-	layouts := parse.FindCalls(construct, name, constant.NewFunction)
 
 	if len(layouts) > 0 && len(layouts[0].Args) > 1 {
 		f.Theme = themeName(layouts[0].Args[1])

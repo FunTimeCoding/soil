@@ -77,6 +77,17 @@ not retry: its closure is not the whole unit, the call that built its inputs
 is, so a caller repeats the call. SQLite's immediate transactions already
 serialize writes.
 
+A transaction whose scope crosses calls - begun, written through and ended by
+an outside library through a storage interface, or held open by a test - is a
+`go:pkg/relational/manual_transaction.Transaction`: it begins at the database's
+default isolation, and its `Commit` and `Rollback` report their errors as
+`WriteSerializable` does (`go:pkg/relational.EndError`). goanalyze's
+`restricted_call` keeps gorm's `Transaction`, `Begin`, `Commit` and `Rollback`
+inside `pkg/relational`. A store over raw `database/sql` opens SQLite through
+`pkg/relational/lite/connection`, where every transaction is serializable. A
+`Preload` runs inside one of these transactions by the rule above; no check
+holds it, since that would follow a handle through the helpers that build it.
+
 A write reads its arguments and never writes into them: it builds its rows from
 copies inside the transaction and returns what it stored, so a rolled-back
 write leaves the caller holding exactly what it passed in, never a key of a row

@@ -57,5 +57,9 @@ func (o *Tester) Service() *service.Service {
 		o.service.WithAtlas(o.atlas, a)
 	}
 
+	if o.vault != nil {
+		o.ReplaceVault(o.vault)
+	}
+
 	return o.service
 }

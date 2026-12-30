@@ -12,7 +12,7 @@ func (p *Page) Top() gomponents.Node {
 		var sections []gomponents.Node
 
 		for _, v := range c.Sections {
-			sections = append(sections, p.section(v))
+			sections = append(sections, section(v))
 		}
 
 		columns = append(

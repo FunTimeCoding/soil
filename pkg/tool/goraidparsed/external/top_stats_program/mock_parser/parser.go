@@ -1,8 +1,10 @@
 package mock_parser
 
+import "github.com/funtimecoding/soil/pkg/failure"
+
 type Parser struct {
-	tiddlers int
-	failure  error
+	failures *failure.Failure
+	report   string
 	calls    int
 	workdir  string
 }

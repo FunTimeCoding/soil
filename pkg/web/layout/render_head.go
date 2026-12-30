@@ -20,7 +20,7 @@ func (p *Page) renderHead(title string) []gomponents.Node {
 			len(p.favicon) > 0,
 			html.Link(
 				html.Rel("icon"),
-				html.Type(constant.Graphic),
+				html.Type(constant.GraphicVector),
 				html.Href(constant.FaviconPath),
 			),
 		),

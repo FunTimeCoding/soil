@@ -8,18 +8,17 @@ import (
 )
 
 func TestDaemonClosesWhatItBuiltOnce(t *testing.T) {
-	s := service_tester.New(t, service_tester.WithUsage())
+	s := service_tester.New(t)
 	d := s.Daemon()
 	d.Close()
 	d.Close()
 	assert.Integer(t, 1, s.Prometheus.Closed)
-	assert.Integer(t, 1, s.Usage.Closed)
 	assert.Integer(t, 1, s.Concern.Closed)
 }
 
 func TestDaemonLeavesNothingRunning(t *testing.T) {
 	before := goleak.IgnoreCurrent()
-	d := service_tester.New(t, service_tester.WithUsage()).Daemon()
+	d := service_tester.New(t).Daemon()
 	workers := d.Workers()
 
 	for _, w := range workers {
@@ -34,7 +33,7 @@ func TestDaemonLeavesNothingRunning(t *testing.T) {
 	goleak.VerifyNone(t, before)
 }
 
-func TestDaemonHandsOutItsGuardsThenItsClocks(t *testing.T) {
-	d := service_tester.New(t, service_tester.WithUsage()).Daemon()
-	assert.Count(t, 4, d.Workers())
+func TestDaemonHandsOutGuardThenClock(t *testing.T) {
+	d := service_tester.New(t).Daemon()
+	assert.Count(t, 2, d.Workers())
 }

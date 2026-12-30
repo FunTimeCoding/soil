@@ -23,7 +23,7 @@ func main() {
 			a.Parse()
 			o := option.New()
 			o.ParserPath = "/opt/parser"
-			o.TemplatePath = "/opt/template/TW5_Top_Stat_Parse.html"
+			o.TemplatePath = "/opt/template/Top_Stats_Index.html"
 			o.OutputPath = "/srv/gw2-report"
 			_, e := os.Stat(o.TemplatePath)
 			errors.Panic(e)

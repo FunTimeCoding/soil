@@ -32,5 +32,12 @@ const (
 	Apply           = "apply"
 )
 
-const IncludeMuted = "include_muted"
-const ClusterPeer = "kubernetes"
+const (
+	IncludeMuted     = "include_muted"
+	ParameterCluster = "cluster"
+)
+
+const (
+	ClusterPeer = "kubernetes"
+	ClusterKind = "cluster"
+)

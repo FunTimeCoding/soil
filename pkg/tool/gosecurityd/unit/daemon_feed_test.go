@@ -11,7 +11,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/daemon"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/unit/base"
+	"github.com/funtimecoding/soil/pkg/web/outage_tester"
 	"testing"
+	"time"
 )
 
 func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
@@ -27,7 +29,7 @@ func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
 		mock_recorder.New(),
 	)
 	workers := d.Workers()
-	assert.Count(t, 7, workers)
+	assert.Count(t, 8, workers)
 
 	for _, w := range workers[:4] {
 		_, guard := w.(*peer.Guard)
@@ -41,4 +43,37 @@ func TestDaemonWithAnsibleProbesDaily(t *testing.T) {
 
 	d.Close()
 	assert.Integer(t, 1, a.Closed)
+}
+
+func TestFeedClockRetriesSoonAfterOutage(t *testing.T) {
+	s := base.New(t)
+	a := mock_client.New(constant.AnsiblePeer)
+	a.Fail(a.PostHostCommand, outage_tester.RefusedDial())
+	o := s.Option()
+	o.Ansible = func() face.Client { return a }
+	d := daemon.New(
+		t.Context(),
+		o,
+		logger.New(t.Context()),
+		s.Reporter,
+		mock_recorder.New(),
+	)
+	t.Cleanup(d.Close)
+	workers := d.Workers()
+	c, okay := workers[len(workers)-1].(*operation_clock.Clock)
+	assert.True(t, okay)
+	c.Poll(t.Context())
+	assert.Duration(t, 5*time.Minute, c.Delay(time.Now()))
+}
+
+func TestConcernClockRunsOftenUntilFirstRead(t *testing.T) {
+	d := base.New(t).Daemon()
+	workers := d.Workers()
+	c, okay := workers[len(workers)-1].(*operation_clock.Clock)
+	assert.True(t, okay)
+	assert.Duration(t, 30*time.Second, c.Delay(time.Now()))
+	assert.Integer(t, 2, len(d.Concerns().Unchecked))
+	c.Poll(t.Context())
+	assert.Duration(t, 5*time.Minute, c.Delay(time.Now()))
+	assert.Integer(t, 0, len(d.Concerns().Unchecked))
 }

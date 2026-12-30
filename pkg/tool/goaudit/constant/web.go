@@ -5,7 +5,6 @@ const (
 	NewFileName       = "new.go"
 	MountFileName     = "mount.go"
 	AnswerMessageFile = "answer_message.go"
-	FaviconFile       = "favicon.png"
 	StyleMethod       = "WithStyle"
 	CommandsMethod    = "WithCommands"
 	ItemsMethod       = "WithItems"
@@ -15,5 +14,6 @@ const (
 	LayoutImport      = "github.com/funtimecoding/soil/pkg/web/layout"
 	ThemePrefix       = "Theme"
 	UnknownTheme      = "?"
+	NilIdentifier     = "nil"
 	UnparseableRow    = "unparseable"
 )

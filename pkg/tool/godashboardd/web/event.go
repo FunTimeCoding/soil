@@ -3,7 +3,6 @@ package web
 import (
 	"github.com/funtimecoding/soil/pkg/event/stream_event"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/godashboardd/web/board_page"
 	"github.com/funtimecoding/soil/pkg/tool/godashboardd/web/concern_page"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"net/http"
@@ -18,18 +17,6 @@ func (s *Server) event() http.HandlerFunc {
 			f http.Flusher,
 			_ *stream_event.Event,
 		) {
-			p := board_page.New(s.board, s.service.Values())
-
-			for _, v := range s.board.Entries() {
-				rows := p.Rows(v)
-
-				if rows == nil {
-					continue
-				}
-
-				layout.PushEvent(w, board_page.EventName(v.Label), rows)
-			}
-
 			layout.PushEvent(
 				w,
 				constant.ConcernEvent,

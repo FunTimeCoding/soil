@@ -1,11 +1,7 @@
 FROM python:3.15-slim
-RUN apt-get update && \
-    apt-get install --yes --no-install-recommends libatomic1 && \
-    rm -rf /var/lib/apt/lists/* && \
-    pip install --no-cache-dir playwright xlrd xlutils xlwt xlsxwriter jsons requests && \
-    playwright install --with-deps chromium
+RUN pip install --no-cache-dir requests glicko2 xlsxwriter
 COPY tmp/goraidparsed/linux-amd64/goraidparsed /usr/local/bin
 COPY strata/container/raidparse/parser/ /opt/parser/
-COPY strata/container/raidparse/tiddler_import.py /opt/parser/
-COPY strata/container/raidparse/TW5_Top_Stat_Parse.html /opt/template/
+COPY strata/container/raidparse/parser.ini /opt/parser/
+COPY strata/container/raidparse/parser/Example_Output/Top_Stats_Index.html /opt/template/
 ENTRYPOINT ["goraidparsed"]

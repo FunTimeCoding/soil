@@ -33,7 +33,10 @@ const (
 	RevokedState = "revoked"
 )
 
-const ForgePeer = "gitlab forge"
+const (
+	ForgePeer = "gitlab forge"
+	VaultPeer = "gosecretd"
+)
 const (
 	RootAuthority  = "root"
 	PublishBranch  = "main"
@@ -64,6 +67,7 @@ const (
 	AuthorityDirectoryEnvironment = "AUTHORITY_DIRECTORY"
 	SecretAuthorityEnvironment    = "SECRET_AUTHORITY"
 	SecretPathEnvironment         = "SECRET_PATH"
+	VaultAuthorityEnvironment     = "VAULT_AUTHORITY"
 )
 
 const (
@@ -80,6 +84,12 @@ const (
 	RootCertificate    = "root_certificate"
 	RevocationList     = "revocation_list"
 	CheckCertificate   = "check_certificate"
+	RegisterRoot       = "register_root"
+
+	RequestAuthority        = "request_authority"
+	ListAuthorityRequests   = "list_authority_requests"
+	CompleteAuthority       = "complete_authority"
+	DiscardAuthorityRequest = "discard_authority_request"
 )
 
 const (
@@ -121,6 +131,46 @@ const (
 )
 
 const (
+	CertificateNotArmored    = "certificate is not PEM-armored"
+	CertificateBlockMismatch = "certificate holds a %s block, not a %s"
+	CertificateNotAlone      = "certificate is followed by something else, send it alone"
+	CertificateUnparsable    = "certificate: %v"
+	RootNotAuthority         = "certificate is not an authority that signs others"
+	RootIssuedElsewhere      = "certificate is issued by another, a root issues itself"
+	RootSignatureRefused     = "root signature: %v"
+	RootNotValidNow          = "root is not valid now"
+	AuthorityLive            = "authority already live: %s"
+	AuthorityKeyAbsent       = "authority %s is held without its key, it signs elsewhere"
+	SerialRecorded           = "certificate already recorded: %s"
+)
+
+const (
+	RequestKind               = "authority request"
+	RequestOpen               = "a request for %s is already open"
+	RequestGone               = "the request for %s is no longer open as it was signed"
+	RequestNameRoot           = "a root is registered, not requested"
+	ForeignDomain             = "the root does not permit the domain %s"
+	ForeignAddress            = "the root does not permit the address %s"
+	CompletionForeign         = "certificate is not signed by the live root: %v"
+	CompletionOtherKey        = "certificate is for another key than the request"
+	CompletionOtherName       = "certificate names %q, the request %q"
+	CompletionNoAuthority     = "certificate is not an intermediate that ends the chain"
+	CompletionOtherConstraint = "certificate does not carry exactly the constraints requested"
+	CompletionOtherKind       = "certificate does not carry exactly the leaf kinds requested"
+	CompletionNotValidNow     = "certificate is not valid now"
+	CompletionTooLong         = "certificate is valid longer than the %d years requested"
+)
+
+const (
+	CommonNameGiven = "the signing request names the common name, send one of the two"
+	RequestGiven    = "the key of %s lives in the vault, which makes the request, send a common name"
+	VaultCreation   = "the key of %s lives in the vault, request it instead"
+	VaultMissing    = "the key of %s lives in the vault, which is not configured"
+	VaultKeyGone    = "the vault no longer has the key requested for %s, discard the request"
+	VaultIssuerGone = "the vault has no usable issuer for the live authority"
+)
+
+const (
 	IssuedMetric   = "certificate_issued_not_after"
 	IssuedHelp     = "Unix time a certificate issued here expires, for every one neither revoked nor replaced"
 	SerialLabel    = "serial"
@@ -153,6 +203,7 @@ const (
 
 const (
 	AuthorityParameter     = "authority"
+	NameParameter          = "name"
 	KindParameter          = "kind"
 	CommonNameParameter    = "common_name"
 	CountryParameter       = "country"
@@ -164,6 +215,7 @@ const (
 	HostParameter          = "host"
 	SerialParameter        = "serial"
 	RequestParameter       = "request"
+	CertificateParameter   = "certificate"
 	ValidYearParameter     = "valid_year"
 	ValidDayParameter      = "valid_day"
 	RevokedParameter       = "revoked"
@@ -189,6 +241,7 @@ const (
 )
 
 const (
+	NameLabel         = "name"
 	CommonNameLabel   = "common name"
 	CountryLabel      = "country"
 	ProvinceLabel     = "province"
@@ -214,6 +267,7 @@ const (
 	FixturePermittedHost      = "192.0.2.10"
 	FixtureForeignDomain      = "service.example.net"
 	FixtureForeignHost        = "198.51.100.1"
+	FixtureForeignLongHost    = "2001:db8::1"
 	FixtureLocalHost          = "service.local"
 	FixtureRequestHost        = "host.example.org"
 	FixtureImpostor           = "impostor"

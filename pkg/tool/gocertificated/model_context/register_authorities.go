@@ -20,7 +20,7 @@ func (s *Server) registerAuthorities() {
 		mcp.NewTool(
 			constant.CreateAuthority,
 			mcp.WithDescription(
-				"Create the root or a name-constrained intermediate. Fails when an authority of that name is already live.",
+				"Create the root, constrained to domains or not, or a name-constrained intermediate. Fails when an authority of that name is already live.",
 			),
 			mcp.WithString(
 				generativeConstant.ParameterName,
@@ -62,13 +62,13 @@ func (s *Server) registerAuthorities() {
 			mcp.WithArray(
 				constant.DomainParameter,
 				mcp.Description(
-					"Permitted DNS subtrees, required for an intermediate. Each entry covers itself and every name to its left; reserved invalid names nothing.",
+					"Permitted DNS subtrees, required for an intermediate and optional for a root, which then signs for no address outside permitted_address. Each entry covers itself and every name to its left; reserved invalid names nothing.",
 				),
 			),
 			mcp.WithArray(
 				constant.AddressParameter,
 				mcp.Description(
-					"Permitted address ranges for an intermediate, in CIDR notation.",
+					"Permitted address ranges in CIDR notation. A root takes them only beside permitted_domain.",
 				),
 			),
 			mcp.WithArray(
@@ -85,6 +85,22 @@ func (s *Server) registerAuthorities() {
 			),
 		),
 		mcp.NewTypedToolHandler(s.createAuthority),
+	)
+	s.server.AddTool(
+		mcp.NewTool(
+			constant.RegisterRoot,
+			mcp.WithDescription(
+				"Register a root made elsewhere by its certificate alone, once, while there is none. Its key stays where it is, so this daemon signs nothing with it. Never send a key.",
+			),
+			mcp.WithString(
+				constant.CertificateParameter,
+				mcp.Required(),
+				mcp.Description(
+					"The root certificate, armored, and nothing else.",
+				),
+			),
+		),
+		mcp.NewTypedToolHandler(s.registerRoot),
 	)
 	s.server.AddTool(
 		mcp.NewTool(

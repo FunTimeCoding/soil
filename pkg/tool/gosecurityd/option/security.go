@@ -13,6 +13,7 @@ type Security struct {
 	PostgresLocator    string
 	LitePath           string
 	CacheDirectory     string
+	Page               string
 	SnapshotMaximumAge time.Duration
 	TrackerMaximumAge  time.Duration
 	Clock              func() time.Time

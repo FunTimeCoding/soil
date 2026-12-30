@@ -10,7 +10,7 @@ func (s *Server) dashboard(
 	w http.ResponseWriter,
 	_ *http.Request,
 ) {
-	p := board_page.New(s.board, s.service.Values())
+	p := board_page.New(s.board)
 	s.view.RenderPage(
 		w,
 		constant.DashboardTitle,

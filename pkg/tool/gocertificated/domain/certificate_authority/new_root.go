@@ -6,11 +6,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/material"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/name_constraint"
 	"time"
 )
 
 func NewRoot(
 	name *distinguished_name.Name,
+	constraint *name_constraint.Constraint,
 	year int,
 	start time.Time,
 ) (*Authority, error) {
@@ -23,6 +25,11 @@ func NewRoot(
 	r.Name = name
 	r.Start = start
 	r.ValidYear = year
+
+	if constraint != nil {
+		r.Constraint = constraint.Closed()
+	}
+
 	t := newTemplate(r)
 	k := newKey()
 

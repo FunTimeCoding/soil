@@ -9,6 +9,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -17,7 +18,11 @@ func New(
 	r face.Reporter,
 ) *Server {
 	v := view.New(
-		layout.New(constant.Identity, webConstant.ThemeArchive, favicon).
+		layout.New(
+			constant.Identity,
+			webConstant.ThemeArchive,
+			service_icon.Database,
+		).
 			WithItems(
 				navigation_item.New(
 					relationalConstant.BackupsPath,

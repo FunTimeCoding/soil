@@ -1,8 +1,5 @@
 package report
 
-func New(
-	path string,
-	tidCount int,
-) *Report {
-	return &Report{Path: path, TidCount: tidCount}
+func New(path string) *Report {
+	return &Report{Path: path}
 }

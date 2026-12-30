@@ -11,6 +11,7 @@ func (d *Daemon) Close() {
 				d.ansible.Close()
 			}
 
+			d.concernClock.Close()
 			d.scoreClock.Close()
 			d.clock.Close()
 			d.modelContext.Close()

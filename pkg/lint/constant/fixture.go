@@ -25,6 +25,13 @@ var FixtureRestrictions = []restriction.Restriction{
 		AllowedPackages: []string{"example/blessed"},
 		Message:         "share through the blessed package",
 	},
+	{
+		Package:         "example/fakegorm",
+		Receiver:        "DB",
+		Symbol:          "Begin",
+		AllowedPackages: []string{"example/blessed"},
+		Message:         "begin through the blessed package",
+	},
 }
 
 var FixtureUnderlyingRestrictions = []restriction.Restriction{

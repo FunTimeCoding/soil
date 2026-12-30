@@ -17,6 +17,29 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AuthorityCertificate defines model for AuthorityCertificate.
+type AuthorityCertificate struct {
+	Certificate string `json:"certificate"`
+}
+
+// AuthorityCertificateKey defines model for AuthorityCertificateKey.
+type AuthorityCertificateKey struct {
+	Key string `json:"key"`
+}
+
+// AuthorityKey defines model for AuthorityKey.
+type AuthorityKey struct {
+	Key string `json:"key"`
+
+	// Request The armored signing request.
+	Request string `json:"request"`
+}
+
+// AuthorityKeyBody defines model for AuthorityKeyBody.
+type AuthorityKeyBody struct {
+	CommonName string `json:"commonName"`
+}
+
 // Error defines model for Error.
 type Error = error_response.Error
 
@@ -104,6 +127,15 @@ type ListSecretsParams struct {
 	Path *string `form:"path,omitempty" json:"path,omitempty"`
 }
 
+// PutAuthorityCertificateJSONRequestBody defines body for PutAuthorityCertificate for application/json ContentType.
+type PutAuthorityCertificateJSONRequestBody = AuthorityCertificate
+
+// ChooseAuthorityCertificateJSONRequestBody defines body for ChooseAuthorityCertificate for application/json ContentType.
+type ChooseAuthorityCertificateJSONRequestBody = AuthorityCertificate
+
+// CreateAuthorityKeyJSONRequestBody defines body for CreateAuthorityKey for application/json ContentType.
+type CreateAuthorityKeyJSONRequestBody = AuthorityKeyBody
+
 // PutSecretJSONRequestBody defines body for PutSecret for application/json ContentType.
 type PutSecretJSONRequestBody = SecretValues
 
@@ -181,6 +213,45 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// PutAuthorityCertificateWithBody performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+	PutAuthorityCertificateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutAuthorityCertificate performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+	PutAuthorityCertificate(ctx context.Context, body PutAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChooseAuthorityCertificateWithBody performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+	ChooseAuthorityCertificateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChooseAuthorityCertificate performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+	ChooseAuthorityCertificate(ctx context.Context, body ChooseAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAuthorityKeyWithBody performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+	CreateAuthorityKeyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAuthorityKey performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+	CreateAuthorityKey(ctx context.Context, body CreateAuthorityKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAuthorityKey performs a DELETE /api/authority/key/{key} (the `DeleteAuthorityKey` operationId) request.
+	DeleteAuthorityKey(ctx context.Context, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteSecret performs a DELETE /api/secret (the `DeleteSecret` operationId) request.
 	//
 	// Deletes an emptied secret with its whole history; a secret that still holds keys is refused, so values are only ever removed one key at a time.
@@ -208,6 +279,115 @@ type ClientInterface interface {
 
 	// GetStatus performs a GET /api/status (the `GetStatus` operationId) request.
 	GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// PutAuthorityCertificateWithBody performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+func (c *Client) PutAuthorityCertificateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutAuthorityCertificateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutAuthorityCertificate performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+func (c *Client) PutAuthorityCertificate(ctx context.Context, body PutAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutAuthorityCertificateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChooseAuthorityCertificateWithBody performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+func (c *Client) ChooseAuthorityCertificateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChooseAuthorityCertificateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChooseAuthorityCertificate performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+func (c *Client) ChooseAuthorityCertificate(ctx context.Context, body ChooseAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChooseAuthorityCertificateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAuthorityKeyWithBody performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request,
+// with any type of body and a specified content type.
+//
+// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+func (c *Client) CreateAuthorityKeyWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAuthorityKeyRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAuthorityKey performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+func (c *Client) CreateAuthorityKey(ctx context.Context, body CreateAuthorityKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAuthorityKeyRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAuthorityKey performs a DELETE /api/authority/key/{key} (the `DeleteAuthorityKey` operationId) request.
+func (c *Client) DeleteAuthorityKey(ctx context.Context, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAuthorityKeyRequest(c.Server, key)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // DeleteSecret performs a DELETE /api/secret (the `DeleteSecret` operationId) request.
@@ -316,6 +496,160 @@ func (c *Client) GetStatus(ctx context.Context, reqEditors ...RequestEditorFn) (
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewPutAuthorityCertificateRequest calls the generic PutAuthorityCertificate builder with application/json body
+func NewPutAuthorityCertificateRequest(server string, body PutAuthorityCertificateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutAuthorityCertificateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPutAuthorityCertificateRequestWithBody constructs an http.Request for the PutAuthorityCertificate method, with any body, and a specified content type
+func NewPutAuthorityCertificateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authority/certificate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewChooseAuthorityCertificateRequest calls the generic ChooseAuthorityCertificate builder with application/json body
+func NewChooseAuthorityCertificateRequest(server string, body ChooseAuthorityCertificateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewChooseAuthorityCertificateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewChooseAuthorityCertificateRequestWithBody constructs an http.Request for the ChooseAuthorityCertificate method, with any body, and a specified content type
+func NewChooseAuthorityCertificateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authority/chosen")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCreateAuthorityKeyRequest calls the generic CreateAuthorityKey builder with application/json body
+func NewCreateAuthorityKeyRequest(server string, body CreateAuthorityKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAuthorityKeyRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateAuthorityKeyRequestWithBody constructs an http.Request for the CreateAuthorityKey method, with any body, and a specified content type
+func NewCreateAuthorityKeyRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authority/key")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteAuthorityKeyRequest constructs an http.Request for the DeleteAuthorityKey method
+func NewDeleteAuthorityKeyRequest(server string, key string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/authority/key/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewDeleteSecretRequest constructs an http.Request for the DeleteSecret method
@@ -722,6 +1056,53 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// PutAuthorityCertificateWithBodyWithResponse performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PutAuthorityCertificateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutAuthorityCertificateResponse, error)
+
+	// PutAuthorityCertificateWithResponse performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+	PutAuthorityCertificateWithResponse(ctx context.Context, body PutAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*PutAuthorityCertificateResponse, error)
+
+	// ChooseAuthorityCertificateWithBodyWithResponse performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ChooseAuthorityCertificateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChooseAuthorityCertificateResponse, error)
+
+	// ChooseAuthorityCertificateWithResponse performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+	ChooseAuthorityCertificateWithResponse(ctx context.Context, body ChooseAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChooseAuthorityCertificateResponse, error)
+
+	// CreateAuthorityKeyWithBodyWithResponse performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateAuthorityKeyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAuthorityKeyResponse, error)
+
+	// CreateAuthorityKeyWithResponse performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+	CreateAuthorityKeyWithResponse(ctx context.Context, body CreateAuthorityKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAuthorityKeyResponse, error)
+
+	// DeleteAuthorityKeyWithResponse performs a DELETE /api/authority/key/{key} (the `DeleteAuthorityKey` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteAuthorityKeyWithResponse(ctx context.Context, key string, reqEditors ...RequestEditorFn) (*DeleteAuthorityKeyResponse, error)
+
 	// DeleteSecretWithResponse performs a DELETE /api/secret (the `DeleteSecret` operationId) request.
 	//
 	// Deletes an emptied secret with its whole history; a secret that still holds keys is refused, so values are only ever removed one key at a time.
@@ -763,6 +1144,247 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetStatusResponse, error)
+}
+
+type PutAuthorityCertificateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AuthorityCertificateKey
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutAuthorityCertificateResponse) GetJSON200() *AuthorityCertificateKey {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PutAuthorityCertificateResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PutAuthorityCertificateResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PutAuthorityCertificateResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r PutAuthorityCertificateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutAuthorityCertificateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutAuthorityCertificateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutAuthorityCertificateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ChooseAuthorityCertificateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ChooseAuthorityCertificateResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ChooseAuthorityCertificateResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ChooseAuthorityCertificateResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ChooseAuthorityCertificateResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ChooseAuthorityCertificateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ChooseAuthorityCertificateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ChooseAuthorityCertificateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ChooseAuthorityCertificateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAuthorityKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AuthorityKey
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateAuthorityKeyResponse) GetJSON200() *AuthorityKey {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateAuthorityKeyResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateAuthorityKeyResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateAuthorityKeyResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAuthorityKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAuthorityKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAuthorityKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAuthorityKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAuthorityKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteAuthorityKeyResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteAuthorityKeyResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteAuthorityKeyResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAuthorityKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAuthorityKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAuthorityKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAuthorityKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type DeleteSecretResponse struct {
@@ -1227,6 +1849,95 @@ func (r GetStatusResponse) ContentType() string {
 	return ""
 }
 
+// PutAuthorityCertificateWithBodyWithResponse performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PutAuthorityCertificateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutAuthorityCertificateResponse, error) {
+	rsp, err := c.PutAuthorityCertificateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutAuthorityCertificateResponse(rsp)
+}
+
+// PutAuthorityCertificateWithResponse performs a POST /api/authority/certificate (the `PutAuthorityCertificate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Takes the certificate signed for a key. It is not judged here, and nothing signs with it until it is chosen. Taking it again is harmless.
+func (c *ClientWithResponses) PutAuthorityCertificateWithResponse(ctx context.Context, body PutAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*PutAuthorityCertificateResponse, error) {
+	rsp, err := c.PutAuthorityCertificate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutAuthorityCertificateResponse(rsp)
+}
+
+// ChooseAuthorityCertificateWithBodyWithResponse performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ChooseAuthorityCertificateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChooseAuthorityCertificateResponse, error) {
+	rsp, err := c.ChooseAuthorityCertificateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChooseAuthorityCertificateResponse(rsp)
+}
+
+// ChooseAuthorityCertificateWithResponse performs a PUT /api/authority/chosen (the `ChooseAuthorityCertificate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Lets the vault sign with this certificate from now on. Choosing the one it signs with already changes nothing.
+func (c *ClientWithResponses) ChooseAuthorityCertificateWithResponse(ctx context.Context, body ChooseAuthorityCertificateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChooseAuthorityCertificateResponse, error) {
+	rsp, err := c.ChooseAuthorityCertificate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChooseAuthorityCertificateResponse(rsp)
+}
+
+// CreateAuthorityKeyWithBodyWithResponse performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request,
+// with any type of body and a specified content type.
+//
+// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateAuthorityKeyWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAuthorityKeyResponse, error) {
+	rsp, err := c.CreateAuthorityKeyWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAuthorityKeyResponse(rsp)
+}
+
+// CreateAuthorityKeyWithResponse performs a POST /api/authority/key (the `CreateAuthorityKey` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Makes a key for a certificate authority, which never leaves the vault, and the signing request for it.
+func (c *ClientWithResponses) CreateAuthorityKeyWithResponse(ctx context.Context, body CreateAuthorityKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAuthorityKeyResponse, error) {
+	rsp, err := c.CreateAuthorityKey(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAuthorityKeyResponse(rsp)
+}
+
+// DeleteAuthorityKeyWithResponse performs a DELETE /api/authority/key/{key} (the `DeleteAuthorityKey` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteAuthorityKeyWithResponse(ctx context.Context, key string, reqEditors ...RequestEditorFn) (*DeleteAuthorityKeyResponse, error) {
+	rsp, err := c.DeleteAuthorityKey(ctx, key, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAuthorityKeyResponse(rsp)
+}
+
 // DeleteSecretWithResponse performs a DELETE /api/secret (the `DeleteSecret` operationId) request.
 //
 // Deletes an emptied secret with its whole history; a secret that still holds keys is refused, so values are only ever removed one key at a time.
@@ -1315,6 +2026,193 @@ func (c *ClientWithResponses) GetStatusWithResponse(ctx context.Context, reqEdit
 		return nil, err
 	}
 	return ParseGetStatusResponse(rsp)
+}
+
+// ParsePutAuthorityCertificateResponse parses an HTTP response from a PutAuthorityCertificateWithResponse call
+func ParsePutAuthorityCertificateResponse(rsp *http.Response) (*PutAuthorityCertificateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutAuthorityCertificateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityCertificateKey
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseChooseAuthorityCertificateResponse parses an HTTP response from a ChooseAuthorityCertificateWithResponse call
+func ParseChooseAuthorityCertificateResponse(rsp *http.Response) (*ChooseAuthorityCertificateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ChooseAuthorityCertificateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAuthorityKeyResponse parses an HTTP response from a CreateAuthorityKeyWithResponse call
+func ParseCreateAuthorityKeyResponse(rsp *http.Response) (*CreateAuthorityKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAuthorityKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AuthorityKey
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAuthorityKeyResponse parses an HTTP response from a DeleteAuthorityKeyWithResponse call
+func ParseDeleteAuthorityKeyResponse(rsp *http.Response) (*DeleteAuthorityKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAuthorityKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseDeleteSecretResponse parses an HTTP response from a DeleteSecretWithResponse call

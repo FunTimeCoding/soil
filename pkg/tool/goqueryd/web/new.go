@@ -8,6 +8,7 @@ import (
 	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 )
 
@@ -20,7 +21,11 @@ func New(
 		cache:    search_cache.New(10),
 		reporter: f,
 		view: view.New(
-			layout.New(constant.Identity, webConstant.ThemeSlate, favicon).
+			layout.New(
+				constant.Identity,
+				webConstant.ThemeSlate,
+				service_icon.Search,
+			).
 				WithStyle(constant.InlineStyle).
 				WithItems(
 					navigation_item.New(

@@ -10,7 +10,14 @@
         "--branch (?<currentValue>v\\S+) https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+?)\\.git"
       ],
       "datasourceTemplate": "github-tags",
-      "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-TW$"
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["Drevarr/GW2_EI_log_combiner"],
+      "schedule": ["* 0-5 1 * *"],
+      "description": "several releases a month, each read before it is merged"
     }
   ]
 }

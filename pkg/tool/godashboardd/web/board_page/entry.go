@@ -7,8 +7,8 @@ import (
 	"maragu.dev/gomponents/html"
 )
 
-func (p *Page) entry(v *dashboard_entry.Entry) gomponents.Node {
-	nodes := []gomponents.Node{
+func entry(v *dashboard_entry.Entry) gomponents.Node {
+	return html.Div(
 		html.A(
 			html.Href(v.Link),
 			html.Target("_blank"),
@@ -22,11 +22,5 @@ func (p *Page) entry(v *dashboard_entry.Entry) gomponents.Node {
 			),
 			html.Span(gomponents.Text(v.Label)),
 		),
-	}
-
-	if strip := p.strip(v); strip != nil {
-		nodes = append(nodes, strip)
-	}
-
-	return html.Div(gomponents.Group(nodes))
+	)
 }

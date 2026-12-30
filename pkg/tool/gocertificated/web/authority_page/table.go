@@ -20,6 +20,7 @@ func Table(records []record.Record) gomponents.Node {
 				html.Td(gomponents.Text(r.CommonName)),
 				html.Td(gomponents.Text(permitted(&r))),
 				layout.TimeCell(r.End),
+				html.Td(keyBadge(&r)),
 				html.Td(publishedBadge(&r)),
 			),
 		)
@@ -31,6 +32,7 @@ func Table(records []record.Record) gomponents.Node {
 		"Common name",
 		"Permits",
 		"Expires",
+		"Key",
 		"Published",
 	).
 		Rows(rows).

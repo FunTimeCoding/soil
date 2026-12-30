@@ -33,8 +33,5 @@ func (s *Server) PostGenerate(
 		return server.PostGenerate500JSONResponse(*s.answer(x, e)), nil
 	}
 
-	return server.PostGenerate200JSONResponse{
-		Path:     v.Path,
-		TidCount: v.TidCount,
-	}, nil
+	return server.PostGenerate200JSONResponse{Path: v.Path}, nil
 }

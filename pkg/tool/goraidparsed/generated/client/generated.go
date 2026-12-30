@@ -34,8 +34,7 @@ type GenerateRequest struct {
 
 // GenerateResponse defines model for GenerateResponse.
 type GenerateResponse struct {
-	Path     string `json:"path"`
-	TidCount int    `json:"tidCount"`
+	Path string `json:"path"`
 }
 
 // StatusResponse defines model for StatusResponse.

@@ -3,9 +3,25 @@ package daemon
 import "github.com/funtimecoding/soil/pkg/face"
 
 func (d *Daemon) Workers() []face.Worker {
-	if d.atlas == nil {
-		return []face.Worker{d.guard, d.observer}
+	result := []face.Worker{d.guard}
+
+	if d.atlas != nil {
+		result = append(result, d.atlasGuard)
 	}
 
-	return []face.Worker{d.guard, d.atlasGuard, d.observer, d.endpoints}
+	if d.vault != nil {
+		result = append(result, d.vaultGuard)
+	}
+
+	result = append(result, d.observer)
+
+	if d.atlas != nil {
+		result = append(result, d.endpoints)
+	}
+
+	if d.vault != nil {
+		result = append(result, d.reconciler)
+	}
+
+	return result
 }

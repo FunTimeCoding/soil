@@ -15,7 +15,9 @@ import (
 )
 
 func TestGenerateReturnsReport(t *testing.T) {
-	c := base.New(t, mock_parser.New(2, nil)).Client()
+	p := mock_parser.New()
+	p.SeedReport("report")
+	c := base.New(t, p).Client()
 	result, e := c.PostGenerate(
 		t.Context(),
 		[]string{service_tester.Input(t, "charlie.zevtc")},
@@ -23,12 +25,11 @@ func TestGenerateReturnsReport(t *testing.T) {
 	)
 	assert.NoError(t, e)
 	assert.True(t, strings.HasPrefix(filepath.Base(result.Path), "ONYX Log "))
-	assert.Integer(t, 2, result.TidCount)
 	assert.NoError(t, c.Reachable(t.Context()))
 }
 
 func TestMissingInputFileIsNotFound(t *testing.T) {
-	c := base.New(t, mock_parser.New(1, nil)).Client()
+	c := base.New(t, mock_parser.New()).Client()
 	absent := filepath.Join(t.TempDir(), "delta.zevtc")
 	_, e := c.PostGenerate(t.Context(), []string{absent}, nil)
 	assert.True(t, not_found.Is(e))
@@ -36,13 +37,15 @@ func TestMissingInputFileIsNotFound(t *testing.T) {
 }
 
 func TestNoFilesAreCallersMistake(t *testing.T) {
-	c := base.New(t, mock_parser.New(1, nil)).Client()
+	c := base.New(t, mock_parser.New()).Client()
 	_, e := c.PostGenerate(t.Context(), []string{}, nil)
 	assert.True(t, validation.Is(e))
 }
 
 func TestFailedGenerateIsReported(t *testing.T) {
-	c := base.New(t, mock_parser.New(0, errors.New("echo parse failed"))).Client()
+	p := mock_parser.New()
+	p.Fail(p.WriteReport, errors.New("echo parse failed"))
+	c := base.New(t, p).Client()
 	_, e := c.PostGenerate(
 		t.Context(),
 		[]string{service_tester.Input(t, "echo.zevtc")},

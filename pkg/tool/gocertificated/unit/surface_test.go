@@ -18,7 +18,7 @@ import (
 )
 
 func TestEveryToolIsRegistered(t *testing.T) {
-	assert.Count(t, 13, base.New(t).Tools().ListTools())
+	assert.Count(t, 18, base.New(t).Tools().ListTools())
 }
 
 func TestCheckCertificateThroughToolsReportsFailure(t *testing.T) {

@@ -28,8 +28,6 @@ func main() {
 				system.MustReadBytesUnsafe(a.GetString(argumentConstant.Board)),
 			)
 			o.Prometheus = prometheusClient(o.Board)
-			o.Argocd = argocdClient(o.Board)
-			o.Usage = usageClient(o.Board)
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.Read(a)

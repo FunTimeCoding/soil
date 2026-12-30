@@ -9,8 +9,6 @@ const InlineStyle = `
 .board-section > header strong { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pico-muted-color); }
 .board-entry-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0; }
 .board-icon { width: 1.4rem; height: 1.4rem; object-fit: contain; flex-shrink: 0; }
-.board-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 0.15rem 0.75rem; margin: 0 0 0.3rem 2rem; font-size: 0.8rem; color: var(--pico-muted-color); }
-.board-row-value { font-weight: 600; color: var(--pico-color); }
 .concern-list { list-style: none; margin: 0.6rem 0 0; padding: 0; }
 .concern-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; list-style: none; margin: 0; padding: 0.35rem 0; border-top: 1px solid var(--pico-muted-border-color); }
 .concern-age { flex-shrink: 0; font-weight: 600; color: var(--warn); }

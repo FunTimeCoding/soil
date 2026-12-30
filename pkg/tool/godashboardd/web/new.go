@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/web/layout"
 	"github.com/funtimecoding/soil/pkg/web/layout/navigation_item"
 	"github.com/funtimecoding/soil/pkg/web/palette"
+	"github.com/funtimecoding/soil/pkg/web/service_icon"
 	"github.com/funtimecoding/soil/pkg/web/view"
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
@@ -43,7 +44,11 @@ func New(
 		notifier: n,
 		reporter: f,
 		view: view.New(
-			layout.New(constant.Identity, webConstant.ThemeSentinel, favicon).
+			layout.New(
+				constant.Identity,
+				webConstant.ThemeSentinel,
+				service_icon.Gauge,
+			).
 				WithStyle(constant.InlineStyle).
 				WithCommands(
 					func(context.Context) []*palette.Command { return links },

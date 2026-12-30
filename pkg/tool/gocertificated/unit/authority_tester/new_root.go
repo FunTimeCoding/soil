@@ -10,6 +10,7 @@ import (
 func NewRoot() *certificate_authority.Authority {
 	result, e := certificate_authority.NewRoot(
 		NewRootName(),
+		nil,
 		constant.RootValidityYear,
 		time.Now(),
 	)

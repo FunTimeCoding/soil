@@ -16,8 +16,8 @@ func TestFaviconIsLinkedFromHead(t *testing.T) {
 	i := identity.New("test", "test tool", "test")
 	assert.StringContains(
 		t,
-		`<link rel="icon" type="image/png" href="/favicon.ico">`,
-		web_tester.RenderBrand(layout.New(i, "", []byte("png"))),
+		`<link rel="icon" type="image/svg+xml" href="/favicon.ico">`,
+		web_tester.RenderBrand(layout.New(i, "", []byte("<svg/>"))),
 	)
 	assert.StringNotContains(
 		t,
@@ -29,13 +29,17 @@ func TestFaviconIsLinkedFromHead(t *testing.T) {
 func TestViewServesFaviconItHolds(t *testing.T) {
 	i := identity.New("test", "test tool", "test")
 	r := httptest.NewRecorder()
-	view.New(layout.New(i, "", []byte("png"))).Favicon(
+	view.New(layout.New(i, "", []byte("<svg/>"))).Favicon(
 		r,
 		httptest.NewRequest(http.MethodGet, constant.FaviconPath, nil),
 	)
 	assert.Integer(t, http.StatusOK, r.Code)
-	assert.String(t, "image/png", r.Header().Get(constant.ContentTypeHeader))
-	assert.String(t, "png", r.Body.String())
+	assert.String(
+		t,
+		"image/svg+xml",
+		r.Header().Get(constant.ContentTypeHeader),
+	)
+	assert.String(t, "<svg/>", r.Body.String())
 	none := httptest.NewRecorder()
 	view.New(layout.New(i, "", nil)).Favicon(
 		none,

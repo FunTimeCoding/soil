@@ -9,5 +9,5 @@ func (s *Store) Commit(x context.Context) error {
 		return nil
 	}
 
-	return t.Commit().Error
+	return t.Commit()
 }

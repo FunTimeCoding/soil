@@ -13,3 +13,9 @@ type Holder struct {
 func (h Holder) Open(path string) string {
 	return path
 }
+
+type DB struct{}
+
+func (d *DB) Begin() *DB {
+	return d
+}

@@ -14,6 +14,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd"
 	gosecuritydConstant "github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/option"
+	webConstant "github.com/funtimecoding/soil/pkg/web/constant"
 	"github.com/funtimecoding/soil/pkg/web/locator"
 	"github.com/funtimecoding/soil/pkg/web/requester/authorizer"
 )
@@ -45,6 +46,7 @@ func main() {
 				system.Home(),
 				false,
 			)
+			o.Page = environment.Optional(webConstant.PublicLocatorEnvironment)
 			o.PostgresLocator = a.GetString(argumentConstant.Postgres)
 			o.LitePath = a.GetString(argumentConstant.Lite)
 			o.SnapshotMaximumAge = a.GetDuration(

@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/face"
 	"github.com/funtimecoding/soil/pkg/log/logger"
+	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -39,13 +40,28 @@ func New(
 	}
 
 	forwards := forward_supervisor.New()
-	s := service.New(clusters, guards, store.New(d), forwards, r)
+	s := service.New(
+		clusters,
+		guards,
+		store.New(d),
+		forwards,
+		r,
+		o.Clock,
+		o.ArgocdLocator,
+	)
 
 	return &Daemon{
-		database:     d,
-		clusters:     clusters,
-		guards:       guards,
-		forwards:     forwards,
+		database: d,
+		clusters: clusters,
+		guards:   guards,
+		forwards: forwards,
+		applicationClock: operation_clock.New(
+			constant.ApplicationPollClock,
+			s.RefreshApplications,
+			l,
+			r,
+			constant.ApplicationPollInterval,
+		),
 		service:      s,
 		modelContext: model_context.New(s, o.Arm, r, t, l),
 	}

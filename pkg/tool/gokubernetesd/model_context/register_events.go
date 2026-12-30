@@ -57,7 +57,7 @@ func (s *Server) registerEvents() {
 				mcp.Description("Optional message pattern (contains match)"),
 			),
 			mcp.WithString(
-				"cluster",
+				constant.ParameterCluster,
 				mcp.Description("Cluster name (omit for all clusters)"),
 			),
 		),

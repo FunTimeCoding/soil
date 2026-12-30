@@ -14,6 +14,9 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated"
 	gocertificatedConstant "github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/option"
+	gosecretd "github.com/funtimecoding/soil/pkg/tool/gosecretd/client"
+	gosecretdConstant "github.com/funtimecoding/soil/pkg/tool/gosecretd/constant"
+	gosecretdFace "github.com/funtimecoding/soil/pkg/tool/gosecretd/face"
 )
 
 func main() {
@@ -47,6 +50,15 @@ func main() {
 
 			if environment.Exists(goatlasdConstant.HostEnvironment) {
 				o.Atlas = func() face.Client { return client.NewEnvironment() }
+			}
+
+			if environment.Exists(gosecretdConstant.HostEnvironment) {
+				o.Vault = func() gosecretdFace.Client {
+					return gosecretd.NewServiceAccount()
+				}
+				o.VaultAuthority = environment.Required(
+					gocertificatedConstant.VaultAuthorityEnvironment,
+				)
 			}
 
 			gocertificated.Run(x, o, s)
