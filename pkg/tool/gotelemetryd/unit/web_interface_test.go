@@ -11,4 +11,5 @@ func TestWebInterface(t *testing.T) {
 	o := base.New(t)
 	o.AssertStatus(http.StatusOK, constant.HeatmapPath)
 	o.AssertStatus(http.StatusOK, constant.EventsPath)
+	o.AssertStatus(http.StatusOK, constant.ErrorsPath)
 }

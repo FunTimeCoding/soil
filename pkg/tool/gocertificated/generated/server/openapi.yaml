@@ -89,6 +89,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /api/check:
+    get:
+      operationId: getCheck
+      description: >
+        Dials an endpoint and reads the certificate it presents, verified
+        against the public roots and this authority's.
+      parameters:
+      - name: host
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: port
+        in: query
+        schema:
+          type: integer
+      - name: serverName
+        in: query
+        schema:
+          type: string
+      - name: starttls
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: What the endpoint presents, or why it presents nothing.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Check"
+        "400":
+          description: The port or the upgrade is not usable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Failed to check the endpoint.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /api/authority-requests:
     get:
       operationId: getAuthorityRequests
@@ -167,12 +210,7 @@ paths:
       responses:
         "204":
           description: The request is discarded.
-        "400":
-          description: The key lives in the vault, which is not configured.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
+
         "404":
           description: No open request of that name.
           content:
@@ -846,6 +884,11 @@ components:
       - server
       - client
       - code-signing
+    Check:
+      type: object
+      x-go-type: certificate_check.Check
+      x-go-type-import:
+        path: github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_check
     Error:
       type: object
       required: [error]

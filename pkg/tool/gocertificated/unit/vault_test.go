@@ -310,11 +310,12 @@ func TestVaultRequestAfterVaultRemoved(t *testing.T) {
 		},
 	)
 	assert.NoError(t, f)
-	assert.Integer(t, http.StatusBadRequest, refused.StatusCode())
+	assert.Integer(t, http.StatusInternalServerError, refused.StatusCode())
+	assert.StringContains(t, "not configured", string(refused.Body))
 	kept, g := c.DeleteAuthorityRequestWithResponse(t.Context(), b.Name)
 	assert.NoError(t, g)
-	assert.Integer(t, http.StatusBadRequest, kept.StatusCode())
-	assert.Count(t, 0, second.Reporter.Events())
+	assert.Integer(t, http.StatusInternalServerError, kept.StatusCode())
+	assert.Count(t, 2, second.Reporter.Events())
 }
 
 func TestDaemonWithVaultLeavesNothingRunning(t *testing.T) {

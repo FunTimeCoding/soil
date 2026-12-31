@@ -64,6 +64,13 @@ const (
 )
 
 const (
+	HostEnvironment     = "GOCERTIFICATE_HOST"
+	PortEnvironment     = "GOCERTIFICATE_PORT"
+	InsecureEnvironment = "GOCERTIFICATE_INSECURE"
+	TokenEnvironment    = "GOCERTIFICATE_TOKEN"
+)
+
+const (
 	AuthorityDirectoryEnvironment = "AUTHORITY_DIRECTORY"
 	SecretAuthorityEnvironment    = "SECRET_AUTHORITY"
 	SecretPathEnvironment         = "SECRET_PATH"
@@ -131,6 +138,11 @@ const (
 )
 
 const (
+	KeyNotArmored            = "key is not a PEM-armored private key"
+	KeyNotAlone              = "key is followed by something else, send it alone"
+	KeyUnparsable            = "key cannot be read"
+	KeyCannotSign            = "key cannot sign"
+	KeyOtherAuthority        = "key is not the one of this authority"
 	CertificateNotArmored    = "certificate is not PEM-armored"
 	CertificateBlockMismatch = "certificate holds a %s block, not a %s"
 	CertificateNotAlone      = "certificate is followed by something else, send it alone"
@@ -162,12 +174,13 @@ const (
 )
 
 const (
-	CommonNameGiven = "the signing request names the common name, send one of the two"
-	RequestGiven    = "the key of %s lives in the vault, which makes the request, send a common name"
-	VaultCreation   = "the key of %s lives in the vault, request it instead"
-	VaultMissing    = "the key of %s lives in the vault, which is not configured"
-	VaultKeyGone    = "the vault no longer has the key requested for %s, discard the request"
-	VaultIssuerGone = "the vault has no usable issuer for the live authority"
+	CommonNameGiven  = "the signing request names the common name, send one of the two"
+	RequestGiven     = "the key of %s lives in the vault, which makes the request, send a common name"
+	VaultCreation    = "the key of %s lives in the vault, request it instead"
+	PublisherMissing = "publishing needs gitlab, which is not configured"
+	VaultMissing     = "the key of %s lives in the vault, which is not configured"
+	VaultKeyGone     = "the vault no longer has the key requested for %s, discard the request"
+	VaultIssuerGone  = "the vault has no usable issuer for the live authority"
 )
 
 const (

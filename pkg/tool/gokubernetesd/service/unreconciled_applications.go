@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"github.com/funtimecoding/soil/pkg/service_concern/concern"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 )
@@ -26,8 +27,9 @@ func (s *Service) unreconciledApplications(
 		}
 	}
 
-	times, f := s.store.PutUnreconciledApplications(
+	times, f := s.startTimeStore.Put(
 		x,
+		constant.UnreconciledApplication,
 		cluster,
 		names,
 		s.clock(),
@@ -45,7 +47,7 @@ func (s *Service) unreconciledApplications(
 			concern.New(
 				constant.UnreconciledApplication,
 				n,
-				reasons[n],
+				fmt.Sprintf(constant.ApplicationStateFormat, n, reasons[n]),
 				times[n],
 				s.applicationLink(n),
 			),

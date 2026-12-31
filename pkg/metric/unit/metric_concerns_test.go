@@ -6,7 +6,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/metric/metric_tester"
 	"github.com/funtimecoding/soil/pkg/service_concern/concern"
 	"github.com/funtimecoding/soil/pkg/service_concern/concern_client"
-	"github.com/funtimecoding/soil/pkg/service_concern/concern_report"
+	"github.com/funtimecoding/soil/pkg/service_concern/concern_tracker"
 	serviceConcernConstant "github.com/funtimecoding/soil/pkg/service_concern/constant"
 	timeConstant "github.com/funtimecoding/soil/pkg/time/constant"
 	"github.com/funtimecoding/soil/pkg/web/guard"
@@ -14,26 +14,32 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestConcernsReadBesideMetricsByClient(t *testing.T) {
-	r := concern_report.New()
-	r.Add(
-		concern.New(
-			"alfa_waiting",
-			"one",
-			"because",
-			timeConstant.ClockTesterStart,
-			"https://alfa.example/1",
-		),
+	a := concern_tracker.New(
+		time.Now,
+		"https://alfa.example",
+		concern_tracker.WithKind("alfa_waiting", 0),
+		concern_tracker.WithKind("bravo_waiting", 0),
 	)
-	r.Uncheck("bravo_waiting", "away")
-	m := metric.New()
-	m.Concerns(
-		func() *concern_report.Report { return r },
+	a.Put(
 		"alfa_waiting",
-		"bravo_waiting",
+		serviceConcernConstant.EmptySource,
+		[]*concern.Concern{
+			concern.New(
+				"alfa_waiting",
+				"one",
+				"because",
+				timeConstant.ClockTesterStart,
+				"https://alfa.example/1",
+			),
+		},
 	)
+	a.Uncheck("bravo_waiting", serviceConcernConstant.EmptySource, "away")
+	m := metric.New()
+	m.TrackConcerns(a)
 	assert.Float(
 		t,
 		1,
@@ -51,7 +57,7 @@ func TestConcernsReadBesideMetricsByClient(t *testing.T) {
 	defer c.Close()
 	actual, e := c.Report(t.Context(), strings.TrimPrefix(s.URL, "http://"))
 	assert.NoError(t, e)
-	assert.Any(t, r, actual)
+	assert.Any(t, a.Report(), actual)
 }
 
 func TestConcernsAbsentWithoutAny(t *testing.T) {

@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	"github.com/funtimecoding/soil/pkg/errors/validation"
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
 )
 
@@ -18,7 +18,7 @@ func (s *Service) DiscardAuthorityRequest(
 
 	if q.VaultKey != "" {
 		if s.vault == nil {
-			return validation.New(constant.VaultMissing, name)
+			return not_configured.Format(constant.VaultMissing, name)
 		}
 
 		if f := s.deleteVaultKey(x, q.VaultKey); f != nil {

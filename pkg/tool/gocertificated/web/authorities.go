@@ -28,7 +28,7 @@ func (s *Server) authorities(
 				gomponents.Text(constant.CreateAuthorityTitle),
 			),
 		),
-		authority_page.Table(result),
+		authority_page.Table(result, s.service.Publishes()),
 		authority_page.RequestTable(requests),
 	)
 }

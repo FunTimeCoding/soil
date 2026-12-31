@@ -20,7 +20,4 @@ const (
 	RemediationRetryInterval = 30 * time.Second
 )
 
-const (
-	RemediationUnread        = "not read yet"
-	RemediationTrackerUnread = "security tracker not loaded yet"
-)
+const RemediationTrackerUnread = "security tracker not loaded yet"

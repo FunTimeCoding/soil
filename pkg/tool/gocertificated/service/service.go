@@ -11,9 +11,9 @@ import (
 
 type Service struct {
 	store          *store.Store
-	guard          *peer.Guard
-	publisher      *repository_publisher.Publisher
 	clock          func() time.Time
+	publisher      *repository_publisher.Publisher
+	publisherGuard *peer.Guard
 	atlas          face.Client
 	atlasGuard     *peer.Guard
 	vault          vault.Client

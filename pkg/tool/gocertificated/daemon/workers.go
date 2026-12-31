@@ -3,7 +3,11 @@ package daemon
 import "github.com/funtimecoding/soil/pkg/face"
 
 func (d *Daemon) Workers() []face.Worker {
-	result := []face.Worker{d.guard}
+	var result []face.Worker
+
+	if d.forge != nil {
+		result = append(result, d.forgeGuard)
+	}
 
 	if d.atlas != nil {
 		result = append(result, d.atlasGuard)

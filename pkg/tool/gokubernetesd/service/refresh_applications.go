@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"github.com/funtimecoding/soil/pkg/errors/not_configured"
+	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"maps"
 	"slices"
 )
@@ -13,21 +14,18 @@ func (s *Service) RefreshApplications(x context.Context) []error {
 	for _, name := range slices.Sorted(maps.Keys(s.clusters)) {
 		concerns, e := s.unreconciledApplications(x, name)
 
-		if not_configured.Is(e) {
-			e = nil
-		}
-
-		s.mutex.Lock()
-
-		if e != nil {
+		if e != nil && !not_configured.Is(e) {
 			failures = append(failures, e)
-			s.uncheckedReason[name] = e.Error()
-		} else {
-			delete(s.uncheckedReason, name)
-			s.unreconciled[name] = concerns
+			s.concernTracker.Uncheck(
+				constant.UnreconciledApplication,
+				name,
+				e.Error(),
+			)
+
+			continue
 		}
 
-		s.mutex.Unlock()
+		s.concernTracker.Put(constant.UnreconciledApplication, name, concerns)
 	}
 
 	return failures

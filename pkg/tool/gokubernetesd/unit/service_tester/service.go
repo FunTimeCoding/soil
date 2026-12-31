@@ -4,6 +4,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/service_concern/start_time_store"
 	"github.com/funtimecoding/soil/pkg/strings/join"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gokubernetesd/migrate"
@@ -43,6 +44,7 @@ func (t *Tester) Service() *service.Service {
 		t.clusters,
 		guards,
 		store.New(d),
+		start_time_store.New(d),
 		forwards,
 		t.Reporter,
 		t.now,

@@ -11,6 +11,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/record"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/distinguished_name"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/issue_request"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/name_constraint"
 )
 
 func (s *Service) CreateAuthority(
@@ -73,7 +74,10 @@ func (s *Service) CreateAuthority(
 		return nil, f
 	}
 
-	c, g := constraint(slice(b.PermittedDomain), slice(b.PermittedAddress))
+	c, g := name_constraint.Parse(
+		slice(b.PermittedDomain),
+		slice(b.PermittedAddress),
+	)
 
 	if g != nil {
 		return nil, g

@@ -8,6 +8,7 @@ import (
 	"maragu.dev/gomponents"
 	"maragu.dev/gomponents/html"
 	"net/http"
+	"slices"
 )
 
 func (s *Server) dashboard(
@@ -16,18 +17,30 @@ func (s *Server) dashboard(
 ) {
 	authority, e := s.service.Authorities(r.Context())
 	errors.Panic(e)
-	pending, f := s.service.Pending(r.Context())
+	expiring, f := s.service.Expiring(r.Context())
 	errors.Panic(f)
-	expiring, g := s.service.Expiring(r.Context())
-	errors.Panic(g)
+	summary := dashboard_page.Summary(len(authority), len(expiring))
+	var publish gomponents.Node
+
+	if s.service.Publishes() {
+		pending, g := s.service.Pending(r.Context())
+		errors.Panic(g)
+		summary = slices.Insert(
+			summary,
+			1,
+			dashboard_page.Pending(len(pending)),
+		)
+		publish = dashboard_page.Publish(pending)
+	}
+
 	s.view.RenderSummaryPage(
 		w,
 		constant.DashboardTitle,
 		constant.DashboardPath,
-		dashboard_page.Summary(len(authority), len(pending), len(expiring)),
+		summary,
 		html.H1(gomponents.Text(constant.DashboardTitle)),
 		html.H2(gomponents.Text(constant.AuthoritiesTitle)),
-		authority_page.Table(authority),
-		dashboard_page.Publish(pending),
+		authority_page.Table(authority, s.service.Publishes()),
+		publish,
 	)
 }

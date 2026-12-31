@@ -1,6 +1,9 @@
 package security_tester
 
-import "github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation_concern"
+import (
+	"github.com/funtimecoding/soil/pkg/service_concern/start_time_store"
+	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/service/remediation_concern"
+)
 
 func (o *Tester) RemediationConcern() *remediation_concern.Service {
 	o.t.Helper()
@@ -8,7 +11,7 @@ func (o *Tester) RemediationConcern() *remediation_concern.Service {
 	return remediation_concern.New(
 		o.Remediation(),
 		o.System(),
-		o.Store(),
+		start_time_store.New(o.mapper()),
 		o.now,
 		"https://security.example",
 	)

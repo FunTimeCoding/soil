@@ -7,6 +7,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/operation_clock"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/relational"
+	"github.com/funtimecoding/soil/pkg/service_concern/start_time_store"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/external/tracker_source"
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/migrate"
@@ -91,7 +92,7 @@ func New(
 		o.TrackerMaximumAge,
 	)
 	w := remediation.New(y, f)
-	k := remediation_concern.New(w, y, st, o.Clock, o.Page)
+	k := remediation_concern.New(w, y, start_time_store.New(m), o.Clock, o.Page)
 	result := &Daemon{
 		database:         m,
 		nationalDatabase: n,

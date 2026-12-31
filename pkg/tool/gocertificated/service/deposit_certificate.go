@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/peer"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/constant"
@@ -15,7 +16,7 @@ func (s *Service) depositCertificate(
 	certificate string,
 ) error {
 	if s.vault == nil {
-		return validation.New(constant.VaultMissing, q.Name)
+		return not_configured.Format(constant.VaultMissing, q.Name)
 	}
 
 	stored, e := peer.GuardedWrite(

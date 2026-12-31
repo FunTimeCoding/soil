@@ -84,3 +84,16 @@ func TestTrimRemovalFailureReported(t *testing.T) {
 	assert.Count(t, 1, c.Cache().Trim(t.Context()))
 	c.AssertPresent(stale)
 }
+
+func TestTrimmedBytesAddUp(t *testing.T) {
+	c := cache_tester.New(t)
+	cache := c.Cache()
+	assert.Integer(t, 0, cache.TrimmedBytes())
+	c.Entry("ab", "ab01-a", 48*time.Hour)
+	assert.Count(t, 0, cache.Trim(t.Context()))
+	assert.Integer(t, 6, cache.TrimmedBytes())
+	c.Entry("ab", "ab02-a", 48*time.Hour)
+	c.Entry("ab", "ab03-a", time.Hour)
+	assert.Count(t, 0, cache.Trim(t.Context()))
+	assert.Integer(t, 12, cache.TrimmedBytes())
+}

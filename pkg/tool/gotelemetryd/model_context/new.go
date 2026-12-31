@@ -5,11 +5,13 @@ import (
 	"github.com/funtimecoding/soil/pkg/generative/mark/server"
 	"github.com/funtimecoding/soil/pkg/log/logger"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
-	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service/issue"
+	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service/usage"
 )
 
 func New(
-	s *service.Service,
+	u *usage.Service,
+	i *issue.Service,
 	r face.Reporter,
 	t face.Recorder,
 	l *logger.Logger,
@@ -17,10 +19,12 @@ func New(
 	result := &Server{
 		logger:   l,
 		server:   server.New(constant.Identity, r).WithRecorder(t).WithLogger(l).Server(),
-		service:  s,
+		usage:    u,
+		issue:    i,
 		reporter: r,
 	}
 	result.register()
+	result.registerError()
 
 	return result
 }

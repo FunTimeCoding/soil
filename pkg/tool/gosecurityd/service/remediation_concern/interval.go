@@ -6,12 +6,9 @@ import (
 )
 
 func (s *Service) Interval() time.Duration {
-	s.mutex.RLock()
-	defer s.mutex.RUnlock()
-
-	if s.unread {
-		return constant.RemediationRetryInterval
+	if s.concernTracker.Loaded() {
+		return constant.RemediationInterval
 	}
 
-	return constant.RemediationInterval
+	return constant.RemediationRetryInterval
 }

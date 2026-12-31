@@ -19,7 +19,7 @@ func TestConcernsStaleRequestsOldestFirst(t *testing.T) {
 	c.AddRequest(gitlab_tester.Request(1, 4, "old", 8))
 	c.AddRequest(gitlab_tester.Request(2, 5, "oldest", 24))
 	assert.Count(t, 0, o.Service().RefreshStaleRequests(t.Context()))
-	r := o.Service().Concerns()
+	r := o.Service().ConcernTracker().Report()
 	assert.Count(t, 2, r.Concerns)
 	assert.String(t, "stale_request", r.Concerns[0].Kind)
 	assert.String(t, "!5", r.Concerns[0].Subject)
@@ -32,7 +32,7 @@ func TestConcernsStaleRequestsOldestFirst(t *testing.T) {
 }
 
 func TestConcernsUncheckedBeforeFirstRead(t *testing.T) {
-	r := service_tester.New(t).Service().Concerns()
+	r := service_tester.New(t).Service().ConcernTracker().Report()
 	assert.Count(t, 0, r.Concerns)
 	assert.String(t, "alfa: not read yet", r.Unchecked[constant.StaleRequest])
 }
@@ -45,7 +45,7 @@ func TestConcernsOutageUncheckedWithLastRequestsKept(t *testing.T) {
 	assert.Count(t, 0, o.Service().RefreshStaleRequests(t.Context()))
 	c.Fail(c.ProjectMergeRequests, outage_tester.RefusedDial())
 	assert.Count(t, 1, o.Service().RefreshStaleRequests(t.Context()))
-	r := o.Service().Concerns()
+	r := o.Service().ConcernTracker().Report()
 	assert.Count(t, 1, r.Concerns)
 	assert.StringContains(t, "alfa: ", r.Unchecked[constant.StaleRequest])
 	c.Fail(c.ProjectMergeRequests, nil)
@@ -57,10 +57,10 @@ func TestConcernsCheckedAgainOnceReadSucceeds(t *testing.T) {
 	c.SeedProject(1, "group", "app")
 	c.Fail(c.ProjectMergeRequests, errors.New("refused"))
 	assert.Count(t, 1, o.Service().RefreshStaleRequests(t.Context()))
-	assert.Integer(t, 1, len(o.Service().Concerns().Unchecked))
+	assert.Integer(t, 1, len(o.Service().ConcernTracker().Report().Unchecked))
 	c.Fail(c.ProjectMergeRequests, nil)
 	assert.Count(t, 0, o.Service().RefreshStaleRequests(t.Context()))
-	assert.Integer(t, 0, len(o.Service().Concerns().Unchecked))
+	assert.Integer(t, 0, len(o.Service().ConcernTracker().Report().Unchecked))
 }
 
 func TestConcernsOneInstanceAwayLeavesOtherRead(t *testing.T) {
@@ -75,7 +75,7 @@ func TestConcernsOneInstanceAwayLeavesOtherRead(t *testing.T) {
 	o.Bravo().SeedProject(1, "group", "app")
 	o.Bravo().AddRequest(gitlab_tester.Request(1, 4, "old", 8))
 	assert.Count(t, 1, o.Service().RefreshStaleRequests(t.Context()))
-	r := o.Service().Concerns()
+	r := o.Service().ConcernTracker().Report()
 	assert.Count(t, 1, r.Concerns)
 	assert.StringContains(t, "alfa: ", r.Unchecked[constant.StaleRequest])
 	assert.StringNotContains(t, "bravo", r.Unchecked[constant.StaleRequest])

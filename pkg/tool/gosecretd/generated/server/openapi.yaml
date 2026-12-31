@@ -302,7 +302,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/AuthorityKey"
         "400":
-          description: No common name was sent, or no authority is configured.
+          description: No common name was sent.
           content:
             application/json:
               schema:
@@ -332,7 +332,7 @@ paths:
         "204":
           description: The key is gone, also when it was before.
         "400":
-          description: The key is malformed, or no authority is configured.
+          description: The key is malformed.
           content:
             application/json:
               schema:
@@ -369,7 +369,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/AuthorityCertificateKey"
         "400":
-          description: No certificate was sent, or no authority is configured.
+          description: No certificate was sent.
           content:
             application/json:
               schema:
@@ -402,7 +402,7 @@ paths:
         "204":
           description: The vault signs with this certificate.
         "400":
-          description: No certificate was sent, or no authority is configured.
+          description: No certificate was sent.
           content:
             application/json:
               schema:

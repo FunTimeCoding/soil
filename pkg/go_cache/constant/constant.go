@@ -42,19 +42,3 @@ const (
 	MarkInterval = time.Hour
 	DefaultAge   = 24 * time.Hour
 )
-
-const (
-	LogTrim       = "go_cache_trim"
-	LogCacheEntry = "cache_entry"
-	LogCacheByte  = "cache_byte"
-	LogWorkFolder = "work_folder"
-	LogWorkByte   = "work_byte"
-)
-
-const (
-	LogModuleTrim   = "module_cache_trim"
-	LogModuleFolder = "module_folder"
-	LogModuleByte   = "module_byte"
-	LogDownloadFile = "download_file"
-	LogDownloadByte = "download_byte"
-)

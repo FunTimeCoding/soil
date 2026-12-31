@@ -8,7 +8,23 @@ import (
 	"maragu.dev/gomponents/html"
 )
 
-func Table(records []record.Record) gomponents.Node {
+func Table(
+	records []record.Record,
+	publishes bool,
+) gomponents.Node {
+	header := []string{
+		"Name",
+		"Kind",
+		"Common name",
+		"Permits",
+		"Expires",
+		"Key",
+	}
+
+	if publishes {
+		header = append(header, "Published")
+	}
+
 	rows := make([]gomponents.Node, 0, len(records))
 
 	for _, r := range records {
@@ -21,20 +37,12 @@ func Table(records []record.Record) gomponents.Node {
 				html.Td(gomponents.Text(permitted(&r))),
 				layout.TimeCell(r.End),
 				html.Td(keyBadge(&r)),
-				html.Td(publishedBadge(&r)),
+				gomponents.If(publishes, html.Td(publishedBadge(&r))),
 			),
 		)
 	}
 
-	return table.New(
-		"Name",
-		"Kind",
-		"Common name",
-		"Permits",
-		"Expires",
-		"Key",
-		"Published",
-	).
+	return table.New(header...).
 		Rows(rows).
 		Empty("No authority yet. Create the root to begin the chain.").
 		Node()

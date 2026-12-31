@@ -9,10 +9,9 @@ const (
 	ApplicationPollInterval = time.Minute
 	ApplicationConcernAge   = 30 * time.Minute
 
-	ApplicationUnread     = "not read yet"
-	ApplicationFailFormat = "%s: %s"
-	ApplicationListPath   = "/applications"
-	ApplicationLinkFormat = "%s/applications/%s/%s"
+	ApplicationStateFormat = "%s: %s"
+	ApplicationListPath    = "/applications"
+	ApplicationLinkFormat  = "%s/applications/%s/%s"
 
 	ArgocdLocatorEnvironment = "ARGOCD_LOCATOR"
 	FixtureArgocdLocator     = "https://argocd.example"

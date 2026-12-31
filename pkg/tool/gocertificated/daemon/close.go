@@ -20,10 +20,13 @@ func (d *Daemon) Close() {
 
 	d.observer.Close()
 	d.modelContext.Close()
-	d.guard.Close()
 
-	if c, okay := d.forge.(face.Closer); okay {
-		c.Close()
+	if d.forge != nil {
+		d.forgeGuard.Close()
+
+		if c, okay := d.forge.(face.Closer); okay {
+			c.Close()
+		}
 	}
 
 	relational.CloseMapper(d.database)

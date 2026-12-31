@@ -18,7 +18,7 @@ import (
 type Daemon struct {
 	database     *gorm.DB
 	forge        face.GitLabClient
-	guard        *peer.Guard
+	forgeGuard   *peer.Guard
 	observer     *expiry_observer.Observer
 	atlas        atlas.Client
 	atlasGuard   *peer.Guard

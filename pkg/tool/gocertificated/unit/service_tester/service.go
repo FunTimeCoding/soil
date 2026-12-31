@@ -31,9 +31,7 @@ func (o *Tester) Service() *service.Service {
 		o.Reporter,
 	)
 	o.t.Cleanup(g.Close)
-	o.service = service.New(
-		store.New(d),
-		g,
+	o.service = service.New(store.New(d), o.Clock).WithPublisher(
 		repository_publisher.New(
 			o.Forge,
 			strconv.Itoa(constant.FixtureProject),
@@ -42,7 +40,7 @@ func (o *Tester) Service() *service.Service {
 			constant.FixtureClusterAuthority,
 			constant.FixtureSecretPath,
 		),
-		o.Clock,
+		g,
 	)
 
 	if o.atlas != nil {

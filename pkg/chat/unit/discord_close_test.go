@@ -17,8 +17,8 @@ func TestCloseReturnsTwiceWhileRequestIsHeld(t *testing.T) {
 	held := make(chan error, 1)
 	t.Cleanup(
 		func() {
-			close(release)
 			assert.ErrorIs(t, <-held, context.Canceled)
+			close(release)
 		},
 	)
 	go func() {

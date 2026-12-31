@@ -13,6 +13,8 @@ func TestGuard(t *testing.T) {
 	c.VerifyGuarded(t, "/api/events")
 	c.VerifyGuarded(t, "/api/summary")
 	c.VerifyOpenPost(t, "/api/events")
+	c.VerifyOpenPost(t, "/api/1/envelope/")
 	c.VerifyOpen(t, constant.HeatmapPath)
+	c.VerifyOpen(t, constant.ErrorsPath)
 	c.VerifyModelContext(t)
 }

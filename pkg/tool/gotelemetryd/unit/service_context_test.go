@@ -13,7 +13,7 @@ import (
 	generatedServer "github.com/funtimecoding/soil/pkg/tool/gotelemetryd/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/migrate"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/server"
-	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/types/query_option"
 	"path/filepath"
@@ -28,7 +28,7 @@ func TestPostedEventIsStoredAfterSenderLeft(t *testing.T) {
 	)
 	defer relational.CloseMapper(m)
 	migrate.AutoMigrate(m.WithContext(t.Context()))
-	v := service.New(store.New(m), time.Now, memory.New())
+	v := usage.New(store.New(m), time.Now, memory.New())
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	_, e := server.New(v, memory.New(), mock_recorder.New()).PostEvent(
@@ -56,7 +56,7 @@ func TestOwnUseIsRecordedAfterCallerLeft(t *testing.T) {
 	)
 	defer relational.CloseMapper(m)
 	migrate.AutoMigrate(m.WithContext(t.Context()))
-	v := service.New(store.New(m), time.Now, memory.New())
+	v := usage.New(store.New(m), time.Now, memory.New())
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	v.Record(
@@ -80,7 +80,7 @@ func TestCancelledCallerReadsNoEvents(t *testing.T) {
 	)
 	defer relational.CloseMapper(m)
 	migrate.AutoMigrate(m.WithContext(t.Context()))
-	v := service.New(store.New(m), time.Now, memory.New())
+	v := usage.New(store.New(m), time.Now, memory.New())
 	x, cancel := context.WithCancel(t.Context())
 	cancel()
 	events, e := v.Query(x, query_option.New())

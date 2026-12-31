@@ -2,6 +2,7 @@ package unit
 
 import (
 	"github.com/funtimecoding/soil/pkg/assert"
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/errors/not_found"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/strings/join"
@@ -74,7 +75,7 @@ func TestMalformedAuthorityCallRefused(t *testing.T) {
 
 	v.WithAuthority("")
 	_, g := v.CreateAuthorityKey(t.Context(), "alfa")
-	assert.True(t, validation.Is(g))
+	assert.True(t, not_configured.Is(g))
 	assert.StringContains(t, "no authority", g.Error())
 }
 

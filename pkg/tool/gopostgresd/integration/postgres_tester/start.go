@@ -1,6 +1,7 @@
 package postgres_tester
 
 import (
+	"context"
 	"fmt"
 	"github.com/funtimecoding/soil/pkg/assert"
 	"github.com/funtimecoding/soil/pkg/system"
@@ -49,13 +50,16 @@ func (o *Tester) Start(directory string) (string, *postgres_instance.Instance) {
 	assert.NoError(o.t, r.Error)
 	o.t.Cleanup(
 		func() {
-			run.New().NoPanic().Start(
-				o.t.Context(),
+			remove := run.New().NoPanic()
+			remove.Start(
+				context.WithoutCancel(o.t.Context()),
 				"podman",
 				"rm",
 				"--force",
+				"--volumes",
 				container,
 			)
+			assert.NoError(o.t, remove.Error)
 		},
 	)
 	deadline := time.Now().Add(time.Minute)

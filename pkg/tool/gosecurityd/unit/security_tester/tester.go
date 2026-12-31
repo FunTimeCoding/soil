@@ -9,6 +9,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gosecurityd/store"
 	debianMock "github.com/funtimecoding/soil/pkg/vulnerability/debian/mock_client"
 	nvdMock "github.com/funtimecoding/soil/pkg/vulnerability/national_database/mock_client"
+	"gorm.io/gorm"
 	"testing"
 	"time"
 )
@@ -24,6 +25,7 @@ type Tester struct {
 	score            *score.Service
 	debian           *debian.Service
 	flag             *flag.Service
+	database         *gorm.DB
 	store            *store.Store
 	t                *testing.T
 }

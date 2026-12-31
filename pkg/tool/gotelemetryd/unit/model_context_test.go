@@ -10,7 +10,7 @@ import (
 func TestModelContext(t *testing.T) {
 	o := base.New(t)
 	c := o.Tools()
-	assert.Count(t, 2, c.ListTools())
+	assert.Count(t, 5, c.ListTools())
 	o.Seed("save_memory", constant.SurfaceModelContext, "Blair")
 	o.Seed("save_memory", constant.SurfaceModelContext, "Cedar")
 	o.Seed("fleet_deploy", constant.SurfaceCommandLine, "Blair")

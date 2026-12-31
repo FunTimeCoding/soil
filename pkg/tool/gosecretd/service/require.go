@@ -1,6 +1,7 @@
 package service
 
 import (
+	"github.com/funtimecoding/soil/pkg/errors/not_configured"
 	"github.com/funtimecoding/soil/pkg/errors/validation"
 	"github.com/funtimecoding/soil/pkg/tool/gosecretd/constant"
 )
@@ -10,7 +11,7 @@ func (s *Service) require(
 	reason string,
 ) error {
 	if s.mount == "" {
-		return validation.New(constant.AuthorityMissing)
+		return not_configured.Format(constant.AuthorityMissing)
 	}
 
 	if value == "" {

@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_check"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
@@ -202,6 +203,9 @@ type CertificateResponse struct {
 	Serial      string          `json:"serial"`
 }
 
+// Check defines model for Check.
+type Check = certificate_check.Check
+
 // CompletionBody defines model for CompletionBody.
 type CompletionBody struct {
 	// Certificate The signed certificate, armored, and nothing else.
@@ -257,6 +261,14 @@ type GetCertificatesParams struct {
 	ExpiryCutoff *time.Time       `form:"expiryCutoff,omitempty" json:"expiryCutoff,omitempty"`
 	Revoked      *bool            `form:"revoked,omitempty" json:"revoked,omitempty"`
 	Limit        *int             `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetCheckParams defines parameters for GetCheck.
+type GetCheckParams struct {
+	Host       string  `form:"host" json:"host"`
+	Port       *int    `form:"port,omitempty" json:"port,omitempty"`
+	ServerName *string `form:"serverName,omitempty" json:"serverName,omitempty"`
+	Starttls   *string `form:"starttls,omitempty" json:"starttls,omitempty"`
 }
 
 // GetRevocationListParams defines parameters for GetRevocationList.
@@ -317,6 +329,9 @@ type ServerInterface interface {
 
 	// (POST /api/certificates/{serial}/revocation)
 	PostRevocation(w http.ResponseWriter, r *http.Request, serial string)
+
+	// (GET /api/check)
+	GetCheck(w http.ResponseWriter, r *http.Request, params GetCheckParams)
 
 	// (GET /api/publication)
 	GetPublication(w http.ResponseWriter, r *http.Request)
@@ -631,6 +646,78 @@ func (siw *ServerInterfaceWrapper) PostRevocation(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// GetCheck operation middleware
+func (siw *ServerInterfaceWrapper) GetCheck(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetCheckParams
+
+	// ------------- Required query parameter "host" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "host", r.URL.Query(), &params.Host, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "host"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "host", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "port" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "port", r.URL.Query(), &params.Port, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "port"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "port", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "serverName" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "serverName", r.URL.Query(), &params.ServerName, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "serverName"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "serverName", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "starttls" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "starttls", r.URL.Query(), &params.Starttls, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "starttls"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "starttls", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCheck(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetPublication operation middleware
 func (siw *ServerInterfaceWrapper) GetPublication(w http.ResponseWriter, r *http.Request) {
 
@@ -857,6 +944,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authorities", wrapper.GetAuthorities)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authorities", wrapper.PostAuthority)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authorities/{name}", wrapper.GetAuthority)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/check", wrapper.GetCheck)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/authority-requests", wrapper.GetAuthorityRequests)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/authority-requests", wrapper.PostAuthorityRequest)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/authority-requests/{name}", wrapper.DeleteAuthorityRequest)
@@ -1179,20 +1267,6 @@ type DeleteAuthorityRequest204Response struct {
 func (response DeleteAuthorityRequest204Response) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
 	w.WriteHeader(204)
 	return nil
-}
-
-type DeleteAuthorityRequest400JSONResponse Error
-
-func (response DeleteAuthorityRequest400JSONResponse) VisitDeleteAuthorityRequestResponse(w http.ResponseWriter) error {
-
-	var buf bytes.Buffer
-	if err := json.NewEncoder(&buf).Encode(response); err != nil {
-		return err
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(400)
-	_, err := buf.WriteTo(w)
-	return err
 }
 
 type DeleteAuthorityRequest404JSONResponse Error
@@ -1533,6 +1607,56 @@ func (response PostRevocation404JSONResponse) VisitPostRevocationResponse(w http
 type PostRevocation500JSONResponse ErrorResponse
 
 func (response PostRevocation500JSONResponse) VisitPostRevocationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCheckRequestObject struct {
+	Params GetCheckParams
+}
+
+type GetCheckResponseObject interface {
+	VisitGetCheckResponse(w http.ResponseWriter) error
+}
+
+type GetCheck200JSONResponse Check
+
+func (response GetCheck200JSONResponse) VisitGetCheckResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCheck400JSONResponse Error
+
+func (response GetCheck400JSONResponse) VisitGetCheckResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetCheck500JSONResponse ErrorResponse
+
+func (response GetCheck500JSONResponse) VisitGetCheckResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -1899,6 +2023,9 @@ type StrictServerInterface interface {
 	// (POST /api/certificates/{serial}/revocation)
 	PostRevocation(ctx context.Context, request PostRevocationRequestObject) (PostRevocationResponseObject, error)
 
+	// (GET /api/check)
+	GetCheck(ctx context.Context, request GetCheckRequestObject) (GetCheckResponseObject, error)
+
 	// (GET /api/publication)
 	GetPublication(ctx context.Context, request GetPublicationRequestObject) (GetPublicationResponseObject, error)
 
@@ -2261,6 +2388,32 @@ func (sh *strictHandler) PostRevocation(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
+// GetCheck operation middleware
+func (sh *strictHandler) GetCheck(w http.ResponseWriter, r *http.Request, params GetCheckParams) {
+	var request GetCheckRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetCheck(ctx, request.(GetCheckRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetCheck")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetCheckResponseObject); ok {
+		if err := validResponse.VisitGetCheckResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetPublication operation middleware
 func (sh *strictHandler) GetPublication(w http.ResponseWriter, r *http.Request) {
 	var request GetPublicationRequestObject
@@ -2426,49 +2579,52 @@ func (sh *strictHandler) PostSigningRequest(w http.ResponseWriter, r *http.Reque
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
+	"/vs5zuRDQx0TjuMhKFjBbUItGETeRmxBsrXIESLzxdaOQBrWlYE0JoFI0/U5ia/UFtjvoNXpCwahA95Z",
+	"mu+ygyfJ473hq5kT+SAQxwvQ3dGKBcPrfqamLp2UGmhGgRgZMTS3LFMy31O9BEFBHWZjlQYaXp+TCwwU",
+	"0GlrLgFjIKQEzFnYme4wCAwmSGkz5SaQn10b4EQOVquxW/8ay37LGzf2dDsxDU6i580k1fOovd/DvUKA",
+	"+TMSt8ztZ1ZeeqcgJ6/F3wtdS+QLSfP10Hisv2rv+7qRVp+Zu2qcudfzXFHmlHMcZvVApQ9a3aVeCZ7T",
+	"514g01IJ6XoEGrg/I4QbF7ZOlyZmW9BiTZ+CbbiQVP4GRkPcCR0FDS1EOTWY/xqqc2Dc9NObE84NNPx7",
+	"HxiPcGsazDtKrUcedDNhftr13q81lmtrcxOdzPP89OoBqGiOkgYoayS0xlaa7bJ9CIB6omrewggajflv",
+	"sapyo3kKA82NU53zUbMdDXb8sGzH8o5RiGB6L3pCGAwNCY6BgjP/cQbbqSqnDmIhTkrdUowRhZDA/Dgh",
+	"S2j68O4j0vNSLzEp0mbbPdxpYe1pW1Pe3PMVqX4S9g1foStXkm+5yL0vt97T0qKzXDjjjnlQy4zeiNEe",
+	"05Fq1GMyJAuf7LLM/fde4yuNMh+3EYZ77jX0h+dfZj+V1uMH9ffIwtKQ97dxHMVWlcjrPlrHkl1kK3Uc",
+	"zu7TrCcFWm942n3vrCtjmfuCYcEu6mlqqVzdOIVcrFBUyB0ejSjKHIxtSyh0FfRWJMAybuasPYyMHpyM",
+	"pfO0aRoeHf25go0wGKkYdxsokOI0oz3o++hgoa14riQs2M/O75ixfG+Yu5tKmjEzqpl/d5dNHUr8NxZj",
+	"3ccGeo9fSGxG/Z9rK5C03yRl7e0y91hP5/jlq9Oe6s7ccLtwGunNzMaOjQvDlOxM12hIVDNPcTK3c0br",
+	"ul4dd32ptDMKOc4bu598PJFTDHxX8nwL7IffLi7YW9Wvr2uwlZauu0g84cylhYq+I/FfbflmJMarDUhK",
+	"Kl9Inb1uQX+rsQ+7IOqp1/emf/8PAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

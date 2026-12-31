@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/certificate_check"
 	"github.com/funtimecoding/soil/pkg/web/error_response"
 	"github.com/oapi-codegen/runtime"
 )
@@ -196,6 +197,9 @@ type CertificateResponse struct {
 	Serial      string          `json:"serial"`
 }
 
+// Check defines model for Check.
+type Check = certificate_check.Check
+
 // CompletionBody defines model for CompletionBody.
 type CompletionBody struct {
 	// Certificate The signed certificate, armored, and nothing else.
@@ -251,6 +255,14 @@ type GetCertificatesParams struct {
 	ExpiryCutoff *time.Time       `form:"expiryCutoff,omitempty" json:"expiryCutoff,omitempty"`
 	Revoked      *bool            `form:"revoked,omitempty" json:"revoked,omitempty"`
 	Limit        *int             `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetCheckParams defines parameters for GetCheck.
+type GetCheckParams struct {
+	Host       string  `form:"host" json:"host"`
+	Port       *int    `form:"port,omitempty" json:"port,omitempty"`
+	ServerName *string `form:"serverName,omitempty" json:"serverName,omitempty"`
+	Starttls   *string `form:"starttls,omitempty" json:"starttls,omitempty"`
 }
 
 // GetRevocationListParams defines parameters for GetRevocationList.
@@ -410,6 +422,11 @@ type ClientInterface interface {
 
 	// PostRevocation performs a POST /api/certificates/{serial}/revocation (the `PostRevocation` operationId) request.
 	PostRevocation(ctx context.Context, serial string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCheck performs a GET /api/check (the `GetCheck` operationId) request.
+	//
+	// Dials an endpoint and reads the certificate it presents, verified against the public roots and this authority's.
+	GetCheck(ctx context.Context, params *GetCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPublication performs a GET /api/publication (the `GetPublication` operationId) request.
 	GetPublication(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -645,6 +662,21 @@ func (c *Client) GetCertificate(ctx context.Context, serial string, reqEditors .
 // PostRevocation performs a POST /api/certificates/{serial}/revocation (the `PostRevocation` operationId) request.
 func (c *Client) PostRevocation(ctx context.Context, serial string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostRevocationRequest(c.Server, serial)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCheck performs a GET /api/check (the `GetCheck` operationId) request.
+//
+// Dials an endpoint and reads the certificate it presents, verified against the public roots and this authority's.
+func (c *Client) GetCheck(ctx context.Context, params *GetCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCheckRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1226,6 +1258,92 @@ func NewPostRevocationRequest(server string, serial string) (*http.Request, erro
 	return req, nil
 }
 
+// NewGetCheckRequest constructs an http.Request for the GetCheck method
+func NewGetCheckRequest(server string, params *GetCheckParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/check")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "host", params.Host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Port != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "port", *params.Port, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServerName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serverName", *params.ServerName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Starttls != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "starttls", *params.Starttls, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetPublicationRequest constructs an http.Request for the GetPublication method
 func NewGetPublicationRequest(server string) (*http.Request, error) {
 	var err error
@@ -1563,6 +1681,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	PostRevocationWithResponse(ctx context.Context, serial string, reqEditors ...RequestEditorFn) (*PostRevocationResponse, error)
+
+	// GetCheckWithResponse performs a GET /api/check (the `GetCheck` operationId) request.
+	//
+	// Dials an endpoint and reads the certificate it presents, verified against the public roots and this authority's.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetCheckWithResponse(ctx context.Context, params *GetCheckParams, reqEditors ...RequestEditorFn) (*GetCheckResponse, error)
 
 	// GetPublicationWithResponse performs a GET /api/publication (the `GetPublication` operationId) request.
 	//
@@ -1908,19 +2033,12 @@ func (r PostAuthorityRequestResponse) ContentType() string {
 type DeleteAuthorityRequestResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *Error
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *Error
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorResponse
 	// JSON503 the response for an HTTP 503 `application/json` response
 	JSON503 *Error
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r DeleteAuthorityRequestResponse) GetJSON400() *Error {
-	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -2264,6 +2382,61 @@ func (r PostRevocationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostRevocationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Check
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCheckResponse) GetJSON200() *Check {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetCheckResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCheckResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCheckResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -2773,6 +2946,19 @@ func (c *ClientWithResponses) PostRevocationWithResponse(ctx context.Context, se
 	return ParsePostRevocationResponse(rsp)
 }
 
+// GetCheckWithResponse performs a GET /api/check (the `GetCheck` operationId) request.
+//
+// Dials an endpoint and reads the certificate it presents, verified against the public roots and this authority's.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetCheckWithResponse(ctx context.Context, params *GetCheckParams, reqEditors ...RequestEditorFn) (*GetCheckResponse, error) {
+	rsp, err := c.GetCheck(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCheckResponse(rsp)
+}
+
 // GetPublicationWithResponse performs a GET /api/publication (the `GetPublication` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -3103,13 +3289,6 @@ func ParseDeleteAuthorityRequestResponse(rsp *http.Response) (*DeleteAuthorityRe
 	case rsp.StatusCode == 204:
 		break // No content-type
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -3351,6 +3530,46 @@ func ParsePostRevocationResponse(rsp *http.Response) (*PostRevocationResponse, e
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCheckResponse parses an HTTP response from a GetCheckWithResponse call
+func ParseGetCheckResponse(rsp *http.Response) (*GetCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Check
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponse

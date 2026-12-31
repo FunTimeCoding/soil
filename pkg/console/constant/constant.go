@@ -10,6 +10,8 @@ const (
 	RedColor    = "red"
 	YellowColor = "yellow"
 
+	TerminalPath = "/dev/tty"
+
 	FormatText     = "text"
 	FormatNotation = "notation"
 	FormatMarkdown = "markdown"

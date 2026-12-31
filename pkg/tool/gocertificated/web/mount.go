@@ -8,6 +8,12 @@ import (
 )
 
 func (s *Server) Mount(g *guard.Mux) {
+	g.Open(route.Get(constant.RootPath), s.root)
+
+	if !g.HasSession() {
+		return
+	}
+
 	s.view.Mount(g)
 	g.Session(route.Get(webConstant.RootPattern), s.dashboard)
 	g.Session(route.Get(constant.AuthoritiesPath), s.authorities)
@@ -20,5 +26,4 @@ func (s *Server) Mount(g *guard.Mux) {
 		s.issueCertificateSubmit,
 	)
 	g.Session(route.Post(constant.PublishPath), s.publishSubmit)
-	g.Open(route.Get(constant.RootPath), s.root)
 }

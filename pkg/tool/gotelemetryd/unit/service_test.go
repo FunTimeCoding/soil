@@ -10,7 +10,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/constant"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/generated/client"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/migrate"
-	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service/usage"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/store"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/types/query_option"
 	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/unit/base"
@@ -33,7 +33,7 @@ func TestServiceRecordsItsOwnUse(t *testing.T) {
 	)
 	defer relational.CloseMapper(m)
 	migrate.AutoMigrate(m)
-	v := service.New(store.New(m), time.Now, memory.New())
+	v := usage.New(store.New(m), time.Now, memory.New())
 	e := record.NewBaseline(
 		"GetSummary",
 		constant.SurfaceWebService,

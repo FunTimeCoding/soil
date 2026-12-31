@@ -7,7 +7,7 @@ var Identity = identity.New(
 	"Usage telemetry collector",
 	"gotelemetryd",
 ).WithInstructions(
-	"Usage telemetry across all surfaces (MCP, CLI, REST, web). Query tool usage heatmaps, filter by tool, surface, actor, and time window.",
+	"Usage telemetry across all surfaces (MCP, CLI, REST, web). Query tool usage heatmaps, filter by tool, surface, actor, and time window. Also the open error issues services report here: list, inspect, and delete them once resolved.",
 )
 
 const (

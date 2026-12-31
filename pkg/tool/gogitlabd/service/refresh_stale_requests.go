@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"github.com/funtimecoding/soil/pkg/tool/gogitlabd/constant"
 	"slices"
 )
 
@@ -11,17 +12,22 @@ func (s *Service) RefreshStaleRequests(x context.Context) []error {
 
 	for _, i := range s.inventory.Instances {
 		requests, e := s.openRequests(x, i.Name)
-		s.mutex.Lock()
 
 		if e != nil {
 			failures = append(failures, e)
-			s.openFailure[i.Name] = e.Error()
-		} else {
-			delete(s.openFailure, i.Name)
-			s.open[i.Name] = requests
+			s.concernTracker.Uncheck(constant.StaleRequest, i.Name, e.Error())
+
+			continue
 		}
 
+		s.mutex.Lock()
+		s.open[i.Name] = requests
 		s.mutex.Unlock()
+		s.concernTracker.Put(
+			constant.StaleRequest,
+			i.Name,
+			requestConcerns(requests),
+		)
 	}
 
 	if !slices.EqualFunc(before, s.StaleRequests(), sameRequest) {

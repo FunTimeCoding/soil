@@ -21,6 +21,7 @@ func (s *Server) Daemon() *daemon.Daemon {
 		o,
 		logger.New(s.t.Context()),
 		s.Reporter,
+		s.Registry,
 	)
 	s.t.Cleanup(s.daemon.Close)
 

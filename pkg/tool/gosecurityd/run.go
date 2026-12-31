@@ -24,7 +24,7 @@ func Run(
 	d := daemon.New(x, o, l, r, t)
 	defer d.Close()
 	m.Workers(d.Workers())
-	m.Concerns(d.Concerns, constant.OverdueReboot, constant.OverdueUpgrade)
+	m.TrackConcerns(d.ConcernTracker())
 	c := lifecycle.New(l)
 	c.WithWorkers(d.Workers()...)
 	c.WithServer(

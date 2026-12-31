@@ -2,12 +2,12 @@ package server
 
 import (
 	"github.com/funtimecoding/soil/pkg/face"
-	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service"
+	"github.com/funtimecoding/soil/pkg/tool/gotelemetryd/service/usage"
 	"net/http"
 )
 
 type Server struct {
-	service       *service.Service
+	usage         *usage.Service
 	reporter      face.Reporter
 	interfaceTree http.Handler
 }

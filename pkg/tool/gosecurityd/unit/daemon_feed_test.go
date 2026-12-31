@@ -72,8 +72,8 @@ func TestConcernClockRunsOftenUntilFirstRead(t *testing.T) {
 	c, okay := workers[len(workers)-1].(*operation_clock.Clock)
 	assert.True(t, okay)
 	assert.Duration(t, 30*time.Second, c.Delay(time.Now()))
-	assert.Integer(t, 2, len(d.Concerns().Unchecked))
+	assert.Integer(t, 2, len(d.ConcernTracker().Report().Unchecked))
 	c.Poll(t.Context())
 	assert.Duration(t, 5*time.Minute, c.Delay(time.Now()))
-	assert.Integer(t, 0, len(d.Concerns().Unchecked))
+	assert.Integer(t, 0, len(d.ConcernTracker().Report().Unchecked))
 }

@@ -6,7 +6,6 @@ import (
 	"github.com/funtimecoding/soil/pkg/go_cache/module_cache"
 	"github.com/funtimecoding/soil/pkg/go_cache/unit/module_tester"
 	goModConstant "github.com/funtimecoding/soil/pkg/go_mod/constant"
-	"github.com/funtimecoding/soil/pkg/log/logger"
 	"os"
 	"path/filepath"
 	"testing"
@@ -108,11 +107,7 @@ func TestModuleTrimRootWithoutModRefused(t *testing.T) {
 func TestModuleTrimWithoutRootRefused(t *testing.T) {
 	m := module_tester.New(t)
 	stale := m.Extracted("example.com/bravo@v1.0.0", 48*time.Hour)
-	failures := module_cache.New(
-		m.Directory,
-		nil,
-		logger.New(t.Context()),
-	).Trim(t.Context())
+	failures := module_cache.New(m.Directory, nil).Trim(t.Context())
 	assert.Count(t, 1, failures)
 	assert.True(t, not_configured.Is(failures[0]))
 	m.AssertPresent(stale)
@@ -123,4 +118,13 @@ func TestModuleTrimAgeOptionMovesCutoff(t *testing.T) {
 	recent := m.Extracted("example.com/bravo@v1.2.0", 3*time.Hour)
 	assert.Count(t, 0, m.Cache().WithAge(time.Hour).Trim(t.Context()))
 	m.AssertGone(recent)
+}
+
+func TestModuleTrimmedBytesCountRemovedVersion(t *testing.T) {
+	m := module_tester.New(t)
+	cache := m.Cache()
+	assert.Integer(t, 0, cache.TrimmedBytes())
+	m.Extracted("example.com/bravo@v1.0.0", 48*time.Hour)
+	assert.Count(t, 0, cache.Trim(t.Context()))
+	assert.True(t, cache.TrimmedBytes() > 0)
 }

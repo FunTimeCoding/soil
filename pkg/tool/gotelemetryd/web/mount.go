@@ -11,4 +11,6 @@ func (s *Server) Mount(g *guard.Mux) {
 	s.view.Mount(g)
 	g.Open(route.Get(webConstant.RootPattern), s.heatmap)
 	g.Open(route.Get(constant.EventsPath), s.events)
+	g.Open(route.Get(constant.ErrorsPath), s.errorIssues)
+	g.Open(route.Get(constant.ErrorPath), s.errorIssue)
 }

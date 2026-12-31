@@ -8,6 +8,7 @@ import (
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/domain/text_armor"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/generated/server"
 	"github.com/funtimecoding/soil/pkg/tool/gocertificated/model/authority_request"
+	"github.com/funtimecoding/soil/pkg/tool/gocertificated/types/name_constraint"
 )
 
 func (s *Service) RequestAuthority(
@@ -28,7 +29,7 @@ func (s *Service) RequestAuthority(
 		return nil, e
 	}
 
-	c, f := constraint(b.PermittedDomain, slice(b.PermittedAddress))
+	c, f := name_constraint.Parse(b.PermittedDomain, slice(b.PermittedAddress))
 
 	if f != nil {
 		return nil, f

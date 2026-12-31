@@ -10,7 +10,7 @@ func rootConstraint(
 	address []string,
 ) (*name_constraint.Constraint, error) {
 	if len(domain) > 0 {
-		return constraint(domain, address)
+		return name_constraint.Parse(domain, address)
 	}
 
 	if len(address) > 0 {
