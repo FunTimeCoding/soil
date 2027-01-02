@@ -43,7 +43,7 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/go-ldap/ldap/v3 v3.4.15
 	github.com/go-openapi/runtime v0.36.0
-	github.com/go-openapi/strfmt v0.29.0
+	github.com/go-openapi/strfmt v0.30.0
 	github.com/go-telegram/bot v1.33.0
 	github.com/go-test/deep v1.2.0
 	github.com/go-webauthn/webauthn v0.18.2
