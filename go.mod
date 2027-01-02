@@ -67,7 +67,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/muesli/termenv v0.16.0
 	github.com/nwaples/rardecode/v2 v2.4.7
-	github.com/oapi-codegen/runtime v1.10.1
+	github.com/oapi-codegen/runtime v1.11.0
 	github.com/ollama/ollama v0.40.26
 	github.com/openai/openai-go/v4 v4.16.1
 	github.com/openbao/openbao/api/auth/kubernetes/v2 v2.7.0
