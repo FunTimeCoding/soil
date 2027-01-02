@@ -8,7 +8,7 @@ require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.2
 	charm.land/lipgloss/v2 v2.1.2
-	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.3
+	github.com/JohannesKaufmann/html-to-markdown/v2 v2.6.0
 	github.com/MrGunflame/gw2api v1.0.5
 	github.com/PuerkitoBio/goquery v1.14.0
 	github.com/amikos-tech/chroma-go v0.4.1
